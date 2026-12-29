@@ -8,7 +8,7 @@ from pydantic import Field
 
 from gamecock.domain.base import CatalogYear, HourRange, Hours, Model, Slug
 
-RecordStatus = Literal["completed", "in_progress", "withdrawn", "no_credit"]
+RecordStatus = Literal["completed", "in_progress", "withdrawn", "no_credit", "unresolved"]
 CreditOrigin = Literal["usc", "transfer", "exam"]
 TermLabel = Annotated[str, Field(pattern=r"^(Spring|Summer|Fall) (19|20)\d{2}$")]
 
