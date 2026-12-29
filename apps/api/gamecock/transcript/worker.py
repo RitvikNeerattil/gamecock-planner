@@ -50,7 +50,17 @@ def extract(data: bytes) -> ParsedTranscript:
     return parse_lines([sorted(line) for line in lines])
 
 
+def limit_memory() -> None:
+    if sys.platform != "win32":
+        import resource
+
+        soft, hard = resource.getrlimit(resource.RLIMIT_AS)
+        limit = min(n for n in (1 << 30, soft, hard) if n != resource.RLIM_INFINITY)
+        resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
+
+
 if __name__ == "__main__":
+    limit_memory()
     logging.disable(sys.maxsize)
     try:
         parsed = extract(sys.stdin.buffer.read(MAX_BYTES + 1))

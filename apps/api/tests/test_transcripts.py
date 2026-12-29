@@ -214,3 +214,46 @@ def test_local_summary(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFi
     assert "Fall 2024" in output
     assert all(s not in output for s in IDENTITY)
     assert all(r.title not in output and r.code not in output for r in truth.records)
+
+
+def test_busy(client: TestClient) -> None:
+    from gamecock.http.transcripts import _slots
+
+    with _slots, _slots:
+        response = client.post(URL, content=IDENTITY[0])
+        assert response.status_code == 503
+        assert response.headers["Retry-After"] == "5"
+        assert IDENTITY[0] not in response.text
+    assert client.post(URL).status_code == 400
+
+
+def test_unreadable_number() -> None:
+    result = extract(
+        draw(
+            [
+                "INSTITUTION CREDIT",
+                "Term: Spring 2024",
+                {30: "Subject", 90: "Course", 160: "Title", 280: "Grade", 340: "Credit Hours"},
+                {30: "MATH", 90: "???", 160: "Unreadable", 280: "B", 340: "3.0"},
+            ]
+        )
+    )
+    assert not result.records
+    assert result.issues[0].code == "invalid-course"
+    assert "MATH" not in result.model_dump_json()
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="Linux address space limit")
+def test_memory_limit() -> None:
+    import subprocess
+
+    # Run separately so the test runner keeps its original resource limits.
+    subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import resource; from gamecock.transcript.worker import limit_memory; "
+            "limit_memory(); assert max(resource.getrlimit(resource.RLIMIT_AS)) <= 2**30",
+        ],
+        check=True,
+    )

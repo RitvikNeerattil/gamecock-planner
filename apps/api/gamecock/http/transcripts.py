@@ -1,6 +1,7 @@
 """Stream the multipart envelope ourselves, before FastAPI can spool files."""
 
 from collections.abc import AsyncGenerator
+from threading import BoundedSemaphore
 
 from fastapi import APIRouter, HTTPException, Request
 from starlette.concurrency import run_in_threadpool
@@ -11,6 +12,7 @@ from gamecock.domain.student import ParsedTranscript
 from gamecock.transcript import MAX_BYTES, NotPDF, TooLarge, TranscriptError, parse_transcript
 
 router = APIRouter()
+_slots = BoundedSemaphore(2)
 
 
 class MemoryMultipart(MultiPartParser):
@@ -54,6 +56,8 @@ async def upload(request: Request) -> bytes:
 
 @router.post(
     "/api/v1/transcripts/parse",
+    operation_id="parseTranscript",
+    responses={503: {"description": "All transcript workers are busy"}},
     openapi_extra={
         "requestBody": {
             "required": True,
@@ -70,8 +74,14 @@ async def upload(request: Request) -> bytes:
     },
 )
 async def parse_upload(request: Request) -> ParsedTranscript:
+    if not _slots.acquire(blocking=False):
+        raise HTTPException(
+            503, detail="Transcript parser busy. Try again shortly.", headers={"Retry-After": "5"}
+        )
     try:
         return await run_in_threadpool(parse_transcript, await upload(request))
     except TranscriptError as error:
         status = 400 if isinstance(error, (NotPDF, TooLarge)) else 422
         raise HTTPException(status, detail={"code": error.code, "message": error.message}) from None
+    finally:
+        _slots.release()

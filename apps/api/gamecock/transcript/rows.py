@@ -17,11 +17,13 @@ from gamecock.transcript import NotTranscript
 type Line = list[tuple[float, str]]
 TERM = re.compile(r"\b(Spring|Summer|Fall)\s*((?:19|20)\d{2})\b", re.I)
 EXAM = re.compile(r"\b(AP|IB|CLEP|CAMBRIDGE|EXAM|ADVANCED PLACEMENT|INTERNATIONAL BACCALAUREATE)\b")
-PRIVATE = re.compile(
-    r"^(?:NAME|ID|ADDRESS|DOB|BIRTH|SSN|STUDENT|CURRICULUM|PROGRAM|MAJOR|COLLEGE)\b"
-    r"|\b(?:STUDENT ID|DATE OF BIRTH|BIRTH DATE|STUDENT NAME)\b"
+FURNITURE = re.compile(
+    r"^(?:PAGE\s+\d+(?:\s+(?:OF|/)\s+\d+)?$|END OF PAGE$|UNOFFICIAL (?:ACADEMIC )?TRANSCRIPT\b"
+    r"|(?:STUDENT (?:NAME|ID)|BIRTH DATE|DATE OF BIRTH|"
+    r"NAME|ID|DOB|ADDRESS|SSN|PROGRAM|MAJOR|COLLEGE)\s*[:#])"
 )
-NUMBER = r"(?:[A-Z]?\d{3}[A-Z]{0,2}|\dXX|TRN|XXX)"
+NUMBER = r"(?:[A-Z]?\d{3}[A-Z]{0,2}|\d(?:XX|--)[A-Z]?|TRN|XXX)"
+HOURS = r"\d{1,2}(?:\.\d+)?"
 ALIASES = {
     "SUBJ": "SUBJECT",
     "CRSE": "COURSE",
@@ -134,12 +136,23 @@ class Table:
     printed: TranscriptTotals = field(default_factory=TranscriptTotals)
     summary: list[str] = field(default_factory=list)
     continuation: bool = False
+    marked: set[str] = field(default_factory=set)
 
     def read(self, line: Line) -> None:
         text = " ".join(word for _, word in line).upper().strip()
         can_wrap = self.continuation
         self.continuation = False
-        if not text or PRIVATE.search(text) or "UNOFFICIAL" in text or "PAGE " in text:
+        if not text:
+            return
+        values = cells(line, self.cols) if self.cols else {}
+        subject = values.get("SUBJECT", "").upper()
+        number = values.get("COURSE", "").upper().replace(" ", "")
+        if re.fullmatch("[A-Z]{2,6}", subject) and (
+            re.fullmatch(NUMBER, number) or re.fullmatch(HOURS, values.get("CREDIT", ""))
+        ):
+            self.course(values, subject, number)
+            return
+        if FURNITURE.match(text):
             return
         for prefix, section in (
             ("TRANSFER CREDIT", "transfer"),
@@ -193,7 +206,6 @@ class Table:
             return
         if not self.cols:
             return
-        values = cells(line, self.cols)
         if (
             can_wrap
             and values.keys() == {"TITLE"}
@@ -206,12 +218,19 @@ class Table:
             )
             self.continuation = True
             return
-        subject = values.get("SUBJECT", "").upper()
-        number = values.get("COURSE", "").upper().replace(" ", "")
-        if not (re.fullmatch("[A-Z]{2,6}", subject) and re.fullmatch(NUMBER, number)):
+
+    def course(self, values: dict[str, str], subject: str, number: str) -> None:
+        if not re.fullmatch(NUMBER, number):
+            self.issues.append(
+                ParseIssue(
+                    severity="warning",
+                    code="invalid-course",
+                    message="Review a course with an unreadable course number.",
+                )
+            )
             return
         hours = values.get("CREDIT", "")
-        if not re.fullmatch(r"\d{1,2}(?:\.\d+)?", hours):
+        if not re.fullmatch(HOURS, hours):
             self.issues.append(
                 ParseIssue(
                     severity="warning",
@@ -255,6 +274,8 @@ class Table:
                     record_id=row.id,
                 )
             )
+        if values.get("R", "").upper() in {"I", "E", "A"}:
+            self.marked.add(row.code)
         self.rows.append(row)
         self.continuation = True
 
@@ -269,15 +290,24 @@ def parse_lines(lines: list[Line]) -> ParsedTranscript:
             if re.fullmatch(NUMBER, following.get("COURSE", "")) and "SUBJECT" in following:
                 continue
         table.read(line)
-    if not table.rows:
+    if not table.rows and not table.issues:
         raise NotTranscript
     # Unmapped transfer placeholders can stand for unrelated courses.
     seen: set[str] = set()
     for index in reversed(range(len(table.rows))):
         row = table.rows[index]
-        if row.status == "in_progress" or row.code.endswith(("XX", "TRN")):
+        if row.status == "in_progress" or re.search(r"(?:(?:XX|--)[A-Z]?|TRN)$", row.code):
             continue
-        if row.code in seen:
+        if row.code in seen and row.code not in table.marked:
+            table.issues.append(
+                ParseIssue(
+                    severity="info",
+                    code="possible-repeat",
+                    record_id=row.id,
+                    message="Check whether both attempts can earn credit.",
+                )
+            )
+        elif row.code in seen:
             table.rows[index] = row.model_copy(update={"superseded": True})
         if row.status == "completed":
             seen.add(row.code)

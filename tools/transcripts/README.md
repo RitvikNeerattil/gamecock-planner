@@ -38,8 +38,9 @@ The limits do not impose an operating-system memory quota.
 
 Attempted hours include graded USC attempts and recognised transfer and exam credit.
 W, I, NR, AUD, in-progress and unresolved rows are excluded. Forgiveness (E) suppresses GPA points and
-GPA hours. Other attempts retain their GPA contribution. In document order, the last
-successful attempt earns credit. General transfer placeholders such as 1XX and TRN are
+GPA hours. Other attempts retain their GPA contribution. For marked repeats (I, E or A),
+the last successful attempt in document order earns credit. Unmarked duplicates retain
+credit with a possible-repeat notice for catalog review. Placeholders such as 1XX and TRN are
 not deduplicated. The comparison uses the overall totals row. A missing overall row
 leaves the comparison unknown. A zero GPA denominator yields an empty computed GPA,
 which compares equal to a printed zero.

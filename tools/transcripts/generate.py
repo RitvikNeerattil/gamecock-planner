@@ -9,7 +9,7 @@ from textwrap import wrap
 
 from reportlab.pdfgen.canvas import Canvas
 
-from gamecock.domain.student import CourseRecord, ParsedTranscript, TranscriptTotals
+from gamecock.domain.student import CourseRecord, ParsedTranscript, ParseIssue, TranscriptTotals
 
 type Line = str | dict[int, str] | None
 
@@ -53,6 +53,9 @@ SCENARIOS = (
     "summer",
     "schools",
     "zero",
+    "titles",
+    "placeholders",
+    "topics",
 )
 FACTORS = {
     "A": 4,
@@ -200,6 +203,13 @@ def generate(
         if not school:
             lines.append(summary("Cumulative", institution))
 
+    if scenario == "placeholders":
+        lines.append("TRANSFER CREDIT ACCEPTED BY INSTITUTION")
+        block(
+            "Fall 2022",
+            [("CHEM 1XXL", "Lab Elective", "T"), ("HIST 2--", "History Elective", "TR")],
+            "Imaginary College",
+        )
     if scenario in {"ap", "transfer", "schools", "zero"}:
         lines.append("TRANSFER CREDIT ACCEPTED BY INSTITUTION")
         block(
@@ -228,6 +238,19 @@ def generate(
                 "Spring 2024",
                 [("CSCE 145", "Programming", "A"), ("ENGL 102", "Composition", "B")],
             )
+        elif scenario == "titles":
+            block(
+                "Fall 2024",
+                [
+                    ("ARTS 210", "Web Page Design", "A"),
+                    ("HIST 310", "Unofficial Histories", "B"),
+                    ("CSCE 220", "Advanced Methods for Program Design", "B+"),
+                    ("EDUC 410", "Field Experience in Student Teaching", "A"),
+                ],
+            )
+        elif scenario == "topics":
+            block("Fall 2023", [("HIST 490", "Topics in Architecture", "A")])
+            block("Spring 2024", [("HIST 490", "Topics in Music", "B")])
         elif scenario == "spring2020":
             block(
                 "Spring 2020",
@@ -285,6 +308,16 @@ def generate(
         printed=expected.model_copy(update={"gpa": expected.gpa or 0.0}),
         computed=expected,
         totals_match=True,
+        issues=(
+            ParseIssue(
+                code="possible-repeat",
+                severity="info",
+                record_id="r1",
+                message="Check whether both attempts can earn credit.",
+            ),
+        )
+        if scenario == "topics"
+        else (),
     )
 
 
