@@ -27,11 +27,11 @@ class SearchLimit(RuntimeError):
     """No verified optimum is available."""
 
 
-def _sum(terms: Iterable[cp.LinearExpr]) -> cp.LinearExpr:
+def add_up(terms: Iterable[cp.LinearExpr]) -> cp.LinearExpr:
     return cp.LinearExpr.sum(list(terms))
 
 
-class _Model:
+class Model:
     def __init__(self, problem: Problem) -> None:
         self.problem = problem
         self.data = problem.ledger
@@ -97,7 +97,7 @@ class _Model:
             flags = [v for k, v in vs.items() if k in keys]
             if flags:
                 terms.append(self.data.singles[rid].hours * self._used(flags))
-        return _sum(terms)
+        return add_up(terms)
 
     def _allows_overlay(self, rid: str, a: str, b: str) -> bool:
         first, second = self.slots[a].node, self.slots[b].node
@@ -138,10 +138,10 @@ class _Model:
                 ):
                     self.m.add(vs[a] + vs[b] <= 1)
             if len(core) > 1:
-                count = _sum(vs[k] for k in core)
+                count = add_up(vs[k] for k in core)
                 self.m.add(count <= 2)
                 overlays.append(self._reached(count, 2))
-        self.m.add(_sum(overlays) <= self.data.catalog.core.max_overlays)
+        self.m.add(add_up(overlays) <= self.data.catalog.core.max_overlays)
 
     def _scope(self, pid: str, ref: ScopeRef) -> set[str]:
         if ref.node_id:
@@ -169,7 +169,7 @@ class _Model:
                 right = [v for k, v in vs.items() if k in b]
                 if left and right:
                     shared.append(self._reached(self._used(left) + self._used(right), 2))
-            self.m.add(_sum(shared) <= rule.max_courses)
+            self.m.add(add_up(shared) <= rule.max_courses)
         all_credit = {k for k, s in self.slots.items() if s.program == p.id and not s.prerequisite}
         self.total_gaps.append(self._positive(ticks(p.total_hours.min) - self._hours(all_credit)))
         degree = {k for k in all_credit if not self.slots[k].reuse}
@@ -210,7 +210,7 @@ class _Model:
             self.policy_gaps.append((gap, denominator, p.kind == "major"))
 
     def _remaining(self, keys: set[str]) -> cp.LinearExpr:
-        return _sum(v for k, v in self.gaps.items() if k in keys)
+        return add_up(v for k, v in self.gaps.items() if k in keys)
 
     def _positive(self, *expressions: cp.LinearExpr) -> cp.IntVar:
         gap = self.m.new_int_var(0, 1 << 51, "")
@@ -229,19 +229,19 @@ class _Model:
                 free.append(c)
         known = [c for c in free if not self.problem.undecidable(c)]
         places = n.n - len(forced)
-        self.m.add(_sum(self.active[c] for c in free) == places * self.active[s.key])
+        self.m.add(add_up(self.active[c] for c in free) == places * self.active[s.key])
         self.m.add(
-            _sum(self.active[c] for c in known) == min(places, len(known)) * self.active[s.key]
+            add_up(self.active[c] for c in known) == min(places, len(known)) * self.active[s.key]
         )
 
     def _node(self, s: Slot, p: Program) -> None:
         k, n = s.key, s.node
         active, done = self.active[k], self.complete[k]
         pairs = self.vars[k]
-        count = _sum(v for _, v in pairs)
+        count = add_up(v for _, v in pairs)
         if isinstance(n, AnyNode):
             self._alternatives(s, n)
-            self.m.add(done == self._reached(_sum(self.complete[c] for c in s.children), n.n))
+            self.m.add(done == self._reached(add_up(self.complete[c] for c in s.children), n.n))
         elif isinstance(n, AllNode):
             for c in s.children:
                 self.m.add(self.active[c] == active)
@@ -250,7 +250,7 @@ class _Model:
         elif isinstance(n, AttestNode):
             self.m.add(done == (active if k in self.data.request.attested else 0))
         elif isinstance(n, CourseNode | CountNode | CreditsNode):
-            hours = _sum(unit.hours * v for unit, v in pairs)
+            hours = add_up(unit.hours * v for unit, v in pairs)
             demand: int | cp.LinearExpr = s.demand
             if isinstance(n, CreditsNode):
                 if n.fill_to_total:
@@ -292,7 +292,7 @@ class _Model:
         if n.fallback:
             self.substitutions.append(-active)
 
-    def optimize(self, limit: float) -> Assignment:
+    def optimize(self, limit: float, *, work_only: bool = False) -> Assignment:
         solver = cp.CpSolver()
         solver.parameters.num_workers = 1
         solver.parameters.random_seed = 0
@@ -341,24 +341,24 @@ class _Model:
             ]
             policies = [(g, d) for g, d, major in self.policy_gaps if major or not majors_only]
             scale = lcm(*(d for _, d in policies))
-            return scale * _sum(gaps) + _sum((scale // d) * g for g, d in policies)
+            return scale * add_up(gaps) + add_up((scale // d) * g for g, d in policies)
 
         if self.named:
-            fix(_sum(self.named))
+            fix(add_up(self.named))
         fix(-work(majors_only=False))
         if len({p.kind for p in self.data.programs}) > 1:
             fix(-work(majors_only=True))
-        fix(-_sum(self.total_gaps))
+        fix(-add_up(self.total_gaps))
         for terms in (self.substitutions, self.pending, self.specific):
-            if terms:
-                fix(_sum(terms))
+            if terms and not work_only:
+                fix(add_up(terms))
         # Every remaining assignment is equally good by the rules above, so this only picks one
         # of them the same way each time. No proof is needed: the search is deterministic, and
         # its best answer within the limit is kept.
         solver.parameters.max_deterministic_time = min(limit, TIE_BREAK_LIMIT)
         ordered = [vs[k] for _, vs in sorted(self.by_record.items()) for k in sorted(vs)]
         for block in batched(ordered, 40, strict=False):
-            self.m.maximize(_sum((1 << i) * v for i, v in enumerate(reversed(block))))
+            self.m.maximize(add_up((1 << i) * v for i, v in enumerate(reversed(block))))
             if solver.solve(self.m) in (cp.OPTIMAL, cp.FEASIBLE):
                 keep()
             for v in block:
@@ -369,5 +369,6 @@ class _Model:
         )
 
 
-def solve(problem: Problem, *, work_limit: float = 5.0) -> Assignment:
-    return _Model(problem).optimize(work_limit)
+def solve(problem: Problem, *, work_limit: float = 5.0, work_only: bool = False) -> Assignment:
+    """``work_only`` stops once the work left is proven, for callers that need no tidy layout."""
+    return Model(problem).optimize(work_limit, work_only=work_only)

@@ -18,6 +18,7 @@ from gamecock.domain.base import CatalogYear
 from gamecock.http.audit import router as audit_router
 from gamecock.http.errors import ErrorDetail, error_response
 from gamecock.http.middleware import HTTPPolicy
+from gamecock.http.plan import router as plan_router
 from gamecock.http.transcripts import router as transcript_router
 from gamecock.settings import Settings
 
@@ -62,6 +63,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.catalog = repository
     app.include_router(transcript_router)
     app.include_router(audit_router)
+    app.include_router(plan_router)
 
     @app.exception_handler(HTTPException)
     async def http_error(_request: Request, error: Exception) -> JSONResponse:

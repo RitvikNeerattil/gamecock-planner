@@ -16,7 +16,7 @@ from gamecock.domain.requirements import (
 from gamecock.domain.results import AuditStatus
 
 
-def _describe(f: CourseFilter) -> str:
+def describe(f: CourseFilter) -> str:
     groups = []
     if f.courses:
         groups.append(
@@ -26,8 +26,10 @@ def _describe(f: CourseFilter) -> str:
         groups.append(" or ".join(f.outcomes))
     options = []
     for r in f.ranges:
-        prefix = r.subject or "any subject at level"
-        end = " or higher" if r.max_number == 999 else f" to {r.max_number}"
+        prefix = r.subject or "any course numbered"
+        end = f" to {r.max_number}" if r.max_number > r.min_number else ""
+        if r.max_number == 999:
+            end = " or higher"
         options.append(f"{prefix} {r.min_number}{end}")
     if options:
         groups.append(" or ".join(options))
@@ -63,7 +65,7 @@ def gap(slot: Slot, status: AuditStatus, missing: int) -> str | None:
         amount = f"{missing} more course{'s' if missing != 1 else ''}"
     else:
         amount = f"{missing / SCALE:g} more hour{'s' if missing != SCALE else ''}"
-    return f"Take {amount} from {_describe(n.filter)}{grade}."
+    return f"Take {amount} from {describe(n.filter)}{grade}."
 
 
 def suggestions(data: Ledger, s: Slot) -> tuple[str, ...]:

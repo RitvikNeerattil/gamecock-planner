@@ -1,0 +1,369 @@
+"""What a plan may contain: courses the requirements name, what those need first, and
+placeholders for choices that belong to the student."""
+
+from collections.abc import Iterable, Iterator
+from dataclasses import dataclass, field, replace
+
+from gamecock.audit.normalize import (
+    SCALE,
+    AuditInputError,
+    Ledger,
+    Unit,
+    bundle,
+    make_unit,
+    ticks,
+)
+from gamecock.audit.problem import Problem, Slot
+from gamecock.courses import CourseIndex
+from gamecock.domain.base import number_of
+from gamecock.domain.catalog import MapItem, Season
+from gamecock.domain.grades import meets_minimum
+from gamecock.domain.prerequisites import (
+    PrereqAll,
+    PrereqAny,
+    PrereqCourse,
+    PrereqExpr,
+    PrereqOther,
+    PrereqRange,
+)
+from gamecock.domain.requirements import CountNode, CourseNode, CreditsNode
+from gamecock.domain.student import CourseRecord, Placement, PlanRequest
+from gamecock.prereq.evaluate import evaluate
+from gamecock.prereq.map_conflicts import map_conflicts
+
+PLACEHOLDER_HOURS = 3
+# A longer list is a choice for the student, so it becomes a placeholder.
+SHORT_LIST = 12
+
+
+class PlanInputError(AuditInputError):
+    """Safe to display. Do not interpolate free text from the student."""
+
+
+@dataclass(frozen=True)
+class Item:
+    """Something that can be put in a term. ``leaf`` is set only for a placeholder."""
+
+    rid: str
+    label: str
+    hours: int
+    course: str | None = None
+    leaf: str | None = None
+    replaces: tuple[str, ...] = ()
+    seasons: frozenset[Season] = frozenset()
+    lock: Placement | None = None
+
+
+@dataclass
+class Pool:
+    base: Ledger
+    items: dict[str, Item]
+    problem: Problem
+    conflicts: frozenset[str]
+    targets: dict[str, int] = field(default_factory=dict)
+
+    @property
+    def index(self) -> CourseIndex:
+        return self.base.index
+
+
+def assumed(problem: Problem) -> None:
+    """Let a grade that cannot be decided fill its place. The student is asked to confirm it."""
+    for slot in problem.slots.values():
+        slot.candidates.extend(slot.undecided)
+        slot.undecided = []
+
+
+def extend(ledger: Ledger, items: Iterable[Item], units: dict[str, Unit]) -> Ledger:
+    records, singles = dict(ledger.records), dict(ledger.singles)
+    for item in items:
+        records[item.rid] = CourseRecord(
+            id=item.rid,
+            code=item.course or "Your choice",
+            hours=item.hours / SCALE,
+            status="in_progress",
+        )
+        singles[item.rid] = units[item.rid]
+    return replace(ledger, records=records, singles=singles, bundled=bundle(singles))
+
+
+def placeholder_unit(rid: str, hours: int) -> Unit:
+    none = frozenset[str]()
+    return Unit((rid,), frozenset({rid}), hours, none, frozenset(), none)
+
+
+def is_open(slot: Slot, index: CourseIndex) -> bool:
+    """True when the student has a real choice, or the catalog cannot name a course."""
+    n = slot.node
+    if isinstance(n, CourseNode):
+        return not index.equivalents(n.course)
+    if not isinstance(n, CountNode | CreditsNode):
+        return False
+    return (
+        bool(n.filter.ranges or n.filter.outcomes)
+        or len(n.filter.courses) > SHORT_LIST
+        or not any(index.equivalents(c) for c in n.filter.courses)
+    )
+
+
+def _named(slot: Slot) -> tuple[str, ...]:
+    n = slot.node
+    if isinstance(n, CourseNode):
+        return (n.course,)
+    if isinstance(n, CountNode | CreditsNode) and len(n.filter.courses) <= SHORT_LIST:
+        return n.filter.courses
+    return ()
+
+
+def _in_fallback(problem: Problem, slot: Slot) -> bool:
+    return any(problem.slots[k].node.fallback for k in (*slot.ancestors, slot.key))
+
+
+def offered(index: CourseIndex, code: str, map_items: Iterable[MapItem]) -> frozenset[Season]:
+    names = index.aliases(code)
+    published = frozenset(s for c in index.equivalents(code) for s in c.seasons)
+    return published or frozenset(
+        s for i in map_items if names.intersection(i.courses) for s in i.seasons
+    )
+
+
+def all_conflicts(base: Ledger) -> frozenset[str]:
+    index = base.index
+    return frozenset(
+        alias
+        for p in base.programs
+        for code in map_conflicts(p, index)
+        for alias in index.aliases(code)
+    )
+
+
+class Builder:
+    def __init__(self, base: Ledger, request: PlanRequest) -> None:
+        self.base = base
+        self.index = base.index
+        self.request = request
+        self.problem = Problem(base)
+        self.records = tuple(base.records.values())
+        self.map_items = [i for p in base.programs for t in p.major_map for i in t.items]
+        self.conflicts = all_conflicts(base)
+        self.items: dict[str, Item] = {}
+        self.units: dict[str, Unit] = {}
+        self.reserved: dict[str, str] = {}
+        self.seen: dict[str, str | None] = {}
+
+    def add_course(self, code: str) -> str | None:
+        """The item for a course, or None when it cannot earn credit for this student."""
+        index = self.index
+        names = index.aliases(code)
+        key = min(names)
+        if key in self.seen:
+            return self.seen[key]
+        self.seen[key] = None
+        courses = index.equivalents(code)
+        if (
+            not courses
+            or (number_of(code) or 0) <= self.base.catalog.regulations.max_remedial_number
+        ):
+            return None
+        code = code if code in index.courses else courses[0].code
+        earlier = [i for i, u in self.base.singles.items() if u.codes & names]
+        hours = ticks(index.courses[code].hours.min)
+        replaces: tuple[str, ...] = ()
+        if any(c.repeatable for c in courses):
+            caps = [ticks(c.max_degree_hours) for c in courses if c.max_degree_hours is not None]
+            if caps:
+                used = sum(self.base.singles[i].hours for i in earlier)
+                hours = min(hours, min(caps) - used)
+                if hours <= 0:
+                    return None
+        elif earlier:
+            # Retaking a course earns no new credit, so offer it only after a grade below C.
+            if any(
+                (r := self.base.records[i]).status == "in_progress"
+                or meets_minimum(r.grade or "", "C", r.origin, r.term) is not False
+                for i in earlier
+            ):
+                return None
+            replaces = tuple(earlier)
+        excluded = index.exclusions(code)
+        if any(
+            u.codes & excluded or any(names & index.exclusions(c) for c in u.codes)
+            for i, u in self.base.singles.items()
+            if i not in replaces
+        ):
+            return None
+        rid = f"course {code}"
+        self.items[rid] = Item(
+            rid, code, hours, course=code, replaces=replaces,
+            seasons=offered(index, code, self.map_items),
+        )  # fmt: skip
+        self.units[rid] = make_unit(index, rid, code, hours, None)
+        self.seen[key] = rid
+        return rid
+
+    def add_placeholders(self, slot: Slot, sizes: Iterable[int]) -> None:
+        for i, hours in enumerate(sizes, len(self.reserved)):
+            rid = f"choice {i:03}"
+            self.items[rid] = Item(rid, slot.node.label, hours, leaf=slot.key)
+            self.units[rid] = placeholder_unit(rid, hours)
+            self.reserved[rid] = slot.key
+
+    def _unmet_names(self, expr: PrereqExpr | None, coreq: bool) -> Iterator[str]:
+        """Courses that could still satisfy a condition the student's record does not."""
+        if expr is None or (
+            evaluate(expr, self.records, index=self.index, corequisite=coreq) != "unmet"
+        ):
+            return
+        match expr:
+            case PrereqAll(items=parts) | PrereqAny(items=parts):
+                for part in parts:
+                    yield from self._unmet_names(part, coreq)
+            case PrereqCourse(course=code):
+                yield code
+            case PrereqRange() | PrereqOther():
+                return
+
+    def _elective_sizes(self, slot: Slot, node: CreditsNode) -> list[int]:
+        """Enough hours to fill the degree when everything else counts only once."""
+        program = next(p for p in self.base.programs if p.id == slot.program)
+        others = sum(
+            self.problem.slots[f"{program.id}/{root.id}"].demand
+            for root in program.requirements
+            if not root.optional and not root.co_satisfy
+        )
+        room = max(ticks(node.required_hours), ticks(program.total_hours.min) - others)
+        chunk = PLACEHOLDER_HOURS * SCALE
+        # Overlays and shared courses can leave more to fill than the published blocks suggest.
+        return [chunk] * (room // chunk + 4) + [SCALE] * 2
+
+    def build(self) -> Pool:
+        slots = [s for s in self.problem.slots.values() if not s.optional]
+        majors = {p.id for p in self.base.programs if p.kind == "major"}
+        slots.sort(key=lambda s: (s.program not in majors, s.key))
+        for lock in self.request.locked:
+            if lock.course and not self.add_course(lock.course):
+                raise PlanInputError(
+                    f"{lock.course} cannot be planned. It is not in this catalog, or it earns "
+                    "no new credit. Unlock it and try again."
+                )
+        for slot in slots:
+            if not _in_fallback(self.problem, slot):
+                for code in _named(slot):
+                    self.add_course(code)
+        for unit in tuple(self.base.singles.values()):
+            for code in sorted(unit.companions):
+                self.add_course(code)
+        done: set[str] = set()
+        while todo := [i for r, i in self.items.items() if r not in done and i.course]:
+            for item in todo:
+                done.add(item.rid)
+                if item.course in self.conflicts:
+                    continue
+                for c in self.index.equivalents(item.course or ""):
+                    for expr, coreq in ((c.prerequisites, False), (c.corequisites, True)):
+                        for code in tuple(self._unmet_names(expr, coreq)):
+                            self.add_course(code)
+
+        for slot in slots:
+            n = slot.node
+            if _in_fallback(self.problem, slot) or not is_open(slot, self.index):
+                continue
+            if isinstance(n, CreditsNode) and n.fill_to_total:
+                self.add_placeholders(slot, self._elective_sizes(slot, n))
+            elif isinstance(n, CreditsNode):
+                size = ticks(max(n.filter.course_hours.min, 1)) if n.filter.course_hours else (
+                    PLACEHOLDER_HOURS * SCALE
+                )  # fmt: skip
+                self.add_placeholders(slot, [size] * -(-slot.demand // size))
+            elif isinstance(n, CountNode):
+                hours = n.filter.course_hours.min if n.filter.course_hours else PLACEHOLDER_HOURS
+                self.add_placeholders(slot, [ticks(hours)] * n.n)
+            else:
+                self.add_placeholders(slot, [slot.demand])
+        self._lock()
+
+        problem = Problem(extend(self.base, self.items.values(), self.units), self.reserved)
+        assumed(problem)
+        pool = Pool(self.base, self.items, problem, self.conflicts)
+        _aim(pool)
+        return pool
+
+    def _lock(self) -> None:
+        for lock in self.request.locked:
+            if lock.course:
+                rid = self.seen[min(self.index.aliases(lock.course))]
+                item = self.items[rid or ""]
+                if item.lock:
+                    raise PlanInputError(f"{lock.course} is locked in more than one term.")
+            else:
+                slot = self.problem.slots.get(lock.requirement or "")
+                if slot is None or not isinstance(
+                    slot.node, CourseNode | CountNode | CreditsNode
+                ):  # fmt: skip
+                    raise PlanInputError("A locked choice does not belong to these programs.")
+                hours = ticks(lock.hours) if lock.hours is not None else PLACEHOLDER_HOURS * SCALE
+
+                def free(hours: int = hours, key: str = slot.key) -> Item | None:
+                    return next(
+                        (
+                            i
+                            for i in self.items.values()
+                            if i.leaf == key and i.hours == hours and not i.lock
+                        ),
+                        None,
+                    )
+
+                found = free()
+                if found is None:
+                    self.add_placeholders(slot, [hours])
+                    found = free()
+                assert found is not None  # noqa: S101 - just added
+                item = found
+            self.items[item.rid] = replace(item, lock=lock)
+
+
+def _aim(pool: Pool) -> None:
+    """The map term each item belongs to, counted from the first map term with work left."""
+    left = {r: i for r, i in pool.items.items()}
+    credited = frozenset(c for u in pool.base.singles.values() for c in u.codes)
+    found: dict[str, int] = {}
+    slots = pool.problem.slots
+    for p in pool.base.programs:
+        for t in p.major_map:
+            for entry in t.items:
+                names = frozenset(a for c in entry.courses for a in pool.index.aliases(c))
+                if names & credited:
+                    continue
+                for rid, item in left.items():
+                    if rid in found:
+                        continue
+                    if item.course:
+                        hit = item.course in names
+                    else:
+                        slot = slots[item.leaf or ""]
+                        hit = (
+                            not names
+                            and slot.program == p.id
+                            and item.hours == ticks(entry.hours.min)
+                            and _describes(entry, slot)
+                        )
+                    if hit:
+                        found[rid] = t.index
+                        if not names:
+                            break
+    if found:
+        first = min(found.values())
+        pool.targets = {rid: k - first for rid, k in found.items()}
+
+
+def _describes(entry: MapItem, slot: Slot) -> bool:
+    n = slot.node
+    if not isinstance(n, CountNode | CreditsNode):
+        return False
+    if entry.outcome:
+        return entry.outcome in n.filter.outcomes
+    subjects = {r.subject for r in n.filter.ranges if r.subject}
+    if subjects:
+        return any(s in entry.label for s in subjects)
+    # "Elective" alone means free electives, not "CSCE Major Elective".
+    return bool(n.filter.ranges) and slot.component == "elective" and entry.label == "Elective"
