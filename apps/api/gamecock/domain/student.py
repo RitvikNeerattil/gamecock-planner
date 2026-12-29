@@ -11,6 +11,7 @@ from gamecock.domain.grades import CreditOrigin
 
 # `unresolved`: the grade was not recognised. It earns nothing until the student confirms it.
 RecordStatus = Literal["completed", "in_progress", "withdrawn", "no_credit", "unresolved"]
+NodeRef = Annotated[str, Field(max_length=200, description="'program-id/node-id'")]
 TermLabel = Annotated[str, Field(pattern=r"^(Spring|Summer|Fall) (19|20)\d{2}$")]
 
 
@@ -58,10 +59,10 @@ class AuditRequest(Model):
     year: CatalogYear
     program_ids: tuple[Slug, ...] = Field(min_length=1, max_length=6)
     records: tuple[CourseRecord, ...] = Field(max_length=200)
-    attested: tuple[str, ...] = Field(
+    attested: tuple[NodeRef, ...] = Field(
         default=(), max_length=50, description="Attest nodes as 'program-id/node-id'."
     )
-    choices: tuple[str, ...] = Field(
+    choices: tuple[NodeRef, ...] = Field(
         default=(),
         max_length=50,
         description="Children of `any` nodes the student picked, as 'program-id/node-id', "

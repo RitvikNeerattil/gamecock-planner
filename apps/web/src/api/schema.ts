@@ -21,6 +21,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/courses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Courses
+         * @description Codes that start with `q` come first, then titles that contain every word of it.
+         */
+        get: operations["listCourses"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Course */
+        get: operations["getCourse"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/graph": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post */
+        post: operations["buildGraph"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/meta": {
         parameters: {
             query?: never;
@@ -30,6 +84,40 @@ export interface paths {
         };
         /** Meta */
         get: operations["getMeta"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/programs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Programs */
+        get: operations["listPrograms"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/programs/{program_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Program */
+        get: operations["getProgram"];
         put?: never;
         post?: never;
         delete?: never;
@@ -76,6 +164,115 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AllNode */
+        AllNode: {
+            /** Children */
+            children: components["schemas"]["RequirementNode"][];
+            /**
+             * Co Satisfy
+             * @description May reuse a course applied anywhere else, in any program, regardless of sharing rules and exclusive components. Adds no hours itself: a course used only here still counts toward the degree total as elective credit.
+             * @default false
+             */
+            co_satisfy: boolean;
+            /**
+             * Component
+             * @description Inherited from the nearest ancestor when omitted.
+             */
+            component?: ("carolina_core" | "college" | "program" | "major" | "minor" | "elective") | null;
+            /**
+             * Fallback
+             * @description Permitted substitution inside an `any` node. Siblings are preferred, and using it is reported to the student for confirmation.
+             * @default false
+             */
+            fallback: boolean;
+            /** @description Published hours for this block. */
+            hours?: components["schemas"]["HourRange"] | null;
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /**
+             * Min Grade
+             * @description Inherited by descendants unless they set their own.
+             */
+            min_grade?: ("A" | "B+" | "B" | "C+" | "C" | "D+" | "D") | null;
+            /** Note */
+            note?: string | null;
+            /**
+             * Optional
+             * @description Shown, but not needed to graduate.
+             * @default false
+             */
+            optional: boolean;
+            /**
+             * Source Ids
+             * @description Sources supporting this rule. Inherited when omitted.
+             * @default []
+             */
+            source_ids: string[];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "all";
+        };
+        /** AnyNode */
+        AnyNode: {
+            /** Children */
+            children: components["schemas"]["RequirementNode"][];
+            /**
+             * Co Satisfy
+             * @description May reuse a course applied anywhere else, in any program, regardless of sharing rules and exclusive components. Adds no hours itself: a course used only here still counts toward the degree total as elective credit.
+             * @default false
+             */
+            co_satisfy: boolean;
+            /**
+             * Component
+             * @description Inherited from the nearest ancestor when omitted.
+             */
+            component?: ("carolina_core" | "college" | "program" | "major" | "minor" | "elective") | null;
+            /**
+             * Fallback
+             * @description Permitted substitution inside an `any` node. Siblings are preferred, and using it is reported to the student for confirmation.
+             * @default false
+             */
+            fallback: boolean;
+            /** @description Published hours for this block. */
+            hours?: components["schemas"]["HourRange"] | null;
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /**
+             * Min Grade
+             * @description Inherited by descendants unless they set their own.
+             */
+            min_grade?: ("A" | "B+" | "B" | "C+" | "C" | "D+" | "D") | null;
+            /**
+             * N
+             * @default 1
+             */
+            n: number;
+            /** Note */
+            note?: string | null;
+            /**
+             * Optional
+             * @description Shown, but not needed to graduate.
+             * @default false
+             */
+            optional: boolean;
+            /**
+             * Source Ids
+             * @description Sources supporting this rule. Inherited when omitted.
+             * @default []
+             */
+            source_ids: string[];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "any";
+        };
         /** AppliedCourse */
         AppliedCourse: {
             /** Code */
@@ -95,6 +292,73 @@ export interface components {
             in_progress: boolean;
             /** Record Id */
             record_id: string;
+        };
+        /**
+         * AttestNode
+         * @description Something only the student can confirm, for example a placement score.
+         */
+        AttestNode: {
+            /**
+             * Co Satisfy
+             * @description May reuse a course applied anywhere else, in any program, regardless of sharing rules and exclusive components. Adds no hours itself: a course used only here still counts toward the degree total as elective credit.
+             * @default false
+             */
+            co_satisfy: boolean;
+            /**
+             * Component
+             * @description Inherited from the nearest ancestor when omitted.
+             */
+            component?: ("carolina_core" | "college" | "program" | "major" | "minor" | "elective") | null;
+            /**
+             * Fallback
+             * @description Permitted substitution inside an `any` node. Siblings are preferred, and using it is reported to the student for confirmation.
+             * @default false
+             */
+            fallback: boolean;
+            /** @description Published hours for this block. */
+            hours?: components["schemas"]["HourRange"] | null;
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /**
+             * Min Grade
+             * @description Inherited by descendants unless they set their own.
+             */
+            min_grade?: ("A" | "B+" | "B" | "C+" | "C" | "D+" | "D") | null;
+            /** Note */
+            note?: string | null;
+            /**
+             * Optional
+             * @description Shown, but not needed to graduate.
+             * @default false
+             */
+            optional: boolean;
+            /** Prompt */
+            prompt: string;
+            /**
+             * Source Ids
+             * @description Sources supporting this rule. Inherited when omitted.
+             * @default []
+             */
+            source_ids: string[];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "attest";
+        };
+        /** AttestPrompt */
+        AttestPrompt: {
+            /** Label */
+            label: string;
+            /** Prompt */
+            prompt: string;
+            /**
+             * Ref
+             * @description Send it in `attested` when the student confirms it.
+             */
+            ref: string;
         };
         /** AuditNode */
         AuditNode: {
@@ -200,6 +464,266 @@ export interface components {
             /** Year */
             year: string;
         };
+        /** ChoiceOption */
+        ChoiceOption: {
+            /**
+             * Fallback
+             * @description A published substitution, not a normal option.
+             */
+            fallback: boolean;
+            /** Label */
+            label: string;
+            /**
+             * Ref
+             * @description Send it in `choices` when the student picks it.
+             */
+            ref: string;
+        };
+        /** CoreCredit */
+        CoreCredit: {
+            /** Effective From */
+            effective_from: string;
+            /**
+             * Outcome
+             * @enum {string}
+             */
+            outcome: "AIU" | "ARP" | "CMS" | "CMW" | "GFL" | "GHS" | "GSS" | "INF" | "SCI" | "VSR";
+            /**
+             * Overlay With
+             * @default []
+             */
+            overlay_with: ("AIU" | "ARP" | "CMS" | "CMW" | "GFL" | "GHS" | "GSS" | "INF" | "SCI" | "VSR")[];
+        };
+        /** CountNode */
+        CountNode: {
+            /**
+             * Co Satisfy
+             * @description May reuse a course applied anywhere else, in any program, regardless of sharing rules and exclusive components. Adds no hours itself: a course used only here still counts toward the degree total as elective credit.
+             * @default false
+             */
+            co_satisfy: boolean;
+            /**
+             * Component
+             * @description Inherited from the nearest ancestor when omitted.
+             */
+            component?: ("carolina_core" | "college" | "program" | "major" | "minor" | "elective") | null;
+            /**
+             * Fallback
+             * @description Permitted substitution inside an `any` node. Siblings are preferred, and using it is reported to the student for confirmation.
+             * @default false
+             */
+            fallback: boolean;
+            filter: components["schemas"]["CourseFilter"];
+            /** @description Published hours for this block. */
+            hours?: components["schemas"]["HourRange"] | null;
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /**
+             * Min Grade
+             * @description Inherited by descendants unless they set their own.
+             */
+            min_grade?: ("A" | "B+" | "B" | "C+" | "C" | "D+" | "D") | null;
+            /** N */
+            n: number;
+            /** Note */
+            note?: string | null;
+            /**
+             * Optional
+             * @description Shown, but not needed to graduate.
+             * @default false
+             */
+            optional: boolean;
+            /**
+             * Source Ids
+             * @description Sources supporting this rule. Inherited when omitted.
+             * @default []
+             */
+            source_ids: string[];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "count";
+        };
+        /** CourseDetail */
+        CourseDetail: {
+            /** Code */
+            code: string;
+            /**
+             * Companion
+             * @description Paired lecture or lab, for example CHEM 111 and CHEM 111L.
+             */
+            companion?: string | null;
+            /**
+             * Core
+             * @default []
+             */
+            core: components["schemas"]["CoreCredit"][];
+            corequisites?: components["schemas"]["PrereqExpr"] | null;
+            /**
+             * Cross Listed
+             * @description Interchangeable: the same course under another code.
+             * @default []
+             */
+            cross_listed: string[];
+            hours: components["schemas"]["HourRange"];
+            /** Max Degree Hours */
+            max_degree_hours?: number | null;
+            /**
+             * Mutually Exclusive With
+             * @description Not interchangeable, but credit is given for only one.
+             * @default []
+             */
+            mutually_exclusive_with: string[];
+            prerequisites?: components["schemas"]["PrereqExpr"] | null;
+            /**
+             * Repeatable
+             * @description May be repeated for credit.
+             * @default false
+             */
+            repeatable: boolean;
+            /**
+             * Seasons
+             * @description Published term restriction. Empty means unknown.
+             * @default []
+             */
+            seasons: ("fall" | "spring" | "summer")[];
+            /** Title */
+            title: string;
+            /**
+             * Unparsed
+             * @description Printed conditions we could not structure. The same text is an `other` item in `prerequisites` or `corequisites`. An advisor must review it.
+             */
+            unparsed: string[];
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /**
+             * Url
+             * Format: uri
+             */
+            url: string;
+        };
+        /**
+         * CourseFilter
+         * @description Selects courses.
+         *
+         *     ``courses``, ``ranges`` and ``outcomes`` are selectors. With ``match="any"`` one hit is
+         *     enough; with ``match="all"`` every selector that is set must hit, for example "course
+         *     121 that carries GFL". Then ``course_hours`` must hold and no exclusion may apply.
+         *
+         *     With ``bundle_companions`` a course and its companion, such as a 3-hour lecture and its
+         *     1-hour lab, are judged and applied as one unit: hours are added, outcomes are the union
+         *     of both, and each course must meet the minimum grade. A single course that satisfies
+         *     ``course_hours`` alone still matches.
+         */
+        CourseFilter: {
+            /**
+             * Bundle Companions
+             * @default false
+             */
+            bundle_companions: boolean;
+            course_hours?: components["schemas"]["HourRange"] | null;
+            /**
+             * Courses
+             * @default []
+             */
+            courses: string[];
+            /**
+             * Exclude Courses
+             * @default []
+             */
+            exclude_courses: string[];
+            /**
+             * Exclude Ranges
+             * @default []
+             */
+            exclude_ranges: components["schemas"]["SubjectRange"][];
+            /**
+             * Match
+             * @default any
+             * @enum {string}
+             */
+            match: "any" | "all";
+            /**
+             * Outcomes
+             * @default []
+             */
+            outcomes: ("AIU" | "ARP" | "CMS" | "CMW" | "GFL" | "GHS" | "GSS" | "INF" | "SCI" | "VSR")[];
+            /**
+             * Ranges
+             * @default []
+             */
+            ranges: components["schemas"]["SubjectRange"][];
+        };
+        /** CourseList */
+        CourseList: {
+            /** Courses */
+            courses: components["schemas"]["CourseSummary"][];
+            /**
+             * Total
+             * @description Matches before `limit` and `offset`.
+             */
+            total: number;
+            /** Year */
+            year: string;
+        };
+        /** CourseNode */
+        CourseNode: {
+            /**
+             * Co Satisfy
+             * @description May reuse a course applied anywhere else, in any program, regardless of sharing rules and exclusive components. Adds no hours itself: a course used only here still counts toward the degree total as elective credit.
+             * @default false
+             */
+            co_satisfy: boolean;
+            /**
+             * Component
+             * @description Inherited from the nearest ancestor when omitted.
+             */
+            component?: ("carolina_core" | "college" | "program" | "major" | "minor" | "elective") | null;
+            /** Course */
+            course: string;
+            /**
+             * Fallback
+             * @description Permitted substitution inside an `any` node. Siblings are preferred, and using it is reported to the student for confirmation.
+             * @default false
+             */
+            fallback: boolean;
+            /** @description Published hours for this block. */
+            hours?: components["schemas"]["HourRange"] | null;
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /**
+             * Min Grade
+             * @description Inherited by descendants unless they set their own.
+             */
+            min_grade?: ("A" | "B+" | "B" | "C+" | "C" | "D+" | "D") | null;
+            /** Note */
+            note?: string | null;
+            /**
+             * Optional
+             * @description Shown, but not needed to graduate.
+             * @default false
+             */
+            optional: boolean;
+            /**
+             * Source Ids
+             * @description Sources supporting this rule. Inherited when omitted.
+             * @default []
+             */
+            source_ids: string[];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "course";
+        };
         /**
          * CourseRecord
          * @description One transcript line. ``code`` is free text: transfer credit may have no USC match.
@@ -244,6 +768,105 @@ export interface components {
              */
             title: string;
         };
+        /** CourseSummary */
+        CourseSummary: {
+            /** Code */
+            code: string;
+            /** Core */
+            core: ("AIU" | "ARP" | "CMS" | "CMW" | "GFL" | "GHS" | "GSS" | "INF" | "SCI" | "VSR")[];
+            hours: components["schemas"]["HourRange"];
+            /** Title */
+            title: string;
+        };
+        /** CreditsNode */
+        CreditsNode: {
+            /**
+             * Co Satisfy
+             * @description May reuse a course applied anywhere else, in any program, regardless of sharing rules and exclusive components. Adds no hours itself: a course used only here still counts toward the degree total as elective credit.
+             * @default false
+             */
+            co_satisfy: boolean;
+            /**
+             * Component
+             * @description Inherited from the nearest ancestor when omitted.
+             */
+            component?: ("carolina_core" | "college" | "program" | "major" | "minor" | "elective") | null;
+            /**
+             * Fallback
+             * @description Permitted substitution inside an `any` node. Siblings are preferred, and using it is reported to the student for confirmation.
+             * @default false
+             */
+            fallback: boolean;
+            /**
+             * Fill To Total
+             * @description Free electives: at least `required_hours`, then whatever is still needed to reach the program's total hours.
+             * @default false
+             */
+            fill_to_total: boolean;
+            filter: components["schemas"]["CourseFilter"];
+            /** @description Published hours for this block. */
+            hours?: components["schemas"]["HourRange"] | null;
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /**
+             * Min Grade
+             * @description Inherited by descendants unless they set their own.
+             */
+            min_grade?: ("A" | "B+" | "B" | "C+" | "C" | "D+" | "D") | null;
+            /** Note */
+            note?: string | null;
+            /**
+             * Optional
+             * @description Shown, but not needed to graduate.
+             * @default false
+             */
+            optional: boolean;
+            /** Required Hours */
+            required_hours: number;
+            /**
+             * Source Ids
+             * @description Sources supporting this rule. Inherited when omitted.
+             * @default []
+             */
+            source_ids: string[];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "credits";
+        };
+        /**
+         * Discrepancy
+         * @description A difference between official sources. Never resolved without evidence.
+         */
+        Discrepancy: {
+            /** Detail */
+            detail: string;
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "course" | "hours" | "grade" | "total" | "term" | "rule";
+            /** Program Id */
+            program_id: string;
+            /** Resolution */
+            resolution?: string | null;
+            /** Reviewed By */
+            reviewed_by?: string | null;
+            /** Source Ids */
+            source_ids: string[];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "resolved";
+            /** Year */
+            year: string;
+        };
         /** ErrorDetail */
         ErrorDetail: {
             detail: components["schemas"]["ErrorMessage"];
@@ -269,6 +892,208 @@ export interface components {
             /** Minimum */
             minimum: number;
         };
+        /**
+         * GpaRule
+         * @description A minimum GPA over all USC work, or over the courses that belong to some nodes.
+         *
+         *     ``node_ids`` says which courses are in scope: those the nodes name, plus those applied
+         *     to them. Every graded attempt of such a course counts, including repeated ones; forgiven
+         *     attempts are left out only with ``apply_forgiveness``.
+         */
+        GpaRule: {
+            /**
+             * Apply Forgiveness
+             * @description Institutional GPA honours grade forgiveness. Program GPAs do not, unless the college says so.
+             * @default false
+             */
+            apply_forgiveness: boolean;
+            /**
+             * Extra Courses
+             * @default []
+             */
+            extra_courses: string[];
+            /** Label */
+            label: string;
+            /** Minimum */
+            minimum: number;
+            /**
+             * Node Ids
+             * @default []
+             */
+            node_ids: string[];
+            /**
+             * Scope
+             * @enum {string}
+             */
+            scope: "institutional" | "nodes";
+        };
+        /** GraphEdge */
+        GraphEdge: {
+            /**
+             * Concurrent
+             * @default false
+             */
+            concurrent: boolean;
+            /**
+             * Group
+             * @description Edges to one target sharing a group are alternatives.
+             */
+            group: string;
+            /**
+             * Kind
+             * @default prerequisite
+             * @enum {string}
+             */
+            kind: "prerequisite" | "corequisite";
+            /** Min Grade */
+            min_grade?: ("A" | "B+" | "B" | "C+" | "C" | "D+" | "D") | null;
+            /** Source */
+            source: string;
+            /** Target */
+            target: string;
+        };
+        /**
+         * GraphGroup
+         * @description One printed condition of a course. Every group must be met; one alternative meets it.
+         */
+        GraphGroup: {
+            /**
+             * Drawn
+             * @description True when every course in the group has a node and an edge. Otherwise the group has no edges at all, so a partly drawn group never looks complete.
+             */
+            drawn: boolean;
+            /**
+             * Id
+             * @description The same value as `GraphEdge.group`.
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "prerequisite" | "corequisite";
+            /**
+             * Status
+             * @description From the student's own records.
+             * @enum {string}
+             */
+            status: "confirmed" | "conditional" | "unresolved" | "unmet";
+            /**
+             * Text
+             * @description Every alternative, including text we could not structure.
+             */
+            text: string;
+        };
+        /**
+         * GraphList
+         * @description A choice too long to draw, such as any course of a subject above a level.
+         */
+        GraphList: {
+            /**
+             * Course Count
+             * @description Catalog courses that match.
+             */
+            course_count: number;
+            /**
+             * Courses
+             * @description Matching codes, at most the first 100.
+             */
+            courses: string[];
+            /** Label */
+            label: string;
+            /** Node Id */
+            node_id: string;
+            /** Program Id */
+            program_id: string;
+            /** Required */
+            required: boolean;
+            /**
+             * Rule
+             * @description What to choose, in plain language.
+             */
+            rule: string;
+        };
+        /**
+         * GraphNode
+         * @description One course. Cross-listed codes share a node.
+         */
+        GraphNode: {
+            /**
+             * Aliases
+             * @description Cross-listed codes, same course.
+             * @default []
+             */
+            aliases: string[];
+            /** Code */
+            code: string;
+            /**
+             * Depth
+             * @description Longest chain of drawn prerequisites before this course. Courses that are prerequisites of each other share a depth.
+             */
+            depth: number;
+            /**
+             * Groups
+             * @description All printed prerequisites and corequisites, drawn or not.
+             * @default []
+             */
+            groups: components["schemas"]["GraphGroup"][];
+            /** @description None when the course is not in this catalog. */
+            hours: components["schemas"]["HourRange"] | null;
+            /**
+             * Notes
+             * @description Plain-language warnings to show.
+             * @default []
+             */
+            notes: string[];
+            /**
+             * Program Ids
+             * @description Selected programs that name this course.
+             * @default []
+             */
+            program_ids: string[];
+            /**
+             * Required
+             * @description False for an alternative, a prerequisite or an elective.
+             */
+            required: boolean;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "complete" | "in_progress" | "available" | "conditional" | "locked" | "needs_review";
+            /** Title */
+            title: string;
+            /**
+             * Unparsed
+             * @description Conditions we could not structure.
+             * @default []
+             */
+            unparsed: string[];
+        };
+        /**
+         * GraphRequest
+         * @description Same inputs as an audit, so both agree on placements and chosen concentrations.
+         */
+        GraphRequest: {
+            /**
+             * Attested
+             * @description Attest nodes as 'program-id/node-id'.
+             * @default []
+             */
+            attested: string[];
+            /**
+             * Choices
+             * @description Children of `any` nodes the student picked, as 'program-id/node-id', for example a concentration in place of major electives.
+             * @default []
+             */
+            choices: string[];
+            /** Program Ids */
+            program_ids: string[];
+            /** Records */
+            records: components["schemas"]["CourseRecord"][];
+            /** Year */
+            year: string;
+        };
         /** Health */
         Health: {
             /**
@@ -281,6 +1106,13 @@ export interface components {
              * @constant
              */
             status: "ok";
+        };
+        /** HourRange */
+        HourRange: {
+            /** Max */
+            max: number;
+            /** Min */
+            min: number;
         };
         /** HoursResult */
         HoursResult: {
@@ -298,10 +1130,101 @@ export interface components {
             /** Required */
             required: number;
         };
+        /**
+         * ManualNode
+         * @description A published rule we could not structure. Never counted as met or unmet.
+         */
+        ManualNode: {
+            /**
+             * Co Satisfy
+             * @description May reuse a course applied anywhere else, in any program, regardless of sharing rules and exclusive components. Adds no hours itself: a course used only here still counts toward the degree total as elective credit.
+             * @default false
+             */
+            co_satisfy: boolean;
+            /**
+             * Component
+             * @description Inherited from the nearest ancestor when omitted.
+             */
+            component?: ("carolina_core" | "college" | "program" | "major" | "minor" | "elective") | null;
+            /**
+             * Fallback
+             * @description Permitted substitution inside an `any` node. Siblings are preferred, and using it is reported to the student for confirmation.
+             * @default false
+             */
+            fallback: boolean;
+            /** @description Published hours for this block. */
+            hours?: components["schemas"]["HourRange"] | null;
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /**
+             * Min Grade
+             * @description Inherited by descendants unless they set their own.
+             */
+            min_grade?: ("A" | "B+" | "B" | "C+" | "C" | "D+" | "D") | null;
+            /** Note */
+            note?: string | null;
+            /**
+             * Optional
+             * @description Shown, but not needed to graduate.
+             * @default false
+             */
+            optional: boolean;
+            /** Reason */
+            reason: string;
+            /**
+             * Source Ids
+             * @description Sources supporting this rule. Inherited when omitted.
+             * @default []
+             */
+            source_ids: string[];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "manual";
+        };
+        /** MapItem */
+        MapItem: {
+            /**
+             * Courses
+             * @description Any one of these.
+             * @default []
+             */
+            courses: string[];
+            /**
+             * Critical
+             * @default false
+             */
+            critical: boolean;
+            hours: components["schemas"]["HourRange"];
+            /** Label */
+            label: string;
+            /** Min Grade */
+            min_grade?: ("A" | "B+" | "B" | "C+" | "C" | "D+" | "D") | null;
+            /** Outcome */
+            outcome?: ("AIU" | "ARP" | "CMS" | "CMW" | "GFL" | "GHS" | "GSS" | "INF" | "SCI" | "VSR") | null;
+            /**
+             * Seasons
+             * @default []
+             */
+            seasons: ("fall" | "spring" | "summer")[];
+        };
+        /** MapTerm */
+        MapTerm: {
+            /** Index */
+            index: number;
+            /** Items */
+            items: components["schemas"]["MapItem"][];
+            published_hours?: components["schemas"]["HourRange"] | null;
+        };
         /** Meta */
         Meta: {
             /** Catalog Years */
             catalog_years: string[];
+            /** Years */
+            years: components["schemas"]["YearMeta"][];
         };
         /**
          * ParseIssue
@@ -336,6 +1259,154 @@ export interface components {
              * @description None when the transcript prints no totals.
              */
             totals_match: boolean | null;
+        };
+        /** PrereqAll */
+        PrereqAll: {
+            /** Items */
+            items: components["schemas"]["PrereqExpr"][];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            op: "all";
+        };
+        /** PrereqAny */
+        PrereqAny: {
+            /** Items */
+            items: components["schemas"]["PrereqExpr"][];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            op: "any";
+        };
+        /** PrereqCourse */
+        PrereqCourse: {
+            /**
+             * Concurrent
+             * @description May be taken in the same term.
+             * @default false
+             */
+            concurrent: boolean;
+            /** Course */
+            course: string;
+            /** Min Grade */
+            min_grade?: ("A" | "B+" | "B" | "C+" | "C" | "D+" | "D") | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            op: "course";
+        };
+        PrereqExpr: components["schemas"]["PrereqCourse"] | components["schemas"]["PrereqRange"] | components["schemas"]["PrereqOther"] | components["schemas"]["PrereqAll"] | components["schemas"]["PrereqAny"];
+        /** PrereqGraph */
+        PrereqGraph: {
+            /** Edges */
+            edges: components["schemas"]["GraphEdge"][];
+            /**
+             * Lists
+             * @description Choices left out of `nodes`. The student's own courses are always nodes.
+             * @default []
+             */
+            lists: components["schemas"]["GraphList"][];
+            /** Nodes */
+            nodes: components["schemas"]["GraphNode"][];
+        };
+        /**
+         * PrereqOther
+         * @description A condition that is not a course, or text the grammar does not cover.
+         */
+        PrereqOther: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            op: "other";
+            /** Text */
+            text: string;
+        };
+        /**
+         * PrereqRange
+         * @description Any one course in a range, for example "MATH 111 or higher".
+         */
+        PrereqRange: {
+            /**
+             * Concurrent
+             * @default false
+             */
+            concurrent: boolean;
+            /** Min Grade */
+            min_grade?: ("A" | "B+" | "B" | "C+" | "C" | "D+" | "D") | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            op: "range";
+            range: components["schemas"]["SubjectRange"];
+        };
+        /** Program */
+        Program: {
+            /** College */
+            college: string;
+            /** Degree */
+            degree?: string | null;
+            /**
+             * Discrepancy Ids
+             * @default []
+             */
+            discrepancy_ids: string[];
+            /**
+             * Excluded With
+             * @description Programs that may not be combined with this one.
+             * @default []
+             */
+            excluded_with: string[];
+            /**
+             * Gpa Rules
+             * @default []
+             */
+            gpa_rules: components["schemas"]["GpaRule"][];
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "major" | "minor";
+            /**
+             * Major Map
+             * @default []
+             */
+            major_map: components["schemas"]["MapTerm"][];
+            /** @description Needed to start the program. Outside its hours, sharing rules, exclusive components and residency shares, so it needs no component. */
+            prerequisites?: components["schemas"]["RequirementNode"] | null;
+            /**
+             * Repeat Rules
+             * @default []
+             */
+            repeat_rules: components["schemas"]["RepeatRule"][];
+            /** Requirements */
+            requirements: components["schemas"]["RequirementNode"][];
+            /**
+             * Sharing
+             * @default []
+             */
+            sharing: components["schemas"]["SharingRule"][];
+            /** Sources */
+            sources: components["schemas"]["SourceRef"][];
+            /** Title */
+            title: string;
+            /** @description Degree total for a major, minor total for a minor. */
+            total_hours: components["schemas"]["HourRange"];
+            /**
+             * Trust
+             * @enum {string}
+             */
+            trust: "verified" | "ingested";
+            /** Trust Note */
+            trust_note?: string | null;
+            /** Year */
+            year: string;
         };
         /** ProgramAudit */
         ProgramAudit: {
@@ -385,6 +1456,129 @@ export interface components {
             /** Trust Note */
             trust_note?: string | null;
         };
+        /** ProgramChoice */
+        ProgramChoice: {
+            /** Label */
+            label: string;
+            /** Options */
+            options: components["schemas"]["ChoiceOption"][];
+            /**
+             * Pick
+             * @description How many options are needed.
+             */
+            pick: number;
+            /** Ref */
+            ref: string;
+        };
+        /** ProgramDetail */
+        ProgramDetail: {
+            /** Attests */
+            attests: components["schemas"]["AttestPrompt"][];
+            /** Choices */
+            choices: components["schemas"]["ProgramChoice"][];
+            /** Discrepancies */
+            discrepancies: components["schemas"]["Discrepancy"][];
+            /** @description None when `summary.trust` is `not_yet`. Its top-level requirements each carry a `component`, which is how the Carolina Core panel is found. */
+            program: components["schemas"]["Program"] | null;
+            summary: components["schemas"]["ProgramSummary"];
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** ProgramList */
+        ProgramList: {
+            /**
+             * Programs
+             * @description Sorted by title.
+             */
+            programs: components["schemas"]["ProgramSummary"][];
+            /** Year */
+            year: string;
+        };
+        /** ProgramSummary */
+        ProgramSummary: {
+            /**
+             * Bulletin Url
+             * Format: uri
+             */
+            bulletin_url: string;
+            /** College */
+            college: string;
+            /**
+             * Excluded With
+             * @default []
+             */
+            excluded_with: string[];
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "major" | "minor" | "certificate";
+            /** Title */
+            title: string;
+            /**
+             * Trust
+             * @enum {string}
+             */
+            trust: "not_yet" | "ingested" | "verified";
+        };
+        /**
+         * RepeatRule
+         * @description A college's limits on repeating its own courses. Breaches are warnings, not failures.
+         *
+         *     Withdrawn and audited enrolments are not attempts. Courses marked ``repeatable`` are
+         *     exempt.
+         */
+        RepeatRule: {
+            /** Max Attempts */
+            max_attempts: number;
+            /** Max Repeated Courses */
+            max_repeated_courses?: number | null;
+            /** No Repeat At Or Above */
+            no_repeat_at_or_above?: ("A" | "B+" | "B" | "C+" | "C" | "D+" | "D") | null;
+            /** Source Id */
+            source_id: string;
+            /** Subjects */
+            subjects: string[];
+        };
+        RequirementNode: components["schemas"]["AllNode"] | components["schemas"]["AnyNode"] | components["schemas"]["CourseNode"] | components["schemas"]["CreditsNode"] | components["schemas"]["CountNode"] | components["schemas"]["AttestNode"] | components["schemas"]["ManualNode"];
+        /**
+         * ScopeRef
+         * @description Part of a student's combined requirements: a component, or one node of this program.
+         */
+        ScopeRef: {
+            /** Component */
+            component?: ("carolina_core" | "college" | "program" | "major" | "minor" | "elective") | null;
+            /** Node Id */
+            node_id?: string | null;
+            /**
+             * Where
+             * @default this
+             * @enum {string}
+             */
+            where: "this" | "others" | "anywhere";
+        };
+        /**
+         * SharingRule
+         * @description Limits courses counted in both ``a`` and ``b``. ``max_courses=0`` forbids sharing.
+         */
+        SharingRule: {
+            a: components["schemas"]["ScopeRef"];
+            b: components["schemas"]["ScopeRef"];
+            /**
+             * Max Courses
+             * @default 0
+             */
+            max_courses: number;
+            /** Note */
+            note: string;
+            /** Source Id */
+            source_id: string;
+        };
         /** SourceRef */
         SourceRef: {
             /** Id */
@@ -407,6 +1601,24 @@ export interface components {
              */
             url: string;
         };
+        /**
+         * SubjectRange
+         * @description Courses of one subject; ``subject=None`` means any subject.
+         */
+        SubjectRange: {
+            /**
+             * Max Number
+             * @default 999
+             */
+            max_number: number;
+            /**
+             * Min Number
+             * @default 101
+             */
+            min_number: number;
+            /** Subject */
+            subject?: string | null;
+        };
         /** TranscriptTotals */
         TranscriptTotals: {
             /** Attempted */
@@ -419,6 +1631,28 @@ export interface components {
             gpa_hours?: number | null;
             /** Quality Points */
             quality_points?: number | null;
+        };
+        /** TrustCounts */
+        TrustCounts: {
+            /** Ingested */
+            ingested: number;
+            /** Not Yet */
+            not_yet: number;
+            /** Verified */
+            verified: number;
+        };
+        /** YearMeta */
+        YearMeta: {
+            /** Course Count */
+            course_count: number;
+            programs: components["schemas"]["TrustCounts"];
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Year */
+            year: string;
         };
     };
     responses: never;
@@ -449,6 +1683,175 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AuditResult"];
+                };
+            };
+            /** @description Content Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
+    listCourses: {
+        parameters: {
+            query: {
+                /** @description Catalog year, for example 2026-2027. */
+                year: string;
+                q?: string;
+                subject?: string | null;
+                outcome?: ("AIU" | "ARP" | "CMS" | "CMW" | "GFL" | "GHS" | "GSS" | "INF" | "SCI" | "VSR") | null;
+                min_number?: number;
+                max_number?: number;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseList"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
+    getCourse: {
+        parameters: {
+            query: {
+                /** @description Catalog year, for example 2026-2027. */
+                year: string;
+            };
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDetail"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
+    buildGraph: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GraphRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PrereqGraph"];
+                };
+            };
+            /** @description Content Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
                 };
             };
             /** @description Unprocessable Content */
@@ -496,6 +1899,102 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Meta"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
+    listPrograms: {
+        parameters: {
+            query: {
+                /** @description Catalog year, for example 2026-2027. */
+                year: string;
+                q?: string;
+                kind?: ("major" | "minor" | "certificate") | null;
+                trust?: ("not_yet" | "ingested" | "verified") | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgramList"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
+    getProgram: {
+        parameters: {
+            query: {
+                /** @description Catalog year, for example 2026-2027. */
+                year: string;
+            };
+            header?: never;
+            path: {
+                program_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgramDetail"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
                 };
             };
             /** @description Service Unavailable */

@@ -14,9 +14,10 @@ from starlette.responses import JSONResponse
 from gamecock.catalog.database import make_engine
 from gamecock.catalog.postgres import PostgresCatalogRepository
 from gamecock.catalog.repository import CachedCatalogRepository, CatalogRepository
-from gamecock.domain.base import CatalogYear
 from gamecock.http.audit import router as audit_router
+from gamecock.http.catalog import router as catalog_router
 from gamecock.http.errors import ErrorDetail, error_response
+from gamecock.http.graph import router as graph_router
 from gamecock.http.middleware import HTTPPolicy
 from gamecock.http.transcripts import router as transcript_router
 from gamecock.settings import Settings
@@ -25,10 +26,6 @@ from gamecock.settings import Settings
 class Health(BaseModel):
     status: Literal["ok"]
     database: Literal["ok", "unavailable"]
-
-
-class Meta(BaseModel):
-    catalog_years: list[CatalogYear]
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -62,6 +59,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.catalog = repository
     app.include_router(transcript_router)
     app.include_router(audit_router)
+    app.include_router(catalog_router)
+    app.include_router(graph_router)
 
     @app.exception_handler(HTTPException)
     async def http_error(_request: Request, error: Exception) -> JSONResponse:
@@ -91,17 +90,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         except SQLAlchemyError:
             return error_response(503, "database-unavailable", "Database unavailable")
         return Health(status="ok", database="ok")
-
-    @app.get(
-        "/api/v1/meta",
-        response_model=Meta,
-        responses={503: {"model": ErrorDetail}},
-        operation_id="getMeta",
-    )
-    def meta() -> Meta | JSONResponse:
-        try:
-            return Meta(catalog_years=repository.list_years())
-        except SQLAlchemyError:
-            return error_response(503, "catalog-unavailable", "Catalog unavailable")
 
     return app

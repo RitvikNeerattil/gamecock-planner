@@ -28,3 +28,7 @@ class CourseIndex:
 
     def equivalents(self, code: str) -> tuple[Course, ...]:
         return tuple(self.courses[k] for k in sorted(self.aliases(code)) if k in self.courses)
+
+    def find(self, code: str) -> Course | None:
+        """The course printed under this code, or else a cross-listed equivalent."""
+        return self.courses.get(code) or next(iter(self.equivalents(code)), None)

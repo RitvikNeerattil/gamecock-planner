@@ -206,10 +206,10 @@ def test_migrated_database_and_idempotent_seed(
     try:
         with TestClient(create_app()) as client:
             assert client.get("/healthz").json() == {"status": "ok", "database": "ok"}
-            assert client.get("/api/v1/meta").json() == {"catalog_years": []}
+            assert client.get("/api/v1/meta").json() == {"catalog_years": [], "years": []}
             seed()
             seed()
-            assert client.get("/api/v1/meta").json() == {"catalog_years": [YEAR]}
+            assert client.get("/api/v1/meta").json()["catalog_years"] == [YEAR]
         loaded = repository.get_catalog(YEAR)
         expected = FileCatalogRepository(catalog_dir).get_catalog(YEAR)
         assert loaded == expected
