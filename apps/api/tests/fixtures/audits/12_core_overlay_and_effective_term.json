@@ -1,0 +1,173 @@
+{
+  "description": "Carolina Core overlay and effective-term check: ENGL 102 satisfies both CMW and INF while adding 3 hours once; PHIL 230 taken in Fall 2025 before its Spring 2027 effective term cannot satisfy GSS or VSR and falls into Electives.",
+  "request": {
+    "year": "2026-2027",
+    "program_ids": [
+      "computer-science-bscs"
+    ],
+    "records": [
+      {
+        "id": "r01",
+        "code": "ENGL 101",
+        "title": "Critical Reading and Composition",
+        "hours": 3,
+        "grade": "A",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r02",
+        "code": "ENGL 102",
+        "title": "Rhetoric and Composition",
+        "hours": 3,
+        "grade": "A",
+        "term": "Spring 2025",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r03",
+        "code": "MATH 141",
+        "title": "Calculus I",
+        "hours": 4,
+        "grade": "B+",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r04",
+        "code": "MATH 142",
+        "title": "Calculus II",
+        "hours": 4,
+        "grade": "B",
+        "term": "Spring 2025",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r05",
+        "code": "SAEL 200",
+        "title": "Social Advocacy and Ethical Life",
+        "hours": 3,
+        "grade": "A",
+        "term": "Fall 2025",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r06",
+        "code": "PHIL 230",
+        "title": "Constructive Disagreement",
+        "hours": 3,
+        "grade": "B+",
+        "term": "Fall 2025",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      }
+    ],
+    "attested": [],
+    "choices": []
+  },
+  "expected": {
+    "year": "2026-2027",
+    "degree_hours": {
+      "earned": 20,
+      "in_progress": 0,
+      "required": 120
+    },
+    "institutional_gpa": 3.625,
+    "programs": {
+      "computer-science-bscs": {
+        "status": "partial",
+        "program_gpa": null,
+        "core_hours": {
+          "earned": 17,
+          "in_progress": 0,
+          "required": {
+            "min": 35,
+            "max": 41
+          }
+        },
+        "overlays_used": 1,
+        "residency": {
+          "total_usc_hours": 20,
+          "total_required_hours": 30,
+          "total_met": false,
+          "major_usc_hours": 0,
+          "major_required_hours": 15,
+          "major_met": false,
+          "last_25_percent_advisor_review": false
+        },
+        "sections": {
+          "1. Carolina Core": {
+            "status": "partial",
+            "met_hours": 17,
+            "in_progress_hours": 0,
+            "remaining_hours": {
+              "min": 18,
+              "max": 24
+            }
+          },
+          "2. College Requirements": {
+            "status": "complete",
+            "met_hours": 0,
+            "in_progress_hours": 0,
+            "remaining_hours": 0
+          },
+          "3. Program Requirements": {
+            "status": "partial",
+            "met_hours": 3,
+            "in_progress_hours": 0,
+            "remaining_hours": {
+              "min": 43,
+              "max": 52
+            }
+          },
+          "4. Major Requirements": {
+            "status": "not_started",
+            "met_hours": 0,
+            "in_progress_hours": 0,
+            "remaining_hours": {
+              "min": 30,
+              "max": 33
+            }
+          },
+          "Founding Documents Requirement": {
+            "status": "not_started",
+            "met_hours": 0,
+            "in_progress_hours": 0,
+            "remaining_hours": 3,
+            "co_satisfy": true
+          }
+        },
+        "invariant_notes": [
+          "ENGL 102 satisfies both CMW and INF as 1 Core overlay, contributing 3 hours (not 6) to Core hours (17 total Core hours, not 20).",
+          "PHIL 230 (Fall 2025) precedes its Spring 2027 effective term in cc.html for GSS and VSR, so GSS remains unmet (3h remaining) and PHIL 230 applies only to Electives (3h in Program Requirements).",
+          "SAEL 200 satisfies CMS (3h), while CSCE 390 (1h) remains required by CS B.S.C.S. for VSR."
+        ]
+      }
+    },
+    "excluded_records": [],
+    "shared_courses": [],
+    "advisor_items": []
+  },
+  "reasoning": [
+    "cs.html & cc.html: ENGL 102 is overlay-eligible for CMW and INF (effective Fall 2013); it counts once toward Core hours (3h) and uses 1 of the maximum 2 overlays.",
+    "cc.html & ARCHITECTURE.md: A course satisfies a Carolina Core outcome only when taken in or after its published effective term; PHIL 230's GSS and VSR outcomes take effect Spring 2027, so a Fall 2025 attempt falls into general Electives.",
+    "cs.html: CSCE 390 is explicitly required under VSR with C or higher, so SAEL 200 fills CMS without waiving CSCE 390."
+  ]
+}
