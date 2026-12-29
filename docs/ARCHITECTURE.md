@@ -102,11 +102,13 @@ Matching courses to requirements is an assignment problem. CSCE 146 may fit thre
 
 **Objective**, solved one level at a time, fixing each optimum before the next:
 
-1. Completed obligations, weighted by demanded hours. An `any` group is one obligation.
-2. Capped progress on active branches.
+1. Least work left. A leaf that is always required earns its capped hours, so a partly filled leaf counts for what it holds. An `any` group and a policy are one obligation each and earn their demand only when complete.
+2. Completed obligations, weighted by demanded hours, then fewest published substitutions, then capped progress on active branches.
 3. Completed courses over in-progress courses.
 4. The most specific leaf.
 5. A total tie-break: take every (record id, node id) assignment Boolean in sorted order and set each to 1 if still possible, fixing it before the next. This covers records used twice through an overlay or sharing, so no two different assignments can tie.
+
+Level 1 used to be completed obligations. That could move a course out of the requirement that names it in order to finish a larger one: with one named 3-hour course and a 6-hour elective block, the student was told 3 hours remained when 1 did.
 
 **Determinism.** Inputs are sorted first. One worker, a fixed seed and a deterministic work limit, not a wall-clock limit. If a level reaches the limit without proof of optimality, the audit returns an error and not a possibly wrong answer.
 
@@ -224,3 +226,20 @@ Numbers match [SPEC.md, section 10](SPEC.md#10-open-questions).
 ### Parsing in the browser instead of the API
 
 Gemini's review of the fixed decisions suggested parsing PDFs in the browser so identifiers never leave the device. That is a real privacy gain. We keep server parsing for now: the brief fixes it, and one Python parser is easier to test and harden. The parser returns only `ParsedTranscript`, so it can move to the client later without touching the audit, graph or planner.
+
+## Decisions on the UI plan's open questions
+
+Numbers match [UI_PLAN.md, section 9](UI_PLAN.md#9-open-questions--contradictions-found). Where SPEC.md differs, this section wins.
+
+1. **Smallest width** is 320 px.
+2. **Step order** is upload, review, programs, audit, graph, planner. The header always shows the chosen year and programs, and changing them is possible from any step.
+3. **"Not yet" programs** have no `Program` record. `GET /api/v1/programs` returns summaries (`id`, `kind`, `title`, `college`, `excluded_with`, `trust`, `bulletin_url`), and only the summary's `trust` can be `not_yet`.
+4. **Status labels.** Audit: `complete` is Met, `in_progress` is In progress, `partial` and `not_started` are Remaining (with the hours left), `needs_review` is Needs advisor review, `placeholder` is Your choice and appears only in plans. Graph: Completed, In progress, Eligible next, Eligible if you pass current courses, Blocked, Needs advisor review.
+5. **Audit panels.** The UI groups nodes by `component` inside each program. Two majors can print different Carolina Core rules, so their Core panels are not merged.
+6. **Editing a plan.** `POST /api/v1/plan/check` takes the plan request plus the edited terms and returns a `PlanResult` without moving anything. `PlannedItem` gains `problems: tuple[str, ...]` for the card. Locking a term locks each of its items. A locked placeholder names its requirement node instead of a course. There is no minimum load.
+7. **Errors and meta.** Every error body is `{"detail": {"code", "message"}}`. `GET /api/v1/meta` also returns the data date and the number of programs per trust level.
+8. **CSP.** No `'unsafe-inline'`. The policy blocks `style` attributes in HTML, not styles set by script, so the graph is rendered in the browser only. This is expected behaviour, not yet tested here: an end-to-end test must fail on any CSP violation.
+9. **Grade codes** are defined in `domain/grades.py`. Confirmations and branch choices live on the audit step.
+10. **Alternatives in the graph.** Groups can say "(A or C) and (B or C)", which is correct but hard to read for a rule printed as "A and B, or C". The course detail therefore shows the original expression from `GET /api/v1/courses/{code}`.
+
+**Privacy copy.** Do not say "sent over HTTPS": that depends on the host, and a local run uses HTTP. Say the PDF is sent to this site's server and read in memory.
