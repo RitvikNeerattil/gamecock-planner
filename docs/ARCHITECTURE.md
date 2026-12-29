@@ -110,7 +110,7 @@ Matching courses to requirements is an assignment problem. CSCE 146 may fit thre
    - For a residency share `s`, the USC hours needed are the larger of `s × demand` and `s / (1 - s) × transfer hours applied`. The second term matters because each added USC hour also raises the total. With a share of one half, 6 transfer hours need 6 USC hours, not 3.
    - `fill_to_total` leaves are not counted here.
 3. Least structured work left in majors, when the student also has a minor. If one course could finish either, it finishes the degree.
-4. Least hours short of the degree total.
+4. Least hours short of the degree total and of the degree's residency minimum. When both finished USC and transfer credit could fill the electives, enough USC credit is applied to show the residency the student really has.
 5. Fewest published substitutions.
 6. Fewest in-progress courses, so completed work is used first.
 7. The most specific leaves. Free electives score nothing: rewarding them would pack in as many short courses as fit, which means nothing to a student and is slow to prove.
@@ -119,6 +119,8 @@ Matching courses to requirements is an assignment problem. CSCE 146 may fit thre
 Counting completed obligations first looks natural but is wrong. It moves a course out of the leaf that names it to finish a bigger block, and the student is told more hours remain than do. Tests must cover: a named course against a larger block, a policy that competes with an overlay, transfer credit that would break a residency share, free electives against an `any` group, and an `any` group against named courses.
 
 **Determinism.** Inputs are sorted first. One worker, a fixed seed and a deterministic work limit, not a wall-clock limit. If a level from 1 to 7 reaches the limit without proof of optimality, the audit returns an error and not a possibly wrong answer.
+
+**Retakes.** While a course with a grade below C is being retaken, the attempt in progress is counted instead of the old one, so its requirement shows as in progress. If both are finished, the better grade counts.
 
 **Speed.** The search starts from an easy solution (each named course in its place, nothing else applied), and each level starts from the answer before it. The LP relaxation is set to its strongest level. Without these, some real programs reached the limit.
 

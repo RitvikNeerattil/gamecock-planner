@@ -134,3 +134,29 @@ def test_each_substitution_is_reported_once_by_name():
     assert [w for w in r.warnings if "substitution" in w] == [
         f"main: Confirm the substitution of {B} for {A} with your advisor."
     ]
+
+
+def test_electives_use_enough_usc_credit_to_show_residency():
+    # Either pair fills the degree. Only a pair with B meets the three-hour minimum.
+    p = program(credits("free", 0, fill_to_total=True, component="elective"), total=6)
+    records = [
+        record(A, origin="transfer", grade="TA"),
+        record(B),
+        record(C, origin="transfer", grade="TA"),
+    ]
+    regs = {"residency": [dict(total_hours={"min": 0, "max": 200}, minimum_hours=3)]}
+    r = audit(*setup([p], records, regs=regs)).programs[0]
+    assert B in filled(audit(*setup([p], records, regs=regs)))["free"]
+    assert next(h for h in r.hours if h.label == "Hours in residence").met
+
+
+def test_a_course_being_retaken_counts_as_in_progress():
+    p = program(named("named", A, min_grade="C"), total=3)
+    old = record(A, "old", grade="D")
+    again = record(A, "again", grade=None, status="in_progress")
+    r = audit(*setup([p], [old, again]))
+    assert r.programs[0].requirements[0].status == "in_progress"
+    assert any("Being retaken" in w for w in r.warnings)
+    # A C already meets the rule, so the finished attempt keeps its credit.
+    r = audit(*setup([p], [record(A, "old", grade="C"), again]))
+    assert r.programs[0].requirements[0].status == "complete"

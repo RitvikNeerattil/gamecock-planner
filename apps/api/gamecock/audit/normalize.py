@@ -10,7 +10,7 @@ from gamecock.catalog.repository import Catalog as Snapshot
 from gamecock.courses import CourseIndex, term_key
 from gamecock.domain.base import number_of
 from gamecock.domain.catalog import CarolinaCore, Course, Program, Regulations
-from gamecock.domain.grades import GRADE_POINTS, earns_credit, normalize_grade
+from gamecock.domain.grades import GRADE_POINTS, earns_credit, meets_minimum, normalize_grade
 from gamecock.domain.student import AuditRequest, CourseRecord
 
 SCALE = 1000
@@ -71,10 +71,15 @@ class Ledger:
     warnings: tuple[str, ...]
 
 
-def _priority(r: CourseRecord) -> tuple[bool, float, int, int, str]:
+def _priority(r: CourseRecord, retaking: set[str]) -> tuple[int, float, int, int, str]:
+    """Best finished attempt first. A grade below C waits behind an attempt in progress,
+    because the student is retaking the course to replace it."""
     year, season = term_key(r.term) if r.term else (0, 0)
     grade = normalize_grade(r.grade or "").removeprefix("T")
-    return r.status == "in_progress", -GRADE_POINTS.get(grade, 0), -year, -season, r.id
+    rank = 1 if r.status == "in_progress" else 0
+    if not rank and r.id in retaking:
+        rank = 2
+    return rank, -GRADE_POINTS.get(grade, 0), -year, -season, r.id
 
 
 def _bundle(singles: dict[str, Unit]) -> tuple[Unit, ...]:
@@ -132,7 +137,18 @@ def normalize(request: AuditRequest, catalog: Catalog) -> Ledger:
                 for code in index.aliases(a):
                     companions.setdefault(code, set()).update(index.aliases(b))
 
-    for r in sorted(records.values(), key=_priority):
+    current = {
+        a for r in records.values() if r.status == "in_progress" for a in index.aliases(r.code)
+    }
+    retaking = {
+        r.id
+        for r in records.values()
+        if r.status == "completed"
+        and index.aliases(r.code) & current
+        and not any(c.repeatable for c in index.equivalents(r.code))
+        and meets_minimum(r.grade or "", "C", r.origin, r.term) is False
+    }
+    for r in sorted(records.values(), key=lambda r: _priority(r, retaking)):
         courses = index.equivalents(r.code)
         names = index.aliases(r.code)
         key = min(names)
@@ -156,7 +172,11 @@ def normalize(request: AuditRequest, catalog: Catalog) -> Ledger:
         elif names & blocked or exclusive.intersection(used):
             reason = "Mutually exclusive course already credited"
         elif key in used and not any(c.repeatable for c in courses):
-            reason = "Repeated course already credited"
+            reason = (
+                "Being retaken. The attempt in progress is counted instead"
+                if r.id in retaking
+                else "Repeated course already credited"
+            )
         if reason:
             warnings.append(f"Record {r.id}: {reason}. No degree credit applied.")
             continue
