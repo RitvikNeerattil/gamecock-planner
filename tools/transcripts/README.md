@@ -34,9 +34,9 @@ Never send the PDF or identifying details in a bug report.
 The route accepts one multipart field named `file` with media type `application/pdf`.
 The 10 MiB request limit includes the multipart envelope. Parsing permits up to 30 pages,
 20,000 cross-reference entries, 50,000 characters per page and five seconds per subprocess.
-POSIX workers cap address space at 1 GiB. Each API process reads up to
-eight uploads at once, each within 60 seconds, and parses two at once. A busy process returns
-503 with a five-second retry interval.
+POSIX workers cap address space at 1 GiB. Each API process handles up to eight uploads at
+once, of which two can be parsing. An upload must arrive within 60 seconds. A busy process
+returns 503 with a five-second retry interval.
 
 Attempted hours include graded USC attempts and recognised transfer and exam credit.
 W, I, NR, AUD, in-progress and unresolved rows are excluded. Forgiveness (E) suppresses GPA points and
@@ -45,7 +45,8 @@ the last successful attempt in document order earns credit. Unmarked duplicates 
 credit with a possible-repeat notice for catalog review. Placeholders such as 1XX and TRN are
 not deduplicated. The comparison uses the overall totals row. A missing overall row
 leaves the comparison unknown. A zero GPA denominator yields an empty computed GPA,
-which compares equal to a printed zero.
+which compares equal to a printed zero. A printed GPA matches when it equals the computed one
+rounded or cut to two, three or four places.
 
 Review parsed courses before use. The parser expects labelled tables and horizontal text.
 It cannot reliably distinguish a repeatable course from a repeat of the same code, resolve

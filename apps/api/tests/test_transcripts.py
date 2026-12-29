@@ -239,7 +239,17 @@ def test_busy(client: TestClient) -> None:
     assert client.post(URL, files=pdf).status_code == 200
 
 
-def test_slow_upload_times_out_without_a_parser_slot(monkeypatch: pytest.MonkeyPatch) -> None:
+PARTIAL = (
+    b'--x\r\nContent-Disposition: form-data; name="file"; filename="Invented Person.pdf"\r\n'
+    b"Content-Type: application/pdf\r\n\r\n%PDF-1.4 invented text"
+)
+
+
+@pytest.mark.parametrize("first", [None, PARTIAL])
+@pytest.mark.parametrize("ending", ["timeout", "disconnect", "cancel"])
+def test_unfinished_uploads_release_their_place(
+    monkeypatch: pytest.MonkeyPatch, first: bytes | None, ending: str
+) -> None:
     import asyncio
 
     from starlette.requests import Request
@@ -249,44 +259,84 @@ def test_slow_upload_times_out_without_a_parser_slot(monkeypatch: pytest.MonkeyP
     from gamecock.http import transcripts
 
     free: list[int] = []
+    chunks = [first] if first else []
 
     async def receive() -> Message:
         free.append(transcripts._slots._value)
+        if chunks:
+            return {"type": "http.request", "body": chunks.pop(), "more_body": True}
+        if ending == "disconnect":
+            return {"type": "http.disconnect"}
         await asyncio.sleep(30)
         raise AssertionError
 
-    monkeypatch.setattr(transcripts, "UPLOAD_SECONDS", 0.05)
-    headers = [(b"content-type", b"multipart/form-data; boundary=x")]
-    request = Request({"type": "http", "method": "POST", "headers": headers}, receive)
-    result = asyncio.run(transcripts.parse_upload(request, Response()))
-    assert isinstance(result, JSONResponse)
-    assert result.status_code == 408
-    assert b"upload-timed-out" in result.body
-    assert free == [2]
+    async def run() -> object:
+        headers = [(b"content-type", b"multipart/form-data; boundary=x")]
+        request = Request({"type": "http", "method": "POST", "headers": headers}, receive)
+        task = asyncio.create_task(transcripts.parse_upload(request, Response()))
+        if ending == "cancel":
+            await asyncio.sleep(0.05)
+            task.cancel()
+        return await task
+
+    monkeypatch.setattr(transcripts, "UPLOAD_SECONDS", 0.05 if ending == "timeout" else 30)
+    if ending == "cancel":
+        with pytest.raises(asyncio.CancelledError):
+            asyncio.run(run())
+    else:
+        result = asyncio.run(run())
+        assert isinstance(result, JSONResponse)
+        assert result.status_code == (408 if ending == "timeout" else 400)
+        assert b"nvented" not in bytes(result.body)
+    assert set(free) == {2}
+    assert transcripts._slots._value == 2
     assert transcripts._uploads._value == 8
 
 
-@pytest.mark.parametrize(("printed", "matches"), [("3.66", True), ("3.67", True), ("3.65", False)])
-def test_printed_gpa_may_be_rounded_or_cut(printed: str, matches: bool) -> None:
+@pytest.mark.parametrize(
+    ("grades", "printed", "matches"),
+    [
+        ("AAB", "3.66", True),
+        ("AAB", "3.67", True),
+        ("AAB", "3.666", True),
+        ("AAB", "3.667", True),
+        ("AAB", "3.6666", True),
+        ("AAB", "3.65", False),
+        ("AAB", "3.68", False),
+        ("ABB", "3.33", True),
+        ("ABB", "3.34", False),
+        ("B", "3.00", True),
+        ("B", "3.000", True),
+        ("B", "2.99", False),
+        ("B", "3.01", False),
+        ("C", "1.99", False),
+        ("F", "0.00", True),
+        ("F", "0.01", False),
+        ("S", "0.00", True),
+    ],
+)
+def test_printed_gpa_must_be_rounded_or_cut(grades: str, printed: str, matches: bool) -> None:
     from gamecock.transcript.rows import Line, parse_lines
 
     def line(*cells: tuple[float, str]) -> Line:
         return list(cells)
 
-    head = line((10, "SUBJ"), (60, "CRSE"), (110, "TITLE"), (300, "GRADE"), (350, "CREDIT"))
-    # Grades A, A, B at 3 hours each: 33 / 9 = 3.666...
+    points = sum(3 * {"A": 4, "B": 3, "C": 2}.get(g, 0) for g in grades)
+    hours = 3 * len(grades)
+    earned = 0 if grades == "F" else hours
+    gpa_hours = 0 if grades == "S" else hours
     rows = [
         line((10, "MATH"), (60, str(141 + i)), (110, "Synthetic"), (300, g), (350, "3.000"))
-        for i, g in enumerate("AAB")
+        for i, g in enumerate(grades)
     ]
     result = parse_lines(
         [
             line((10, "INSTITUTION CREDIT")),
             line((10, "Term: Fall 2024")),
-            head,
+            line((10, "SUBJ"), (60, "CRSE"), (110, "TITLE"), (300, "GRADE"), (350, "CREDIT")),
             *rows,
             line((10, "TRANSCRIPT TOTALS")),
-            line((10, f"Overall 9.000 9.000 9.000 33.00 {printed}")),
+            line((10, f"Overall {hours}.0 {earned}.0 {gpa_hours}.0 {points}.00 {printed}")),
         ]
     )
     assert result.totals_match is matches

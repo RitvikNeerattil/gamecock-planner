@@ -2,6 +2,7 @@
 
 import re
 from dataclasses import dataclass, field
+from math import floor
 
 from gamecock.domain import grades
 from gamecock.domain.grades import CreditOrigin
@@ -73,6 +74,17 @@ def compute(rows: list[CourseRecord]) -> TranscriptTotals:
         gpa_hours=hours,
         quality_points=points,
         gpa=round(points / hours, 2) if hours else None,
+    )
+
+
+def printed_gpa_matches(computed: TranscriptTotals, printed: float) -> bool:
+    """Schools round or cut a GPA to two to four places. Accept those values and no others."""
+    hours, points = computed.gpa_hours, computed.quality_points
+    gpa = points / hours if hours and points else 0.0
+    return any(
+        abs(printed - floor(gpa * scale + half + 1e-6) / scale) < 1e-6
+        for scale in (100, 1000, 10_000)
+        for half in (0, 0.5)
     )
 
 
@@ -314,11 +326,11 @@ def parse_lines(lines: list[Line]) -> ParsedTranscript:
     computed = compute(table.rows)
     printed = table.printed.model_dump(exclude_none=True)
     values = computed.model_dump()
-    hours, points = computed.gpa_hours, computed.quality_points
-    values["gpa"] = points / hours if hours and points else 0.0
-    # Accept a printed GPA that was rounded or cut to two or more places.
     matches = (
-        all(abs(values[k] - v) < (0.01 if k == "gpa" else 0.005) for k, v in printed.items())
+        all(
+            printed_gpa_matches(computed, v) if k == "gpa" else abs(values[k] - v) < 0.005
+            for k, v in printed.items()
+        )
         if printed
         else None
     )
