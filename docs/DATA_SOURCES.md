@@ -14,6 +14,8 @@ Facts below were observed on 2026-12-29. Every record in `data/` carries its own
 | S6 | University Advising Center, Major Map Repository and Archive | Semester-by-semester official map PDFs | `https://sc.edu/about/offices_and_divisions/advising/advisor_toolbox/major_maps/` | 2019-2020 to 2026-2027 (1,453 PDFs listed) |
 | S7 | College and department pages on sc.edu | Second source for minors | for example `https://sc.edu/study/colleges_schools/engineering_and_computing/academics/undergraduate_programs/undergraduate_minors/` | current only |
 | S8 | Registrar, transfer credit pages | How transfer and exam credit is posted | `https://sc.edu/about/offices_and_divisions/registrar/transfer_credits/` | current only |
+| S9 | Faculty Senate, Committee on Curricula and Courses reports | Approved program changes; second source for minors | for example `https://sc.edu/about/offices_and_divisions/faculty_senate/about/news/2023/candcdecreport.pdf` | by meeting date |
+| S10 | Previous bulletin site (Acalog) | Program pages for older catalog years, selected programs only | `http://bulletin.sc.edu/preview_program.php` | being checked |
 
 ## What we will not fetch, and what that costs
 
@@ -23,12 +25,13 @@ Facts below were observed on 2026-12-29. Every record in `data/` carries its own
 | `/course-search/api/`, `/search/`, `/ribbit/`, `/pdf/`, `/class-search/` | The first four are disallowed in robots.txt. We treat class search the same way because it is the same live application. | No live section times. Plans are conflict-free with respect to prerequisites, corequisites, published term restrictions, duplicate credit and credit load. They are **not** checked for meeting-time clashes. |
 | Third-party pages, including uploaded copies of real transcripts | Not official, and other people's private records | The transcript layout is modelled from official documentation and the general Banner layout, using invented data. |
 
-No official minor maps were found: the expected URL returns 404 and the map archive lists none. Minors are therefore checked against a college or department page where one lists courses. When that page only describes the minor in prose, the minor stays `ingested`, not `verified`.
+No official minor maps were found: the expected URL returns 404 and the map archive lists none. Minors are therefore checked against Faculty Senate curriculum reports (S9), or a college or department page where one lists courses. A page that only describes the minor in prose does not count as a second source.
 
 ## Fetching rules
 
 - robots.txt is read and enforced by the fetcher for every host; a disallowed URL raises an error, it is not skipped silently.
-- One request at a time per host, at least 1 second apart, with a descriptive user agent that contains no personal contact details.
+- One request at a time per host, at least 1 second apart, or the host's own crawl delay if longer. `bulletin.sc.edu` asks for 120 seconds, so it is used for selected programs and never for bulk ingestion.
+- Requests go out with a descriptive user agent that contains no personal contact details.
 - Every response is cached on disk under `.cache/` (git-ignored) and re-used. Re-running the pipeline makes no network calls unless `--refresh` is given.
 
 ## Copyright

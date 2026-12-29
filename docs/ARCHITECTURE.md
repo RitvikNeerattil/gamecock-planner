@@ -104,7 +104,7 @@ Matching courses to requirements is an assignment problem. CSCE 146 may fit thre
 2. Capped progress on active branches.
 3. Completed courses over in-progress courses.
 4. The most specific leaf.
-5. The lowest sum of canonical ranks, a total tie-break over sorted record ids and node ids.
+5. A total tie-break: go through the records in sorted order and give each one its lowest-ranked possible node, fixing that choice before moving to the next record. No two different assignments can tie.
 
 **Determinism.** Inputs are sorted first. One worker, a fixed seed and a deterministic work limit, not a wall-clock limit. If a level reaches the limit without proof of optimality, the audit returns an error and not a possibly wrong answer.
 
@@ -131,16 +131,16 @@ A course in progress in spring never satisfies a prerequisite for another spring
 
 The planner receives the requirement tree, not a list of missing courses, so it chooses between alternatives and schedules them together. If course A is fall-only and B is not, it can pick B.
 
-- **Placeholders.** A choice that belongs to the student, such as "Carolina Core AIU, 3 hours", stays a placeholder.
-- **Hard constraints:** prerequisites in an earlier term, corequisites in the same or an earlier term, published term restrictions, maximum credits, no duplicate or cross-listed credit, locked placements.
+- **Placeholders.** A choice that belongs to the student, such as "Carolina Core AIU, 3 hours", stays a placeholder tied to one requirement node. The re-audit treats that node as `placeholder`, neither met nor unmet, and gives no other node credit for it. Any placeholder makes the plan `conditional`.
+- **Hard constraints:** prerequisites in an earlier term, or in the same term where the published rule allows concurrent enrollment; corequisites in the same or an earlier term; published term restrictions, maximum credits, no duplicate or cross-listed credit, locked placements.
 - **Objective**, one level at a time: fewest terms, closeness to the official map, balanced loads, canonical tie-break.
-- **Re-audit.** Every plan is applied to the student's records as if passed with the required grades and audited again. A plan that leaves a supported requirement unmet is a bug, not a result.
+- **Re-audit.** Every plan is applied to the student's records as if passed with the required grades and audited again. A plan that leaves a supported requirement unmet, other than through a placeholder, is a bug and not a result.
 
 | Outcome | Meaning |
 |---|---|
 | `complete` | Re-audit passes with no open items |
 | `conditional` | Re-audit passes, but placeholders, unknown prerequisites or advisor items remain, and they are listed |
-| `infeasible` | Proven impossible within the stated horizon. The response names the conflicting inputs, taken from the solver's assumption core. |
+| `infeasible` | Proven impossible within the stated horizon. An unresolved prerequisite never causes this; it makes a plan `conditional`. The response names the conflicting inputs, taken from the solver's assumption core. |
 | `search_limit` | The work limit was reached. Nothing is claimed about whether a plan exists. |
 
 Term offerings are only known where a source states them ("fall only"); otherwise the plan says the offering is unknown. Meeting times are not checked because there is no source we may fetch.

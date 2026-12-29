@@ -94,7 +94,7 @@ Official portals do not combine interactive prerequisite exploration with editab
 - **Layout**: Prominent banner: *"Plans check prerequisites, corequisites, published term restrictions, duplicate/cross-listed credit, and credit load. Meeting-time clashes and live seat availability are NOT checked."* Controls for "Generate / Regenerate Plan", starting term, maximum credits per term, Summer-term inclusion toggle, and per-term/per-course lock toggles. Main board displays chronological semester columns with course cards, credit totals, and per-card/per-term conflict badges.
 - **Empty**: When no remaining structured courses exist or no major is selected, explains why no plan is generated and links to Setup or Audit.
 - **Loading**: Solver progress indicator during plan generation.
-- **Error / Infeasible Constraints**: Displays exact blocking reasons (e.g., locked course conflicts with prerequisite, credit cap too low for corequisite pair, `Needs advisor review` prerequisite) and highlights affected cards without crashing.
+- **Error / Infeasible Constraints**: Displays exact blocking reasons (e.g., locked course conflicts with prerequisite, credit cap too low for corequisite pair) and highlights affected cards without crashing.
 
 ---
 
@@ -159,7 +159,7 @@ Official portals do not combine interactive prerequisite exploration with editab
 - **FR-14 (Major-Map-Guided Plan Generation)**: Given remaining requirements and user term settings, the planner shall generate a conflict-free semester sequence prioritizing official S6 major map term orderings when available, while interleaving remaining Carolina Core, minor, and additional major courses.
   - *Acceptance criteria*:
     - For a baseline CS B.S.C.S. profile, the generated plan preserves major-map ordering with zero prerequisite, corequisite, term-restriction, duplicate, or credit-load violations.
-- **FR-15 (Real-Time Conflict Validation)**: Every generated or user-modified plan shall validate each course and term against: (1) prerequisites, using the shared evaluator in ARCHITECTURE.md (an in-progress course counts only for later terms and is conditional on its grade), (2) corequisites in the same or prior term, (3) published term restrictions, (4) duplicate or cross-listed credit, and (5) the configured maximum credit load per term. There is no minimum: a light final term is valid.
+- **FR-15 (Real-Time Conflict Validation)**: Every generated or user-modified plan shall validate each course and term against: (1) prerequisites, using the shared evaluator in ARCHITECTURE.md (an in-progress course counts for later terms, or the same term where concurrent enrollment is allowed, and is conditional on its grade), (2) corequisites in the same or prior term, (3) published term restrictions, (4) duplicate or cross-listed credit, and (5) the configured maximum credit load per term. There is no minimum: a light final term is valid.
   - *Acceptance criteria*:
     - Introducing any of the five violations via plan edit surfaces a specific, labelled conflict badge on the affected course or term.
 - **FR-16 (Interactive Editing, Locking & Scope Disclaimer)**: Users shall be able to move, add, or remove courses across terms, toggle Summer terms, lock specific placements before regeneration, and see the persistent notice that meeting-time clashes are not checked.
