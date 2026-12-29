@@ -223,8 +223,19 @@ def test_busy(client: TestClient) -> None:
         response = client.post(URL, content=IDENTITY[0])
         assert response.status_code == 503
         assert response.headers["Retry-After"] == "5"
+        assert response.headers["Cache-Control"] == "no-store"
+        assert response.json()["detail"]["code"] == "parser-busy"
         assert IDENTITY[0] not in response.text
     assert client.post(URL).status_code == 400
+
+
+def test_factory_upload_limits() -> None:
+    from tools.transcripts.smoke import check_uploads
+
+    from gamecock.http.app import create_app
+
+    with TestClient(create_app()) as app_client:
+        check_uploads(app_client)
 
 
 def test_unreadable_number() -> None:
@@ -257,3 +268,18 @@ def test_memory_limit() -> None:
         ],
         check=True,
     )
+
+
+def test_benchmark_review_cases() -> None:
+    # Pin benchmark coverage independently of the generator's expected output.
+    titles, placeholders, topics = [parse_transcript(generate(i)[0]) for i in (12, 13, 14)]
+    assert [r.title for r in titles.records] == [
+        "Web Page Design",
+        "Unofficial Histories",
+        "Advanced Methods for Program Design",
+        "Field Experience in Student Teaching",
+    ]
+    assert [r.code for r in placeholders.records[:2]] == ["CHEM 1XXL", "HIST 2--"]
+    assert [r.superseded for r in topics.records] == [False, False]
+    assert topics.computed.earned == 6
+    assert [issue.code for issue in topics.issues] == ["possible-repeat"]

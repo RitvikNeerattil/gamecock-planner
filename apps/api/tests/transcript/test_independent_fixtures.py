@@ -128,9 +128,7 @@ def test_fixture_schema_and_domain_validation(fixture_path: Path) -> None:
 
     for idx, rec in enumerate(records, start=1):
         assert rec["id"] == f"r{idx}"
-        to_validate = (
-            {**rec, "status": "no_credit"} if rec.get("status") == "unresolved" else rec
-        )
+        to_validate = {**rec, "status": "no_credit"} if rec.get("status") == "unresolved" else rec
         CourseRecord.model_validate(to_validate)
 
     TranscriptTotals.model_validate(expected["computed"])

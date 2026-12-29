@@ -34,7 +34,8 @@ Never send the PDF or identifying details in a bug report.
 The route accepts one multipart field named `file` with media type `application/pdf`.
 The 10 MiB request limit includes the multipart envelope. Parsing permits up to 30 pages,
 20,000 cross-reference entries, 50,000 characters per page and five seconds per subprocess.
-The limits do not impose an operating-system memory quota.
+POSIX workers cap address space at 1 GiB. Each API process accepts two concurrent
+uploads. A busy process returns 503 with a five-second retry interval.
 
 Attempted hours include graded USC attempts and recognised transfer and exam credit.
 W, I, NR, AUD, in-progress and unresolved rows are excluded. Forgiveness (E) suppresses GPA points and
