@@ -53,12 +53,20 @@ PrereqAll.model_rebuild()
 PrereqAny.model_rebuild()
 
 
-def iter_prereq_courses(expr: PrereqExpr | None) -> Iterator[PrereqCourse]:
+def iter_prereq_nodes(
+    expr: PrereqExpr | None,
+) -> Iterator[PrereqCourse | PrereqRange | PrereqOther]:
+    """Every condition in the tree: named courses, ranges and unstructured text."""
     match expr:
-        case PrereqCourse():
-            yield expr
+        case None:
+            return
         case PrereqAll(items=items) | PrereqAny(items=items):
             for item in items:
-                yield from iter_prereq_courses(item)
+                yield from iter_prereq_nodes(item)
         case _:
-            return
+            yield expr
+
+
+def iter_prereq_courses(expr: PrereqExpr | None) -> Iterator[PrereqCourse]:
+    """Named courses only. Ranges such as "MATH 111 or higher" are not expanded."""
+    yield from (n for n in iter_prereq_nodes(expr) if isinstance(n, PrereqCourse))

@@ -25,7 +25,9 @@ class AppliedCourse(Model):
     hours: Hours
     in_progress: bool = False
     counts_for_hours: bool = Field(
-        default=True, description="False for the second use of an overlay or shared course."
+        default=True,
+        description="False when this use adds no hours to this program's total, as with the "
+        "second half of an overlay. Decided separately for each program.",
     )
 
 
@@ -33,7 +35,7 @@ class AuditNode(Model):
     id: str
     label: str
     type: str
-    component: Component
+    component: Component | None = Field(description="None for program prerequisites.")
     status: AuditStatus
     optional: bool = False
     applied: tuple[AppliedCourse, ...] = ()
@@ -110,6 +112,8 @@ class PrereqGraph(Model):
 
 
 class PlannedItem(Model):
+    """One course or placeholder. A lecture and its lab are two items in the plan."""
+
     label: str
     course: str | None = Field(default=None, description="None for a placeholder choice.")
     outcome: CoreOutcome | None = None

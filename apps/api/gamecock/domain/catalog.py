@@ -61,6 +61,13 @@ class Course(Model):
 
 
 class GpaRule(Model):
+    """A minimum GPA over all USC work, or over the courses that belong to some nodes.
+
+    ``node_ids`` says which courses are in scope: those the nodes name, plus those applied
+    to them. Every graded attempt of such a course counts, including repeated ones; forgiven
+    attempts are left out only with ``apply_forgiveness``.
+    """
+
     label: str
     minimum: float = Field(ge=0, le=4)
     scope: Literal["institutional", "nodes"]
@@ -80,7 +87,11 @@ class GpaRule(Model):
 
 
 class RepeatRule(Model):
-    """A college's limits on repeating its own courses. Breaches are warnings, not failures."""
+    """A college's limits on repeating its own courses. Breaches are warnings, not failures.
+
+    Withdrawn and audited enrolments are not attempts. Courses marked ``repeatable`` are
+    exempt.
+    """
 
     subjects: tuple[Annotated[str, Field(pattern=r"^[A-Z]{4}$")], ...] = Field(min_length=1)
     max_attempts: int = Field(ge=1)
@@ -140,7 +151,9 @@ class Program(Model):
     college: str
     total_hours: HourRange = Field(description="Degree total for a major, minor total for a minor.")
     prerequisites: RequirementNode | None = Field(
-        default=None, description="Needed to start the program. Outside its published hours."
+        default=None,
+        description="Needed to start the program. Outside its hours, sharing rules, exclusive "
+        "components and residency shares, so it needs no component.",
     )
     requirements: tuple[RequirementNode, ...] = Field(min_length=1)
     gpa_rules: tuple[GpaRule, ...] = ()
@@ -173,7 +186,7 @@ class Program(Model):
         cited |= {s for n in nodes for s in n.source_ids}
         if bad := sorted(cited - source_ids):
             raise ValueError(f"unknown source ids: {', '.join(bad)}")
-        if any(root.component is None for root in roots):
+        if any(root.component is None for root in self.requirements):
             raise ValueError("every top-level requirement needs a component")
         if self.trust == "verified":
             url = {s.id: str(s.url) for s in self.sources}
@@ -188,13 +201,15 @@ class CoreRequirement(Model):
     outcome: CoreOutcome
     label: str
     hours: Hours
-    overlay_allowed: bool
+    overlay_allowed: bool = Field(
+        description="An overlay is valid when at least one of its two outcomes allows it."
+    )
 
 
 class IntegrativeCourses(Model):
     """Courses a major accepts for the Carolina Core integrative requirement."""
 
-    program_title: str
+    program_id: Slug
     courses: tuple[CourseCode, ...] = Field(min_length=1)
 
 

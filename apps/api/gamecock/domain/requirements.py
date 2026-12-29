@@ -29,9 +29,11 @@ class SubjectRange(Model):
         return self
 
     def matches(self, code: str) -> bool:
-        return (self.subject is None or subject_of(code) == self.subject) and (
-            self.min_number <= number_of(code) <= self.max_number
-        )
+        """False for codes without a course number; no range can vouch for those."""
+        number = number_of(code)
+        if number is None or not self.min_number <= number <= self.max_number:
+            return False
+        return self.subject is None or subject_of(code) == self.subject
 
 
 class CourseFilter(Model):
@@ -42,7 +44,9 @@ class CourseFilter(Model):
     121 that carries GFL". Then ``course_hours`` must hold and no exclusion may apply.
 
     With ``bundle_companions`` a course and its companion, such as a 3-hour lecture and its
-    1-hour lab, are judged and applied as one unit with their hours added.
+    1-hour lab, are judged and applied as one unit: hours are added, outcomes are the union
+    of both, and each course must meet the minimum grade. A single course that satisfies
+    ``course_hours`` alone still matches.
     """
 
     courses: tuple[CourseCode, ...] = ()
@@ -96,7 +100,9 @@ class NodeBase(Model):
     optional: bool = Field(default=False, description="Shown, but not needed to graduate.")
     co_satisfy: bool = Field(
         default=False,
-        description="May reuse a course applied anywhere else, and adds no hours of its own.",
+        description="May reuse a course applied anywhere else, in any program, regardless of "
+        "sharing rules and exclusive components. Adds no hours itself: a course used only here "
+        "still counts toward the degree total as elective credit.",
     )
     fallback: bool = Field(
         default=False,

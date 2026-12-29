@@ -87,7 +87,5 @@ class PlanRequest(Model):
     locked: tuple[LockedPlacement, ...] = Field(default=(), max_length=80)
 
 
-class GraphRequest(Model):
-    year: CatalogYear
-    program_ids: tuple[Slug, ...] = Field(min_length=1, max_length=6)
-    records: tuple[CourseRecord, ...] = Field(default=(), max_length=200)
+class GraphRequest(AuditRequest):
+    """Same inputs as an audit, so both agree on placements and chosen concentrations."""
