@@ -1,0 +1,178 @@
+"""Build the credit ledger independently of GPA attempts and requirement assignments."""
+
+from dataclasses import dataclass
+from datetime import datetime
+from itertools import combinations
+from math import isclose
+
+from gamecock.courses import CourseIndex, term_key
+from gamecock.domain.base import number_of
+from gamecock.domain.catalog import CarolinaCore, Course, Program, Regulations
+from gamecock.domain.grades import GRADE_POINTS, earns_credit, normalize_grade
+from gamecock.domain.student import AuditRequest, CourseRecord
+
+SCALE = 1000
+
+
+class AuditInputError(ValueError):
+    """Safe to display. Do not interpolate student input."""
+
+
+def ticks(hours: float) -> int:
+    value = round(hours * SCALE)
+    if not isclose(value / SCALE, hours, abs_tol=1e-9):
+        raise AuditInputError("Use no more than three decimal places for credit hours.")
+    return value
+
+
+@dataclass(frozen=True)
+class Catalog:
+    courses: tuple[Course, ...]
+    programs: tuple[Program, ...]
+    core: CarolinaCore
+    regulations: Regulations
+    updated_at: datetime
+
+
+@dataclass(frozen=True)
+class Unit:
+    ids: tuple[str, ...]
+    codes: frozenset[str]
+    hours: int
+    outcomes: frozenset[str]
+    overlays: frozenset[tuple[str, str]]
+    companions: frozenset[str]
+
+
+@dataclass(frozen=True)
+class Ledger:
+    request: AuditRequest
+    catalog: Catalog
+    programs: tuple[Program, ...]
+    index: CourseIndex
+    records: dict[str, CourseRecord]
+    singles: dict[str, Unit]
+    bundled: tuple[Unit, ...]
+    warnings: tuple[str, ...]
+
+
+def _priority(r: CourseRecord) -> tuple[bool, float, int, int, str]:
+    year, season = term_key(r.term) if r.term else (0, 0)
+    grade = normalize_grade(r.grade or "").removeprefix("T")
+    return r.status == "in_progress", -GRADE_POINTS.get(grade, 0), -year, -season, r.id
+
+
+def _bundle(singles: dict[str, Unit]) -> tuple[Unit, ...]:
+    # Standalone courses remain options when they meet the filter by themselves.
+    paired: list[Unit] = []
+    for a, b in combinations(singles.values(), 2):
+        if not (a.companions & b.codes or b.companions & a.codes):
+            continue
+        paired.append(
+            Unit(
+                a.ids + b.ids,
+                a.codes | b.codes,
+                a.hours + b.hours,
+                a.outcomes | b.outcomes,
+                a.overlays | b.overlays,
+                frozenset(),
+            )
+        )
+    paired.extend(singles.values())
+    return tuple(paired)
+
+
+def normalize(request: AuditRequest, catalog: Catalog) -> Ledger:
+    ids = set(request.program_ids)
+    programs = tuple(sorted((p for p in catalog.programs if p.id in ids), key=lambda p: p.id))
+    if (
+        len(ids) != len(request.program_ids)
+        or {p.id for p in programs} != ids
+        or len(programs) != len(ids)
+        or any(p.year != request.year for p in programs)
+        or catalog.regulations.year != request.year
+        or catalog.core.year != request.year
+    ):
+        raise AuditInputError("Choose distinct programs available in this catalog year.")
+    if any(ids.intersection(p.excluded_with) for p in programs):
+        raise AuditInputError("These programs cannot be combined. Choose another combination.")
+    records = {r.id: r for r in sorted(request.records, key=lambda r: r.id)}
+    if len(records) != len(request.records):
+        raise AuditInputError("Each transcript record needs a unique ID.")
+
+    index = CourseIndex(catalog.courses)
+    warnings: list[str] = []
+    singles: dict[str, Unit] = {}
+    used: dict[str, int] = {}
+    blocked: set[str] = set()
+    companions: dict[str, set[str]] = {}
+    for course in index.courses.values():
+        if course.companion:
+            for a, b in ((course.code, course.companion), (course.companion, course.code)):
+                for code in index.aliases(a):
+                    companions.setdefault(code, set()).update(index.aliases(b))
+
+    for r in sorted(records.values(), key=_priority):
+        courses = index.equivalents(r.code)
+        names = index.aliases(r.code)
+        key = min(names)
+        exclusive = {
+            alias
+            for c in courses
+            for name in c.mutually_exclusive_with
+            for alias in index.aliases(name)
+        }
+        reason = ""
+        if r.superseded:
+            reason = "Superseded attempt"
+        elif r.status not in ("completed", "in_progress"):
+            reason = r.status.replace("_", " ").capitalize()
+        elif not courses:
+            reason = "Unknown catalog course. Check the course mapping"
+        elif (number_of(r.code) or 0) <= catalog.regulations.max_remedial_number:
+            reason = "Below the degree credit level"
+        elif r.status == "completed" and not earns_credit(r.grade or "", r.origin, r.term):
+            reason = "Grade earns no degree credit or needs confirmation"
+        elif names & blocked or exclusive.intersection(used):
+            reason = "Mutually exclusive course already credited"
+        elif key in used and not any(c.repeatable for c in courses):
+            reason = "Repeated course already credited"
+        if reason:
+            warnings.append(f"Record {r.id}: {reason}. No degree credit applied.")
+            continue
+
+        hours = ticks(r.hours)
+        caps = [ticks(c.max_degree_hours) for c in courses if c.max_degree_hours is not None]
+        if caps:
+            available = min(caps) - used.get(key, 0)
+            if hours > available:
+                warnings.append(
+                    f"Record {r.id}: Degree credit capped at {min(caps) / SCALE:g} hours."
+                )
+                if available <= 0:
+                    continue
+                hours = available
+        used[key] = used.get(key, 0) + hours
+        blocked.update(exclusive)
+        core = [
+            credit
+            for c in courses
+            for credit in c.core
+            if not r.term or term_key(r.term) >= term_key(credit.effective_from)
+        ]
+        if core and not r.term:
+            warnings.append(
+                f"Record {r.id}: Core credit accepted without a term. Verify eligibility."
+            )
+        singles[r.id] = Unit(
+            (r.id,),
+            names,
+            hours,
+            frozenset(x.outcome for x in core),
+            frozenset((x.outcome, y) for x in core for y in x.overlay_with),
+            frozenset(companions.get(r.code, ())),
+        )
+    singles = dict(sorted(singles.items()))
+    return Ledger(
+        request, catalog, programs, index, records, singles, _bundle(singles), tuple(warnings)
+    )
