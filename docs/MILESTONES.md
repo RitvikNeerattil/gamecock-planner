@@ -12,7 +12,7 @@ Each milestone ends with a reviewed merge to `main`, a push, and a CHANGELOG ent
 | M5 | Web flow: upload, review, audit, graph | The main flow works on a phone and a laptop; graph has a non-visual equivalent | GPT | Gemini (UX), Claude |
 | M6 | Planner | Plans satisfy every hard constraint and pass a re-audit with no supported requirement left unmet; impossible, conditional and search-limit cases are each tested | GPT | Claude |
 | M7 | Coverage expansion | All bulletin undergraduate majors and minors, and all archived major maps, attempted; COVERAGE.md is generated from data | GPT | Gemini, Claude |
-| M8 | Quality: end-to-end tests, accessibility pass, docs, deployment guide | E2E, automated accessibility checks and keyboard-only tests of the graph table and planner pass in CI; a written manual pass covers the accessibility tree and a 360 px viewport; README screenshots use synthetic data | Gemini (docs, critique), GPT | Claude |
+| M8 | Quality: end-to-end tests, accessibility pass, docs, deployment guide | E2E, automated accessibility checks and keyboard-only tests of the graph table and planner pass in CI; a written manual pass covers the accessibility tree and a 320 px viewport; README screenshots use synthetic data | Gemini (docs, critique), GPT | Claude |
 | M9 | Pre-public audit | PUBLIC_RELEASE_CHECKLIST.md complete. Stop. Repo stays private. | Claude | GPT |
 
 M3, M4 and the M2 pipeline can run in parallel once the domain models are merged.

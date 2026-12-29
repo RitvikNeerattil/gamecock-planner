@@ -1,0 +1,208 @@
+{
+  "description": "Courses numbered 100 or below (MATH 100 graded B at USC, ENGL 100 Pass-Fail S at USC, and CSCE 099 transfer TA) earn zero degree credit and cannot satisfy any requirement, including free electives.",
+  "request": {
+    "year": "2026-2027",
+    "program_ids": [
+      "computer-science-bscs"
+    ],
+    "records": [
+      {
+        "id": "r01",
+        "code": "MATH 100",
+        "title": "Remedial Algebra",
+        "hours": 3,
+        "grade": "B",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r02",
+        "code": "ENGL 100",
+        "title": "Basic Writing Workshop",
+        "hours": 3,
+        "grade": "S",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r03",
+        "code": "CSCE 099",
+        "title": "Introductory Computing Lab",
+        "hours": 3,
+        "grade": "TA",
+        "term": "Summer 2024",
+        "status": "completed",
+        "origin": "transfer",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r04",
+        "code": "ENGL 101",
+        "title": "Critical Reading and Composition",
+        "hours": 3,
+        "grade": "A",
+        "term": "Spring 2025",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r05",
+        "code": "MATH 141",
+        "title": "Calculus I",
+        "hours": 4,
+        "grade": "B+",
+        "term": "Spring 2025",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r06",
+        "code": "CSCE 145",
+        "title": "Algorithmic Design I",
+        "hours": 4,
+        "grade": "C+",
+        "term": "Spring 2025",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r07",
+        "code": "CSCE 190",
+        "title": "Computing in the Modern World",
+        "hours": 1,
+        "grade": "A",
+        "term": "Spring 2025",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r08",
+        "code": "ARTS 103",
+        "title": "Fundamentals of Art",
+        "hours": 3,
+        "grade": "C",
+        "term": "Spring 2025",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      }
+    ],
+    "attested": [],
+    "choices": []
+  },
+  "expected": {
+    "year": "2026-2027",
+    "degree_hours": {
+      "earned": 15,
+      "in_progress": 0,
+      "required": 120
+    },
+    "institutional_gpa": 3.056,
+    "programs": {
+      "computer-science-bscs": {
+        "status": "partial",
+        "program_gpa": 2.8,
+        "core_hours": {
+          "earned": 10,
+          "in_progress": 0,
+          "required": {
+            "min": 35,
+            "max": 41
+          }
+        },
+        "overlays_used": 0,
+        "residency": {
+          "total_usc_hours": 15,
+          "total_required_hours": 30,
+          "total_met": false,
+          "major_usc_hours": 0,
+          "major_required_hours": 15,
+          "major_met": false,
+          "last_25_percent_advisor_review": false
+        },
+        "sections": {
+          "1. Carolina Core": {
+            "status": "partial",
+            "met_hours": 10,
+            "in_progress_hours": 0,
+            "remaining_hours": {
+              "min": 25,
+              "max": 31
+            }
+          },
+          "2. College Requirements": {
+            "status": "complete",
+            "met_hours": 0,
+            "in_progress_hours": 0,
+            "remaining_hours": 0
+          },
+          "3. Program Requirements": {
+            "status": "partial",
+            "met_hours": 5,
+            "in_progress_hours": 0,
+            "remaining_hours": {
+              "min": 41,
+              "max": 50
+            }
+          },
+          "4. Major Requirements": {
+            "status": "not_started",
+            "met_hours": 0,
+            "in_progress_hours": 0,
+            "remaining_hours": {
+              "min": 30,
+              "max": 33
+            }
+          },
+          "Founding Documents Requirement": {
+            "status": "not_started",
+            "met_hours": 0,
+            "in_progress_hours": 0,
+            "remaining_hours": 3,
+            "co_satisfy": true
+          }
+        }
+      }
+    },
+    "excluded_records": [
+      {
+        "record_id": "r01",
+        "code": "MATH 100",
+        "reason": "Numbered 100 or below: remedial course may not be used to meet degree requirements (earns 0 degree hours), though its USC letter grade B enters institutional GPA."
+      },
+      {
+        "record_id": "r02",
+        "code": "ENGL 100",
+        "reason": "Numbered 100 or below: remedial course may not be used to meet degree requirements (and S grade is excluded from GPA)."
+      },
+      {
+        "record_id": "r03",
+        "code": "CSCE 099",
+        "reason": "Numbered 100 or below: remedial transfer course may not be used to meet degree requirements."
+      }
+    ],
+    "shared_courses": [],
+    "advisor_items": []
+  },
+  "reasoning": [
+    "ugreg.html: Remedial courses (numbered 100 or below) may not be used to meet degree requirements, so MATH 100, ENGL 100, and CSCE 099 earn 0 degree hours and cannot fill Electives (only 15 degree hours earned from ENGL 101, MATH 141, CSCE 145, CSCE 190, ARTS 103).",
+    "ugreg.html: Under Grade Point Average rules, all USC semester hours attempted with letter grades (except Pass-Fail/audit/W/I/NR) enter institutional GPA, so MATH 100 (B) enters institutional GPA (55/18 = 3.056) while ENGL 100 (S) and transfer CSCE 099 (TA) do not.",
+    "ugreg.html: Degree-applicable USC hours in residence are 15 (MATH 100 and ENGL 100 are not degree-applicable)."
+  ]
+}

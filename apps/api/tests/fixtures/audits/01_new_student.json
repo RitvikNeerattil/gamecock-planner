@@ -1,0 +1,96 @@
+{
+  "description": "Brand-new Computer Science B.S.C.S. student with zero transcript records.",
+  "request": {
+    "year": "2026-2027",
+    "program_ids": [
+      "computer-science-bscs"
+    ],
+    "records": [],
+    "attested": [],
+    "choices": []
+  },
+  "expected": {
+    "year": "2026-2027",
+    "degree_hours": {
+      "earned": 0,
+      "in_progress": 0,
+      "required": 120
+    },
+    "institutional_gpa": null,
+    "programs": {
+      "computer-science-bscs": {
+        "status": "not_started",
+        "program_gpa": null,
+        "core_hours": {
+          "earned": 0,
+          "in_progress": 0,
+          "required": {
+            "min": 35,
+            "max": 41
+          }
+        },
+        "overlays_used": 0,
+        "residency": {
+          "total_usc_hours": 0,
+          "total_required_hours": 30,
+          "total_met": false,
+          "major_usc_hours": 0,
+          "major_required_hours": 15,
+          "major_met": false,
+          "last_25_percent_advisor_review": false
+        },
+        "sections": {
+          "1. Carolina Core": {
+            "status": "not_started",
+            "met_hours": 0,
+            "in_progress_hours": 0,
+            "remaining_hours": {
+              "min": 35,
+              "max": 41
+            }
+          },
+          "2. College Requirements": {
+            "status": "complete",
+            "met_hours": 0,
+            "in_progress_hours": 0,
+            "remaining_hours": 0
+          },
+          "3. Program Requirements": {
+            "status": "not_started",
+            "met_hours": 0,
+            "in_progress_hours": 0,
+            "remaining_hours": {
+              "min": 46,
+              "max": 55
+            }
+          },
+          "4. Major Requirements": {
+            "status": "not_started",
+            "met_hours": 0,
+            "in_progress_hours": 0,
+            "remaining_hours": {
+              "min": 30,
+              "max": 33
+            }
+          },
+          "Founding Documents Requirement": {
+            "status": "not_started",
+            "met_hours": 0,
+            "in_progress_hours": 0,
+            "remaining_hours": 3,
+            "co_satisfy": true
+          }
+        }
+      }
+    },
+    "excluded_records": [],
+    "shared_courses": [],
+    "advisor_items": []
+  },
+  "reasoning": [
+    "cs.html: B.S.C.S. requires 120 degree hours across 1. Carolina Core (35-41), 2. College Requirements (0), 3. Program Requirements (46-55), 4. Major Requirements (30-33), plus the co-satisfied Founding Documents Requirement (3).",
+    "ugreg.html: With zero attempted graded hours at USC, institutional GPA and program GPA are undefined (null), not 0.000.",
+    "ugreg.html: 2. College Requirements states 0 hours are required, so it starts complete at 0/0; all other sections are not_started.",
+    "ugreg.html & cs2026.pdf: Residency requires at least 30 USC hours overall (25% of 120) and at least half of major hours at USC (15 of 30 minimum major hours); neither is met yet."
+  ]
+}

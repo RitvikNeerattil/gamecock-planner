@@ -1,0 +1,45 @@
+:root {
+  color-scheme: light;
+  color: #221b1d;
+  background: #faf8f7;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+.site-header {
+  padding: 1rem clamp(1rem, 6vw, 4rem);
+  border-bottom: 1px solid #dfd3d6;
+  background: #62162d;
+  color: #fff;
+  font-weight: 650;
+}
+
+main {
+  padding: 3rem clamp(1rem, 6vw, 4rem);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+}
+
+.skip-link {
+  position: absolute;
+  inset: 0.5rem auto auto 0.5rem;
+  transform: translateY(-200%);
+  padding: 0.625rem 1rem;
+  background: #fff;
+  color: #62162d;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+:focus-visible {
+  outline: 3px solid #11608b;
+  outline-offset: 3px;
+}
