@@ -163,6 +163,13 @@ Current-edition prerequisites are used for every catalog year, because registrat
 6. Mark repeats twice over: whether an attempt counts in the GPA, and whether it earns credit. Credit is given once.
 7. Recompute hours and GPA and compare them with the printed totals. A mismatch is reported to the student, because it means something was misread.
 
+Definitions for the computed totals:
+
+- **Status.** W is `withdrawn`. F, WF, FN, U, I, NR and AUD are `no_credit`.
+- **Attempted hours.** Every graded USC attempt (A to F, WF, FN, S, U, SC, S+), including earlier and forgiven attempts, plus recognised transfer and exam credit. W, I, NR, AUD, in-progress and `unresolved` rows are left out.
+- **GPA** is empty, not 0, when no graded hours exist. A printed 0.00 is treated as equal to empty.
+- **Exam credit** is a transfer block whose heading names an exam programme such as Advanced Placement, IB, CLEP or Cambridge.
+
 The student reviews and can correct the parsed list before the audit.
 
 ## API
