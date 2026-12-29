@@ -70,17 +70,38 @@ class Problem:
             if key not in self.slots or not isinstance(self.slots[key].node, AttestNode):
                 raise AuditInputError("Confirm only published attestations.")
         for key in self.ledger.request.choices:
-            if key not in self.slots or not self._alternative(self.slots[key]):
+            if (
+                key not in self.slots
+                or not self._alternative(self.slots[key])
+                or self.slots[key].node.optional
+            ):
                 raise AuditInputError("Select a published alternative.")
             for k in (*self.slots[key].ancestors, key):
                 if self._alternative(self.slots[k]):
                     self.choices.add(k)
         for slot in self.slots.values():
-            if (
-                isinstance(slot.node, AnyNode)
-                and len(self.choices.intersection(slot.children)) > slot.node.n
+            if isinstance(slot.node, AnyNode) and (
+                len(self.choices.intersection(slot.children)) > slot.node.n
+                or sum(not self.slots[k].node.optional for k in slot.children) < slot.node.n
             ):
                 raise AuditInputError("Too many alternatives selected for a requirement.")
+
+    def undecidable(self, key: str) -> bool:
+        slot = self.slots[key]
+        n = slot.node
+        if isinstance(n, ManualNode):
+            return True
+        if isinstance(n, AttestNode):
+            return key not in self.ledger.request.attested
+        if isinstance(n, AllNode | AnyNode):
+            required = [k for k in slot.children if not self.slots[k].node.optional]
+            needed = n.n if isinstance(n, AnyNode) else len(required)
+            return sum(not self.undecidable(c) for c in required) < needed
+        if not slot.undecided:
+            return False
+        if isinstance(n, CreditsNode):
+            return sum(u.hours for u in slot.candidates) < slot.demand
+        return len(slot.candidates) < (n.n if isinstance(n, CountNode) else 1)
 
     def _alternative(self, slot: Slot) -> bool:
         return bool(slot.ancestors and isinstance(self.slots[slot.ancestors[-1]].node, AnyNode))

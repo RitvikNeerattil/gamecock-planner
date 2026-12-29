@@ -4,6 +4,7 @@ from collections import defaultdict
 from collections.abc import Iterable
 from fractions import Fraction
 from itertools import batched, combinations
+from math import lcm
 
 from ortools.sat.python import cp_model as cp
 
@@ -30,6 +31,7 @@ def _sum(terms: Iterable[cp.LinearExpr]) -> cp.LinearExpr:
 
 class _Model:
     def __init__(self, problem: Problem) -> None:
+        self.problem = problem
         self.data = problem.ledger
         self.slots = problem.slots
         self.m = cp.CpModel()
@@ -37,8 +39,10 @@ class _Model:
         self.complete = {k: self.m.new_bool_var("") for k in self.slots}
         self.vars: dict[str, list[tuple[Unit, cp.IntVar]]] = {}
         self.by_record: dict[str, dict[str, cp.IntVar]] = defaultdict(dict)
-        self.obligations: list[cp.LinearExpr] = []
-        self.progress: list[cp.LinearExpr] = []
+        self.named: list[cp.LinearExpr] = []
+        self.gaps: dict[str, cp.LinearExpr] = {}
+        self.policy_gaps: list[tuple[cp.LinearExpr, int]] = []
+        self.total_gaps: list[cp.LinearExpr] = []
         self.finished: list[cp.LinearExpr] = []
         self.specific: list[cp.LinearExpr] = []
         self.substitutions: list[cp.LinearExpr] = []
@@ -62,10 +66,10 @@ class _Model:
                         self.finished.append(flag)
                     self.specific.append(s.specificity * flag)
         for p in self.data.programs:
-            self._policies(p)
             for s in self.slots.values():
                 if s.program == p.id:
                     self._node(s, p)
+            self._policies(p)
 
     def _used(self, vs: list[cp.IntVar]) -> cp.IntVar:
         if len(vs) == 1:
@@ -161,11 +165,15 @@ class _Model:
                 if left and right:
                     shared.append(self._reached(self._used(left) + self._used(right), 2))
             self.m.add(_sum(shared) <= rule.max_courses)
-        degree = {k for k, s in self.slots.items() if s.program == p.id and s.contributes}
+        all_credit = {k for k, s in self.slots.items() if s.program == p.id and not s.prerequisite}
+        self.total_gaps.append(self._positive(ticks(p.total_hours.min) - self._hours(all_credit)))
+        degree = {k for k in all_credit if not self.slots[k].reuse}
         core = {k for k in degree if self.slots[k].component == "carolina_core"}
-        target = ticks(self.data.catalog.core.minimum_hours)
-        if core and target:
-            self.obligations.append(target * self._reached(self._hours(core), target))
+        if core:
+            target = ticks(self.data.catalog.core.minimum_hours)
+            self.policy_gaps.append(
+                (self._positive(target - self._hours(core) - self._remaining(core)), 1)
+            )
 
         regs = self.data.catalog.regulations
         section = {k for k in degree if self.slots[k].component == p.kind}
@@ -173,7 +181,6 @@ class _Model:
             str(regs.major_residency_share if p.kind == "major" else regs.minor_residency_share)
         ).limit_denominator()
         if section and share:
-            # Never satisfy the ratio by simply leaving all transfer courses unassigned.
             demand = sum(
                 self.slots[k].demand
                 for k in sorted(section)
@@ -183,10 +190,40 @@ class _Model:
                 demand = max(demand, ticks(p.total_hours.min))
             total = self._hours(section)
             resident = self._hours(section, resident=True)
-            base = self.m.new_int_var(0, max(demand, 200 * 200 * SCALE), "")
-            self.m.add_max_equality(base, [total, demand, 1])
-            met = self._reached(share.denominator * resident, share.numerator * base)
-            self.obligations.append(max(SCALE, round(share * demand)) * met)
+            # Keep the fractional requirements exact, even for half-credit policies.
+            # A 100% rule cannot be repaired by adding resident hours after transfer.
+            ratio = share / (1 - share) if share < 1 else Fraction(200 * 200 * SCALE + 1)
+            denominator = lcm(share.denominator, ratio.denominator)
+            covered = denominator * (resident + self._remaining(section))
+            floor = int(denominator * share) * demand
+            from_transfer = int(denominator * ratio) * (total - resident)
+            gap = self._positive(floor - covered, from_transfer - covered)
+            self.policy_gaps.append((gap, denominator))
+
+    def _remaining(self, keys: set[str]) -> cp.LinearExpr:
+        return _sum(v for k, v in self.gaps.items() if k in keys)
+
+    def _positive(self, *expressions: cp.LinearExpr) -> cp.IntVar:
+        gap = self.m.new_int_var(0, 1 << 51, "")
+        self.m.add_max_equality(gap, [0, *expressions])
+        return gap
+
+    def _alternatives(self, s: Slot, n: AnyNode) -> None:
+        # Choices are binding, including a choice nested under an alternative.
+        # Of the remaining places, fill as many as possible with decidable rules.
+        forced = self.problem.choices.intersection(s.children)
+        free = []
+        for c in s.children:
+            if self.slots[c].node.optional:
+                self.m.add(self.active[c] == 0)
+            elif c not in forced:
+                free.append(c)
+        known = [c for c in free if not self.problem.undecidable(c)]
+        places = n.n - len(forced)
+        self.m.add(_sum(self.active[c] for c in free) == places * self.active[s.key])
+        self.m.add(
+            _sum(self.active[c] for c in known) == min(places, len(known)) * self.active[s.key]
+        )
 
     def _node(self, s: Slot, p: Program) -> None:
         k, n = s.key, s.node
@@ -194,7 +231,7 @@ class _Model:
         pairs = self.vars[k]
         count = _sum(v for _, v in pairs)
         if isinstance(n, AnyNode):
-            self.m.add(_sum(self.active[c] for c in s.children) <= n.n * active)
+            self._alternatives(s, n)
             self.m.add(done == self._reached(_sum(self.complete[c] for c in s.children), n.n))
         elif isinstance(n, AllNode):
             for c in s.children:
@@ -228,16 +265,16 @@ class _Model:
                 limit = n.n if isinstance(n, CountNode) else 1
                 self.m.add(count <= limit)
                 self.m.add(done == self._reached(count, limit))
-            if not s.optional:
+            if not s.optional and not (isinstance(n, CreditsNode) and n.fill_to_total):
                 capped = self.m.new_int_var(0, max(s.demand, 200 * SCALE), "")
                 self.m.add_min_equality(capped, [hours, demand])
-                self.progress.append(capped)
+                self.gaps[k] = s.demand * active - capped
+                if isinstance(n, CourseNode) and s.obligation:
+                    self.named.append(done)
         else:
             self.m.add(done == 0)
-        if s.obligation and not s.optional and not isinstance(n, AllNode):
-            self.obligations.append(max(SCALE, s.demand) * done)
         if n.fallback:
-            self.substitutions.append(-done)
+            self.substitutions.append(-active)
 
     def optimize(self, limit: float) -> Assignment:
         solver = cp.CpSolver()
@@ -255,9 +292,15 @@ class _Model:
                 raise RuntimeError("Invalid or infeasible audit model")
             self.m.add(objective == solver.value(objective))
 
-        fix(_sum(self.obligations))
-        # At equal obligation credit, use a published substitution only if necessary.
-        for terms in (self.substitutions, self.progress, self.finished, self.specific):
+        if self.named:
+            fix(_sum(self.named))
+        scale = lcm(*(d for _, d in self.policy_gaps))
+        work = scale * _sum(self.gaps.values()) + _sum(
+            (scale // d) * gap for gap, d in self.policy_gaps
+        )
+        fix(-work)
+        fix(-_sum(self.total_gaps))
+        for terms in (self.substitutions, self.finished, self.specific):
             if terms:
                 fix(_sum(terms))
         # A binary prefix has a unique integer value. Each bit outweighs all

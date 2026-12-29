@@ -179,7 +179,10 @@ class _Verifier:
                 on = {c for c in on if not self.nodes[c].optional}
                 required = len(on)
             else:
-                _require(len(on) <= n.n, "any limit")
+                _require(
+                    len(on) == n.n * active and all(not self.nodes[c].optional for c in on),
+                    "any limit",
+                )
                 required = n.n
             complete = (
                 sum(self.nodes[k].status in ("complete", "in_progress") for k in on) >= required
@@ -193,6 +196,8 @@ class _Verifier:
                     for i in self.ids[k]
                 }
             )
+            if n.hours and not s.reuse:
+                complete = complete and hours >= n.hours.min
         elif isinstance(n, CreditsNode):
             if n.fill_to_total:
                 others = {
@@ -217,7 +222,9 @@ class _Verifier:
             complete = len(units) == limit
         if s.reuse:
             hours = 0
-        elif n.hours or isinstance(n, CourseNode | CountNode | CreditsNode):
+        elif n.hours and isinstance(n, AllNode | AnyNode):
+            hours = min(hours, n.hours.max)
+        elif isinstance(n, CourseNode | CountNode | CreditsNode):
             hours = min(hours, demand)
         _require(
             (out.hours_required or 0) == demand and out.hours_applied == hours, "capped progress"

@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from gamecock.catalog.database import CarolinaCoreRow, CatalogYearRow, CourseRow, ProgramRow
 from gamecock.catalog.repository import Catalog
 from gamecock.domain.base import subject_of
-from gamecock.domain.catalog import CarolinaCore, Course, Manifest, Program
+from gamecock.domain.catalog import CarolinaCore, Course, Manifest, Program, Regulations
 
 
 class PostgresCatalogRepository:
@@ -38,6 +38,9 @@ class PostgresCatalogRepository:
                 tuple(Program.model_validate(document) for document in programs),
                 tuple(Course.model_validate(document) for document in courses),
                 CarolinaCore.model_validate(core.document),
+                Regulations.model_validate(year_row.regulations)
+                if year_row.regulations is not None
+                else None,
             )
 
     def seed(self, catalogs: Iterable[Catalog]) -> None:
@@ -46,12 +49,19 @@ class PostgresCatalogRepository:
             for catalog in sorted(catalogs, key=lambda entry: entry.manifest.year):
                 year = catalog.manifest.year
                 manifest = insert(CatalogYearRow).values(
-                    year=year, manifest=catalog.manifest.model_dump(mode="json")
+                    year=year,
+                    manifest=catalog.manifest.model_dump(mode="json"),
+                    regulations=catalog.regulations.model_dump(mode="json")
+                    if catalog.regulations
+                    else None,
                 )
                 session.execute(
                     manifest.on_conflict_do_update(
                         index_elements=[CatalogYearRow.year],
-                        set_={"manifest": manifest.excluded.manifest},
+                        set_={
+                            "manifest": manifest.excluded.manifest,
+                            "regulations": manifest.excluded.regulations,
+                        },
                     )
                 )
                 core = insert(CarolinaCoreRow).values(

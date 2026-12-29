@@ -35,10 +35,12 @@ def test_sensitive_requests_are_redacted(
         missing = client.post("/private-missing.pdf")
 
     assert invalid.status_code == 422
-    assert invalid.json() == {"detail": "Invalid request"}
+    assert invalid.json() == {"detail": {"code": "invalid_request", "message": "Invalid request"}}
     assert invalid.headers["access-control-allow-origin"] == "https://planner.example"
     assert failed.status_code == 500
-    assert failed.json() == {"detail": "Internal server error"}
+    assert failed.json() == {
+        "detail": {"code": "internal_error", "message": "Internal server error"}
+    }
     assert missing.status_code == 404
     for response in (invalid, failed, missing):
         assert response.headers["Cache-Control"] == "no-store"

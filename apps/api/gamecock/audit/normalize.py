@@ -5,6 +5,7 @@ from datetime import datetime
 from itertools import combinations
 from math import isclose
 
+from gamecock.catalog.repository import Catalog as Snapshot
 from gamecock.courses import CourseIndex, term_key
 from gamecock.domain.base import number_of
 from gamecock.domain.catalog import CarolinaCore, Course, Program, Regulations
@@ -32,6 +33,18 @@ class Catalog:
     core: CarolinaCore
     regulations: Regulations
     updated_at: datetime
+
+    @classmethod
+    def from_snapshot(cls, snapshot: Snapshot) -> Catalog:
+        if snapshot.regulations is None:
+            raise ValueError("The catalog has no published regulations.")
+        return cls(
+            snapshot.courses,
+            snapshot.programs,
+            snapshot.carolina_core,
+            snapshot.regulations,
+            snapshot.manifest.updated_at,
+        )
 
 
 @dataclass(frozen=True)

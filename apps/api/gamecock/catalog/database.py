@@ -15,6 +15,7 @@ class CatalogYearRow(Base):
 
     year: Mapped[str] = mapped_column(String(9), primary_key=True)
     manifest: Mapped[dict[str, object]] = mapped_column(JSONB)
+    regulations: Mapped[dict[str, object] | None] = mapped_column(JSONB(none_as_null=True))
 
 
 class ProgramRow(Base):

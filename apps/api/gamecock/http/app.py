@@ -14,6 +14,8 @@ from gamecock.catalog.database import make_engine
 from gamecock.catalog.postgres import PostgresCatalogRepository
 from gamecock.catalog.repository import CatalogRepository
 from gamecock.domain.base import CatalogYear
+from gamecock.http.audit import router as audit_router
+from gamecock.http.errors import ErrorDetail, error
 from gamecock.http.middleware import HTTPPolicy
 from gamecock.settings import Settings
 
@@ -25,10 +27,6 @@ class Health(BaseModel):
 
 class Meta(BaseModel):
     catalog_years: list[CatalogYear]
-
-
-class ErrorDetail(BaseModel):
-    detail: str
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -59,10 +57,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     # Register HTTP policy outside CORS so it also covers preflights.
     app.add_middleware(HTTPPolicy)
+    app.state.catalog = repository
+    app.include_router(audit_router)
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(_request: Request, _error: Exception) -> JSONResponse:
-        return JSONResponse({"detail": "Invalid request"}, status_code=422)
+        return error(422, "invalid_request", "Invalid request")
 
     @app.get("/healthz", responses={503: {"model": Health}}, operation_id="getHealth")
     def health(response: Response) -> Health:
@@ -84,6 +84,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         try:
             return Meta(catalog_years=repository.list_years())
         except SQLAlchemyError:
-            return JSONResponse({"detail": "Catalog unavailable"}, status_code=503)
+            return error(503, "catalog_unavailable", "Catalog unavailable")
 
     return app

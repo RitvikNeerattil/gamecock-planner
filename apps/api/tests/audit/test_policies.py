@@ -197,7 +197,9 @@ def test_residency_changes_assignment(kind):
         assert any("last 25%" in w for w in r.warnings)
     r = audit(*setup([p], records[::2], regs={f"{kind}_residency_share": 0.5}))
     assert not r.programs[0].hours[-1].met
-    assert r.programs[0].hours[0].earned == 6
+    # Six transfer hours would require six new resident hours. Using three leaves only three.
+    assert r.programs[0].hours[0].earned == 3
+    assert len(r.unused) == 1
 
 
 def test_gpa_all_attempts_and_extra_courses():

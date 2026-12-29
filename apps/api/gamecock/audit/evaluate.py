@@ -15,6 +15,7 @@ from gamecock.domain.requirements import (
     CourseNode,
     CreditsNode,
     ManualNode,
+    referenced_courses,
 )
 from gamecock.domain.results import (
     AppliedCourse,
@@ -110,7 +111,7 @@ class _Report:
                 available = [
                     c
                     for key, c in zip(s.children, children, strict=True)
-                    if key in choices or len(choices) < n.n
+                    if not c.optional and (key in choices or len(choices) < n.n)
                 ]
                 review = 0 < missing <= sum(c.status == "needs_review" for c in available)
             else:
@@ -125,8 +126,13 @@ class _Report:
         else:
             missing = (n.n if isinstance(n, CountNode) else 1) - count
 
+        below_minimum = (
+            isinstance(n, AllNode | AnyNode)
+            and bool(n.hours and hours < ticks(n.hours.min))
+            and not s.reuse
+        )
         status: AuditStatus
-        if active and not missing:
+        if active and not missing and not below_minimum:
             status = "in_progress" if pending else "complete"
         elif review:
             status = "needs_review"
@@ -136,13 +142,38 @@ class _Report:
             status = "not_started"
         fallback = active and n.fallback and (progress or status in _SATISFIED)
         if fallback:
+            parent = self.slots[s.ancestors[-1]] if s.ancestors else s
+            replaced = sorted(
+                {
+                    code
+                    for c in parent.children
+                    if not self.slots[c].node.fallback
+                    for code in referenced_courses(self.slots[c].node)
+                }
+            )
+            target = " or ".join(replaced) or parent.node.label
+            used = sorted(
+                {
+                    self.data.records[i].code
+                    for j, t in self.slots.items()
+                    if j == k or k in t.ancestors
+                    for i in self.ids[j]
+                }
+            )
+            replacement = ", ".join(used) or n.label
             self.warnings.append(
-                f"{self.p.title}: Confirm the substitution for {n.label} with your advisor."
+                f"{self.p.title}: Confirm the substitution of {replacement} "
+                f"for {target} with your advisor."
             )
         if s.reuse:
             hours = 0
-        elif isinstance(n, CreditsNode | CourseNode | CountNode) or n.hours:
+        elif isinstance(n, AllNode | AnyNode) and n.hours:
+            hours = min(hours, ticks(n.hours.max))
+        elif isinstance(n, CreditsNode | CourseNode | CountNode):
             hours = min(hours, demand)
+        remaining = gap(s, status, missing)
+        if below_minimum and not missing and not review:
+            remaining = f"Take {(demand - hours) / SCALE:g} more hours in {n.label}."
         return AuditNode(
             id=n.id,
             label=n.label,
@@ -153,7 +184,7 @@ class _Report:
             applied=courses,
             hours_required=demand / SCALE if demand or isinstance(n, CreditsNode) else None,
             hours_applied=hours / SCALE,
-            remaining=gap(s, status, missing),
+            remaining=remaining,
             suggestions=suggestions(self.data, s) if status in ("partial", "not_started") else (),
             note=n.note,
             used_fallback=fallback,
@@ -249,22 +280,31 @@ class _Report:
         count = sum(reviews(r) for r in roots) + sum(h.met is None for h in hours)
         required = [n for n in roots if not n.optional]
         status: AuditStatus
-        if count:
+
+        def open_work(n: AuditNode) -> bool:
+            if n.optional or n.status in _SATISFIED:
+                return False
+            if n.status != "needs_review":
+                return True
+            return n.type == "all" and any(open_work(c) for c in n.children)
+
+        gap_known = (
+            any(open_work(n) for n in required)
+            or any(g.met is False for g in grades)
+            or any(h.met is False and h.earned + h.in_progress + 1e-9 < h.required for h in hours)
+        )
+        if gap_known:
+            status = "partial" if self.degree or any(c.applied for c in roots) else "not_started"
+        elif count:
             status = "needs_review"
-        elif (
-            all(n.status in _SATISFIED for n in required)
-            and all(g.met for g in grades)
-            and all(h.earned + h.in_progress + 1e-9 >= h.required for h in hours)
-        ):
-            status = (
-                "in_progress"
-                if any(n.status == "in_progress" for n in required) or any(not h.met for h in hours)
-                else "complete"
-            )
-        elif self.degree or any(n.status != "not_started" for n in required):
+        elif any(g.met is None for g in grades) and not self.degree:
+            status = "not_started"
+        elif any(n.status == "in_progress" for n in required) or any(not h.met for h in hours):
+            status = "in_progress"
+        elif any(g.met is None for g in grades):
             status = "partial"
         else:
-            status = "not_started"
+            status = "complete"
         return ProgramAudit(
             program_id=p.id,
             title=p.title,
@@ -298,7 +338,7 @@ def evaluate(problem: Problem, assignment: Assignment) -> AuditResult:
         year=data.request.year,
         programs=tuple(programs),
         unused=tuple(_course(data, i, False) for i in data.singles if i not in used),
-        warnings=tuple(warnings),
+        warnings=tuple(dict.fromkeys(warnings)),
         data_updated_at=data.catalog.updated_at,
         disclaimer="This is an unofficial audit. Confirm requirements with your advisor. "
         "A bulletin is valid for eight years.",

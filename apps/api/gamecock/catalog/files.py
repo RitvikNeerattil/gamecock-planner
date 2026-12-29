@@ -4,7 +4,7 @@ from pydantic import TypeAdapter
 
 from gamecock.catalog.repository import Catalog
 from gamecock.domain.base import CatalogYear
-from gamecock.domain.catalog import CarolinaCore, Course, Manifest, Program
+from gamecock.domain.catalog import CarolinaCore, Course, Manifest, Program, Regulations
 
 _year = TypeAdapter(CatalogYear)
 _courses = TypeAdapter(tuple[Course, ...])
@@ -43,9 +43,14 @@ class FileCatalogRepository:
             raise ValueError(f"Duplicate program ID in {year}")
         if len({c.code for c in courses}) != len(courses):
             raise ValueError(f"Duplicate course code in {year}")
+        path = directory / "regulations.json"
+        regulations = Regulations.model_validate_json(path.read_bytes()) if path.is_file() else None
+        if regulations and regulations.year != year:
+            raise ValueError(f"Regulations year mismatch in {year}")
         return Catalog(
             manifest,
             tuple(sorted(programs, key=lambda program: program.id)),
             tuple(sorted(courses, key=lambda course: course.code)),
             core,
+            regulations,
         )
