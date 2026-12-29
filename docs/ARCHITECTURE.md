@@ -55,14 +55,16 @@ docs/
 |---|---|
 | `courses.json` | code, title, credit range, parsed prerequisite and corequisite expression, cross-listings, Carolina Core outcomes, bulletin URL |
 | `programs/<id>.json` | one program: metadata, requirement tree, policies, map semesters, sources, trust status |
-| `carolina-core.json` | outcomes, minimum hours, approved and overlay courses |
+| `carolina-core.json` | outcomes, minimum hours, founding documents and integrative courses |
+| `regulations.json` | university-wide residency, sharing and repeat rules |
+| `discrepancies.json` | differences between official sources, open or resolved with evidence |
 | `manifest.json` | sources with URL, retrieval time and content hash; "data last updated" |
 
 JSON in git is the source of truth: catalog changes get a readable diff and a review. Postgres is a serving copy rebuilt by the seeder. It gives indexed search over programs and courses across years and is where a future admin tool would write. Program trees are stored as JSONB, because they are always read whole.
 
 ### Requirement tree
 
-Every node has `id`, `label`, optional `hours {min,max}`, `min_grade`, `note` and `sources`.
+Every node has `id`, `label`, optional `hours {min,max}`, `min_grade`, `note` and `source_ids`, which it inherits from its parent when omitted. `co_satisfy` marks a rule that may reuse a course applied elsewhere and adds no hours, such as the founding documents and integrative course rules. `fallback` marks a published substitution, used only when its siblings do not fit and always reported to the student.
 
 | `type` | Fields | Met when |
 |---|---|---|
@@ -76,7 +78,7 @@ Every node has `id`, `label`, optional `hours {min,max}`, `min_grade`, `note` an
 
 A `filter` selects courses by explicit list, subject and number range, Carolina Core outcome, exact credit hours, or a combination, with exclusions.
 
-Top-level sections carry a `component`: `carolina_core`, `college`, `program`, `major`, `minor`, `concentration` or `elective`. Sharing policies refer to components, never to courses.
+Top-level sections carry a `component`: `carolina_core`, `college`, `program`, `major`, `minor` or `elective`. Sharing policies refer to components, never to courses.
 
 ### Policies
 
@@ -161,6 +163,13 @@ Current-edition prerequisites are used for every catalog year, because registrat
 6. Mark repeats twice over: whether an attempt counts in the GPA, and whether it earns credit. Credit is given once.
 7. Recompute hours and GPA and compare them with the printed totals. A mismatch is reported to the student, because it means something was misread.
 
+Definitions for the computed totals:
+
+- **Status.** W is `withdrawn`. F, WF, FN, U, I, NR and AUD are `no_credit`.
+- **Attempted hours.** Every graded USC attempt (A to F, WF, FN, S, U, SC, S+), including earlier and forgiven attempts, plus recognised transfer and exam credit. W, I, NR, AUD, in-progress and `unresolved` rows are left out.
+- **GPA** is empty, not 0, when no graded hours exist. A printed 0.00 is treated as equal to empty.
+- **Exam credit** is a transfer block whose heading names an exam programme such as Advanced Placement, IB, CLEP or Cambridge.
+
 The student reviews and can correct the parsed list before the audit.
 
 ## API
@@ -203,7 +212,7 @@ TypeScript types are generated from the OpenAPI document. CI fails if they are o
 
 Numbers match [SPEC.md, section 10](SPEC.md#10-open-questions).
 
-1. **Transcript tokens for `CR` and transfer grades.** Unknown until checked against a real transcript. The known passing codes in transfer and exam sections are T, TR, CR and T-prefixed letters from TA to TD. They earn credit and stay out of the GPA. I, W, F and U forms earn nothing. Any other token is `unresolved` until the student confirms it. A minimum-grade rule that such a grade cannot prove becomes "needs advisor review".
+1. **Transcript tokens for `CR` and transfer grades.** Unknown until checked against a real transcript. The known passing codes in transfer and exam sections are T, TR, CR and T-prefixed letters from TA to TC. They earn credit and stay out of the GPA. TD+, TD and TF earn nothing, because the regulations bar transfer work below 2.0 from any degree. I, W, F and U forms earn nothing. Any other token is `unresolved` until the student confirms it. A minimum-grade rule that such a grade cannot prove becomes "needs advisor review".
 2. **Refresh loses work.** Allowed: a print view, a warning before leaving, and export/import of a JSON file the student saves. The file holds the catalog year, chosen programs, course records, confirmations and the plan, and no identifiers. It is a download the student starts, and the only exception to memory-only state. Nothing is written to browser storage.
 3. **Where the engines run.** In FastAPI, statelessly, on course records without identifiers.
 4. **Older years.** Requirements come from that year's major map. Prerequisites, course titles and Carolina Core lists come from the 2026-2027 bulletin, with a notice. A map-only program always carries a `manual` item saying the full rules for that year could not be read, so its audit can never show as complete. Minors are offered only for years we have a source for.

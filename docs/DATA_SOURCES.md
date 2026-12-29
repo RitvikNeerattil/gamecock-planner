@@ -58,6 +58,7 @@ Any single rule the parser cannot structure becomes a `manual` node. The audit s
 - Within one program, a course may not count toward more than one of Carolina Core, College, Program and Major Requirements. The rule does not apply to optional components such as a minor or an additional major. Programs and minors may add stricter rules of their own.
 - At most two Carolina Core overlays; Carolina Core must total at least 31 hours.
 - Grade factors: A 4, B+ 3.5, B 3, C+ 2.5, C 2, D+ 1.5, D 1. F and WF earn 0 and count as attempted. S, U, AUD, T, W and I do not enter the GPA.
+- Transfer work graded below 2.0 on a 4-point scale does not apply toward any degree.
 - When a course is repeated both grades count in the GPA unless forgiveness was applied; credit is given once.
 - The last 25% of the degree, and at least half of major and of minor course hours, must be taken at the University.
 - Courses numbered 100 or below do not count toward a degree.
