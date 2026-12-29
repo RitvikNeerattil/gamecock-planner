@@ -84,28 +84,66 @@ Top-level sections carry a `component`: `carolina_core`, `college`, `program`, `
 
 ## Audit engine
 
-Matching courses to requirements is an assignment problem. CSCE 146 may fit three slots; a greedy pass that takes the first can report a requirement as missing when a better assignment exists.
+Matching courses to requirements is an assignment problem. CSCE 146 may fit three slots; a greedy pass that takes the first can report a requirement as missing when a better assignment exists. We solve it as a small integer program with OR-Tools CP-SAT.
 
-We solve it as a small integer program with OR-Tools CP-SAT:
+**Variables.** One Boolean per (course record, leaf) pair where the filter and grade allow it. One Boolean per node for "complete", and one per child of an `any` node for "active".
 
-- A Boolean per (transcript course, leaf) pair where the filter and grade allow it.
-- Constraints for capacity, `any`/`n` choices, and each sharing policy.
-- Objective, in order: satisfy the most requirement hours; prefer completed over in-progress courses; prefer the most specific leaf; then a stable tie-break.
-- One worker and a fixed seed, so the same input always gives the same audit.
+**Hours.** A leaf has a demand. Applied hours are capped at the demand, so a surplus never shows as extra progress. A course is atomic: its hours go to one leaf, except where an overlay or a sharing rule allows a second use.
 
-The solver only decides *which course goes where*. A separate evaluator then walks the tree with that assignment and produces statuses and explanations. An independent checker re-tests every policy on the result, in tests and at runtime, so a modelling mistake surfaces as an error and not as a wrong audit.
+**Overlays and totals.** Outcome matches and earned hours are separate. An overlay course satisfies two outcomes but adds its hours once to the Carolina Core total and once to the degree total.
+
+**`any` groups.** At most `n` children are active. Only active children contribute progress, and the group is complete when `n` active children are complete. A finished 3-hour branch therefore beats an unfinished 9-hour branch. If the group could be settled by an undecidable child (a `manual` node, or a grade such as S against a C minimum), the group is `needs_review`.
+
+**Sharing rules** are scoped to a program instance, so two majors are never confused with two components of one degree.
+
+**Assignment-dependent policies**, such as half of the major hours in residence, are obligations inside the model, not checks made afterwards. Otherwise a valid allocation could be missed.
+
+**Objective**, solved one level at a time, fixing each optimum before the next:
+
+1. Completed obligations, weighted by demanded hours. An `any` group is one obligation.
+2. Capped progress on active branches.
+3. Completed courses over in-progress courses.
+4. The most specific leaf.
+5. The lowest sum of canonical ranks, a total tie-break over sorted record ids and node ids.
+
+**Determinism.** Inputs are sorted first. One worker, a fixed seed and a deterministic work limit, not a wall-clock limit. If a level reaches the limit without proof of optimality, the audit returns an error and not a possibly wrong answer.
+
+The solver only decides which course goes where. A separate evaluator walks the tree with that assignment and writes statuses and explanations. An independent checker then re-tests every policy, in tests and at runtime.
 
 Statuses: `complete`, `in_progress`, `partial`, `not_started`, `needs_review`.
 
+**Residency** has two parts: the overall share taken at the University, which we compute, and the rule that the *last* 25% is taken there, which depends on future terms and is always shown as an advisor item when transfer credit exists.
+
+## Prerequisite evaluation
+
+The graph, audit and planner share one evaluator. Given the courses known by a term, it returns:
+
+| Result | Meaning |
+|---|---|
+| `confirmed` | Met by finished courses |
+| `conditional` | Met only if in-progress or planned courses end with the needed grade |
+| `unresolved` | Depends on a condition we could not structure |
+| `unmet` | Not met |
+
+A course in progress in spring never satisfies a prerequisite for another spring course unless concurrency is allowed. Corequisite edges are kept apart from prerequisite edges, and mutual corequisites are placed as one group, so they do not form a cycle.
+
 ## Planner
 
-Input: the audit, the graph, map semesters, preferences (start term, maximum credits, summers). Also CP-SAT:
+The planner receives the requirement tree, not a list of missing courses, so it chooses between alternatives and schedules them together. If course A is fall-only and B is not, it can pick B.
 
-- Each remaining requirement becomes a specific course, or a placeholder such as "Carolina Core AIU, 3 hours" when the choice belongs to the student.
-- Hard constraints: prerequisites in an earlier term, corequisites in the same or an earlier term, published term restrictions, credit limit, no duplicate or cross-listed credit.
-- Objective: fewest terms, then closeness to the official map, then balanced loads.
+- **Placeholders.** A choice that belongs to the student, such as "Carolina Core AIU, 3 hours", stays a placeholder.
+- **Hard constraints:** prerequisites in an earlier term, corequisites in the same or an earlier term, published term restrictions, maximum credits, no duplicate or cross-listed credit, locked placements.
+- **Objective**, one level at a time: fewest terms, closeness to the official map, balanced loads, canonical tie-break.
+- **Re-audit.** Every plan is applied to the student's records as if passed with the required grades and audited again. A plan that leaves a supported requirement unmet is a bug, not a result.
 
-If no plan exists, the response names the constraints that conflict. Term offerings are only known where a source states them ("fall only"); otherwise the plan says the offering is unknown. Meeting times are not checked because there is no source we may fetch.
+| Outcome | Meaning |
+|---|---|
+| `complete` | Re-audit passes with no open items |
+| `conditional` | Re-audit passes, but placeholders, unknown prerequisites or advisor items remain, and they are listed |
+| `infeasible` | Proven impossible within the stated horizon. The response names the conflicting inputs, taken from the solver's assumption core. |
+| `search_limit` | The work limit was reached. Nothing is claimed about whether a plan exists. |
+
+Term offerings are only known where a source states them ("fall only"); otherwise the plan says the offering is unknown. Meeting times are not checked because there is no source we may fetch.
 
 ## Prerequisite expressions
 
@@ -116,10 +154,12 @@ Current-edition prerequisites are used for every catalog year, because registrat
 ## Transcript parsing
 
 1. Reject by size, page count and magic bytes before parsing. Parse in a subprocess with a time limit.
-2. Extract words with positions using `pdfplumber`, in memory.
+2. Extract words with positions using `pdfplumber`, in memory. The upload is streamed into a bounded buffer. Framework spooling to temporary files is disabled, and the parser subprocess receives bytes through a pipe.
 3. A line-oriented state machine reads sections: transfer credit, institution terms, in-progress, totals.
 4. Return course records only. Identity lines are discarded in step 3 and never placed in the result or in an error message.
-5. Recompute hours and GPA and compare them with the printed totals. A mismatch is reported to the student, because it means something was misread.
+5. Classify grades by section. A grade that is not in the known list for that section gives the record status `unresolved`: it earns nothing until the student confirms it.
+6. Mark repeats twice over: whether an attempt counts in the GPA, and whether it earns credit. Credit is given once.
+7. Recompute hours and GPA and compare them with the printed totals. A mismatch is reported to the student, because it means something was misread.
 
 The student reviews and can correct the parsed list before the audit.
 
@@ -141,6 +181,8 @@ TypeScript types are generated from the OpenAPI document. CI fails if they are o
 ## Security and privacy
 
 - Untrusted PDFs: size and page limits, subprocess with timeout, no embedded-file or link handling.
+- Validation errors on student-data routes are redacted. The framework default echoes submitted values, so it is replaced.
+- The web server and any reverse proxy must not buffer request bodies to disk. The deployment guide states the setting for each supported host, and the Compose test uploads a near-limit PDF to prove it for our stack.
 - Access logs record method, route template, status and duration. No bodies, query values or filenames.
 - `Cache-Control: no-store` on every student-data response. Strict CSP, no third-party scripts, no analytics.
 - Student state stays in browser memory. Closing the tab clears it.
@@ -161,10 +203,10 @@ TypeScript types are generated from the OpenAPI document. CI fails if they are o
 
 Numbers match [SPEC.md, section 10](SPEC.md#10-open-questions).
 
-1. **Transcript tokens for `CR` and transfer grades.** Unknown until checked against a real transcript. Any grade in a transfer or exam section that is not a known failing or withdrawn code counts as earned credit, stays out of the GPA, and produces a notice when the code is not recognised. A minimum-grade rule that such a grade cannot prove becomes "needs advisor review".
-2. **Refresh loses work.** Allowed: a print view, a warning before leaving, and export/import of a JSON file the student saves. The file has course records only. Nothing is written to browser storage.
+1. **Transcript tokens for `CR` and transfer grades.** Unknown until checked against a real transcript. The known passing codes in transfer and exam sections are T, TR, CR and T-prefixed letters from TA to TD. They earn credit and stay out of the GPA. I, W, F and U forms earn nothing. Any other token is `unresolved` until the student confirms it. A minimum-grade rule that such a grade cannot prove becomes "needs advisor review".
+2. **Refresh loses work.** Allowed: a print view, a warning before leaving, and export/import of a JSON file the student saves. The file holds the catalog year, chosen programs, course records, confirmations and the plan, and no identifiers. It is a download the student starts, and the only exception to memory-only state. Nothing is written to browser storage.
 3. **Where the engines run.** In FastAPI, statelessly, on course records without identifiers.
-4. **Older years.** Requirements come from that year's major map. Prerequisites, course titles and Carolina Core lists come from the 2026-2027 bulletin, with a notice. Minors are offered only for years we have a source for.
+4. **Older years.** Requirements come from that year's major map. Prerequisites, course titles and Carolina Core lists come from the 2026-2027 bulletin, with a notice. A map-only program always carries a `manual` item saying the full rules for that year could not be read, so its audit can never show as complete. Minors are offered only for years we have a source for.
 5. **Minors and second majors in plans.** They fill free-elective slots first, then extend the plan. The solver does this through the fewest-terms objective, with no special case.
 6. **CS and minor overlap.** Settled during M2 from the program pages and stored as sharing rules with sources.
 7. **Credit load.** Default maximum 16, adjustable from 3 to 21 with a warning above 18. No minimum, because a final term can be light. Summers are off by default. The University sets limits by college, so the UI points to the advisor for overloads.

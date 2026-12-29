@@ -44,7 +44,7 @@ sc.edu states that site content is copyrighted and may not be copied or redistri
 
 | Status | Meaning | Shown in the UI as |
 |---|---|---|
-| `verified` | Read in depth by a reviewer, agrees with at least two official sources, or each difference is logged in `DATA_DISCREPANCIES.md` | Verified |
+| `verified` | Every rule was read by a reviewer and is supported by at least two official sources. Every difference is logged with its evidence and is resolved. One open discrepancy, or one rule with a single source, keeps the program `ingested`. | Verified |
 | `ingested` | Produced by the pipeline and passes validation, not read in depth, or only one official source exists | Automatically imported, check with your advisor |
 | `not yet` | Known to exist, no usable data | Not available |
 

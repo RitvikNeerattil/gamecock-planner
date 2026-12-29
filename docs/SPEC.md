@@ -91,7 +91,7 @@ Official portals do not combine interactive prerequisite exploration with editab
 
 ### 4.6 Screen 5 — Semester Planner
 - **Primary flow**: User generates a conflict-free plan from remaining courses, optionally locks terms or placements, moves/adds/removes courses, and verifies zero structural conflicts remain.
-- **Layout**: Prominent banner: *"Plans check prerequisites, corequisites, published term restrictions, duplicate/cross-listed credit, and credit load. Meeting-time clashes and live seat availability are NOT checked."* Controls for "Generate / Regenerate Plan", starting term, min/max credit bounds, Summer-term inclusion toggle, and per-term/per-course lock toggles. Main board displays chronological semester columns with course cards, credit totals, and per-card/per-term conflict badges.
+- **Layout**: Prominent banner: *"Plans check prerequisites, corequisites, published term restrictions, duplicate/cross-listed credit, and credit load. Meeting-time clashes and live seat availability are NOT checked."* Controls for "Generate / Regenerate Plan", starting term, maximum credits per term, Summer-term inclusion toggle, and per-term/per-course lock toggles. Main board displays chronological semester columns with course cards, credit totals, and per-card/per-term conflict badges.
 - **Empty**: When no remaining structured courses exist or no major is selected, explains why no plan is generated and links to Setup or Audit.
 - **Loading**: Solver progress indicator during plan generation.
 - **Error / Infeasible Constraints**: Displays exact blocking reasons (e.g., locked course conflicts with prerequisite, credit cap too low for corequisite pair, `Needs advisor review` prerequisite) and highlights affected cards without crashing.
@@ -159,7 +159,7 @@ Official portals do not combine interactive prerequisite exploration with editab
 - **FR-14 (Major-Map-Guided Plan Generation)**: Given remaining requirements and user term settings, the planner shall generate a conflict-free semester sequence prioritizing official S6 major map term orderings when available, while interleaving remaining Carolina Core, minor, and additional major courses.
   - *Acceptance criteria*:
     - For a baseline CS B.S.C.S. profile, the generated plan preserves major-map ordering with zero prerequisite, corequisite, term-restriction, duplicate, or credit-load violations.
-- **FR-15 (Real-Time Conflict Validation)**: Every generated or user-modified plan shall validate each course and term against: (1) prerequisites in prior terms or completed/in-progress, (2) corequisites in the same or prior term, (3) published term restrictions, (4) duplicate or cross-listed credit, and (5) configured min/max credit load per term.
+- **FR-15 (Real-Time Conflict Validation)**: Every generated or user-modified plan shall validate each course and term against: (1) prerequisites, using the shared evaluator in ARCHITECTURE.md (an in-progress course counts only for later terms and is conditional on its grade), (2) corequisites in the same or prior term, (3) published term restrictions, (4) duplicate or cross-listed credit, and (5) the configured maximum credit load per term. There is no minimum: a light final term is valid.
   - *Acceptance criteria*:
     - Introducing any of the five violations via plan edit surfaces a specific, labelled conflict badge on the affected course or term.
 - **FR-16 (Interactive Editing, Locking & Scope Disclaimer)**: Users shall be able to move, add, or remove courses across terms, toggle Summer terms, lock specific placements before regeneration, and see the persistent notice that meeting-time clashes are not checked.
@@ -183,7 +183,7 @@ Official portals do not combine interactive prerequisite exploration with editab
 
 - **PS-1 (In-Memory PDF Parsing)**: Uploaded PDFs shall be processed strictly from memory buffers (`BytesIO`); the backend shall never write uploaded files to disk, temp directories, caches, or databases.
 - **PS-2 (Zero PII Return or Logging)**: The parser shall drop student name, student ID, date of birth, and address prior to response serialization, and application/access logs shall never record uploaded file payloads, extracted text lines, or PII.
-- **PS-3 (Browser-Memory-Only Student State)**: Parsed courses, manual edits, and semester plans shall live exclusively in React/browser memory and must never be written to `localStorage`, `sessionStorage`, IndexedDB, cookies, or server storage.
+- **PS-3 (Browser-Memory-Only Student State)**: The only exception is a JSON file the student chooses to download, which holds the catalog year, programs, course records, confirmations and plan, and no identifiers. Parsed courses, manual edits, and semester plans shall live exclusively in React/browser memory and must never be written to `localStorage`, `sessionStorage`, IndexedDB, cookies, or server storage.
 - **PS-4 (No Accounts or Tracking)**: No user accounts, login tokens, or third-party analytics/telemetry scripts receiving academic data shall exist.
 - **PS-5 (Parser Resource & Input Hardening)**: The upload endpoint shall enforce max body size (10 MB), verify `%PDF-` magic bytes and `application/pdf` media type, enforce parse timeouts (e.g., 5 s) and page/object limits against PDF bombs, and sanitize all error outputs.
 - **PS-6 (Transport & Header Security)**: Production deployments shall require HTTPS/TLS (protecting in-transit transcript PDFs), restrict CORS to the web app origin, and set a strict Content Security Policy (CSP).
@@ -223,7 +223,7 @@ Official portals do not combine interactive prerequisite exploration with editab
 | **Withdrawals (`W`)** | Excluded from GPA; `0` earned credits. | Listed in transcript; never satisfies requirements. |
 | **`WF` grade** | Enters GPA as `0.0` and counts as attempted hours (S4); `0` degree credit. | Reflected in GPA drop; requirement stays unmet. |
 | **Incomplete (`I`)** | Excluded from GPA and earned hours; not counted as `In Progress` credit. | Warning badge prompts user to update once resolved. |
-| **Pass-fail / Non-GPA (`S`, `U`, `AUD`, `T`, `CR`, transfer codes)** | Excluded from GPA (S4). `S`, `T`, `CR` earn eligible hours; `U`, `AUD` earn `0`. | Credit counted where allowed; GPA unaffected. |
+| **Pass-fail / Non-GPA (`S`, `U`, `AUD`, `T`, `CR`, transfer codes)** | Excluded from GPA (S4). `S`, `T`, `TR`, `CR` and `TA` to `TD` earn eligible hours; `U`, `AUD` earn `0`. An unrecognised code earns nothing until the student confirms it. | Credit counted where allowed; GPA unaffected. |
 | **AP credit without direct equivalent** | Never silently satisfies named-course rules; stays unmapped or general elective if `>100` level. | Highlighted for manual catalog mapping or advisor review. |
 | **Unknown courses** | Retained in transcript state; excluded from automated named-course satisfaction. | "Unknown catalog course" warning + manual mapping control. |
 | **Cross-listed courses** | Equivalent cross-listed codes satisfy requirements/prereqs (S2); physical attempt counted once. | Audit shows cross-listed match; planner blocks duplicate. |
@@ -236,6 +236,8 @@ Official portals do not combine interactive prerequisite exploration with editab
 ---
 
 ## 10. Open Questions
+
+Answered in [ARCHITECTURE.md](ARCHITECTURE.md#answers-to-the-specs-open-questions).
 
 1. **Exact SSC transcript tokens for `CR`, transfer grade codes, and forgiveness**: Because real transcripts are excluded ([DATA_SOURCES.md](DATA_SOURCES.md)), exact Banner/SSC line formatting for `CR`, transfer grade codes, and repeat/forgiveness markers must be verified against official Registrar/Banner documentation (S8).
 2. **Ephemeral memory vs. local PII-free export/import**: Since browser memory clears on refresh, should we provide a local PII-free JSON export/import and print-friendly advising sheet, plus a `beforeunload` warning?
