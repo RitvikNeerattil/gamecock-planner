@@ -47,9 +47,7 @@ def _answer(
         )
 
 
-@router.post(
-    "/api/v1/plan", response_model=PlanResult, operation_id="buildPlan", responses=_ERRORS
-)
+@router.post("/api/v1/plan", response_model=PlanResult, operation_id="buildPlan", responses=_ERRORS)
 def build(body: PlanRequest, request: Request) -> PlanResult | JSONResponse:
     return _answer(request, body.audit.year, lambda catalog: plan(body, catalog))
 

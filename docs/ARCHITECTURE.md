@@ -110,7 +110,7 @@ Matching courses to requirements is an assignment problem. CSCE 146 may fit thre
    - For a residency share `s`, the USC hours needed are the larger of `s × demand` and `s / (1 - s) × transfer hours applied`. The second term matters because each added USC hour also raises the total. With a share of one half, 6 transfer hours need 6 USC hours, not 3.
    - `fill_to_total` leaves are not counted here.
 3. Least structured work left in majors, when the student also has a minor. If one course could finish either, it finishes the degree.
-4. Least hours short of the degree total.
+4. Least hours short of the degree total and of the degree's residency minimum. When both finished USC and transfer credit could fill the electives, enough USC credit is applied to show the residency the student really has.
 5. Fewest published substitutions.
 6. Fewest in-progress courses, so completed work is used first.
 7. The most specific leaves. Free electives score nothing: rewarding them would pack in as many short courses as fit, which means nothing to a student and is slow to prove.
@@ -119,6 +119,8 @@ Matching courses to requirements is an assignment problem. CSCE 146 may fit thre
 Counting completed obligations first looks natural but is wrong. It moves a course out of the leaf that names it to finish a bigger block, and the student is told more hours remain than do. Tests must cover: a named course against a larger block, a policy that competes with an overlay, transfer credit that would break a residency share, free electives against an `any` group, and an `any` group against named courses.
 
 **Determinism.** Inputs are sorted first. One worker, a fixed seed and a deterministic work limit, not a wall-clock limit. If a level from 1 to 7 reaches the limit without proof of optimality, the audit returns an error and not a possibly wrong answer.
+
+**Retakes.** While a course with a grade below C is being retaken, the attempt in progress is counted instead of the old one, so its requirement shows as in progress. If both are finished, the better grade counts.
 
 **Speed.** The search starts from an easy solution (each named course in its place, nothing else applied), and each level starts from the answer before it. The LP relaxation is set to its strongest level. Without these, some real programs reached the limit.
 
@@ -149,16 +151,30 @@ A course in progress in spring never satisfies a prerequisite for another spring
 
 The planner receives the requirement tree, not a list of missing courses, so it chooses between alternatives and schedules them together. If course A is fall-only and B is not, it can pick B.
 
-- **Placeholders.** A choice that belongs to the student, such as "Carolina Core AIU, 3 hours", stays a placeholder tied to one requirement node. The re-audit treats that node as `placeholder`, neither met nor unmet, and gives no other node credit for it. Any placeholder makes the plan `conditional`.
-- **Hard constraints:** prerequisites in an earlier term, or in the same term where the published rule allows concurrent enrollment; corequisites in the same or an earlier term; published term restrictions, maximum credits, no duplicate or cross-listed credit, locked placements.
-- **Objective**, one level at a time: fewest terms, closeness to the official map, balanced loads, canonical tie-break.
-- **Re-audit.** Every plan is applied to the student's records as if passed with the required grades and audited again. A plan that leaves a supported requirement unmet, other than through a placeholder, is a bug and not a result.
+- **One model.** The planner extends the audit's own CP-SAT model. Each course that could help, and each choice left open, is a possible record with a term. So sharing rules, overlays, residency and totals are written once, and a plan cannot read them differently from an audit.
+- **What may be planned.** Courses the requirements name, courses those need first, and placeholders. A list of more than 12 courses, a subject range or a Core outcome becomes placeholders of 3 hours, or of the published course size. A course already credited is offered again only after a grade below C.
+- **Placeholders.** A choice that belongs to the student, such as "Carolina Core AIU, 3 hours", stays a placeholder tied to one requirement node. No other node gets credit for it. Any placeholder makes the plan `conditional`. A named course is picked over a placeholder only when it saves hours, for example when one course meets both GHS and Founding Documents. The other courses that would do are listed on it.
+- **Hard constraints:** prerequisites in an earlier term, or in the same term where the published rule allows concurrent enrollment; corequisites in the same or an earlier term; published term restrictions, from the bulletin or else the major map; maximum credits, counting courses already in progress in that term; no duplicate, cross-listed or mutually exclusive credit; locked placements and terms.
+- **Prerequisites we cannot fully read.** Unreadable text never blocks. "MATH 142 or equivalent" is met by the equivalent only when MATH 142 is not in the plan; if it is, it comes first. A course mentioned in unreadable text is placed earlier when there is room.
+- **When the official map disagrees.** If a program's own map schedules a course without meeting its printed prerequisite, that prerequisite is `unresolved`, and the plan says so. Example: the bulletin asks for MATH 111 or 115 with CSCE 145, but the CS map pairs it with MATH 141.
+- **Objective**, one level at a time:
+  1. Fewest terms. We try the smallest number of terms the hours allow, then one more, until a plan fits. If a shorter length was not ruled out in time, the plan says that a shorter one may exist.
+  2. Fewest published substitutions, then fewest hours, then fewest prerequisites left to confirm, then fewest courses picked for the student.
+  3. Courses mentioned in unreadable prerequisites first.
+  4. Closest to the official map, counted from the first map term with work left. When there are fewer terms than the map has left, the order is kept and the gaps close.
+  5. Lowest peak load.
+
+  Level 1 and a valid plan come first. The later levels keep the best answer found within a small deterministic limit. One worker and a fixed seed make plans repeatable.
+- **Summers** are off by default. When on, the limit for a summer term is a setting of the student (6 hours at first), not a published rule.
+- **Review.** `planner/review.py` does not trust the scheduler. It audits the student's record plus the plan with the audit engine and its independent checker, and re-checks every prerequisite, season, load and duplicate. A built plan that fails is a bug and not a result. `POST /api/v1/plan/check` runs the same review on a plan the student edited.
+- **Published hours that do not add up.** If a program's own blocks cannot reach its totals, or part of it is a rule we could not structure, the plan covers what it can and lists the shortfall for an advisor.
 
 | Outcome | Meaning |
 |---|---|
 | `complete` | Re-audit passes with no open items |
 | `conditional` | Re-audit passes, but placeholders, unknown prerequisites or advisor items remain, and they are listed |
-| `infeasible` | Proven impossible within the stated horizon. An unresolved prerequisite never causes this; it makes a plan `conditional`. The response names the conflicting inputs, taken from the solver's assumption core. |
+| `needs_changes` | Only for a plan the student edited: a conflict, or a requirement left unmet. Each is listed where it occurs |
+| `infeasible` | Proven impossible within the stated horizon. An unresolved prerequisite never causes this; it makes a plan `conditional`. The response names the conflicting inputs, taken from the solver's assumption core and then reduced. |
 | `search_limit` | The work limit was reached. Nothing is claimed about whether a plan exists. |
 
 Term offerings are only known where a source states them ("fall only"); otherwise the plan says the offering is unknown. Meeting times are not checked because there is no source we may fetch.
@@ -251,7 +267,7 @@ Numbers match [UI_PLAN.md, section 9](UI_PLAN.md#9-open-questions--contradiction
 3. **"Not yet" programs** have no `Program` record. `GET /api/v1/programs` returns summaries (new model `ProgramSummary`: `id`, `kind`, `title`, `college`, `excluded_with`, `trust`, `bulletin_url`). Only a summary's `trust` can be `not_yet`, shown as "Not available". The pipeline writes one summary for every program in the bulletin index to `data/catalog/<year>/program-index.json`, and the seeder loads them into their own table. `programs` still holds full records only.
 4. **Status labels.** Audit: `complete` is Met, `in_progress` is In progress, `partial` and `not_started` are Remaining (with the hours left), `needs_review` is Needs advisor review, `placeholder` is Your choice and appears only in plans. Graph: Completed, In progress, Eligible next, Eligible if you pass current courses, Blocked, Needs advisor review.
 5. **Audit panels.** The UI groups nodes by `component` inside each program. Two majors can print different Carolina Core rules, so their Core panels are not merged.
-6. **Editing a plan.** `POST /api/v1/plan/check` takes the plan request plus the edited terms and returns a `PlanResult` without moving anything. `PlannedItem` gains `problems: tuple[str, ...]` for the card. `PlanPreferences` gains `locked_terms`: nothing is added to, moved into or removed from those terms. `LockedPlacement` takes either a course or a requirement node, so placeholders can be locked too. There is no minimum load.
+6. **Editing a plan.** `POST /api/v1/plan/check` takes the plan request plus the edited terms and returns a `PlanResult` without moving anything. `PlannedItem` gains `problems: tuple[str, ...]` for the card. `PlanPreferences` gains `locked_terms`: nothing is added to, moved into or removed from those terms. `Placement` (used for locks and edits) takes either a course or a requirement node, so placeholders can be locked too. There is no minimum load.
 7. **Errors and meta.** Every error body is `{"detail": {"code", "message"}}`. `GET /api/v1/meta` also returns, for each catalog year, its data date and the number of programs per trust level.
 8. **CSP.** `style-src` stays without `'unsafe-inline'`. It blocks `style` attributes in served HTML, `setAttribute("style", ...)` and `<style>` tags without the nonce. It allows scripts to set `element.style` properties, which is how React updates styles in the browser. So the graph loads with `ssr: false`, and no server-rendered component uses a `style` prop. Not tested yet: an end-to-end test must fail on any CSP violation. If React Flow breaks this, add `style-src-attr 'unsafe-inline'` and keep `style-src-elem` strict.
 9. **Grade codes** are defined in `domain/grades.py`. Confirmations and branch choices live on the audit step.

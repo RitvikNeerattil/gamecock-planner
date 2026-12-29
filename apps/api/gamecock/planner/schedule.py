@@ -108,22 +108,6 @@ class _Plan(Model):
                 self.shortfalls.append(self._positive(goal - self._hours(under)))
         self.shortfalls.extend(gap for gap, _, _ in self.policy_gaps)
         self.shortfalls.extend(self.total_gaps)
-        for p in self.data.programs:
-            band = next(
-                (
-                    b.minimum_hours
-                    for b in self.data.catalog.regulations.residency
-                    if b.total_hours.min <= p.total_hours.min <= b.total_hours.max
-                ),
-                0,
-            )
-            if p.kind == "major" and band:
-                keys = {
-                    k for k, s in self.slots.items() if s.program == p.id and not s.prerequisite
-                }
-                self.shortfalls.append(
-                    self._positive(ticks(band) - self._hours(keys, resident=True))
-                )
         if strict:
             for gap in self.shortfalls:
                 self.m.add(gap == 0)
@@ -390,7 +374,7 @@ def _blockers(pool: Pool, prefs: PlanPreferences, terms: tuple[TermLabel, ...]) 
     solver = _solver(SEARCH_LIMIT)
 
     def conflict(guards: list[int]) -> bool:
-        plan.m.clear_assumptions()  # type: ignore[no-untyped-call]
+        plan.m.clear_assumptions()
         plan.m.add_assumptions([plan.m.get_bool_var_from_proto_index(g) for g in guards])
         return bool(solver.solve(plan.m) == cp.INFEASIBLE)
 
@@ -476,9 +460,7 @@ def search(pool: Pool, prefs: PlanPreferences, terms: tuple[TermLabel, ...]) -> 
         )
     if not proven:
         return Outcome("search_limit")
-    blockers = (f"Finish in {len(terms)} terms, from {terms[0]} to {terms[-1]}",)
+    blockers: tuple[str, ...] = (f"Finish in {len(terms)} terms, from {terms[0]} to {terms[-1]}",)
     if strict:
         blockers += _blockers(pool, prefs, terms)
     return Outcome("infeasible", blockers=blockers)
-
-

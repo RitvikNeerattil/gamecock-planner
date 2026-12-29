@@ -220,14 +220,7 @@ class _Report:
         if core:
             add("Carolina Core hours", self.data.catalog.core.minimum_hours, set(uses))
         if p.kind == "major":
-            minimum = next(
-                (
-                    band.minimum_hours
-                    for band in regs.residency
-                    if band.total_hours.min <= p.total_hours.min <= band.total_hours.max
-                ),
-                None,
-            )
+            minimum = regs.residency_for(p)
             if minimum is None:
                 self.warnings.append(f"{p.title}: Ask an advisor to confirm the residency minimum.")
             add("Hours in residence", minimum or 0, resident, unknown=minimum is None)

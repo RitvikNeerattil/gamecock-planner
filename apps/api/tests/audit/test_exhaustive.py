@@ -222,9 +222,12 @@ class Search:
                 }
                 if len(mine & theirs) > rule["max_courses"]:
                     return None
-            short += max(
-                Fraction(0), total - self.hours(set().union(*(ids[x.key] for x in own), set()))
-            )
+            applied = set().union(*(ids[x.key] for x in own), set())
+            short += max(Fraction(0), total - self.hours(applied))
+            if p["kind"] == "major":
+                usc = self.hours({i for i in applied if self.records[i].origin == "usc"})
+                minimum = self.regs["residency"][0]["minimum_hours"]
+                short += max(Fraction(0), Fraction(minimum) - usc)
         return filled, -work, -major_work, -short, -fallbacks, -pending, specific
 
     @staticmethod
@@ -343,6 +346,9 @@ def catalogs(draw):
         programs.append(program(*minor, pid="minor", kind="minor", sharing=[rule]))
     core = {"minimum_hours": draw(st.sampled_from([0, 6])), "max_overlays": draw(st.integers(0, 1))}
     regs = {
+        "residency": [
+            dict(total_hours={"min": 0, "max": 200}, minimum_hours=draw(st.sampled_from([0, 0, 3])))
+        ],
         "major_residency_share": draw(st.sampled_from([0, 0.5, 0.75])),
         "minor_residency_share": draw(st.sampled_from([0, 0.5])),
     }

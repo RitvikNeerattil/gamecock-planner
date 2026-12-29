@@ -209,7 +209,7 @@ Official portals do not combine interactive prerequisite exploration with editab
 | SSC PDF parse + PII strip (`<= 10 pages`) | `< 1.5 s` | In-memory FastAPI parse |
 | Degree audit evaluation (major + minor + Core) | `< 150 ms` | Rule evaluation against indexed catalog tree |
 | Prerequisite graph layout & paint (`<= 150 nodes`) | `< 250 ms` | Interactive SVG/Canvas + synced table |
-| Conflict-free semester plan generation | `< 500 ms` | Major-map + topological constraint solver |
+| Conflict-free semester plan generation | `< 5 s` | First target was 500 ms and is not met: a new CS student takes about 1.3 s on a development laptop. We kept the slower design because it proves that no shorter plan exists |
 | Initial page shell load | `< 2.0 s` | Next.js SSR/static shell + catalog metadata |
 
 ---

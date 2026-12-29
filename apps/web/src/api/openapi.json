@@ -626,6 +626,429 @@
         "title": "ParsedTranscript",
         "type": "object"
       },
+      "Placement": {
+        "additionalProperties": false,
+        "description": "A course, or a choice still to be made for one requirement, in a term.",
+        "properties": {
+          "course": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z]{4} [A-Z]?\\d{3}[A-Z]{0,2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Course"
+          },
+          "hours": {
+            "anyOf": [
+              {
+                "maximum": 200.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "For a placeholder. Defaults to 3.",
+            "title": "Hours"
+          },
+          "requirement": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Placeholder for 'program-id/node-id'.",
+            "title": "Requirement"
+          },
+          "term": {
+            "pattern": "^(Spring|Summer|Fall) (19|20)\\d{2}$",
+            "title": "Term",
+            "type": "string"
+          }
+        },
+        "required": [
+          "term"
+        ],
+        "title": "Placement",
+        "type": "object"
+      },
+      "PlanCheckRequest": {
+        "additionalProperties": false,
+        "description": "A plan the student edited. It is checked as it stands; nothing is moved.",
+        "properties": {
+          "audit": {
+            "$ref": "#/components/schemas/AuditRequest"
+          },
+          "placements": {
+            "items": {
+              "$ref": "#/components/schemas/Placement"
+            },
+            "maxItems": 120,
+            "title": "Placements",
+            "type": "array"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/PlanPreferences"
+          }
+        },
+        "required": [
+          "audit",
+          "preferences",
+          "placements"
+        ],
+        "title": "PlanCheckRequest",
+        "type": "object"
+      },
+      "PlanPreferences": {
+        "additionalProperties": false,
+        "properties": {
+          "include_summers": {
+            "default": false,
+            "title": "Include Summers",
+            "type": "boolean"
+          },
+          "locked_terms": {
+            "default": [],
+            "description": "Terms that hold only their locked placements. Nothing is added to them.",
+            "items": {
+              "pattern": "^(Spring|Summer|Fall) (19|20)\\d{2}$",
+              "type": "string"
+            },
+            "maxItems": 18,
+            "title": "Locked Terms",
+            "type": "array"
+          },
+          "max_hours": {
+            "default": 16,
+            "maximum": 21.0,
+            "minimum": 3.0,
+            "title": "Max Hours",
+            "type": "integer"
+          },
+          "max_summer_hours": {
+            "default": 6,
+            "description": "The student's own limit, not a published rule.",
+            "maximum": 18.0,
+            "minimum": 1.0,
+            "title": "Max Summer Hours",
+            "type": "integer"
+          },
+          "max_terms": {
+            "default": 12,
+            "maximum": 18.0,
+            "minimum": 1.0,
+            "title": "Max Terms",
+            "type": "integer"
+          },
+          "start_term": {
+            "pattern": "^(Spring|Summer|Fall) (19|20)\\d{2}$",
+            "title": "Start Term",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start_term"
+        ],
+        "title": "PlanPreferences",
+        "type": "object"
+      },
+      "PlanRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "audit": {
+            "$ref": "#/components/schemas/AuditRequest"
+          },
+          "locked": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Placement"
+            },
+            "maxItems": 80,
+            "title": "Locked",
+            "type": "array"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/PlanPreferences"
+          }
+        },
+        "required": [
+          "audit",
+          "preferences"
+        ],
+        "title": "PlanRequest",
+        "type": "object"
+      },
+      "PlanResult": {
+        "additionalProperties": false,
+        "properties": {
+          "blockers": {
+            "default": [],
+            "description": "Conflicting inputs, when infeasible.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Blockers",
+            "type": "array"
+          },
+          "checks_meeting_times": {
+            "const": false,
+            "default": false,
+            "title": "Checks Meeting Times",
+            "type": "boolean"
+          },
+          "data_updated_at": {
+            "format": "date-time",
+            "title": "Data Updated At",
+            "type": "string"
+          },
+          "disclaimer": {
+            "title": "Disclaimer",
+            "type": "string"
+          },
+          "open_items": {
+            "default": [],
+            "description": "Placeholders, unknown prerequisites and advisor items.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Open Items",
+            "type": "array"
+          },
+          "outcome": {
+            "description": "needs_changes is only returned for a plan the student edited.",
+            "enum": [
+              "complete",
+              "conditional",
+              "needs_changes",
+              "infeasible",
+              "search_limit"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "terms": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/PlannedTerm"
+            },
+            "title": "Terms",
+            "type": "array"
+          },
+          "unmet": {
+            "default": [],
+            "description": "Requirements the edited plan leaves unmet.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Unmet",
+            "type": "array"
+          },
+          "warnings": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "outcome",
+          "data_updated_at",
+          "disclaimer"
+        ],
+        "title": "PlanResult",
+        "type": "object"
+      },
+      "PlannedItem": {
+        "additionalProperties": false,
+        "description": "One course or placeholder. A lecture and its lab are two items in the plan.",
+        "properties": {
+          "course": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "None for a placeholder choice.",
+            "title": "Course"
+          },
+          "hours": {
+            "maximum": 200.0,
+            "minimum": 0.0,
+            "title": "Hours",
+            "type": "number"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "locked": {
+            "default": false,
+            "title": "Locked",
+            "type": "boolean"
+          },
+          "min_grade": {
+            "anyOf": [
+              {
+                "enum": [
+                  "A",
+                  "B+",
+                  "B",
+                  "C+",
+                  "C",
+                  "D+",
+                  "D"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Grade needed for the requirements and later courses it serves.",
+            "title": "Min Grade"
+          },
+          "offering": {
+            "default": "unknown",
+            "enum": [
+              "matches",
+              "conflict",
+              "unknown"
+            ],
+            "title": "Offering",
+            "type": "string"
+          },
+          "options": {
+            "default": [],
+            "description": "Other courses that would fill the same place.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "AIU",
+                  "ARP",
+                  "CMS",
+                  "CMW",
+                  "GFL",
+                  "GHS",
+                  "GSS",
+                  "INF",
+                  "SCI",
+                  "VSR"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "prerequisites": {
+            "default": "confirmed",
+            "enum": [
+              "confirmed",
+              "conditional",
+              "unresolved",
+              "unmet"
+            ],
+            "title": "Prerequisites",
+            "type": "string"
+          },
+          "problems": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Problems",
+            "type": "array"
+          },
+          "requirement": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The node a placeholder stands for. None for a course.",
+            "title": "Requirement"
+          },
+          "satisfies": {
+            "description": "Requirement nodes as 'program-id/node-id'.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Satisfies",
+            "type": "array"
+          }
+        },
+        "required": [
+          "label",
+          "hours",
+          "satisfies"
+        ],
+        "title": "PlannedItem",
+        "type": "object"
+      },
+      "PlannedTerm": {
+        "additionalProperties": false,
+        "properties": {
+          "hours": {
+            "maximum": 200.0,
+            "minimum": 0.0,
+            "title": "Hours",
+            "type": "number"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PlannedItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "problems": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Problems",
+            "type": "array"
+          },
+          "term": {
+            "pattern": "^(Spring|Summer|Fall) (19|20)\\d{2}$",
+            "title": "Term",
+            "type": "string"
+          }
+        },
+        "required": [
+          "term",
+          "hours",
+          "items"
+        ],
+        "title": "PlannedTerm",
+        "type": "object"
+      },
       "ProgramAudit": {
         "additionalProperties": false,
         "properties": {
@@ -942,6 +1365,122 @@
           }
         },
         "summary": "Meta"
+      }
+    },
+    "/api/v1/plan": {
+      "post": {
+        "operationId": "buildPlan",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Build"
+      }
+    },
+    "/api/v1/plan/check": {
+      "post": {
+        "operationId": "checkPlan",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanCheckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Check"
       }
     },
     "/api/v1/transcripts/parse": {

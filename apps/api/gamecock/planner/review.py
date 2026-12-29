@@ -11,11 +11,11 @@ from dataclasses import replace
 from gamecock.audit.check import check
 from gamecock.audit.evaluate import evaluate as report
 from gamecock.audit.guidance import describe, suggestions
-from gamecock.audit.normalize import SCALE, Catalog, Ledger, bundle, normalize, ticks
+from gamecock.audit.normalize import Catalog, Ledger, bundle, normalize, ticks
 from gamecock.audit.problem import Assignment, Problem, Slot
 from gamecock.audit.solve import solve
 from gamecock.courses import CourseIndex, term_key
-from gamecock.domain.grades import GRADE_POINTS, MinGrade, meets_minimum
+from gamecock.domain.grades import GRADE_POINTS, MinGrade
 from gamecock.domain.prerequisites import (
     PrereqAll,
     PrereqAny,
@@ -118,21 +118,9 @@ class _Review:
         return course.hours.min if course else 0
 
     def _audit(self, request: AuditRequest, catalog: Catalog) -> None:
-        taking = {a for r in self.planned.values() for a in self.index.aliases(r.code)}
-
-        def retaken(r: CourseRecord) -> bool:
-            return (
-                r.status == "completed"
-                and bool(taking & self.index.aliases(r.code))
-                and not any(c.repeatable for c in self.index.equivalents(r.code))
-                and meets_minimum(r.grade or "", "C", r.origin, r.term) is False
-            )
-
-        records = tuple(
-            r.model_copy(update={"superseded": True}) if retaken(r) else r for r in request.records
-        )
         plain = normalize(
-            request.model_copy(update={"records": (*records, *self.planned.values())}), catalog
+            request.model_copy(update={"records": (*request.records, *self.planned.values())}),
+            catalog,
         )
         reserved = {
             self.ids[i]: p.requirement for i, p in enumerate(self.placements) if p.requirement
@@ -330,9 +318,7 @@ class _Review:
                 if n.optional or n.status in _SATISFIED:
                     return False
                 if n.children:
-                    active = [
-                        c for c in n.children if f"{p_id}/{c.id}" in self.assignment.active
-                    ]
+                    active = [c for c in n.children if f"{p_id}/{c.id}" in self.assignment.active]
                     if any([visit(c, p_id, title, unclear) for c in active]):
                         return True
                 line = f"{title}, {n.label}: {n.remaining or 'Not met.'}"
