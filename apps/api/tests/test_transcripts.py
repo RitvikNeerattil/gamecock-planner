@@ -133,22 +133,28 @@ def test_no_rollover(
 
 
 @pytest.mark.parametrize(
-    ("data", "code"),
+    ("data", "error"),
     [
-        (b"fake", "not-a-pdf"),
-        (b"%PDF- broken", "invalid-pdf"),
-        (draw(["."]), "image-only"),
-        (draw(list(IDENTITY)), "not-a-transcript"),
+        (b"fake", transcript.NotPDF),
+        (b"%PDF- broken", transcript.TranscriptError),
+        (draw(["."]), transcript.ImageOnly),
+        (draw(list(IDENTITY)), transcript.NotTranscript),
     ],
 )
 def test_errors(
-    client: TestClient, caplog: pytest.LogCaptureFixture, data: bytes, code: str
+    client: TestClient,
+    caplog: pytest.LogCaptureFixture,
+    data: bytes,
+    error: type[transcript.TranscriptError],
 ) -> None:
+    with pytest.raises(error) as caught:
+        parse_transcript(data)
+    assert caught.type is error
     response = client.post(URL, files={"file": (IDENTITY[0], data, "application/pdf")})
     assert response.status_code in (400, 422)
-    assert response.json()["detail"]["code"] == code
+    assert response.json()["detail"]["code"] == error.code
     for secret in IDENTITY:
-        assert secret not in response.text + caplog.text
+        assert secret not in response.text + caplog.text + str(caught.value)
 
 
 def test_bad_parts(client: TestClient, caplog: pytest.LogCaptureFixture) -> None:

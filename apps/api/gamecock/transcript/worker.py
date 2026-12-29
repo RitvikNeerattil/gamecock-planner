@@ -33,7 +33,7 @@ def extract(data: bytes) -> ParsedTranscript:
             if n > MAX_PAGES:
                 raise TooLarge
         for page in pdf.pages:
-            # No title continuation across page boundaries (identity header risk).
+            # Preserve a page boundary for guarded title continuation.
             lines.append([])
             top = -100.0
             if len(page.chars) > 50_000:

@@ -36,12 +36,13 @@ The 10 MiB request limit includes the multipart envelope. Parsing permits up to 
 20,000 cross-reference entries, 50,000 characters per page and five seconds per subprocess.
 The limits do not impose an operating-system memory quota.
 
-Attempted hours include completed and unsuccessful attempts except withdrawals coded W
-and audits. In-progress courses are excluded. Forgiveness (E) suppresses GPA points and
+Attempted hours include graded USC attempts and recognised transfer and exam credit.
+W, I, NR, AUD, in-progress and unresolved rows are excluded. Forgiveness (E) suppresses GPA points and
 GPA hours. Other attempts retain their GPA contribution. In document order, the last
 successful attempt earns credit. General transfer placeholders such as 1XX and TRN are
 not deduplicated. The comparison uses the overall totals row. A missing overall row
-leaves the comparison unknown. A zero GPA denominator is represented as 0.
+leaves the comparison unknown. A zero GPA denominator yields an empty computed GPA,
+which compares equal to a printed zero.
 
 Review parsed courses before use. The parser expects labelled tables and horizontal text.
 It cannot reliably distinguish a repeatable course from a repeat of the same code, resolve

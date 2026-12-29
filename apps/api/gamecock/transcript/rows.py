@@ -16,7 +16,7 @@ from gamecock.transcript import NotTranscript
 
 type Line = list[tuple[float, str]]
 TERM = re.compile(r"\b(Spring|Summer|Fall)\s*((?:19|20)\d{2})\b", re.I)
-EXAM = re.compile(r"\b(AP|IB|CLEP|EXAM|ADVANCED PLACEMENT|INTERNATIONAL BACCALAUREATE)\b")
+EXAM = re.compile(r"\b(AP|IB|CLEP|CAMBRIDGE|EXAM|ADVANCED PLACEMENT|INTERNATIONAL BACCALAUREATE)\b")
 PRIVATE = re.compile(
     r"^(?:NAME|ID|ADDRESS|DOB|BIRTH|SSN|STUDENT|CURRICULUM|PROGRAM|MAJOR|COLLEGE)\b"
     r"|\b(?:STUDENT ID|DATE OF BIRTH|BIRTH DATE|STUDENT NAME)\b"
@@ -26,6 +26,7 @@ ALIASES = {
     "SUBJ": "SUBJECT",
     "CRSE": "COURSE",
     "CREDITS": "CREDIT",
+    "CR": "CREDIT",
     "HRS": "CREDIT",
     "GR": "GRADE",
     "REPEAT": "R",
@@ -52,7 +53,12 @@ def compute(rows: list[CourseRecord]) -> TranscriptTotals:
     for row in rows:
         if row.status == "in_progress":
             continue
-        if row.status != "withdrawn" and row.grade != "AUD":
+        graded_usc = row.origin == "usc" and (
+            row.grade in grades.GRADE_POINTS
+            or row.grade in grades.PASSING_NO_POINTS
+            or row.grade == "U"
+        )
+        if graded_usc or (row.origin != "usc" and row.status == "completed"):
             attempted += row.hours
         if row.status == "completed" and not row.superseded:
             earned += row.hours
@@ -64,7 +70,7 @@ def compute(rows: list[CourseRecord]) -> TranscriptTotals:
         earned=earned,
         gpa_hours=hours,
         quality_points=points,
-        gpa=round(points / hours, 2) if hours else 0,
+        gpa=round(points / hours, 2) if hours else None,
     )
 
 
@@ -76,6 +82,8 @@ def heading(line: Line) -> dict[float, str]:
         if (previous, token) not in {
             ("CREDIT", "HOURS"),
             ("CREDIT", "HRS"),
+            ("CR", "HRS"),
+            ("CR", "HOURS"),
             ("QUALITY", "POINTS"),
             ("COURSE", "NUMBER"),
         }:
@@ -253,7 +261,13 @@ class Table:
 
 def parse_lines(lines: list[Line]) -> ParsedTranscript:
     table = Table()
-    for line in lines:
+    for i, line in enumerate(lines):
+        # A page may start with the rest of a title. Require the next row to
+        # resume the same course table before allowing a cross-page join.
+        if not line and table.continuation and table.cols and i + 2 < len(lines):
+            following = cells(lines[i + 2], table.cols)
+            if re.fullmatch(NUMBER, following.get("COURSE", "")) and "SUBJECT" in following:
+                continue
         table.read(line)
     if not table.rows:
         raise NotTranscript
@@ -269,11 +283,10 @@ def parse_lines(lines: list[Line]) -> ParsedTranscript:
             seen.add(row.code)
     computed = compute(table.rows)
     printed = table.printed.model_dump(exclude_none=True)
-    matches = (
-        all(abs(computed.model_dump()[k] - v) < 0.005 for k, v in printed.items())
-        if printed
-        else None
-    )
+    values = computed.model_dump()
+    if computed.gpa is None:
+        values["gpa"] = 0.0
+    matches = all(abs(values[k] - v) < 0.005 for k, v in printed.items()) if printed else None
     if matches is False:
         table.issues.append(
             ParseIssue(

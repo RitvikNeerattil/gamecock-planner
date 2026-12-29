@@ -72,7 +72,7 @@ def totals(rows: list[CourseRecord]) -> TranscriptTotals:
     for row in rows:
         if row.grade is None:
             continue
-        if row.grade not in {"AUD", "W"}:
+        if row.grade not in {"AUD", "W", "I", "NR"}:
             attempted += row.hours
         if row.status == "completed" and not row.superseded:
             earned += row.hours
@@ -84,7 +84,7 @@ def totals(rows: list[CourseRecord]) -> TranscriptTotals:
         earned=earned,
         gpa_hours=gpa_hours,
         quality_points=points,
-        gpa=round(points / gpa_hours, 2) if gpa_hours else 0,
+        gpa=round(points / gpa_hours, 2) if gpa_hours else None,
     )
 
 
@@ -97,7 +97,7 @@ def summary(label: str, rows: list[CourseRecord]) -> Line:
         295: f"{t.earned:.2f}",
         360: f"{t.gpa_hours:.2f}",
         435: f"{t.quality_points:.2f}",
-        525: f"{t.gpa:.2f}",
+        525: f"{t.gpa or 0:.2f}",
     }
 
 
@@ -280,7 +280,12 @@ def generate(
     expected = totals(rows)
     return draw(
         lines, ("Helvetica", "Times-Roman")[variant % 2], 12 + variant % 4
-    ), ParsedTranscript(records=tuple(rows), printed=expected, computed=expected, totals_match=True)
+    ), ParsedTranscript(
+        records=tuple(rows),
+        printed=expected.model_copy(update={"gpa": expected.gpa or 0.0}),
+        computed=expected,
+        totals_match=True,
+    )
 
 
 if __name__ == "__main__":
