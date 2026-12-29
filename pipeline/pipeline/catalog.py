@@ -48,7 +48,7 @@ class Catalog(Model):
 
 def _dump(value: Model | tuple[Model, ...]) -> str:
     def fields(item: Model) -> dict[str, object]:
-        return item.model_dump(mode="json", exclude_none=True, exclude_defaults=True)
+        return item.model_dump(mode="json", exclude_none=True)
 
     body = [fields(item) for item in value] if isinstance(value, tuple) else fields(value)
     return json.dumps(body, indent=2, ensure_ascii=False) + "\n"

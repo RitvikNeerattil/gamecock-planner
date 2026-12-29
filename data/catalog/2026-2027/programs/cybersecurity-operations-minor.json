@@ -17,13 +17,23 @@
         "min": 18.0,
         "max": 18.0
       },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
       "source_ids": [
         "source-5db4b56fd5823ede02a468dc783ab44430a4f6b2e56075ce6f325deab37e5311"
       ],
+      "type": "all",
       "children": [
         {
           "id": "choose-course",
           "label": "Choose a course",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
           "children": [
             {
               "id": "itec-104",
@@ -32,19 +42,27 @@
                 "min": 3.0,
                 "max": 3.0
               },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
               "source_ids": [
                 "source-5db4b56fd5823ede02a468dc783ab44430a4f6b2e56075ce6f325deab37e5311",
                 "source-e477f44d60a0a169b76cda3ea0d5ab6891149ae3c0f713a905aa8ecd3c167be1"
               ],
+              "type": "course",
               "course": "ITEC 104"
             },
             {
               "id": "csce-104",
               "label": "CSCE 104",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
               "source_ids": [
                 "source-5db4b56fd5823ede02a468dc783ab44430a4f6b2e56075ce6f325deab37e5311",
                 "source-e477f44d60a0a169b76cda3ea0d5ab6891149ae3c0f713a905aa8ecd3c167be1"
               ],
+              "type": "course",
               "course": "CSCE 104"
             }
           ]
@@ -56,10 +74,14 @@
             "min": 3.0,
             "max": 3.0
           },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
           "source_ids": [
             "source-5db4b56fd5823ede02a468dc783ab44430a4f6b2e56075ce6f325deab37e5311",
             "source-e477f44d60a0a169b76cda3ea0d5ab6891149ae3c0f713a905aa8ecd3c167be1"
           ],
+          "type": "course",
           "course": "ITEC 245"
         },
         {
@@ -69,10 +91,14 @@
             "min": 3.0,
             "max": 3.0
           },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
           "source_ids": [
             "source-5db4b56fd5823ede02a468dc783ab44430a4f6b2e56075ce6f325deab37e5311",
             "source-e477f44d60a0a169b76cda3ea0d5ab6891149ae3c0f713a905aa8ecd3c167be1"
           ],
+          "type": "course",
           "course": "ITEC 293"
         },
         {
@@ -82,10 +108,14 @@
             "min": 3.0,
             "max": 3.0
           },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
           "source_ids": [
             "source-5db4b56fd5823ede02a468dc783ab44430a4f6b2e56075ce6f325deab37e5311",
             "source-e477f44d60a0a169b76cda3ea0d5ab6891149ae3c0f713a905aa8ecd3c167be1"
           ],
+          "type": "course",
           "course": "ITEC 445"
         },
         {
@@ -95,10 +125,14 @@
             "min": 3.0,
             "max": 3.0
           },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
           "source_ids": [
             "source-5db4b56fd5823ede02a468dc783ab44430a4f6b2e56075ce6f325deab37e5311",
             "source-e477f44d60a0a169b76cda3ea0d5ab6891149ae3c0f713a905aa8ecd3c167be1"
           ],
+          "type": "course",
           "course": "ITEC 493"
         },
         {
@@ -108,10 +142,14 @@
             "min": 3.0,
             "max": 3.0
           },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
           "source_ids": [
             "source-5db4b56fd5823ede02a468dc783ab44430a4f6b2e56075ce6f325deab37e5311",
             "source-e477f44d60a0a169b76cda3ea0d5ab6891149ae3c0f713a905aa8ecd3c167be1"
           ],
+          "type": "course",
           "course": "ITEC 540"
         }
       ]
@@ -120,36 +158,48 @@
       "id": "petition-for-substitution",
       "label": "Petition for substitution",
       "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
       "source_ids": [
         "source-5db4b56fd5823ede02a468dc783ab44430a4f6b2e56075ce6f325deab37e5311"
       ],
+      "type": "manual",
       "reason": "An advisor must approve substitutions."
     }
   ],
+  "gpa_rules": [],
+  "repeat_rules": [],
   "sharing": [
     {
       "a": {
-        "component": "minor"
+        "component": "minor",
+        "where": "this"
       },
       "b": {
         "component": "major",
         "where": "others"
       },
+      "max_courses": 0,
       "note": "Published minor course-sharing restriction.",
       "source_id": "source-5db4b56fd5823ede02a468dc783ab44430a4f6b2e56075ce6f325deab37e5311"
     },
     {
       "a": {
-        "component": "minor"
+        "component": "minor",
+        "where": "this"
       },
       "b": {
         "component": "minor",
         "where": "others"
       },
+      "max_courses": 0,
       "note": "Published minor course-sharing restriction.",
       "source_id": "source-5db4b56fd5823ede02a468dc783ab44430a4f6b2e56075ce6f325deab37e5311"
     }
   ],
+  "excluded_with": [],
+  "major_map": [],
   "sources": [
     {
       "id": "source-5db4b56fd5823ede02a468dc783ab44430a4f6b2e56075ce6f325deab37e5311",
@@ -166,5 +216,6 @@
       "sha256": "1cbd4336a6c45ce4fc1c6cd22ceab79de4004672603fc325c679c3a4c11402ec"
     }
   ],
-  "trust": "ingested"
+  "trust": "ingested",
+  "discrepancy_ids": []
 }

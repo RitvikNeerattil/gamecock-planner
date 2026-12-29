@@ -15,13 +15,23 @@
       "min": 3.0,
       "max": 4.0
     },
+    "optional": false,
+    "co_satisfy": false,
+    "fallback": false,
     "source_ids": [
       "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012"
     ],
+    "type": "all",
     "children": [
       {
         "id": "choose-course",
         "label": "Choose a course",
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "any",
+        "n": 1,
         "children": [
           {
             "id": "math-122",
@@ -30,19 +40,27 @@
               "min": 3.0,
               "max": 3.0
             },
+            "optional": false,
+            "co_satisfy": false,
+            "fallback": false,
             "source_ids": [
               "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
               "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
             ],
+            "type": "course",
             "course": "MATH 122"
           },
           {
             "id": "math-141",
             "label": "MATH 141",
+            "optional": false,
+            "co_satisfy": false,
+            "fallback": false,
             "source_ids": [
               "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
               "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
             ],
+            "type": "course",
             "course": "MATH 141"
           }
         ]
@@ -59,34 +77,58 @@
         "max": 13.0
       },
       "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
       "source_ids": [
         "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012"
       ],
+      "type": "all",
       "children": [
         {
           "id": "minor-core-choice",
           "label": "Minor core course",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
           "children": [
             {
               "id": "choose-course.2",
               "label": "Choose a course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
               "children": [
                 {
                   "id": "csce-106",
                   "label": "CSCE 106",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
                   "source_ids": [
                     "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
                     "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
                   ],
+                  "type": "course",
                   "course": "CSCE 106"
                 },
                 {
                   "id": "csce-145",
                   "label": "CSCE 145",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
                   "source_ids": [
                     "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
                     "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
                   ],
+                  "type": "course",
                   "course": "CSCE 145"
                 }
               ]
@@ -94,8 +136,12 @@
             {
               "id": "minor-core-substitution",
               "label": "Minor elective substitution",
+              "optional": false,
+              "co_satisfy": false,
               "fallback": true,
+              "source_ids": [],
               "note": "Available when the minor core course conflicts.",
+              "type": "count",
               "n": 1,
               "filter": {
                 "courses": [
@@ -136,7 +182,13 @@
                   "STAT 582",
                   "STAT 587",
                   "STAT 588"
-                ]
+                ],
+                "ranges": [],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
               }
             }
           ]
@@ -144,36 +196,60 @@
         {
           "id": "minor-core-choice.2",
           "label": "Minor core course",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
           "children": [
             {
               "id": "choose-course.3",
               "label": "Choose a course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
               "children": [
                 {
                   "id": "stat-509",
                   "label": "STAT 509",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
                   "source_ids": [
                     "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
                     "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
                   ],
+                  "type": "course",
                   "course": "STAT 509"
                 },
                 {
                   "id": "stat-515",
                   "label": "STAT 515",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
                   "source_ids": [
                     "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
                     "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
                   ],
+                  "type": "course",
                   "course": "STAT 515"
                 },
                 {
                   "id": "stat-301",
                   "label": "STAT 301",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
                   "source_ids": [
                     "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
                     "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
                   ],
+                  "type": "course",
                   "course": "STAT 301"
                 }
               ]
@@ -181,8 +257,12 @@
             {
               "id": "minor-core-substitution.2",
               "label": "Minor elective substitution",
+              "optional": false,
+              "co_satisfy": false,
               "fallback": true,
+              "source_ids": [],
               "note": "Available when the minor core course conflicts.",
+              "type": "count",
               "n": 1,
               "filter": {
                 "courses": [
@@ -223,7 +303,13 @@
                   "STAT 582",
                   "STAT 587",
                   "STAT 588"
-                ]
+                ],
+                "ranges": [],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
               }
             }
           ]
@@ -231,31 +317,57 @@
         {
           "id": "minor-core-choice.3",
           "label": "Minor core course",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
           "children": [
             {
               "id": "choose-course.4",
               "label": "Choose a course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
               "children": [
                 {
                   "id": "csce-587-or-stat-587",
                   "label": "CSCE 587 or STAT 587",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
                   "children": [
                     {
                       "id": "csce-587",
                       "label": "CSCE 587",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
                       "source_ids": [
                         "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
                         "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
                       ],
+                      "type": "course",
                       "course": "CSCE 587"
                     },
                     {
                       "id": "stat-587",
                       "label": "STAT 587",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
                       "source_ids": [
                         "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
                         "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
                       ],
+                      "type": "course",
                       "course": "STAT 587"
                     }
                   ]
@@ -263,10 +375,14 @@
                 {
                   "id": "stat-530",
                   "label": "STAT 530",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
                   "source_ids": [
                     "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
                     "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
                   ],
+                  "type": "course",
                   "course": "STAT 530"
                 }
               ]
@@ -274,8 +390,12 @@
             {
               "id": "minor-core-substitution.3",
               "label": "Minor elective substitution",
+              "optional": false,
+              "co_satisfy": false,
               "fallback": true,
+              "source_ids": [],
               "note": "Available when the minor core course conflicts.",
+              "type": "count",
               "n": 1,
               "filter": {
                 "courses": [
@@ -316,7 +436,13 @@
                   "STAT 582",
                   "STAT 587",
                   "STAT 588"
-                ]
+                ],
+                "ranges": [],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
               }
             }
           ]
@@ -324,27 +450,47 @@
         {
           "id": "minor-core-choice.4",
           "label": "Minor core course",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
           "children": [
             {
               "id": "choose-course.5",
               "label": "Choose a course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
               "children": [
                 {
                   "id": "csce-567",
                   "label": "CSCE 567",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
                   "source_ids": [
                     "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
                     "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
                   ],
+                  "type": "course",
                   "course": "CSCE 567"
                 },
                 {
                   "id": "stat-542",
                   "label": "STAT 542",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
                   "source_ids": [
                     "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
                     "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
                   ],
+                  "type": "course",
                   "course": "STAT 542"
                 }
               ]
@@ -352,8 +498,12 @@
             {
               "id": "minor-core-substitution.4",
               "label": "Minor elective substitution",
+              "optional": false,
+              "co_satisfy": false,
               "fallback": true,
+              "source_ids": [],
               "note": "Available when the minor core course conflicts.",
+              "type": "count",
               "n": 1,
               "filter": {
                 "courses": [
@@ -394,7 +544,13 @@
                   "STAT 582",
                   "STAT 587",
                   "STAT 588"
-                ]
+                ],
+                "ranges": [],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
               }
             }
           ]
@@ -410,9 +566,13 @@
         "max": 6.0
       },
       "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
       "source_ids": [
         "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012"
       ],
+      "type": "all",
       "children": [
         {
           "id": "elective-options",
@@ -421,7 +581,12 @@
             "min": 6.0,
             "max": 6.0
           },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
           "note": "Count only courses unused in the core.",
+          "type": "count",
           "n": 2,
           "filter": {
             "courses": [
@@ -462,43 +627,57 @@
               "STAT 582",
               "STAT 587",
               "STAT 588"
-            ]
+            ],
+            "ranges": [],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
           }
         }
       ]
     }
   ],
+  "gpa_rules": [],
+  "repeat_rules": [],
   "sharing": [
     {
       "a": {
-        "component": "minor"
+        "component": "minor",
+        "where": "this"
       },
       "b": {
         "component": "carolina_core",
         "where": "others"
       },
+      "max_courses": 0,
       "note": "Published minor course-sharing restriction.",
       "source_id": "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012"
     },
     {
       "a": {
-        "component": "minor"
+        "component": "minor",
+        "where": "this"
       },
       "b": {
         "component": "major",
         "where": "others"
       },
+      "max_courses": 0,
       "note": "Published minor course-sharing restriction.",
       "source_id": "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012"
     },
     {
       "a": {
-        "component": "minor"
+        "component": "minor",
+        "where": "this"
       },
       "b": {
         "component": "minor",
         "where": "others"
       },
+      "max_courses": 0,
       "note": "Published minor course-sharing restriction.",
       "source_id": "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012"
     }
@@ -507,6 +686,7 @@
     "data-analytics-bs",
     "data-science-bs"
   ],
+  "major_map": [],
   "sources": [
     {
       "id": "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
@@ -523,5 +703,6 @@
       "sha256": "3adac5cff64321f962161cc28f5e3f8098102e091aa9ed9eb69052d011c57543"
     }
   ],
-  "trust": "ingested"
+  "trust": "ingested",
+  "discrepancy_ids": []
 }

@@ -83,16 +83,10 @@ class Parser:
             raise ValueError("empty term in prerequisite")
         one = False
         # Split semicolon-delimited clauses before applying leading modifiers.
-        parts, separators = self.split(tokens)
-        if "semi" in separators:
-            clauses: list[PrereqExpr] = []
-            start = 0
-            for part, separator in zip(parts, [*separators, "semi"], strict=True):
-                if separator == "semi":
-                    clauses.append(self.expression(self.between(tokens, start, part[-1].end),
-                                                   grade, subject, concurrent=concurrent))
-                    start = part[-1].end + 1
-            return all_of(tuple(clauses))
+        clauses, _ = self.split(tokens, frozenset({"semi"}))
+        if len(clauses) > 1:
+            return all_of(tuple(self.expression(part, grade, subject, concurrent=concurrent)
+                                for part in clauses))
         # Prefix grade and "one of" apply to the following list. A locally
         # printed grade replaces the inherited grade for that atom or group.
         while tokens and tokens[0].kind in {"one", "grade", "concurrent"}:
@@ -150,11 +144,8 @@ class Parser:
         return match["letter"].upper()
 
     @staticmethod
-    def between(tokens: tuple[Token, ...], start: int, end: int) -> tuple[Token, ...]:
-        return tuple(token for token in tokens if token.start >= start and token.end <= end)
-
-    @staticmethod
-    def split(tokens: tuple[Token, ...]) -> tuple[list[tuple[Token, ...]], list[str]]:
+    def split(tokens: tuple[Token, ...], delimiters: frozenset[str] = _SEPARATOR,
+              ) -> tuple[list[tuple[Token, ...]], list[str]]:
         depth = 0
         start = 0
         parts: list[tuple[Token, ...]] = []
@@ -164,11 +155,12 @@ class Parser:
                 depth += 1
             elif token.kind == "close":
                 depth -= 1
-            elif not depth and token.kind in _SEPARATOR:
+            elif not depth and token.kind in delimiters:
                 if token.kind == "comma" and index + 1 < len(tokens):
                     if tokens[index + 1].kind in {"and", "or"}:
                         continue
-                end = index - 1 if index and tokens[index - 1].kind == "comma" else index
+                end = (index - 1 if token.kind in {"and", "or"} and index
+                       and tokens[index - 1].kind == "comma" else index)
                 if end <= start:
                     raise ValueError("adjacent separators in prerequisite")
                 parts.append(tokens[start:end])
