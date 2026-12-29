@@ -196,7 +196,7 @@ Official portals do not combine interactive prerequisite exploration with editab
 - **A11Y-2 (No Colour-Only Status)**: Every status badge (`Met`, `In Progress`, `Remaining`, `Needs advisor review`, trust levels, planner conflicts, graph states) shall pair color with text and an icon or shape indicator, maintaining `>= 4.5:1` text contrast and `>= 3:1` UI component contrast.
 - **A11Y-3 (Graph Non-Visual Equivalent)**: The prerequisite graph shall maintain a synchronized, keyboard-navigable table/tree alternative exposing course status, prerequisites, corequisites, and unlocked courses, plus `aria-label` summaries on visual nodes.
 - **A11Y-4 (Keyboard Planner Controls)**: Every draggable course card in the semester planner shall include a keyboard-accessible "Move to term" action menu.
-- **RESP-1 (360 px Upward Responsiveness)**: All screens shall render cleanly from `360 px` viewport width upward without unintended horizontal page scrolling. Narrow viewports (`< 768 px`) shall stack split panels and convert multi-column term boards into scrollable rails or accordion stacks while meeting WCAG 2.2 AA minimum target sizes (`>= 24x24 CSS px`; `>= 44x44 CSS px` preferred on primary controls).
+- **RESP-1 (320 px Upward Responsiveness)**: All screens shall render cleanly from `320 px` viewport width upward without unintended horizontal page scrolling. Narrow viewports (`< 768 px`) shall stack split panels and convert multi-column term boards into scrollable rails or accordion stacks while meeting WCAG 2.2 AA minimum target sizes (`>= 24x24 CSS px`; `>= 44x44 CSS px` preferred on primary controls).
 
 ---
 

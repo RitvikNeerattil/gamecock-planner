@@ -38,9 +38,10 @@ def subject_of(code: str) -> str:
     return code.split(" ", 1)[0]
 
 
-def number_of(code: str) -> int:
-    """Numeric part of a course code: ``MATH 344L`` gives ``344``."""
+def number_of(code: str) -> int | None:
+    """Numeric part of a course code: ``MATH 344L`` gives ``344``.
+
+    None for transfer credit without a USC equivalent, such as ``MATH 1XX``.
+    """
     match = _NUMBER.search(code)
-    if match is None:
-        raise ValueError(f"no course number in {code!r}")
-    return int(match.group())
+    return int(match.group()) if match else None

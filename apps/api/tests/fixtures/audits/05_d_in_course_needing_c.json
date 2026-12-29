@@ -1,0 +1,209 @@
+{
+  "description": "Student earns D in ENGL 102 and CSCE 146 (both require C or higher) and D in MATH 241 (only passing grade required).",
+  "request": {
+    "year": "2026-2027",
+    "program_ids": [
+      "computer-science-bscs"
+    ],
+    "records": [
+      {
+        "id": "r01",
+        "code": "ENGL 101",
+        "title": "Critical Reading and Composition",
+        "hours": 3,
+        "grade": "B",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r02",
+        "code": "ENGL 102",
+        "title": "Rhetoric and Composition",
+        "hours": 3,
+        "grade": "D",
+        "term": "Spring 2025",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r03",
+        "code": "MATH 141",
+        "title": "Calculus I",
+        "hours": 4,
+        "grade": "B",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r04",
+        "code": "MATH 142",
+        "title": "Calculus II",
+        "hours": 4,
+        "grade": "C+",
+        "term": "Spring 2025",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r05",
+        "code": "CSCE 145",
+        "title": "Algorithmic Design I",
+        "hours": 4,
+        "grade": "B+",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r06",
+        "code": "CSCE 146",
+        "title": "Algorithmic Design II",
+        "hours": 4,
+        "grade": "D",
+        "term": "Spring 2025",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r07",
+        "code": "CSCE 190",
+        "title": "Computing in the Modern World",
+        "hours": 1,
+        "grade": "B",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r08",
+        "code": "CSCE 215",
+        "title": "UNIX/Linux Fundamentals",
+        "hours": 1,
+        "grade": "B+",
+        "term": "Spring 2025",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r09",
+        "code": "MATH 241",
+        "title": "Vector Calculus",
+        "hours": 3,
+        "grade": "D",
+        "term": "Fall 2025",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      }
+    ],
+    "attested": [],
+    "choices": []
+  },
+  "expected": {
+    "year": "2026-2027",
+    "degree_hours": {
+      "earned": 27,
+      "in_progress": 0,
+      "required": 120
+    },
+    "institutional_gpa": 2.278,
+    "programs": {
+      "computer-science-bscs": {
+        "status": "partial",
+        "program_gpa": 2.45,
+        "core_hours": {
+          "earned": 11,
+          "in_progress": 0,
+          "required": {
+            "min": 35,
+            "max": 41
+          }
+        },
+        "overlays_used": 0,
+        "residency": {
+          "total_usc_hours": 27,
+          "total_required_hours": 30,
+          "total_met": false,
+          "major_usc_hours": 0,
+          "major_required_hours": 15,
+          "major_met": false,
+          "last_25_percent_advisor_review": false
+        },
+        "sections": {
+          "1. Carolina Core": {
+            "status": "partial",
+            "met_hours": 11,
+            "in_progress_hours": 0,
+            "remaining_hours": {
+              "min": 24,
+              "max": 30
+            }
+          },
+          "2. College Requirements": {
+            "status": "complete",
+            "met_hours": 0,
+            "in_progress_hours": 0,
+            "remaining_hours": 0
+          },
+          "3. Program Requirements": {
+            "status": "partial",
+            "met_hours": 16,
+            "in_progress_hours": 0,
+            "remaining_hours": {
+              "min": 33,
+              "max": 39
+            }
+          },
+          "4. Major Requirements": {
+            "status": "not_started",
+            "met_hours": 0,
+            "in_progress_hours": 0,
+            "remaining_hours": {
+              "min": 30,
+              "max": 33
+            }
+          },
+          "Founding Documents Requirement": {
+            "status": "not_started",
+            "met_hours": 0,
+            "in_progress_hours": 0,
+            "remaining_hours": 3,
+            "co_satisfy": true
+          }
+        },
+        "invariant_notes": [
+          "ENGL 102 (D) must NOT satisfy CMW or INF (both require C or better); CMW needs 3 more hours and INF remains unmet.",
+          "CSCE 146 (D) must NOT satisfy Lower Division Computing CSCE 146 (requires C or better); Lower Division Computing remains 6/22 met (16 remaining).",
+          "MATH 241 (D) DOES satisfy Foundational Courses MATH 241 because neither cs.html nor cs2026.pdf specifies a C minimum for MATH 241.",
+          "Because D earns degree-applicable USC credit and Electives accept any passing university course, CSCE 146 (4h) and ENGL 102 (3h) can count toward Electives (7h) while still leaving CMW, INF, and CSCE 146 unmet."
+        ]
+      }
+    },
+    "excluded_records": [],
+    "shared_courses": [],
+    "advisor_items": []
+  },
+  "reasoning": [
+    "cs.html & cs2026.pdf: Footnote 1 requires C or higher for Carolina Core CMW (ENGL 101, ENGL 102), ARP (MATH 141, MATH 142), CSCE 390, Lower Division Computing, and Major Requirements; Foundational Courses like MATH 241 have no C minimum.",
+    "ugreg.html & cs.html: A grade of D is passing and earns 1.0 quality points per hour in institutional and program GPAs, so CSCE 146 (D) and ENGL 102 (D) earn 7 credit hours that can fill general Electives (33 Supporting remaining + 0-6 remaining Electives depending on GFL/concentration = 33-39 Program Requirements remaining), even though ENGL 102 and CSCE 146 must still be retaken with C or better."
+  ]
+}

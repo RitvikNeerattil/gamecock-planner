@@ -70,12 +70,14 @@ def _level(grade: str, origin: CreditOrigin, term: str | None) -> tuple[float, f
         value = GRADE_POINTS[letter]
         floor = _TRANSFER_MINIMUM if origin != "usc" else 1.0
         return (value, value) if value >= floor else None
-    if key in {"SC", "S+"}:
-        return (2.0, 4.0)
-    if key == "S":
-        return (1.0, 1.5) if term == _SPRING_2020 else (1.0, 4.0)
-    if origin != "usc" and key in AWARDED_WITHOUT_LEVEL:
-        # T, TR and CR prove credit was awarded, not which grade was earned.
+    if origin == "usc":
+        if key in {"SC", "S+"}:
+            return (2.0, 4.0)
+        if key == "S":
+            return (1.0, 1.5) if term == _SPRING_2020 else (1.0, 4.0)
+        return None
+    if key in AWARDED_WITHOUT_LEVEL or key in PASSING_NO_POINTS:
+        # T, TR, CR and another school's S prove credit was awarded, not which grade was earned.
         return (1.0, 4.0)
     return None
 

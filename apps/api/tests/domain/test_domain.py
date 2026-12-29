@@ -5,7 +5,7 @@ from pydantic import TypeAdapter, ValidationError
 
 from gamecock.domain.catalog import Discrepancy, Program, SharingRule
 from gamecock.domain.grades import counts_in_gpa, earns_credit, is_recognised, meets_minimum
-from gamecock.domain.prerequisites import PrereqExpr, iter_prereq_courses
+from gamecock.domain.prerequisites import PrereqExpr, iter_prereq_courses, iter_prereq_nodes
 from gamecock.domain.requirements import CourseFilter, SubjectRange
 from gamecock.domain.student import CourseRecord
 
@@ -236,3 +236,28 @@ def test_cross_listed_codes_match_and_exclude() -> None:
     none = frozenset[str]()
     assert selector.matches(["STAT 587", "DEMO 587"], hours=3, outcomes=none)
     assert not selector.matches(["DEMO 587", "STAT 588"], hours=3, outcomes=none)
+
+
+def test_codes_without_a_number_match_no_range() -> None:
+    anything = SubjectRange()
+    assert not anything.matches("MATH 1XX")
+    assert not anything.matches("GEN ELEC")
+    assert anything.matches("MATH 141")
+
+
+def test_spring_2020_scale_is_usc_only() -> None:
+    assert meets_minimum("S", "C", origin="transfer", term="Spring 2020") is None
+    assert meets_minimum("SC", "C", origin="transfer", term="Spring 2020") is None
+
+
+def test_program_prerequisites_need_no_component() -> None:
+    entry = {"type": "course", "id": "entry", "label": "Entry", "course": "DEMO 100"}
+    assert Program.model_validate(program(prerequisites=entry)).prerequisites is not None
+
+
+def test_prerequisite_ranges_are_visited() -> None:
+    expr = TypeAdapter(PrereqExpr).validate_python(
+        {"op": "any", "items": [{"op": "range", "range": {"subject": "MATH", "min_number": 111}}]}
+    )
+    assert not list(iter_prereq_courses(expr))
+    assert [n.op for n in iter_prereq_nodes(expr)] == ["range"]

@@ -1,0 +1,108 @@
+{
+  "description": "Standalone Cybersecurity Operations minor audit (without CS B.S.C.S.), using cross-listed CSCE 104 for ITEC 104, one transfer course (ITEC 293), one in-progress course (ITEC 493), and one remaining course (ITEC 540).",
+  "request": {
+    "year": "2026-2027",
+    "program_ids": [
+      "cybersecurity-operations-minor"
+    ],
+    "records": [
+      {
+        "id": "r01",
+        "code": "CSCE 104",
+        "title": "Program Design and Development",
+        "hours": 3,
+        "grade": "B",
+        "term": "Fall 2025",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r02",
+        "code": "ITEC 245",
+        "title": "Introduction to Networking",
+        "hours": 3,
+        "grade": "C+",
+        "term": "Spring 2026",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r03",
+        "code": "ITEC 293",
+        "title": "Cybersecurity Operations",
+        "hours": 3,
+        "grade": "TB+",
+        "term": "Summer 2026",
+        "status": "completed",
+        "origin": "transfer",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r04",
+        "code": "ITEC 445",
+        "title": "Advanced Networking and Security",
+        "hours": 3,
+        "grade": "B+",
+        "term": "Fall 2026",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r05",
+        "code": "ITEC 493",
+        "title": "Information Technology Security for Managers",
+        "hours": 3,
+        "grade": null,
+        "term": "Spring 2027",
+        "status": "in_progress",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      }
+    ],
+    "attested": [],
+    "choices": []
+  },
+  "expected": {
+    "year": "2026-2027",
+    "degree_hours": {
+      "earned": 12,
+      "in_progress": 3,
+      "required": 18
+    },
+    "institutional_gpa": 3.0,
+    "programs": {
+      "cybersecurity-operations-minor": {
+        "status": "partial",
+        "residency": {
+          "minor_usc_hours": 9,
+          "minor_in_progress_usc_hours": 3,
+          "minor_required_hours": 9,
+          "minor_met": true
+        },
+        "sections": {
+          "Degree Requirements": {
+            "status": "partial",
+            "met_hours": 12,
+            "in_progress_hours": 3,
+            "remaining_hours": 3
+          }
+        }
+      }
+    },
+    "excluded_records": [],
+    "shared_courses": [],
+    "advisor_items": []
+  },
+  "reasoning": [
+    "cyber.html & csce.html: Cybersecurity Operations Minor requires 18 hours: ITEC 104 or CSCE 104 (satisfied by CSCE 104, cross-listed with ITEC 104), ITEC 245, ITEC 293 (transfer TB+ earns credit), ITEC 445, ITEC 493 (in progress, 3h), and ITEC 540 (remaining, 3h).",
+    "ugreg.html: At least 50% of minor hours (9 of 18) must be taken in residence at USC; 9 completed USC hours (CSCE 104, ITEC 245, ITEC 445) already satisfy the 9-hour minor residency minimum, and transfer ITEC 293 is excluded from institutional GPA."
+  ]
+}

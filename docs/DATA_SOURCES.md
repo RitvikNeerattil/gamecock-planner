@@ -15,7 +15,7 @@ Facts below were observed on 2026-12-29. Every record in `data/` carries its own
 | S7 | College and department pages on sc.edu | Second source for minors | for example `https://sc.edu/study/colleges_schools/engineering_and_computing/academics/undergraduate_programs/undergraduate_minors/` | current only |
 | S8 | Registrar, transfer credit pages | How transfer and exam credit is posted | `https://sc.edu/about/offices_and_divisions/registrar/transfer_credits/` | current only |
 | S9 | Faculty Senate, Committee on Curricula and Courses reports | Approved program changes; second source for minors | for example `https://sc.edu/about/offices_and_divisions/faculty_senate/about/news/2023/candcdecreport.pdf` | by meeting date |
-| S10 | Previous bulletin site (Acalog) | Program pages for older catalog years, selected programs only | `http://bulletin.sc.edu/preview_program.php` | being checked |
+| S10 | Previous bulletin site (Acalog) | Program pages for older catalog years, selected programs only | `http://bulletin.sc.edu/preview_program.php` | allowed with a 120 s crawl delay, but holds only 2019-2020. Low priority |
 
 ## What we will not fetch, and what that costs
 

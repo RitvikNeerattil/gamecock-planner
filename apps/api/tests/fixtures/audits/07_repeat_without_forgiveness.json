@@ -1,0 +1,185 @@
+{
+  "description": "Repeated CSCE 240 (D then B) without grade forgiveness: credit awarded once, both grades count in institutional and program GPAs.",
+  "request": {
+    "year": "2026-2027",
+    "program_ids": [
+      "computer-science-bscs"
+    ],
+    "records": [
+      {
+        "id": "r01",
+        "code": "ENGL 101",
+        "title": "Critical Reading and Composition",
+        "hours": 3,
+        "grade": "A",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r02",
+        "code": "MATH 141",
+        "title": "Calculus I",
+        "hours": 4,
+        "grade": "B+",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r03",
+        "code": "CSCE 145",
+        "title": "Algorithmic Design I",
+        "hours": 4,
+        "grade": "B+",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r04",
+        "code": "CSCE 146",
+        "title": "Algorithmic Design II",
+        "hours": 4,
+        "grade": "B",
+        "term": "Spring 2025",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r05",
+        "code": "CSCE 215",
+        "title": "UNIX/Linux Fundamentals",
+        "hours": 1,
+        "grade": "A",
+        "term": "Spring 2025",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r06",
+        "code": "CSCE 240",
+        "title": "Advanced Programming Techniques",
+        "hours": 3,
+        "grade": "D",
+        "term": "Fall 2025",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": true
+      },
+      {
+        "id": "r07",
+        "code": "CSCE 240",
+        "title": "Advanced Programming Techniques",
+        "hours": 3,
+        "grade": "B",
+        "term": "Spring 2026",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      }
+    ],
+    "attested": [],
+    "choices": []
+  },
+  "expected": {
+    "year": "2026-2027",
+    "degree_hours": {
+      "earned": 19,
+      "in_progress": 0,
+      "required": 120
+    },
+    "institutional_gpa": 3.091,
+    "programs": {
+      "computer-science-bscs": {
+        "status": "partial",
+        "program_gpa": 2.8,
+        "core_hours": {
+          "earned": 7,
+          "in_progress": 0,
+          "required": {
+            "min": 35,
+            "max": 41
+          }
+        },
+        "overlays_used": 0,
+        "residency": {
+          "total_usc_hours": 19,
+          "total_required_hours": 30,
+          "total_met": false,
+          "major_usc_hours": 0,
+          "major_required_hours": 15,
+          "major_met": false,
+          "last_25_percent_advisor_review": false
+        },
+        "sections": {
+          "1. Carolina Core": {
+            "status": "partial",
+            "met_hours": 7,
+            "in_progress_hours": 0,
+            "remaining_hours": {
+              "min": 28,
+              "max": 34
+            }
+          },
+          "2. College Requirements": {
+            "status": "complete",
+            "met_hours": 0,
+            "in_progress_hours": 0,
+            "remaining_hours": 0
+          },
+          "3. Program Requirements": {
+            "status": "partial",
+            "met_hours": 12,
+            "in_progress_hours": 0,
+            "remaining_hours": {
+              "min": 34,
+              "max": 43
+            }
+          },
+          "4. Major Requirements": {
+            "status": "not_started",
+            "met_hours": 0,
+            "in_progress_hours": 0,
+            "remaining_hours": {
+              "min": 30,
+              "max": 33
+            }
+          },
+          "Founding Documents Requirement": {
+            "status": "not_started",
+            "met_hours": 0,
+            "in_progress_hours": 0,
+            "remaining_hours": 3,
+            "co_satisfy": true
+          }
+        }
+      }
+    },
+    "excluded_records": [
+      {
+        "record_id": "r06",
+        "code": "CSCE 240",
+        "reason": "Superseded first attempt of repeated course; earns no degree credit (credit awarded once for r07), though grade D still enters both GPAs without forgiveness."
+      }
+    ],
+    "shared_courses": [],
+    "advisor_items": []
+  },
+  "reasoning": [
+    "ugreg.html: When a course is repeated without grade forgiveness, credit toward graduation is given only once (19 earned hours, not 22), and both grades remain in the institutional GPA.",
+    "cec.html & cs.html: Without grade forgiveness, both attempts of CSCE 240 (D and B) also enter the CS Program GPA; the B attempt satisfies CSCE 240 in Lower Division Computing."
+  ]
+}
