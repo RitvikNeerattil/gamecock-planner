@@ -118,7 +118,7 @@ def _errors(*statuses: int) -> dict[int | str, dict[str, object]]:
     return {status: {"model": ErrorDetail} for status in statuses}
 
 
-def _load(request: Request, year: str) -> Catalog | JSONResponse:
+def load_catalog(request: Request, year: str) -> Catalog | JSONResponse:
     repository = cast(CatalogRepository, request.app.state.catalog)
     try:
         catalog = repository.get_catalog(year)
@@ -168,7 +168,7 @@ def programs(
     kind: ProgramKind | None = None,
     trust: SummaryTrust | None = None,
 ) -> ProgramList | JSONResponse:
-    catalog = _load(request, year)
+    catalog = load_catalog(request, year)
     if isinstance(catalog, JSONResponse):
         return catalog
     words = q.casefold().split()
@@ -192,7 +192,7 @@ def programs(
 def program(
     request: Request, response: Response, program_id: Annotated[Slug, Path()], year: Year
 ) -> ProgramDetail | JSONResponse:
-    catalog = _load(request, year)
+    catalog = load_catalog(request, year)
     if isinstance(catalog, JSONResponse):
         return catalog
     summary = next((row for row in catalog.program_index if row.id == program_id), None)
@@ -254,7 +254,7 @@ def courses(
     offset: Annotated[int, Query(ge=0, le=100_000)] = 0,
 ) -> CourseList | JSONResponse:
     """Codes that start with `q` come first, then titles that contain every word of it."""
-    catalog = _load(request, year)
+    catalog = load_catalog(request, year)
     if isinstance(catalog, JSONResponse):
         return catalog
     words = q.casefold().split()
@@ -294,7 +294,7 @@ def courses(
 def course(
     request: Request, response: Response, code: Annotated[CourseCode, Path()], year: Year
 ) -> CourseDetail | JSONResponse:
-    catalog = _load(request, year)
+    catalog = load_catalog(request, year)
     if isinstance(catalog, JSONResponse):
         return catalog
     found = next((c for c in catalog.courses if c.code == code), None)
