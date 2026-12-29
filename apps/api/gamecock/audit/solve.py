@@ -1,0 +1,276 @@
+"""CP-SAT assignment only. Every objective must be certified before moving on."""
+
+from collections import defaultdict
+from collections.abc import Iterable
+from fractions import Fraction
+from itertools import batched, combinations
+
+from ortools.sat.python import cp_model as cp
+
+from gamecock.audit.normalize import SCALE, Unit, ticks
+from gamecock.audit.problem import Assignment, Problem, Slot
+from gamecock.domain.catalog import Program, ScopeRef
+from gamecock.domain.requirements import (
+    AllNode,
+    AnyNode,
+    AttestNode,
+    CountNode,
+    CourseNode,
+    CreditsNode,
+)
+
+
+class SearchLimit(RuntimeError):
+    """No verified optimum is available."""
+
+
+def _sum(terms: Iterable[cp.LinearExpr]) -> cp.LinearExpr:
+    return cp.LinearExpr.sum(list(terms))
+
+
+class _Model:
+    def __init__(self, problem: Problem) -> None:
+        self.data = problem.ledger
+        self.slots = problem.slots
+        self.m = cp.CpModel()
+        self.active = {k: self.m.new_bool_var("") for k in self.slots}
+        self.complete = {k: self.m.new_bool_var("") for k in self.slots}
+        self.vars: dict[str, list[tuple[Unit, cp.IntVar]]] = {}
+        self.by_record: dict[str, dict[str, cp.IntVar]] = defaultdict(dict)
+        self.obligations: list[cp.LinearExpr] = []
+        self.progress: list[cp.LinearExpr] = []
+        self.finished: list[cp.LinearExpr] = []
+        self.specific: list[cp.LinearExpr] = []
+        self.substitutions: list[cp.LinearExpr] = []
+        for k, s in self.slots.items():
+            if k in problem.choices or not s.ancestors:
+                self.m.add(self.active[k] == 1)
+            pairs = [(unit, self.m.new_bool_var("")) for unit in s.candidates]
+            self.vars[k] = pairs
+            uses: dict[str, list[cp.IntVar]] = defaultdict(list)
+            for unit, v in pairs:
+                self.m.add(v <= self.active[k])
+                for rid in unit.ids:
+                    uses[rid].append(v)
+            for rid, vs in sorted(uses.items()):
+                if len(vs) > 1:
+                    self.m.add_at_most_one(vs)
+                flag = self._used(vs)
+                self.by_record[rid][k] = flag
+                if not s.optional:
+                    if self.data.records[rid].status == "completed":
+                        self.finished.append(flag)
+                    self.specific.append(s.specificity * flag)
+        for p in self.data.programs:
+            self._policies(p)
+            for s in self.slots.values():
+                if s.program == p.id:
+                    self._node(s, p)
+
+    def _used(self, vs: list[cp.IntVar]) -> cp.IntVar:
+        if len(vs) == 1:
+            return vs[0]
+        result = self.m.new_bool_var("")
+        self.m.add_max_equality(result, vs)
+        return result
+
+    def _reached(self, value: cp.LinearExpr, goal: int | cp.LinearExpr) -> cp.IntVar:
+        result = self.m.new_bool_var("")
+        self.m.add(value >= goal).only_enforce_if(result)
+        self.m.add(value < goal).only_enforce_if(~result)
+        return result
+
+    def _hours(self, keys: set[str], *, resident: bool = False) -> cp.LinearExpr:
+        terms = []
+        for rid, vs in self.by_record.items():
+            if resident and self.data.records[rid].origin != "usc":
+                continue
+            flags = [v for k, v in vs.items() if k in keys]
+            if flags:
+                terms.append(self.data.singles[rid].hours * self._used(flags))
+        return _sum(terms)
+
+    def _allows_overlay(self, rid: str, a: str, b: str) -> bool:
+        first, second = self.slots[a].node, self.slots[b].node
+        if not (
+            isinstance(first, CreditsNode | CountNode)
+            and isinstance(second, CreditsNode | CountNode)
+        ):
+            return False
+        unit = self.data.singles[rid]
+        allowed = {r.outcome for r in self.data.catalog.core.outcomes if r.overlay_allowed}
+        outcomes = unit.outcomes
+        return any(
+            x != y
+            and (x in allowed or y in allowed)
+            and ((x, y) in unit.overlays or (y, x) in unit.overlays)
+            for x in outcomes.intersection(first.filter.outcomes)
+            for y in outcomes.intersection(second.filter.outcomes)
+        )
+
+    def _atomic(self, p: Program) -> None:
+        regs = self.data.catalog.regulations
+        overlays = []
+        for rid, vs in self.by_record.items():
+            keys = [k for k in vs if self.slots[k].program == p.id and not self.slots[k].reuse]
+            prereqs = [vs[k] for k in keys if self.slots[k].prerequisite]
+            if len(prereqs) > 1:
+                self.m.add_at_most_one(prereqs)
+            degree = [k for k in keys if not self.slots[k].prerequisite]
+            core = [k for k in degree if self.slots[k].component == "carolina_core"]
+            for a, b in combinations(degree, 2):
+                ca, cb = self.slots[a].component, self.slots[b].component
+                if ca == cb == "carolina_core" and self._allows_overlay(rid, a, b):
+                    continue
+                if (
+                    ca == cb
+                    or "elective" in (ca, cb)
+                    or (ca in regs.exclusive_components and cb in regs.exclusive_components)
+                ):
+                    self.m.add(vs[a] + vs[b] <= 1)
+            if len(core) > 1:
+                count = _sum(vs[k] for k in core)
+                self.m.add(count <= 2)
+                overlays.append(self._reached(count, 2))
+        self.m.add(_sum(overlays) <= self.data.catalog.core.max_overlays)
+
+    def _scope(self, pid: str, ref: ScopeRef) -> set[str]:
+        if ref.node_id:
+            root = f"{pid}/{ref.node_id}"
+            return {
+                k
+                for k, s in self.slots.items()
+                if s.contributes and (k == root or root in s.ancestors)
+            }
+        return {
+            k
+            for k, s in self.slots.items()
+            if s.contributes
+            and s.component == ref.component
+            and (ref.where == "anywhere" or (s.program == pid) == (ref.where == "this"))
+        }
+
+    def _policies(self, p: Program) -> None:
+        self._atomic(p)
+        for rule in p.sharing:
+            a, b = self._scope(p.id, rule.a), self._scope(p.id, rule.b)
+            shared = []
+            for vs in self.by_record.values():
+                left = [v for k, v in vs.items() if k in a]
+                right = [v for k, v in vs.items() if k in b]
+                if left and right:
+                    shared.append(self._reached(self._used(left) + self._used(right), 2))
+            self.m.add(_sum(shared) <= rule.max_courses)
+        degree = {k for k, s in self.slots.items() if s.program == p.id and s.contributes}
+        core = {k for k in degree if self.slots[k].component == "carolina_core"}
+        target = ticks(self.data.catalog.core.minimum_hours)
+        if core and target:
+            self.obligations.append(target * self._reached(self._hours(core), target))
+
+        regs = self.data.catalog.regulations
+        section = {k for k in degree if self.slots[k].component == p.kind}
+        share = Fraction(
+            str(regs.major_residency_share if p.kind == "major" else regs.minor_residency_share)
+        ).limit_denominator()
+        if section and share:
+            # Never satisfy the ratio by simply leaving all transfer courses unassigned.
+            demand = sum(
+                self.slots[k].demand
+                for k in sorted(section)
+                if not self.slots[k].ancestors and not self.slots[k].optional
+            )
+            if p.kind == "minor":
+                demand = max(demand, ticks(p.total_hours.min))
+            total = self._hours(section)
+            resident = self._hours(section, resident=True)
+            base = self.m.new_int_var(0, max(demand, 200 * 200 * SCALE), "")
+            self.m.add_max_equality(base, [total, demand, 1])
+            met = self._reached(share.denominator * resident, share.numerator * base)
+            self.obligations.append(max(SCALE, round(share * demand)) * met)
+
+    def _node(self, s: Slot, p: Program) -> None:
+        k, n = s.key, s.node
+        active, done = self.active[k], self.complete[k]
+        pairs = self.vars[k]
+        count = _sum(v for _, v in pairs)
+        if isinstance(n, AnyNode):
+            self.m.add(_sum(self.active[c] for c in s.children) <= n.n * active)
+            self.m.add(done == self._reached(_sum(self.complete[c] for c in s.children), n.n))
+        elif isinstance(n, AllNode):
+            for c in s.children:
+                self.m.add(self.active[c] == active)
+            required = [self.complete[c] for c in s.children if not self.slots[c].node.optional]
+            self.m.add_min_equality(done, [active, *required])
+        elif isinstance(n, AttestNode):
+            self.m.add(done == (active if k in self.data.request.attested else 0))
+        elif isinstance(n, CourseNode | CountNode | CreditsNode):
+            hours = _sum(unit.hours * v for unit, v in pairs)
+            demand: int | cp.LinearExpr = s.demand
+            if isinstance(n, CreditsNode):
+                if n.fill_to_total:
+                    others = {
+                        key
+                        for key, t in self.slots.items()
+                        if t.program == p.id and not t.prerequisite and key != k
+                    }
+                    demand = self.m.new_int_var(
+                        s.demand, max(s.demand, ticks(p.total_hours.min)), ""
+                    )
+                    self.m.add_max_equality(
+                        demand, [s.demand, ticks(p.total_hours.min) - self._hours(others)]
+                    )
+                self.m.add_min_equality(done, [active, self._reached(hours, demand)])
+                # An atomic final course may overshoot, but no selected course can
+                # be removed without dropping back below the hours requirement.
+                for unit, v in pairs:
+                    self.m.add(hours - unit.hours < demand).only_enforce_if(v)
+            else:
+                limit = n.n if isinstance(n, CountNode) else 1
+                self.m.add(count <= limit)
+                self.m.add(done == self._reached(count, limit))
+            if not s.optional:
+                capped = self.m.new_int_var(0, max(s.demand, 200 * SCALE), "")
+                self.m.add_min_equality(capped, [hours, demand])
+                self.progress.append(capped)
+        else:
+            self.m.add(done == 0)
+        if s.obligation and not s.optional and not isinstance(n, AllNode):
+            self.obligations.append(max(SCALE, s.demand) * done)
+        if n.fallback:
+            self.substitutions.append(-done)
+
+    def optimize(self, limit: float) -> Assignment:
+        solver = cp.CpSolver()
+        solver.parameters.num_workers = 1
+        solver.parameters.random_seed = 0
+        solver.parameters.max_deterministic_time = limit
+        solver.parameters.absolute_gap_limit = 0.0
+
+        def fix(objective: cp.LinearExpr) -> None:
+            self.m.maximize(objective)
+            status = solver.solve(self.m)
+            if status in (cp.FEASIBLE, cp.UNKNOWN):
+                raise SearchLimit("Could not prove an optimal audit within the work limit.")
+            if status != cp.OPTIMAL:
+                raise RuntimeError("Invalid or infeasible audit model")
+            self.m.add(objective == solver.value(objective))
+
+        fix(_sum(self.obligations))
+        # At equal obligation credit, use a published substitution only if necessary.
+        for terms in (self.substitutions, self.progress, self.finished, self.specific):
+            if terms:
+                fix(_sum(terms))
+        # A binary prefix has a unique integer value. Each bit outweighs all
+        # following bits combined. Fixing 40 at once is identical to 40 individual
+        # feasibility probes, and keeps objectives exactly representable.
+        ordered = [vs[k] for _, vs in sorted(self.by_record.items()) for k in sorted(vs)]
+        for block in batched(ordered, 40, strict=False):
+            fix(_sum((1 << i) * v for i, v in enumerate(reversed(block))))
+        return Assignment(
+            frozenset(k for k, x in self.active.items() if solver.value(x)),
+            {k: tuple(u for u, v in pairs if solver.value(v)) for k, pairs in self.vars.items()},
+        )
+
+
+def solve(problem: Problem, *, work_limit: float = 1.0) -> Assignment:
+    return _Model(problem).optimize(work_limit)
