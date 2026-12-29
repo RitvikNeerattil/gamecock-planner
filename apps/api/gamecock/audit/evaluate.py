@@ -264,7 +264,15 @@ class _Report:
             self.node(f"{p.id}/{n.id}")
             for n in (*((p.prerequisites,) if p.prerequisites else ()), *p.requirements)
         )
-        grades = tuple(gpa(self.problem, self.assignment, p.id, rule) for rule in p.gpa_rules)
+        grades = []
+        for rule in p.gpa_rules:
+            grade, left_out = gpa(self.problem, self.assignment, p.id, rule)
+            grades.append(grade)
+            if left_out:
+                self.warnings.append(
+                    f"{p.title}: {rule.label} does not include {', '.join(left_out)}. "
+                    "Ask an advisor whether it should."
+                )
         hours, overlays = self.summary()
 
         def reviews(n: AuditNode) -> int:
@@ -313,7 +321,7 @@ class _Report:
             trust=p.trust,
             trust_note=p.trust_note,
             requirements=roots,
-            gpa=grades,
+            gpa=tuple(grades),
             hours=tuple(hours),
             overlays_used=overlays,
             review_count=count,

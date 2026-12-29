@@ -20,6 +20,8 @@ from gamecock.domain.requirements import (
     CreditsNode,
 )
 
+TIE_BREAK_LIMIT = 0.1
+
 
 class SearchLimit(RuntimeError):
     """No verified optimum is available."""
@@ -41,9 +43,9 @@ class _Model:
         self.by_record: dict[str, dict[str, cp.IntVar]] = defaultdict(dict)
         self.named: list[cp.LinearExpr] = []
         self.gaps: dict[str, cp.LinearExpr] = {}
-        self.policy_gaps: list[tuple[cp.LinearExpr, int]] = []
+        self.policy_gaps: list[tuple[cp.LinearExpr, int, bool]] = []
         self.total_gaps: list[cp.LinearExpr] = []
-        self.finished: list[cp.LinearExpr] = []
+        self.pending: list[cp.LinearExpr] = []
         self.specific: list[cp.LinearExpr] = []
         self.substitutions: list[cp.LinearExpr] = []
         for k, s in self.slots.items():
@@ -62,9 +64,12 @@ class _Model:
                 flag = self._used(vs)
                 self.by_record[rid][k] = flag
                 if not s.optional:
-                    if self.data.records[rid].status == "completed":
-                        self.finished.append(flag)
-                    self.specific.append(s.specificity * flag)
+                    if self.data.records[rid].status == "in_progress":
+                        self.pending.append(-flag)
+                    # Free electives score nothing. Rewarding them would pack in as many
+                    # short courses as fit, which is slow to prove and means nothing.
+                    if s.specificity:
+                        self.specific.append(s.specificity * flag)
         for p in self.data.programs:
             for s in self.slots.values():
                 if s.program == p.id:
@@ -172,7 +177,11 @@ class _Model:
         if core:
             target = ticks(self.data.catalog.core.minimum_hours)
             self.policy_gaps.append(
-                (self._positive(target - self._hours(core) - self._remaining(core)), 1)
+                (
+                    self._positive(target - self._hours(core) - self._remaining(core)),
+                    1,
+                    p.kind == "major",
+                )
             )
 
         regs = self.data.catalog.regulations
@@ -198,7 +207,7 @@ class _Model:
             floor = int(denominator * share) * demand
             from_transfer = int(denominator * ratio) * (total - resident)
             gap = self._positive(floor - covered, from_transfer - covered)
-            self.policy_gaps.append((gap, denominator))
+            self.policy_gaps.append((gap, denominator, p.kind == "major"))
 
     def _remaining(self, keys: set[str]) -> cp.LinearExpr:
         return _sum(v for k, v in self.gaps.items() if k in keys)
@@ -265,10 +274,17 @@ class _Model:
                 limit = n.n if isinstance(n, CountNode) else 1
                 self.m.add(count <= limit)
                 self.m.add(done == self._reached(count, limit))
-            if not s.optional and not (isinstance(n, CreditsNode) and n.fill_to_total):
-                capped = self.m.new_int_var(0, max(s.demand, 200 * SCALE), "")
-                self.m.add_min_equality(capped, [hours, demand])
-                self.gaps[k] = s.demand * active - capped
+            if s.optional:
+                pass
+            elif isinstance(n, CreditsNode):
+                if not n.fill_to_total:
+                    capped = self.m.new_int_var(0, max(s.demand, 200 * SCALE), "")
+                    self.m.add_min_equality(capped, [hours, demand])
+                    self.gaps[k] = s.demand * active - capped
+            else:
+                # Each missing course leaves its hours. A filled place leaves nothing,
+                # even when the course is shorter than the published hours.
+                self.gaps[k] = s.demand // limit * (limit * active - count)
                 if isinstance(n, CourseNode) and s.obligation:
                     self.named.append(done)
         else:
@@ -282,6 +298,29 @@ class _Model:
         solver.parameters.random_seed = 0
         solver.parameters.max_deterministic_time = limit
         solver.parameters.absolute_gap_limit = 0.0
+        # The stronger relaxation proves the hours levels far sooner on real programs.
+        solver.parameters.linearization_level = 2
+
+        # The search can stall on its first assignment although an easy one exists: each named
+        # course in its place and nothing else applied. Hints speed it up, never change it.
+        placed: set[str] = set()
+        for k, pairs in self.vars.items():
+            s = self.slots[k]
+            named = isinstance(s.node, CourseNode) and s.obligation and not s.optional
+            for i, (unit, v) in enumerate(pairs):
+                use = named and i == 0 and not placed.intersection(unit.ids)
+                self.m.add_hint(v, use)
+                if use:
+                    placed.update(unit.ids)
+
+        values: list[int] = []
+
+        def keep() -> None:
+            """Start the next level from this level's answer."""
+            values[:] = solver.response_proto.solution
+            self.m.clear_hints()  # type: ignore[no-untyped-call]
+            for i, value in enumerate(values):
+                self.m.add_hint(self.m.get_int_var_from_proto_index(i), value)
 
         def fix(objective: cp.LinearExpr) -> None:
             self.m.maximize(objective)
@@ -291,29 +330,44 @@ class _Model:
             if status != cp.OPTIMAL:
                 raise RuntimeError("Invalid or infeasible audit model")
             self.m.add(objective == solver.value(objective))
+            keep()
+
+        def work(*, majors_only: bool) -> cp.LinearExpr:
+            majors = {p.id for p in self.data.programs if p.kind == "major"}
+            gaps = [
+                g
+                for k, g in self.gaps.items()
+                if not majors_only or self.slots[k].program in majors
+            ]
+            policies = [(g, d) for g, d, major in self.policy_gaps if major or not majors_only]
+            scale = lcm(*(d for _, d in policies))
+            return scale * _sum(gaps) + _sum((scale // d) * g for g, d in policies)
 
         if self.named:
             fix(_sum(self.named))
-        scale = lcm(*(d for _, d in self.policy_gaps))
-        work = scale * _sum(self.gaps.values()) + _sum(
-            (scale // d) * gap for gap, d in self.policy_gaps
-        )
-        fix(-work)
+        fix(-work(majors_only=False))
+        if len({p.kind for p in self.data.programs}) > 1:
+            fix(-work(majors_only=True))
         fix(-_sum(self.total_gaps))
-        for terms in (self.substitutions, self.finished, self.specific):
+        for terms in (self.substitutions, self.pending, self.specific):
             if terms:
                 fix(_sum(terms))
-        # A binary prefix has a unique integer value. Each bit outweighs all
-        # following bits combined. Fixing 40 at once is identical to 40 individual
-        # feasibility probes, and keeps objectives exactly representable.
+        # Every remaining assignment is equally good by the rules above, so this only picks one
+        # of them the same way each time. No proof is needed: the search is deterministic, and
+        # its best answer within the limit is kept.
+        solver.parameters.max_deterministic_time = min(limit, TIE_BREAK_LIMIT)
         ordered = [vs[k] for _, vs in sorted(self.by_record.items()) for k in sorted(vs)]
         for block in batched(ordered, 40, strict=False):
-            fix(_sum((1 << i) * v for i, v in enumerate(reversed(block))))
+            self.m.maximize(_sum((1 << i) * v for i, v in enumerate(reversed(block))))
+            if solver.solve(self.m) in (cp.OPTIMAL, cp.FEASIBLE):
+                keep()
+            for v in block:
+                self.m.add(v == values[v.index])
         return Assignment(
-            frozenset(k for k, x in self.active.items() if solver.value(x)),
-            {k: tuple(u for u, v in pairs if solver.value(v)) for k, pairs in self.vars.items()},
+            frozenset(k for k, x in self.active.items() if values[x.index]),
+            {k: tuple(u for u, v in pairs if values[v.index]) for k, pairs in self.vars.items()},
         )
 
 
-def solve(problem: Problem, *, work_limit: float = 1.0) -> Assignment:
+def solve(problem: Problem, *, work_limit: float = 5.0) -> Assignment:
     return _Model(problem).optimize(work_limit)

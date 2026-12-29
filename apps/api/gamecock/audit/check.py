@@ -401,6 +401,8 @@ class _Verifier:
                     if k != root and root not in t.ancestors:
                         continue
                     codes.update(a.code for a in self.nodes[k].applied)
+                    if k not in self.a.active:
+                        continue
                     if isinstance(t.node, CourseNode):
                         codes.add(t.node.course)
                     elif isinstance(t.node, CountNode | CreditsNode):

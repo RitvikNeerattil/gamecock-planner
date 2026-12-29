@@ -41,16 +41,16 @@ class Slot:
     @property
     def specificity(self) -> int:
         if isinstance(self.node, CourseNode):
-            return 4
+            return 3
         if isinstance(self.node, CountNode | CreditsNode):
             f = self.node.filter
             if f.courses and not (f.ranges or f.outcomes):
-                return 3
+                return 2
             if f.outcomes or any(
                 r.subject or r.min_number > 101 or r.max_number < 999 for r in f.ranges
             ):
-                return 2
-        return 1
+                return 1
+        return 0
 
 
 @dataclass

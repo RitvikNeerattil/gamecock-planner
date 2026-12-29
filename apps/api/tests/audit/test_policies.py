@@ -9,7 +9,7 @@ from gamecock.audit.normalize import AuditInputError, normalize
 from gamecock.audit.problem import Problem
 from gamecock.audit.solve import solve
 
-from .fixtures import A, B, C, D, course, credits, named, program, record, setup
+from .fixtures import A, B, C, D, course, credits, named, node, program, record, setup
 
 
 def test_rejected_records_are_reported():
@@ -220,6 +220,30 @@ def test_gpa_all_attempts_and_extra_courses():
     assert [g.actual for g in r.gpa] == pytest.approx([7 / 3, 7 / 4, 4])
     assert [g.met for g in r.gpa] == [True, False, True]
     assert audit(*setup([p], [])).programs[0].gpa[0].met is None
+
+
+def test_gpa_leaves_out_unused_alternatives_and_says_so():
+    rule = dict(label="Program GPA", scope="nodes", node_ids=["pick"], minimum=2)
+    group = node(
+        "pick",
+        "any",
+        children=[
+            credits("electives", 3, {"ranges": [{"subject": "DEMO", "min_number": 202}]}),
+            node("track", "all", children=[named("t1", A), named("t2", B)]),
+        ],
+    )
+    records = [
+        record(C, grade="B"),
+        record(A, grade="A"),
+        record(D, grade="F", status="no_credit"),
+        record(B, grade="W", status="withdrawn"),
+    ]
+    result = audit(*setup([program(group, gpa_rules=[rule])], records))
+    assert result.programs[0].gpa[0].actual == 3
+    assert (
+        f"main: Program GPA does not include {A}, {D}. Ask an advisor whether it should."
+        in result.warnings
+    )
 
 
 def test_repeat_warnings_are_advisory():

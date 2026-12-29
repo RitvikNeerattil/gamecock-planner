@@ -13,18 +13,40 @@ from gamecock.domain.results import GpaResult
 from gamecock.domain.student import CourseRecord
 
 
-def gpa(problem: Problem, assignment: Assignment, pid: str, rule: GpaRule) -> GpaResult:
+def gpa(
+    problem: Problem, assignment: Assignment, pid: str, rule: GpaRule
+) -> tuple[GpaResult, tuple[str, ...]]:
+    """The result, and courses the published scope may cover that were left out of it."""
     data = problem.ledger
     scoped = set(rule.extra_courses)
     roots = {f"{pid}/{k}" for k in rule.node_ids}
+    leaves = []
     for k, s in problem.slots.items():
         if k in roots or roots.intersection(s.ancestors):
-            if isinstance(s.node, CourseNode):
-                scoped.add(s.node.course)
-            if isinstance(s.node, CreditsNode | CountNode):
-                scoped.update(s.node.filter.courses)
+            leaves.append(s.node)
+            # An alternative the student is not using names courses that need not count.
+            if k in assignment.active:
+                if isinstance(s.node, CourseNode):
+                    scoped.add(s.node.course)
+                if isinstance(s.node, CreditsNode | CountNode):
+                    scoped.update(s.node.filter.courses)
             for unit in assignment.selected[k]:
                 scoped.update(unit.codes)
+
+    def possible(r: CourseRecord) -> bool:
+        codes = data.index.aliases(r.code)
+        unit = data.singles.get(r.id)
+        outcomes = unit.outcomes if unit else frozenset[str]()
+        return any(
+            (isinstance(n, CourseNode) and n.course in codes)
+            or (
+                isinstance(n, CreditsNode | CountNode)
+                and n.filter.matches(codes, hours=r.hours, outcomes=outcomes)
+            )
+            for n in leaves
+        )
+
+    left_out = set()
     points = hours = 0.0
     for r in data.records.values():
         if r.status not in ("completed", "no_credit") or not counts_in_gpa(r.grade or "", r.origin):
@@ -32,15 +54,18 @@ def gpa(problem: Problem, assignment: Assignment, pid: str, rule: GpaRule) -> Gp
         if r.excluded_from_gpa and (rule.scope == "institutional" or rule.apply_forgiveness):
             continue
         if rule.scope == "nodes" and not data.index.aliases(r.code).intersection(scoped):
+            if possible(r):
+                left_out.add(r.code)
             continue
         hours += r.hours
         points += r.hours * GRADE_POINTS[normalize_grade(r.grade or "")]
-    return GpaResult(
+    result = GpaResult(
         label=rule.label,
         minimum=rule.minimum,
         actual=points / hours if hours else None,
         met=points >= hours * rule.minimum if hours else None,
     )
+    return result, tuple(sorted(left_out))
 
 
 def repeat_warnings(data: Ledger, p: Program) -> list[str]:
