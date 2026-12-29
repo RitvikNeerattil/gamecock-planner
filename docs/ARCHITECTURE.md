@@ -104,7 +104,7 @@ Matching courses to requirements is an assignment problem. CSCE 146 may fit thre
 2. Capped progress on active branches.
 3. Completed courses over in-progress courses.
 4. The most specific leaf.
-5. A total tie-break: go through the records in sorted order and give each one its lowest-ranked possible node, fixing that choice before moving to the next record. No two different assignments can tie.
+5. A total tie-break: take every (record id, node id) assignment Boolean in sorted order and set each to 1 if still possible, fixing it before the next. This covers records used twice through an overlay or sharing, so no two different assignments can tie.
 
 **Determinism.** Inputs are sorted first. One worker, a fixed seed and a deterministic work limit, not a wall-clock limit. If a level reaches the limit without proof of optimality, the audit returns an error and not a possibly wrong answer.
 
