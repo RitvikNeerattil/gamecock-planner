@@ -223,7 +223,7 @@ Official portals do not combine interactive prerequisite exploration with editab
 | **Withdrawals (`W`)** | Excluded from GPA; `0` earned credits. | Listed in transcript; never satisfies requirements. |
 | **`WF` grade** | Enters GPA as `0.0` and counts as attempted hours (S4); `0` degree credit. | Reflected in GPA drop; requirement stays unmet. |
 | **Incomplete (`I`)** | Excluded from GPA and earned hours; not counted as `In Progress` credit. | Warning badge prompts user to update once resolved. |
-| **Pass-fail / Non-GPA (`S`, `U`, `AUD`, `T`, `CR`, transfer codes)** | Excluded from GPA (S4). `S`, `T`, `TR`, `CR` and `TA` to `TD` earn eligible hours; `U`, `AUD` earn `0`. An unrecognised code earns nothing until the student confirms it. | Credit counted where allowed; GPA unaffected. |
+| **Pass-fail / Non-GPA (`S`, `U`, `AUD`, `T`, `CR`, transfer codes)** | Excluded from GPA (S4). `S`, `T`, `TR`, `CR` and `TA` to `TC` earn eligible hours; `TD+`, `TD` and `TF` earn `0`; `U`, `AUD` earn `0`. An unrecognised code earns nothing until the student confirms it. | Credit counted where allowed; GPA unaffected. |
 | **AP credit without direct equivalent** | Never silently satisfies named-course rules; stays unmapped or general elective if `>100` level. | Highlighted for manual catalog mapping or advisor review. |
 | **Unknown courses** | Retained in transcript state; excluded from automated named-course satisfaction. | "Unknown catalog course" warning + manual mapping control. |
 | **Cross-listed courses** | Equivalent cross-listed codes satisfy requirements/prereqs (S2); physical attempt counted once. | Audit shows cross-listed match; planner blocks duplicate. |
