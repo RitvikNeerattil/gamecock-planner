@@ -104,20 +104,27 @@ Matching courses to requirements is an assignment problem. CSCE 146 may fit thre
 
 1. Most named courses in place: always-required leaves that name one course and hold it. Only that course can fill such a leaf, and it usually cannot be retaken, so using it elsewhere would make the degree impossible to finish.
 2. Least structured work left, in hours:
-   - A leaf leaves its demand minus its applied hours. An `all` group leaves the sum of its required children.
+   - A credit-hours leaf leaves its demand minus its applied hours. A named course or count leaf leaves the hours of each course still missing, so a filled place leaves nothing even when the course is short. An `all` group leaves the sum of its required children.
    - An active `any` group leaves the sum over its `n` active children. Undecidable children are active only when there are too few others.
    - A threshold policy adds its shortfall minus the structured work still left in its own scope, and never less than zero. The scope is the Core for the Core minimum, and the major or minor for its residency share.
    - For a residency share `s`, the USC hours needed are the larger of `s × demand` and `s / (1 - s) × transfer hours applied`. The second term matters because each added USC hour also raises the total. With a share of one half, 6 transfer hours need 6 USC hours, not 3.
    - `fill_to_total` leaves are not counted here.
-3. Least hours short of the degree total.
-4. Fewest published substitutions.
-5. Completed courses over in-progress courses.
-6. The most specific leaf.
-7. A total tie-break: take every (record id, node id) assignment Boolean in sorted order and set each to 1 if still possible, fixing it before the next. This covers records used twice through an overlay or sharing, so no two different assignments can tie.
+3. Least structured work left in majors, when the student also has a minor. If one course could finish either, it finishes the degree.
+4. Least hours short of the degree total.
+5. Fewest published substitutions.
+6. Fewest in-progress courses, so completed work is used first.
+7. The most specific leaves. Free electives score nothing: rewarding them would pack in as many short courses as fit, which means nothing to a student and is slow to prove.
+8. A tie-break over (record id, node id) in sorted order. Any answer here is equally good by every rule above, so it only has to be repeatable. It keeps the best answer found within a small deterministic limit, without a proof.
 
 Counting completed obligations first looks natural but is wrong. It moves a course out of the leaf that names it to finish a bigger block, and the student is told more hours remain than do. Tests must cover: a named course against a larger block, a policy that competes with an overlay, transfer credit that would break a residency share, free electives against an `any` group, and an `any` group against named courses.
 
-**Determinism.** Inputs are sorted first. One worker, a fixed seed and a deterministic work limit, not a wall-clock limit. If a level reaches the limit without proof of optimality, the audit returns an error and not a possibly wrong answer.
+**Determinism.** Inputs are sorted first. One worker, a fixed seed and a deterministic work limit, not a wall-clock limit. If a level from 1 to 7 reaches the limit without proof of optimality, the audit returns an error and not a possibly wrong answer.
+
+**Speed.** The search starts from an easy solution (each named course in its place, nothing else applied), and each level starts from the answer before it. The LP relaxation is set to its strongest level. Without these, some real programs reached the limit.
+
+**Checks.** On small random catalogs, the first seven levels are compared with an exhaustive search that shares no code with the engine.
+
+**Program GPA** covers the courses named by the alternatives in use, plus the courses applied to them. The audit lists other attempts the published scope might cover and tells the student to ask.
 
 The solver only decides which course goes where. A separate evaluator walks the tree with that assignment and writes statuses and explanations. An independent checker then re-tests every policy, in tests and at runtime.
 

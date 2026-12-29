@@ -4,6 +4,23 @@
  */
 
 export interface paths {
+    "/api/v1/audit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post */
+        post: operations["auditDegree"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/meta": {
         parameters: {
             query?: never;
@@ -15,6 +32,23 @@ export interface paths {
         get: operations["getMeta"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transcripts/parse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Parse Upload */
+        post: operations["parseTranscript"];
         delete?: never;
         options?: never;
         head?: never;
@@ -42,10 +76,198 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AppliedCourse */
+        AppliedCourse: {
+            /** Code */
+            code: string;
+            /**
+             * Counts For Hours
+             * @description False when this use adds no hours to this program's total, as with the second half of an overlay. Decided separately for each program.
+             * @default true
+             */
+            counts_for_hours: boolean;
+            /** Hours */
+            hours: number;
+            /**
+             * In Progress
+             * @default false
+             */
+            in_progress: boolean;
+            /** Record Id */
+            record_id: string;
+        };
+        /** AuditNode */
+        AuditNode: {
+            /**
+             * Applied
+             * @default []
+             */
+            applied: components["schemas"]["AppliedCourse"][];
+            /**
+             * Children
+             * @default []
+             */
+            children: components["schemas"]["AuditNode"][];
+            /**
+             * Component
+             * @description None for program prerequisites.
+             */
+            component: ("carolina_core" | "college" | "program" | "major" | "minor" | "elective") | null;
+            /**
+             * Hours Applied
+             * @default 0
+             */
+            hours_applied: number;
+            /** Hours Required */
+            hours_required?: number | null;
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Note */
+            note?: string | null;
+            /**
+             * Optional
+             * @default false
+             */
+            optional: boolean;
+            /**
+             * Remaining
+             * @description Plain-language gap.
+             */
+            remaining?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "complete" | "in_progress" | "partial" | "not_started" | "needs_review" | "placeholder";
+            /**
+             * Suggestions
+             * @description Course codes that would help.
+             * @default []
+             */
+            suggestions: string[];
+            /** Type */
+            type: string;
+            /**
+             * Used Fallback
+             * @default false
+             */
+            used_fallback: boolean;
+        };
+        /** AuditRequest */
+        AuditRequest: {
+            /**
+             * Attested
+             * @description Attest nodes as 'program-id/node-id'.
+             * @default []
+             */
+            attested: string[];
+            /**
+             * Choices
+             * @description Children of `any` nodes the student picked, as 'program-id/node-id', for example a concentration in place of major electives.
+             * @default []
+             */
+            choices: string[];
+            /** Program Ids */
+            program_ids: string[];
+            /** Records */
+            records: components["schemas"]["CourseRecord"][];
+            /** Year */
+            year: string;
+        };
+        /** AuditResult */
+        AuditResult: {
+            /**
+             * Data Updated At
+             * Format: date-time
+             */
+            data_updated_at: string;
+            /** Disclaimer */
+            disclaimer: string;
+            /** Programs */
+            programs: components["schemas"]["ProgramAudit"][];
+            /**
+             * Unused
+             * @description Credit not applied to anything.
+             */
+            unused: components["schemas"]["AppliedCourse"][];
+            /**
+             * Warnings
+             * @default []
+             */
+            warnings: string[];
+            /** Year */
+            year: string;
+        };
+        /**
+         * CourseRecord
+         * @description One transcript line. ``code`` is free text: transfer credit may have no USC match.
+         */
+        CourseRecord: {
+            /** Code */
+            code: string;
+            /**
+             * Excluded From Gpa
+             * @description Grade forgiveness was applied.
+             * @default false
+             */
+            excluded_from_gpa: boolean;
+            /** Grade */
+            grade?: string | null;
+            /** Hours */
+            hours: number;
+            /** Id */
+            id: string;
+            /**
+             * Origin
+             * @default usc
+             * @enum {string}
+             */
+            origin: "usc" | "transfer" | "exam";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "completed" | "in_progress" | "withdrawn" | "no_credit" | "unresolved";
+            /**
+             * Superseded
+             * @description Repeated later; earns no credit here.
+             * @default false
+             */
+            superseded: boolean;
+            /** Term */
+            term?: string | null;
+            /**
+             * Title
+             * @default
+             */
+            title: string;
+        };
         /** ErrorDetail */
         ErrorDetail: {
-            /** Detail */
-            detail: string;
+            detail: components["schemas"]["ErrorMessage"];
+        };
+        /** ErrorMessage */
+        ErrorMessage: {
+            /** Code */
+            code: string;
+            /** Message */
+            message: string;
+        };
+        /** GpaResult */
+        GpaResult: {
+            /** Actual */
+            actual: number | null;
+            /** Label */
+            label: string;
+            /**
+             * Met
+             * @description None when no graded courses are in scope yet.
+             */
+            met: boolean | null;
+            /** Minimum */
+            minimum: number;
         };
         /** Health */
         Health: {
@@ -60,10 +282,143 @@ export interface components {
              */
             status: "ok";
         };
+        /** HoursResult */
+        HoursResult: {
+            /** Earned */
+            earned: number;
+            /** In Progress */
+            in_progress: number;
+            /** Label */
+            label: string;
+            /**
+             * Met
+             * @description None when only an advisor can decide.
+             */
+            met: boolean | null;
+            /** Required */
+            required: number;
+        };
         /** Meta */
         Meta: {
             /** Catalog Years */
             catalog_years: string[];
+        };
+        /**
+         * ParseIssue
+         * @description A problem to show the student. Messages must never quote raw transcript text.
+         */
+        ParseIssue: {
+            /** Code */
+            code: string;
+            /** Message */
+            message: string;
+            /** Record Id */
+            record_id?: string | null;
+            /**
+             * Severity
+             * @enum {string}
+             */
+            severity: "info" | "warning" | "error";
+        };
+        /** ParsedTranscript */
+        ParsedTranscript: {
+            computed: components["schemas"]["TranscriptTotals"];
+            /**
+             * Issues
+             * @default []
+             */
+            issues: components["schemas"]["ParseIssue"][];
+            printed: components["schemas"]["TranscriptTotals"];
+            /** Records */
+            records: components["schemas"]["CourseRecord"][];
+            /**
+             * Totals Match
+             * @description None when the transcript prints no totals.
+             */
+            totals_match: boolean | null;
+        };
+        /** ProgramAudit */
+        ProgramAudit: {
+            /**
+             * Gpa
+             * @default []
+             */
+            gpa: components["schemas"]["GpaResult"][];
+            /**
+             * Hours
+             * @default []
+             */
+            hours: components["schemas"]["HoursResult"][];
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "major" | "minor";
+            /**
+             * Overlays Used
+             * @default 0
+             */
+            overlays_used: number;
+            /** Program Id */
+            program_id: string;
+            /** Requirements */
+            requirements: components["schemas"]["AuditNode"][];
+            /**
+             * Review Count
+             * @description Rules that need an advisor to decide.
+             */
+            review_count: number;
+            /** Sources */
+            sources: components["schemas"]["SourceRef"][];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "complete" | "in_progress" | "partial" | "not_started" | "needs_review" | "placeholder";
+            /** Title */
+            title: string;
+            /**
+             * Trust
+             * @enum {string}
+             */
+            trust: "verified" | "ingested";
+            /** Trust Note */
+            trust_note?: string | null;
+        };
+        /** SourceRef */
+        SourceRef: {
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "bulletin" | "major_map" | "department_page" | "regulation";
+            /**
+             * Retrieved At
+             * Format: date-time
+             */
+            retrieved_at: string;
+            /** Sha256 */
+            sha256: string;
+            /**
+             * Url
+             * Format: uri
+             */
+            url: string;
+        };
+        /** TranscriptTotals */
+        TranscriptTotals: {
+            /** Attempted */
+            attempted?: number | null;
+            /** Earned */
+            earned?: number | null;
+            /** Gpa */
+            gpa?: number | null;
+            /** Gpa Hours */
+            gpa_hours?: number | null;
+            /** Quality Points */
+            quality_points?: number | null;
         };
     };
     responses: never;
@@ -74,6 +429,57 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    auditDegree: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AuditRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditResult"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
     getMeta: {
         parameters: {
             query?: never;
@@ -90,6 +496,69 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Meta"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
+    parseTranscript: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ParsedTranscript"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
                 };
             };
             /** @description Service Unavailable */
@@ -127,7 +596,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Health"];
+                    "application/json": components["schemas"]["ErrorDetail"];
                 };
             };
         };

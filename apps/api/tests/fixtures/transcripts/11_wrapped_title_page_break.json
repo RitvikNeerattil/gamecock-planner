@@ -1,0 +1,178 @@
+{
+  "description": "Wrapped long course title crossing a page break (CSCE 567 wraps across None page break) plus a second wrapped title on page 2 (STAT 509). Fall 2024: 4*4.0 + 3*3.5 + 3*4.0 + 3*3.0 = 16.0 + 10.5 + 12.0 + 9.0 = 47.5 QP / 13.0 hrs = 3.65 GPA.",
+  "font": "Helvetica",
+  "spacing": 15,
+  "lines": [
+    "UNIVERSITY OF SOUTH CAROLINA - COLUMBIA",
+    "UNOFFICIAL ACADEMIC TRANSCRIPT",
+    "Unofficial record - not valid as an official academic transcript.",
+    "Student Name: Pagination Testman",
+    "Student ID: X00000010",
+    "Birth Date: 2005-04-03",
+    "Address: 42 Pagebreak Ave, Columbia, SC 29201",
+    "Major: Computer Science",
+    "INSTITUTION CREDIT",
+    "Term: Fall 2024",
+    {
+      "30": "Subject",
+      "76": "Course",
+      "120": "Campus",
+      "164": "Level",
+      "198": "Title",
+      "388": "Grade",
+      "428": "Credit Hours",
+      "500": "Quality Points",
+      "580": "R"
+    },
+    {
+      "30": "CSCE",
+      "76": "145",
+      "120": "COL",
+      "164": "UG",
+      "198": "Algorithmic Design I",
+      "388": "A",
+      "428": "4.000",
+      "500": "16.000",
+      "580": ""
+    },
+    {
+      "30": "CSCE",
+      "76": "567",
+      "120": "COL",
+      "164": "UG",
+      "198": "Visualization and Visual",
+      "388": "B+",
+      "428": "3.000",
+      "500": "10.500",
+      "580": ""
+    },
+    null,
+    {
+      "198": "Analytics for Scientific Data"
+    },
+    {
+      "30": "MATH",
+      "76": "241",
+      "120": "COL",
+      "164": "UG",
+      "198": "Vector Calculus",
+      "388": "A",
+      "428": "3.000",
+      "500": "12.000",
+      "580": ""
+    },
+    {
+      "30": "STAT",
+      "76": "509",
+      "120": "COL",
+      "164": "UG",
+      "198": "Statistics for Engineers",
+      "388": "B",
+      "428": "3.000",
+      "500": "9.000",
+      "580": ""
+    },
+    {
+      "198": "and Scientists"
+    },
+    {
+      "180": "Attempt Hours",
+      "260": "Earned Hours",
+      "340": "GPA Hours",
+      "420": "Quality Points",
+      "510": "GPA"
+    },
+    {
+      "36": "Term Totals:",
+      "180": "13.000",
+      "260": "13.000",
+      "340": "13.000",
+      "420": "47.500",
+      "510": "3.65"
+    },
+    "TRANSCRIPT TOTALS",
+    {
+      "180": "Attempt Hours",
+      "260": "Earned Hours",
+      "340": "GPA Hours",
+      "420": "Quality Points",
+      "510": "GPA"
+    },
+    {
+      "36": "Total Institution:",
+      "180": "13.000",
+      "260": "13.000",
+      "340": "13.000",
+      "420": "47.500",
+      "510": "3.65"
+    },
+    {
+      "36": "Overall:",
+      "180": "13.000",
+      "260": "13.000",
+      "340": "13.000",
+      "420": "47.500",
+      "510": "3.65"
+    }
+  ],
+  "expected": {
+    "records": [
+      {
+        "id": "r1",
+        "code": "CSCE 145",
+        "title": "Algorithmic Design I",
+        "hours": 4.0,
+        "grade": "A",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r2",
+        "code": "CSCE 567",
+        "title": "Visualization and Visual Analytics for Scientific Data",
+        "hours": 3.0,
+        "grade": "B+",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r3",
+        "code": "MATH 241",
+        "title": "Vector Calculus",
+        "hours": 3.0,
+        "grade": "A",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r4",
+        "code": "STAT 509",
+        "title": "Statistics for Engineers and Scientists",
+        "hours": 3.0,
+        "grade": "B",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      }
+    ],
+    "computed": {
+      "attempted": 13.0,
+      "earned": 13.0,
+      "gpa_hours": 13.0,
+      "quality_points": 47.5,
+      "gpa": 3.65
+    },
+    "totals_match": true
+  }
+}

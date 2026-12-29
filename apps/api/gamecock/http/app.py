@@ -2,21 +2,23 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from typing import Literal
 
-from fastapi import FastAPI, Request, Response
+from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
+from starlette.exceptions import HTTPException
 from starlette.middleware.cors import CORSMiddleware
 from starlette.responses import JSONResponse
 
 from gamecock.catalog.database import make_engine
 from gamecock.catalog.postgres import PostgresCatalogRepository
-from gamecock.catalog.repository import CatalogRepository
+from gamecock.catalog.repository import CachedCatalogRepository, CatalogRepository
 from gamecock.domain.base import CatalogYear
 from gamecock.http.audit import router as audit_router
-from gamecock.http.errors import ErrorDetail, error
+from gamecock.http.errors import ErrorDetail, error_response
 from gamecock.http.middleware import HTTPPolicy
+from gamecock.http.transcripts import router as transcript_router
 from gamecock.settings import Settings
 
 
@@ -32,7 +34,7 @@ class Meta(BaseModel):
 def create_app(settings: Settings | None = None) -> FastAPI:
     config = settings if settings is not None else Settings.from_env()
     engine = make_engine(config)
-    repository: CatalogRepository = PostgresCatalogRepository(engine)
+    repository: CatalogRepository = CachedCatalogRepository(PostgresCatalogRepository(engine))
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
@@ -58,20 +60,36 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # Register HTTP policy outside CORS so it also covers preflights.
     app.add_middleware(HTTPPolicy)
     app.state.catalog = repository
+    app.include_router(transcript_router)
     app.include_router(audit_router)
+
+    @app.exception_handler(HTTPException)
+    async def http_error(_request: Request, error: Exception) -> JSONResponse:
+        if isinstance(error, HTTPException):
+            return error_response(
+                error.status_code,
+                f"http-{error.status_code}",
+                "Request rejected.",
+                dict(error.headers or {}),
+            )
+        return error_response(500, "internal-error", "Internal server error")
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(_request: Request, _error: Exception) -> JSONResponse:
-        return error(422, "invalid_request", "Invalid request")
+        return error_response(422, "invalid-request", "Invalid request")
 
-    @app.get("/healthz", responses={503: {"model": Health}}, operation_id="getHealth")
-    def health(response: Response) -> Health:
+    @app.get(
+        "/healthz",
+        response_model=Health,
+        responses={503: {"model": ErrorDetail}},
+        operation_id="getHealth",
+    )
+    def health() -> Health | JSONResponse:
         try:
             with engine.connect() as connection:
                 connection.execute(text("SELECT 1"))
         except SQLAlchemyError:
-            response.status_code = 503
-            return Health(status="ok", database="unavailable")
+            return error_response(503, "database-unavailable", "Database unavailable")
         return Health(status="ok", database="ok")
 
     @app.get(
@@ -84,6 +102,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         try:
             return Meta(catalog_years=repository.list_years())
         except SQLAlchemyError:
-            return error(503, "catalog_unavailable", "Catalog unavailable")
+            return error_response(503, "catalog-unavailable", "Catalog unavailable")
 
     return app

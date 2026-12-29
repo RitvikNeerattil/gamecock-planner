@@ -4,7 +4,7 @@ from time import perf_counter
 from starlette.datastructures import MutableHeaders
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from gamecock.http.errors import error
+from gamecock.http.errors import error_response
 
 access_log = logging.getLogger("uvicorn.error.gamecock_access")
 
@@ -43,7 +43,7 @@ class HTTPPolicy:
             if response_started:
                 # A response cannot be replaced after ASGI has sent its headers.
                 raise RuntimeError("HTTP response interrupted") from None
-            response = error(500, "internal_error", "Internal server error")
+            response = error_response(500, "internal-error", "Internal server error")
             await response(scope, receive, send_with_policy)
         finally:
             route_template = getattr(scope.get("route"), "path", None) or "<unmatched>"

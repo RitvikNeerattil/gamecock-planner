@@ -1,0 +1,206 @@
+{
+  "description": "Transfer credit including courses with no direct USC equivalent (MATH 1XX, CSCE 2XX). Transfer (Fall 2023): 3.0 + 3.0 + 3.0 = 9.0 earned, 0.0 gpa_hours. USC Spring 2024: 4*4.0 + 4*2.5 = 26.0 QP / 8.0 gpa_hrs = 3.25 GPA. Overall: attempted 17.0, earned 17.0, gpa_hours 8.0, quality_points 26.0, gpa 3.25.",
+  "font": "Helvetica",
+  "spacing": 15,
+  "lines": [
+    "UNIVERSITY OF SOUTH CAROLINA - COLUMBIA",
+    "UNOFFICIAL TRANSCRIPT (NOT AN OFFICIAL RECORD)",
+    "Student Name: Mockford Testman",
+    "Student ID: X00000003",
+    "DOB: 2005-08-22",
+    "Address: 77 Dummy Rd, Lexington, SC 29072",
+    "Major: Computer Science",
+    "TRANSFER CREDIT ACCEPTED BY INSTITUTION",
+    "Term: Fall 2023 - Greenville Technical College",
+    {
+      "28": "Subj",
+      "74": "Crse",
+      "196": "Title",
+      "384": "Grade",
+      "424": "Cr Hrs",
+      "496": "QP",
+      "576": "R"
+    },
+    {
+      "28": "MATH",
+      "74": "1XX",
+      "196": "Mathematics Elective",
+      "384": "TB",
+      "424": "3.000",
+      "496": "0.000",
+      "576": ""
+    },
+    {
+      "28": "CSCE",
+      "74": "2XX",
+      "196": "Computing Elective",
+      "384": "TC+",
+      "424": "3.000",
+      "496": "0.000",
+      "576": ""
+    },
+    {
+      "28": "ENGL",
+      "74": "101",
+      "196": "Critical Reading and Composition",
+      "384": "TA",
+      "424": "3.000",
+      "496": "0.000",
+      "576": ""
+    },
+    "INSTITUTION CREDIT",
+    "Term: Spring 2024",
+    {
+      "28": "Subj",
+      "74": "Crse",
+      "118": "Campus",
+      "162": "Level",
+      "196": "Title",
+      "384": "Grade",
+      "424": "Cr Hrs",
+      "496": "QP",
+      "576": "R"
+    },
+    {
+      "28": "CSCE",
+      "74": "145",
+      "118": "COL",
+      "162": "UG",
+      "196": "Algorithmic Design I",
+      "384": "A",
+      "424": "4.000",
+      "496": "16.000",
+      "576": ""
+    },
+    {
+      "28": "MATH",
+      "74": "141",
+      "118": "COL",
+      "162": "UG",
+      "196": "Calculus I",
+      "384": "C+",
+      "424": "4.000",
+      "496": "10.000",
+      "576": ""
+    },
+    {
+      "180": "Attempt Hours",
+      "260": "Earned Hours",
+      "340": "GPA Hours",
+      "420": "Quality Points",
+      "510": "GPA"
+    },
+    {
+      "32": "Term Totals:",
+      "180": "8.000",
+      "260": "8.000",
+      "340": "8.000",
+      "420": "26.000",
+      "510": "3.25"
+    },
+    "TRANSCRIPT TOTALS",
+    {
+      "180": "Attempt Hours",
+      "260": "Earned Hours",
+      "340": "GPA Hours",
+      "420": "Quality Points",
+      "510": "GPA"
+    },
+    {
+      "32": "Total Institution:",
+      "180": "8.000",
+      "260": "8.000",
+      "340": "8.000",
+      "420": "26.000",
+      "510": "3.25"
+    },
+    {
+      "32": "Total Transfer:",
+      "180": "9.000",
+      "260": "9.000",
+      "340": "0.000",
+      "420": "0.000",
+      "510": "0.00"
+    },
+    {
+      "32": "Overall:",
+      "180": "17.000",
+      "260": "17.000",
+      "340": "8.000",
+      "420": "26.000",
+      "510": "3.25"
+    }
+  ],
+  "expected": {
+    "records": [
+      {
+        "id": "r1",
+        "code": "MATH 1XX",
+        "title": "Mathematics Elective",
+        "hours": 3.0,
+        "grade": "TB",
+        "term": "Fall 2023",
+        "status": "completed",
+        "origin": "transfer",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r2",
+        "code": "CSCE 2XX",
+        "title": "Computing Elective",
+        "hours": 3.0,
+        "grade": "TC+",
+        "term": "Fall 2023",
+        "status": "completed",
+        "origin": "transfer",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r3",
+        "code": "ENGL 101",
+        "title": "Critical Reading and Composition",
+        "hours": 3.0,
+        "grade": "TA",
+        "term": "Fall 2023",
+        "status": "completed",
+        "origin": "transfer",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r4",
+        "code": "CSCE 145",
+        "title": "Algorithmic Design I",
+        "hours": 4.0,
+        "grade": "A",
+        "term": "Spring 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r5",
+        "code": "MATH 141",
+        "title": "Calculus I",
+        "hours": 4.0,
+        "grade": "C+",
+        "term": "Spring 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      }
+    ],
+    "computed": {
+      "attempted": 17.0,
+      "earned": 17.0,
+      "gpa_hours": 8.0,
+      "quality_points": 26.0,
+      "gpa": 3.25
+    },
+    "totals_match": true
+  }
+}

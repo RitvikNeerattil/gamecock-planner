@@ -12,7 +12,7 @@ from gamecock.audit.solve import SearchLimit
 from gamecock.catalog.repository import CatalogRepository
 from gamecock.domain.results import AuditResult
 from gamecock.domain.student import AuditRequest
-from gamecock.http.errors import ErrorDetail, error
+from gamecock.http.errors import ErrorDetail, error_response
 
 __all__ = ["router"]
 
@@ -30,21 +30,21 @@ def _post(body: AuditRequest, request: Request) -> AuditResult | JSONResponse:
     try:
         snapshot = repo.get_catalog(body.year)
     except SQLAlchemyError:
-        return error(503, "catalog_unavailable", "Catalog unavailable.")
+        return error_response(503, "catalog-unavailable", "Catalog unavailable.")
     if snapshot is None:
-        return error(422, "unknown_year", "Choose an available catalog year.")
+        return error_response(422, "unknown-year", "Choose an available catalog year.")
     if snapshot.regulations is None:
-        return error(
-            503, "catalog_incomplete", "Regulations are unavailable for this catalog year."
+        return error_response(
+            503, "catalog-incomplete", "Regulations are unavailable for this catalog year."
         )
     try:
         return audit(body, Catalog.from_snapshot(snapshot))
     except AuditInputError as exc:
-        return error(422, "invalid_audit", str(exc))
+        return error_response(422, "invalid-audit", str(exc))
     except SearchLimit:
-        return error(
+        return error_response(
             422,
-            "search_limit",
+            "search-limit",
             "An optimal assignment could not be verified. "
             "Select specific alternatives or review the requirements with an advisor.",
         )

@@ -1,0 +1,238 @@
+{
+  "description": "Transfer credit from two different institutions using T, TR, TA, and TB+ grades plus one USC term. Midlands Technical College (Fall 2023): 3.0 + 4.0 = 7.0 hrs. Trident Technical College (Spring 2024): 3.0 + 3.0 = 6.0 hrs. Transfer total: 13.0 earned, 0.0 gpa_hours. USC Fall 2024: 4*3.5 + 1*4.0 = 18.0 QP / 5.0 gpa_hrs = 3.60 GPA. Overall: attempted 18.0, earned 18.0, gpa_hours 5.0, quality_points 18.0, gpa 3.60.",
+  "font": "Times-Roman",
+  "spacing": 14,
+  "lines": [
+    "UNIVERSITY OF SOUTH CAROLINA - COLUMBIA",
+    "UNOFFICIAL ACADEMIC TRANSCRIPT",
+    "Unofficial record - not valid as an official academic credential.",
+    "Student Name: Fictitia Sample",
+    "Student ID: X00000002",
+    "Birth Date: 2004-11-19",
+    "Address: 404 Mock Ave, Columbia, SC 29201",
+    "Program: Computer Science (B.S.C.S.)",
+    "TRANSFER CREDIT ACCEPTED BY INSTITUTION",
+    "Fall 2023 - Midlands Technical College",
+    {
+      "30": "Subject",
+      "76": "Course",
+      "198": "Title",
+      "388": "Grade",
+      "428": "Credit Hours",
+      "500": "Quality Points",
+      "580": "R"
+    },
+    {
+      "30": "ENGL",
+      "76": "101",
+      "198": "Critical Reading and Composition",
+      "388": "TA",
+      "428": "3.000",
+      "500": "0.000",
+      "580": ""
+    },
+    {
+      "30": "MATH",
+      "76": "141",
+      "198": "Calculus I",
+      "388": "TB+",
+      "428": "4.000",
+      "500": "0.000",
+      "580": ""
+    },
+    "Spring 2024 - Trident Technical College",
+    {
+      "30": "Subject",
+      "76": "Course",
+      "198": "Title",
+      "388": "Grade",
+      "428": "Credit Hours",
+      "500": "Quality Points",
+      "580": "R"
+    },
+    {
+      "30": "HIST",
+      "76": "111",
+      "198": "United States History to 1865",
+      "388": "T",
+      "428": "3.000",
+      "500": "0.000",
+      "580": ""
+    },
+    {
+      "30": "PHYS",
+      "76": "211",
+      "198": "Essentials of Physics I",
+      "388": "TR",
+      "428": "3.000",
+      "500": "0.000",
+      "580": ""
+    },
+    "INSTITUTION CREDIT",
+    "Term: Fall 2024",
+    {
+      "30": "Subject",
+      "76": "Course",
+      "120": "Campus",
+      "164": "Level",
+      "198": "Title",
+      "388": "Grade",
+      "428": "Credit Hours",
+      "500": "Quality Points",
+      "580": "R"
+    },
+    {
+      "30": "CSCE",
+      "76": "145",
+      "120": "COL",
+      "164": "UG",
+      "198": "Algorithmic Design I",
+      "388": "B+",
+      "428": "4.000",
+      "500": "14.000",
+      "580": ""
+    },
+    {
+      "30": "CSCE",
+      "76": "190",
+      "120": "COL",
+      "164": "UG",
+      "198": "Computing in the Modern World",
+      "388": "A",
+      "428": "1.000",
+      "500": "4.000",
+      "580": ""
+    },
+    {
+      "180": "Attempt Hours",
+      "260": "Earned Hours",
+      "340": "GPA Hours",
+      "420": "Quality Points",
+      "510": "GPA"
+    },
+    {
+      "36": "Term Totals:",
+      "180": "5.000",
+      "260": "5.000",
+      "340": "5.000",
+      "420": "18.000",
+      "510": "3.60"
+    },
+    "TRANSCRIPT TOTALS",
+    {
+      "180": "Attempt Hours",
+      "260": "Earned Hours",
+      "340": "GPA Hours",
+      "420": "Quality Points",
+      "510": "GPA"
+    },
+    {
+      "36": "Total Institution:",
+      "180": "5.000",
+      "260": "5.000",
+      "340": "5.000",
+      "420": "18.000",
+      "510": "3.60"
+    },
+    {
+      "36": "Total Transfer:",
+      "180": "13.000",
+      "260": "13.000",
+      "340": "0.000",
+      "420": "0.000",
+      "510": "0.00"
+    },
+    {
+      "36": "Overall:",
+      "180": "18.000",
+      "260": "18.000",
+      "340": "5.000",
+      "420": "18.000",
+      "510": "3.60"
+    }
+  ],
+  "expected": {
+    "records": [
+      {
+        "id": "r1",
+        "code": "ENGL 101",
+        "title": "Critical Reading and Composition",
+        "hours": 3.0,
+        "grade": "TA",
+        "term": "Fall 2023",
+        "status": "completed",
+        "origin": "transfer",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r2",
+        "code": "MATH 141",
+        "title": "Calculus I",
+        "hours": 4.0,
+        "grade": "TB+",
+        "term": "Fall 2023",
+        "status": "completed",
+        "origin": "transfer",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r3",
+        "code": "HIST 111",
+        "title": "United States History to 1865",
+        "hours": 3.0,
+        "grade": "T",
+        "term": "Spring 2024",
+        "status": "completed",
+        "origin": "transfer",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r4",
+        "code": "PHYS 211",
+        "title": "Essentials of Physics I",
+        "hours": 3.0,
+        "grade": "TR",
+        "term": "Spring 2024",
+        "status": "completed",
+        "origin": "transfer",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r5",
+        "code": "CSCE 145",
+        "title": "Algorithmic Design I",
+        "hours": 4.0,
+        "grade": "B+",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r6",
+        "code": "CSCE 190",
+        "title": "Computing in the Modern World",
+        "hours": 1.0,
+        "grade": "A",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      }
+    ],
+    "computed": {
+      "attempted": 18.0,
+      "earned": 18.0,
+      "gpa_hours": 5.0,
+      "quality_points": 18.0,
+      "gpa": 3.6
+    },
+    "totals_match": true
+  }
+}
