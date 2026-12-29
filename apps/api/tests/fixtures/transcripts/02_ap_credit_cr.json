@@ -1,0 +1,207 @@
+{
+  "description": "AP exam credit with CR grades alongside one USC term. AP Exam (Fall 2024): 4.0 + 3.0 + 4.0 = 11.0 earned hours (origin exam, CR excluded from GPA). USC Fall 2024: 4*4.0 + 4*3.0 = 28.0 QP / 8.0 gpa_hrs = 3.50 GPA. Overall: attempted 19.0, earned 19.0, gpa_hours 8.0, quality_points 28.0, gpa 28.0/8.0 = 3.50.",
+  "font": "Helvetica",
+  "spacing": 13,
+  "lines": [
+    "UNIVERSITY OF SOUTH CAROLINA - COLUMBIA",
+    "UNOFFICIAL TRANSCRIPT - FOR ADVISEMENT ONLY (NOT OFFICIAL)",
+    "Name: Sampleton Example",
+    "ID: X00000001",
+    "Date of Birth: 2006-07-04",
+    "Address: 22 Placeholder Ln, Columbia, SC 29208",
+    "Degree: B.S. in Computer Science",
+    "Major: Computer Science",
+    "TRANSFER CREDIT ACCEPTED BY INSTITUTION",
+    "Fall 2024 - College Board AP Examinations",
+    {
+      "32": "Subject",
+      "80": "Course",
+      "202": "Title",
+      "390": "Grade",
+      "430": "Hours",
+      "502": "Qual Pts",
+      "582": "R"
+    },
+    {
+      "32": "MATH",
+      "80": "141",
+      "202": "Calculus I",
+      "390": "CR",
+      "430": "4.000",
+      "502": "0.000",
+      "582": ""
+    },
+    {
+      "32": "ENGL",
+      "80": "101",
+      "202": "Critical Reading and Composition",
+      "390": "CR",
+      "430": "3.000",
+      "502": "0.000",
+      "582": ""
+    },
+    {
+      "32": "CSCE",
+      "80": "145",
+      "202": "Algorithmic Design I",
+      "390": "CR",
+      "430": "4.000",
+      "502": "0.000",
+      "582": ""
+    },
+    "INSTITUTION CREDIT",
+    "Term: Fall 2024",
+    {
+      "32": "Subject",
+      "80": "Course",
+      "124": "Campus",
+      "168": "Level",
+      "202": "Title",
+      "390": "Grade",
+      "430": "Credit Hours",
+      "502": "Quality Points",
+      "582": "R"
+    },
+    {
+      "32": "CSCE",
+      "80": "146",
+      "124": "COL",
+      "168": "UG",
+      "202": "Algorithmic Design II",
+      "390": "A",
+      "430": "4.000",
+      "502": "16.000",
+      "582": ""
+    },
+    {
+      "32": "MATH",
+      "80": "142",
+      "124": "COL",
+      "168": "UG",
+      "202": "Calculus II",
+      "390": "B",
+      "430": "4.000",
+      "502": "12.000",
+      "582": ""
+    },
+    {
+      "180": "Attempt Hours",
+      "260": "Earned Hours",
+      "340": "GPA Hours",
+      "420": "Quality Points",
+      "510": "GPA"
+    },
+    {
+      "40": "Term Totals:",
+      "180": "8.000",
+      "260": "8.000",
+      "340": "8.000",
+      "420": "28.000",
+      "510": "3.50"
+    },
+    "TRANSCRIPT TOTALS",
+    {
+      "180": "Attempt Hours",
+      "260": "Earned Hours",
+      "340": "GPA Hours",
+      "420": "Quality Points",
+      "510": "GPA"
+    },
+    {
+      "40": "Total Institution:",
+      "180": "8.000",
+      "260": "8.000",
+      "340": "8.000",
+      "420": "28.000",
+      "510": "3.50"
+    },
+    {
+      "40": "Total Transfer:",
+      "180": "11.000",
+      "260": "11.000",
+      "340": "0.000",
+      "420": "0.000",
+      "510": "0.00"
+    },
+    {
+      "40": "Overall:",
+      "180": "19.000",
+      "260": "19.000",
+      "340": "8.000",
+      "420": "28.000",
+      "510": "3.50"
+    }
+  ],
+  "expected": {
+    "records": [
+      {
+        "id": "r1",
+        "code": "MATH 141",
+        "title": "Calculus I",
+        "hours": 4.0,
+        "grade": "CR",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "exam",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r2",
+        "code": "ENGL 101",
+        "title": "Critical Reading and Composition",
+        "hours": 3.0,
+        "grade": "CR",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "exam",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r3",
+        "code": "CSCE 145",
+        "title": "Algorithmic Design I",
+        "hours": 4.0,
+        "grade": "CR",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "exam",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r4",
+        "code": "CSCE 146",
+        "title": "Algorithmic Design II",
+        "hours": 4.0,
+        "grade": "A",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r5",
+        "code": "MATH 142",
+        "title": "Calculus II",
+        "hours": 4.0,
+        "grade": "B",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      }
+    ],
+    "computed": {
+      "attempted": 19.0,
+      "earned": 19.0,
+      "gpa_hours": 8.0,
+      "quality_points": 28.0,
+      "gpa": 3.5
+    },
+    "totals_match": true
+  }
+}

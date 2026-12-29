@@ -1,0 +1,171 @@
+{
+  "description": "Single term containing W (withdrawn, excluded from GPA and attempted/earned) and WF (withdrew failing, enters GPA as 0.0 and attempted hours, 0 earned) alongside graded courses. Fall 2024: CSCE 145 B (4*3.0=12.0) + ENGL 101 W (excluded) + MATH 141 WF (4*0.0=0.0) + HIST 111 A (3*4.0=12.0). Attempted: 4.0 + 4.0 + 3.0 = 11.0, Earned: 4.0 + 3.0 = 7.0, GPA hours: 11.0, Quality points: 24.0, GPA: 24.0/11.0 = 2.18.",
+  "font": "Helvetica",
+  "spacing": 14,
+  "lines": [
+    "UNIVERSITY OF SOUTH CAROLINA - COLUMBIA",
+    "UNOFFICIAL ACADEMIC TRANSCRIPT",
+    "Notice: This is an unofficial transcript for advising purposes only.",
+    "Student Name: Samplina Testcase",
+    "Student ID: X00000007",
+    "Birth Date: 2005-01-20",
+    "Address: 55 Example St, Columbia, SC 29201",
+    "Major: Computer Science",
+    "INSTITUTION CREDIT",
+    "Term: Fall 2024",
+    {
+      "30": "Subject",
+      "76": "Course",
+      "120": "Campus",
+      "164": "Level",
+      "198": "Title",
+      "388": "Grade",
+      "428": "Credit Hours",
+      "500": "Quality Points",
+      "580": "R"
+    },
+    {
+      "30": "CSCE",
+      "76": "145",
+      "120": "COL",
+      "164": "UG",
+      "198": "Algorithmic Design I",
+      "388": "B",
+      "428": "4.000",
+      "500": "12.000",
+      "580": ""
+    },
+    {
+      "30": "ENGL",
+      "76": "101",
+      "120": "COL",
+      "164": "UG",
+      "198": "Critical Reading and Composition",
+      "388": "W",
+      "428": "3.000",
+      "500": "0.000",
+      "580": ""
+    },
+    {
+      "30": "MATH",
+      "76": "141",
+      "120": "COL",
+      "164": "UG",
+      "198": "Calculus I",
+      "388": "WF",
+      "428": "4.000",
+      "500": "0.000",
+      "580": ""
+    },
+    {
+      "30": "HIST",
+      "76": "111",
+      "120": "COL",
+      "164": "UG",
+      "198": "United States History to 1865",
+      "388": "A",
+      "428": "3.000",
+      "500": "12.000",
+      "580": ""
+    },
+    {
+      "180": "Attempt Hours",
+      "260": "Earned Hours",
+      "340": "GPA Hours",
+      "420": "Quality Points",
+      "510": "GPA"
+    },
+    {
+      "36": "Term Totals:",
+      "180": "11.000",
+      "260": "7.000",
+      "340": "11.000",
+      "420": "24.000",
+      "510": "2.18"
+    },
+    "TRANSCRIPT TOTALS",
+    {
+      "180": "Attempt Hours",
+      "260": "Earned Hours",
+      "340": "GPA Hours",
+      "420": "Quality Points",
+      "510": "GPA"
+    },
+    {
+      "36": "Total Institution:",
+      "180": "11.000",
+      "260": "7.000",
+      "340": "11.000",
+      "420": "24.000",
+      "510": "2.18"
+    },
+    {
+      "36": "Overall:",
+      "180": "11.000",
+      "260": "7.000",
+      "340": "11.000",
+      "420": "24.000",
+      "510": "2.18"
+    }
+  ],
+  "expected": {
+    "records": [
+      {
+        "id": "r1",
+        "code": "CSCE 145",
+        "title": "Algorithmic Design I",
+        "hours": 4.0,
+        "grade": "B",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r2",
+        "code": "ENGL 101",
+        "title": "Critical Reading and Composition",
+        "hours": 3.0,
+        "grade": "W",
+        "term": "Fall 2024",
+        "status": "withdrawn",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r3",
+        "code": "MATH 141",
+        "title": "Calculus I",
+        "hours": 4.0,
+        "grade": "WF",
+        "term": "Fall 2024",
+        "status": "no_credit",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r4",
+        "code": "HIST 111",
+        "title": "United States History to 1865",
+        "hours": 3.0,
+        "grade": "A",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      }
+    ],
+    "computed": {
+      "attempted": 11.0,
+      "earned": 7.0,
+      "gpa_hours": 11.0,
+      "quality_points": 24.0,
+      "gpa": 2.18
+    },
+    "totals_match": true
+  }
+}

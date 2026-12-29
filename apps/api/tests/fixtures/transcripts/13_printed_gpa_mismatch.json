@@ -1,0 +1,148 @@
+{
+  "description": "Transcript whose printed GPA in TRANSCRIPT TOTALS is deliberately wrong (3.50 instead of 2.77) so totals_match must be false. Fall 2024: 4*3.0 + 4*2.0 + 3*3.5 = 12.0 + 8.0 + 10.5 = 30.5 QP / 11.0 hrs = 2.7727 -> 2.77 GPA.",
+  "font": "Helvetica",
+  "spacing": 14,
+  "lines": [
+    "UNIVERSITY OF SOUTH CAROLINA - COLUMBIA",
+    "UNOFFICIAL ACADEMIC TRANSCRIPT",
+    "This is NOT an official transcript.",
+    "Student Name: Mismatch Placeholder",
+    "Student ID: X00000012",
+    "Birth Date: 2004-04-18",
+    "Address: 19 Error Way, Columbia, SC 29201",
+    "Major: Computer Science",
+    "INSTITUTION CREDIT",
+    "Term: Fall 2024",
+    {
+      "30": "Subject",
+      "76": "Course",
+      "120": "Campus",
+      "164": "Level",
+      "198": "Title",
+      "388": "Grade",
+      "428": "Credit Hours",
+      "500": "Quality Points",
+      "580": "R"
+    },
+    {
+      "30": "CSCE",
+      "76": "145",
+      "120": "COL",
+      "164": "UG",
+      "198": "Algorithmic Design I",
+      "388": "B",
+      "428": "4.000",
+      "500": "12.000",
+      "580": ""
+    },
+    {
+      "30": "MATH",
+      "76": "141",
+      "120": "COL",
+      "164": "UG",
+      "198": "Calculus I",
+      "388": "C",
+      "428": "4.000",
+      "500": "8.000",
+      "580": ""
+    },
+    {
+      "30": "ENGL",
+      "76": "101",
+      "120": "COL",
+      "164": "UG",
+      "198": "Critical Reading and Composition",
+      "388": "B+",
+      "428": "3.000",
+      "500": "10.500",
+      "580": ""
+    },
+    {
+      "180": "Attempt Hours",
+      "260": "Earned Hours",
+      "340": "GPA Hours",
+      "420": "Quality Points",
+      "510": "GPA"
+    },
+    {
+      "36": "Term Totals:",
+      "180": "11.000",
+      "260": "11.000",
+      "340": "11.000",
+      "420": "30.500",
+      "510": "2.77"
+    },
+    "TRANSCRIPT TOTALS",
+    {
+      "180": "Attempt Hours",
+      "260": "Earned Hours",
+      "340": "GPA Hours",
+      "420": "Quality Points",
+      "510": "GPA"
+    },
+    {
+      "36": "Total Institution:",
+      "180": "11.000",
+      "260": "11.000",
+      "340": "11.000",
+      "420": "30.500",
+      "510": "3.50"
+    },
+    {
+      "36": "Overall:",
+      "180": "11.000",
+      "260": "11.000",
+      "340": "11.000",
+      "420": "30.500",
+      "510": "3.50"
+    }
+  ],
+  "expected": {
+    "records": [
+      {
+        "id": "r1",
+        "code": "CSCE 145",
+        "title": "Algorithmic Design I",
+        "hours": 4.0,
+        "grade": "B",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r2",
+        "code": "MATH 141",
+        "title": "Calculus I",
+        "hours": 4.0,
+        "grade": "C",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r3",
+        "code": "ENGL 101",
+        "title": "Critical Reading and Composition",
+        "hours": 3.0,
+        "grade": "B+",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      }
+    ],
+    "computed": {
+      "attempted": 11.0,
+      "earned": 11.0,
+      "gpa_hours": 11.0,
+      "quality_points": 30.5,
+      "gpa": 2.77
+    },
+    "totals_match": false
+  }
+}

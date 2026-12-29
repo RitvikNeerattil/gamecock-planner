@@ -1,0 +1,163 @@
+{
+  "description": "Transfer credit containing an unrecognised transfer grade (EX), which gets status 'unresolved' and earns 0 hours until confirmed. Transfer (Spring 2024): ENGL 101 TA earns 3.0 hrs; ART 101 EX earns 0.0 hrs (unresolved). USC Fall 2024: CSCE 145 B = 4*3.0 = 12.0 QP / 4.0 gpa_hrs = 3.00 GPA. Overall: attempted 7.0 (excluding unresolved EX), earned 7.0, gpa_hours 4.0, quality_points 12.0, gpa 3.00.",
+  "font": "Helvetica",
+  "spacing": 14,
+  "lines": [
+    "UNIVERSITY OF SOUTH CAROLINA - COLUMBIA",
+    "UNOFFICIAL ACADEMIC TRANSCRIPT",
+    "This document is not an official transcript.",
+    "Student Name: Demotina Synthetic",
+    "Student ID: X00000004",
+    "Birth Date: 2004-02-29",
+    "Address: 900 Null Blvd, Irmo, SC 29063",
+    "Major: Computer Science",
+    "TRANSFER CREDIT ACCEPTED BY INSTITUTION",
+    "Spring 2024 - Piedmont Technical College",
+    {
+      "32": "Subject",
+      "78": "Course",
+      "200": "Title",
+      "388": "Grade",
+      "428": "Credit Hours",
+      "500": "Quality Points",
+      "580": "R"
+    },
+    {
+      "32": "ENGL",
+      "78": "101",
+      "200": "Critical Reading and Composition",
+      "388": "TA",
+      "428": "3.000",
+      "500": "0.000",
+      "580": ""
+    },
+    {
+      "32": "ART",
+      "78": "101",
+      "200": "Introduction to Art",
+      "388": "EX",
+      "428": "3.000",
+      "500": "0.000",
+      "580": ""
+    },
+    "INSTITUTION CREDIT",
+    "Term: Fall 2024",
+    {
+      "32": "Subject",
+      "78": "Course",
+      "122": "Campus",
+      "166": "Level",
+      "200": "Title",
+      "388": "Grade",
+      "428": "Credit Hours",
+      "500": "Quality Points",
+      "580": "R"
+    },
+    {
+      "32": "CSCE",
+      "78": "145",
+      "122": "COL",
+      "166": "UG",
+      "200": "Algorithmic Design I",
+      "388": "B",
+      "428": "4.000",
+      "500": "12.000",
+      "580": ""
+    },
+    {
+      "180": "Attempt Hours",
+      "260": "Earned Hours",
+      "340": "GPA Hours",
+      "420": "Quality Points",
+      "510": "GPA"
+    },
+    {
+      "36": "Term Totals:",
+      "180": "4.000",
+      "260": "4.000",
+      "340": "4.000",
+      "420": "12.000",
+      "510": "3.00"
+    },
+    "TRANSCRIPT TOTALS",
+    {
+      "180": "Attempt Hours",
+      "260": "Earned Hours",
+      "340": "GPA Hours",
+      "420": "Quality Points",
+      "510": "GPA"
+    },
+    {
+      "36": "Total Institution:",
+      "180": "4.000",
+      "260": "4.000",
+      "340": "4.000",
+      "420": "12.000",
+      "510": "3.00"
+    },
+    {
+      "36": "Total Transfer:",
+      "180": "3.000",
+      "260": "3.000",
+      "340": "0.000",
+      "420": "0.000",
+      "510": "0.00"
+    },
+    {
+      "36": "Overall:",
+      "180": "7.000",
+      "260": "7.000",
+      "340": "4.000",
+      "420": "12.000",
+      "510": "3.00"
+    }
+  ],
+  "expected": {
+    "records": [
+      {
+        "id": "r1",
+        "code": "ENGL 101",
+        "title": "Critical Reading and Composition",
+        "hours": 3.0,
+        "grade": "TA",
+        "term": "Spring 2024",
+        "status": "completed",
+        "origin": "transfer",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r2",
+        "code": "ART 101",
+        "title": "Introduction to Art",
+        "hours": 3.0,
+        "grade": "EX",
+        "term": "Spring 2024",
+        "status": "unresolved",
+        "origin": "transfer",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r3",
+        "code": "CSCE 145",
+        "title": "Algorithmic Design I",
+        "hours": 4.0,
+        "grade": "B",
+        "term": "Fall 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      }
+    ],
+    "computed": {
+      "attempted": 7.0,
+      "earned": 7.0,
+      "gpa_hours": 4.0,
+      "quality_points": 12.0,
+      "gpa": 3.0
+    },
+    "totals_match": true
+  }
+}

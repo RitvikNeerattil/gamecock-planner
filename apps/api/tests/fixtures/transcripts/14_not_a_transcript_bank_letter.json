@@ -1,0 +1,25 @@
+{
+  "description": "A non-transcript PDF formatted as a bank statement / notice letter. Lacks Banner/SSC transcript headers and course tables, so the parser must reject it as not_a_transcript.",
+  "font": "Times-Roman",
+  "spacing": 14,
+  "lines": [
+    "EXAMPLE NATIONAL BANK",
+    "Monthly Checking Account Statement",
+    "Statement Date: December 15, 2025",
+    "Account Holder: Testina Placeholder",
+    "Account Number: XXXX-0000",
+    "Address: 1 Example Way, Columbia, SC 29201",
+    "Dear Testina Placeholder,",
+    "Thank you for banking with Example National Bank. Below is a summary of your checking",
+    "account activity for the period November 15, 2025 through December 15, 2025.",
+    {"36": "Date", "120": "Description", "420": "Amount", "510": "Balance"},
+    {"36": "2025-11-18", "120": "Direct Deposit - Payroll", "420": "+1,250.00", "510": "2,450.00"},
+    {"36": "2025-11-24", "120": "Example Utility Company", "420": "-115.40", "510": "2,334.60"},
+    {"36": "2025-12-03", "120": "Placeholder Grocery Store", "420": "-64.25", "510": "2,270.35"},
+    "If you notice any discrepancy on this statement, please contact Customer Service",
+    "within 30 days at 1-800-555-0199.",
+    "Sincerely,",
+    "Customer Operations, Example National Bank"
+  ],
+  "expected_error": "not_a_transcript"
+}

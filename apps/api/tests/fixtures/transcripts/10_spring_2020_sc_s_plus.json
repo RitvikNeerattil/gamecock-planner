@@ -1,0 +1,171 @@
+{
+  "description": "Spring 2020 COVID-era grading with SC, S+, S, and B+. SC (4.0 hrs), S+ (4.0 hrs), and S (3.0 hrs) earn credit and stay out of GPA; ENGL 102 B+ (3*3.5 = 10.5 QP) enters GPA. Attempted: 14.0, earned: 14.0, gpa_hours: 3.0, quality_points: 10.5, gpa: 10.5/3.0 = 3.50.",
+  "font": "Helvetica",
+  "spacing": 14,
+  "lines": [
+    "UNIVERSITY OF SOUTH CAROLINA - COLUMBIA",
+    "UNOFFICIAL ACADEMIC TRANSCRIPT",
+    "This is NOT an official transcript.",
+    "Student Name: Exemplar Mock",
+    "Student ID: X00000009",
+    "Birth Date: 2001-12-01",
+    "Address: 300 Demo Way, Columbia, SC 29208",
+    "Major: Computer Science",
+    "INSTITUTION CREDIT",
+    "Term: Spring 2020",
+    {
+      "30": "Subject",
+      "76": "Course",
+      "120": "Campus",
+      "164": "Level",
+      "198": "Title",
+      "388": "Grade",
+      "428": "Credit Hours",
+      "500": "Quality Points",
+      "580": "R"
+    },
+    {
+      "30": "CSCE",
+      "76": "146",
+      "120": "COL",
+      "164": "UG",
+      "198": "Algorithmic Design II",
+      "388": "SC",
+      "428": "4.000",
+      "500": "0.000",
+      "580": ""
+    },
+    {
+      "30": "MATH",
+      "76": "142",
+      "120": "COL",
+      "164": "UG",
+      "198": "Calculus II",
+      "388": "S+",
+      "428": "4.000",
+      "500": "0.000",
+      "580": ""
+    },
+    {
+      "30": "ENGL",
+      "76": "102",
+      "120": "COL",
+      "164": "UG",
+      "198": "Rhetoric and Composition",
+      "388": "B+",
+      "428": "3.000",
+      "500": "10.500",
+      "580": ""
+    },
+    {
+      "30": "PHIL",
+      "76": "102",
+      "120": "COL",
+      "164": "UG",
+      "198": "Introduction to Philosophy",
+      "388": "S",
+      "428": "3.000",
+      "500": "0.000",
+      "580": ""
+    },
+    {
+      "180": "Attempt Hours",
+      "260": "Earned Hours",
+      "340": "GPA Hours",
+      "420": "Quality Points",
+      "510": "GPA"
+    },
+    {
+      "36": "Term Totals:",
+      "180": "14.000",
+      "260": "14.000",
+      "340": "3.000",
+      "420": "10.500",
+      "510": "3.50"
+    },
+    "TRANSCRIPT TOTALS",
+    {
+      "180": "Attempt Hours",
+      "260": "Earned Hours",
+      "340": "GPA Hours",
+      "420": "Quality Points",
+      "510": "GPA"
+    },
+    {
+      "36": "Total Institution:",
+      "180": "14.000",
+      "260": "14.000",
+      "340": "3.000",
+      "420": "10.500",
+      "510": "3.50"
+    },
+    {
+      "36": "Overall:",
+      "180": "14.000",
+      "260": "14.000",
+      "340": "3.000",
+      "420": "10.500",
+      "510": "3.50"
+    }
+  ],
+  "expected": {
+    "records": [
+      {
+        "id": "r1",
+        "code": "CSCE 146",
+        "title": "Algorithmic Design II",
+        "hours": 4.0,
+        "grade": "SC",
+        "term": "Spring 2020",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r2",
+        "code": "MATH 142",
+        "title": "Calculus II",
+        "hours": 4.0,
+        "grade": "S+",
+        "term": "Spring 2020",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r3",
+        "code": "ENGL 102",
+        "title": "Rhetoric and Composition",
+        "hours": 3.0,
+        "grade": "B+",
+        "term": "Spring 2020",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r4",
+        "code": "PHIL 102",
+        "title": "Introduction to Philosophy",
+        "hours": 3.0,
+        "grade": "S",
+        "term": "Spring 2020",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      }
+    ],
+    "computed": {
+      "attempted": 14.0,
+      "earned": 14.0,
+      "gpa_hours": 3.0,
+      "quality_points": 10.5,
+      "gpa": 3.5
+    },
+    "totals_match": true
+  }
+}
