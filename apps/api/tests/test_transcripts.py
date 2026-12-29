@@ -217,16 +217,79 @@ def test_local_summary(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFi
 
 
 def test_busy(client: TestClient) -> None:
-    from gamecock.http.transcripts import _slots
+    from gamecock.http.transcripts import _slots, _uploads
 
-    with _slots, _slots:
-        response = client.post(URL, content=IDENTITY[0])
+    pdf = {"file": ("x.pdf", generate(0)[0], "application/pdf")}
+
+    def check_busy() -> None:
+        response = client.post(URL, files=pdf)
         assert response.status_code == 503
         assert response.headers["Retry-After"] == "5"
         assert response.headers["Cache-Control"] == "no-store"
         assert response.json()["detail"]["code"] == "parser-busy"
-        assert IDENTITY[0] not in response.text
-    assert client.post(URL).status_code == 400
+
+    with _slots, _slots:
+        check_busy()
+    for _ in range(8):
+        assert _uploads.acquire(blocking=False)
+    try:
+        check_busy()
+    finally:
+        _uploads.release(8)
+    assert client.post(URL, files=pdf).status_code == 200
+
+
+def test_slow_upload_times_out_without_a_parser_slot(monkeypatch: pytest.MonkeyPatch) -> None:
+    import asyncio
+
+    from starlette.requests import Request
+    from starlette.responses import JSONResponse, Response
+    from starlette.types import Message
+
+    from gamecock.http import transcripts
+
+    free: list[int] = []
+
+    async def receive() -> Message:
+        free.append(transcripts._slots._value)
+        await asyncio.sleep(30)
+        raise AssertionError
+
+    monkeypatch.setattr(transcripts, "UPLOAD_SECONDS", 0.05)
+    headers = [(b"content-type", b"multipart/form-data; boundary=x")]
+    request = Request({"type": "http", "method": "POST", "headers": headers}, receive)
+    result = asyncio.run(transcripts.parse_upload(request, Response()))
+    assert isinstance(result, JSONResponse)
+    assert result.status_code == 408
+    assert b"upload-timed-out" in result.body
+    assert free == [2]
+    assert transcripts._uploads._value == 8
+
+
+@pytest.mark.parametrize(("printed", "matches"), [("3.66", True), ("3.67", True), ("3.65", False)])
+def test_printed_gpa_may_be_rounded_or_cut(printed: str, matches: bool) -> None:
+    from gamecock.transcript.rows import Line, parse_lines
+
+    def line(*cells: tuple[float, str]) -> Line:
+        return list(cells)
+
+    head = line((10, "SUBJ"), (60, "CRSE"), (110, "TITLE"), (300, "GRADE"), (350, "CREDIT"))
+    # Grades A, A, B at 3 hours each: 33 / 9 = 3.666...
+    rows = [
+        line((10, "MATH"), (60, str(141 + i)), (110, "Synthetic"), (300, g), (350, "3.000"))
+        for i, g in enumerate("AAB")
+    ]
+    result = parse_lines(
+        [
+            line((10, "INSTITUTION CREDIT")),
+            line((10, "Term: Fall 2024")),
+            head,
+            *rows,
+            line((10, "TRANSCRIPT TOTALS")),
+            line((10, f"Overall 9.000 9.000 9.000 33.00 {printed}")),
+        ]
+    )
+    assert result.totals_match is matches
 
 
 def test_factory_upload_limits() -> None:

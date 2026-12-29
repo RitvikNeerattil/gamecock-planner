@@ -314,9 +314,14 @@ def parse_lines(lines: list[Line]) -> ParsedTranscript:
     computed = compute(table.rows)
     printed = table.printed.model_dump(exclude_none=True)
     values = computed.model_dump()
-    if computed.gpa is None:
-        values["gpa"] = 0.0
-    matches = all(abs(values[k] - v) < 0.005 for k, v in printed.items()) if printed else None
+    hours, points = computed.gpa_hours, computed.quality_points
+    values["gpa"] = points / hours if hours and points else 0.0
+    # Accept a printed GPA that was rounded or cut to two or more places.
+    matches = (
+        all(abs(values[k] - v) < (0.01 if k == "gpa" else 0.005) for k, v in printed.items())
+        if printed
+        else None
+    )
     if matches is False:
         table.issues.append(
             ParseIssue(

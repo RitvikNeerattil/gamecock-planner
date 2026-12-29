@@ -1,5 +1,6 @@
 """Stream the multipart envelope ourselves, before FastAPI can spool files."""
 
+from asyncio import timeout
 from collections.abc import AsyncGenerator
 from threading import BoundedSemaphore
 
@@ -14,6 +15,9 @@ from gamecock.http.errors import ErrorDetail, error_response
 from gamecock.transcript import MAX_BYTES, NotPDF, TooLarge, TranscriptError, parse_transcript
 
 router = APIRouter()
+# Uploads and parses are limited apart, so slow uploads cannot hold the parser slots.
+UPLOAD_SECONDS = 60.0
+_uploads = BoundedSemaphore(8)
 _slots = BoundedSemaphore(2)
 
 
@@ -56,11 +60,20 @@ async def upload(request: Request) -> bytes:
     raise NotPDF
 
 
+def busy() -> JSONResponse:
+    return error_response(
+        503,
+        "parser-busy",
+        "Transcript parser busy. Try again shortly.",
+        headers={"Retry-After": "5"},
+    )
+
+
 @router.post(
     "/api/v1/transcripts/parse",
     operation_id="parseTranscript",
     response_model=ParsedTranscript,
-    responses={status: {"model": ErrorDetail} for status in (400, 422, 503)},
+    responses={status: {"model": ErrorDetail} for status in (400, 408, 422, 503)},
     openapi_extra={
         "requestBody": {
             "required": True,
@@ -78,17 +91,23 @@ async def upload(request: Request) -> bytes:
 )
 async def parse_upload(request: Request, response: Response) -> ParsedTranscript | JSONResponse:
     response.headers["Cache-Control"] = "no-store"
-    if not _slots.acquire(blocking=False):
-        return error_response(
-            503,
-            "parser-busy",
-            "Transcript parser busy. Try again shortly.",
-            headers={"Retry-After": "5"},
-        )
+    if not _uploads.acquire(blocking=False):
+        return busy()
     try:
-        return await run_in_threadpool(parse_transcript, await upload(request))
+        async with timeout(UPLOAD_SECONDS):
+            data = await upload(request)
+        if not _slots.acquire(blocking=False):
+            return busy()
+        try:
+            return await run_in_threadpool(parse_transcript, data)
+        finally:
+            _slots.release()
+    except TimeoutError:
+        return error_response(
+            408, "upload-timed-out", "The upload took too long. Try again on a faster connection."
+        )
     except TranscriptError as error:
         status = 400 if isinstance(error, (NotPDF, TooLarge)) else 422
         return error_response(status, error.code, error.message)
     finally:
-        _slots.release()
+        _uploads.release()
