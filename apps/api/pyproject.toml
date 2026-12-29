@@ -3,10 +3,10 @@ name = "gamecock-api"
 version = "0.1.0"
 description = "Degree audit and planning API for Gamecock Planner"
 requires-python = ">=3.14"
-dependencies = ["pydantic>=2.14,<3"]
+dependencies = ["pydantic>=2.14,<3", "fastapi>=0.115", "pdfplumber>=0.11.5", "python-multipart>=0.0.20"]
 
 [project.optional-dependencies]
-dev = ["mypy>=1.18", "pytest>=8.4", "pytest-cov>=6", "ruff>=0.13"]
+dev = ["httpx", "reportlab>=4", "mypy>=1.18", "pytest>=8.4", "pytest-cov>=6", "ruff>=0.13"]
 
 [build-system]
 requires = ["setuptools>=80"]
@@ -19,6 +19,7 @@ include = ["gamecock*"]
 gamecock = ["py.typed"]
 
 [tool.pytest.ini_options]
+pythonpath = ["../.."]
 testpaths = ["tests"]
 addopts = "-q --strict-markers"
 
@@ -36,3 +37,4 @@ select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "S", "PT"]
 strict = true
 packages = ["gamecock"]
 plugins = ["pydantic.mypy"]
+
