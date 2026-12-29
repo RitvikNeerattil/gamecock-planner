@@ -70,6 +70,7 @@ Generated from the catalog evidence by `python -m pipeline coverage`.
 - **NURS 327** · dangling-course. Bulletin references NURS 323, absent from the current edition. [Source 1](https://academicbulletins.sc.edu/undergraduate/course-descriptions/nurs/)
 - **NURS 406** · dangling-course. Bulletin references NURS 323, absent from the current edition. [Source 1](https://academicbulletins.sc.edu/undergraduate/course-descriptions/nurs/)
 - **NURS 491** · dangling-course. Bulletin references NURS 708, absent from the current edition. [Source 1](https://academicbulletins.sc.edu/undergraduate/course-descriptions/nurs/)
+- **PHIL 111** · dangling-course. Bulletin references PSYC 227, absent from the current edition. [Source 1](https://academicbulletins.sc.edu/undergraduate/course-descriptions/phil/)
 - **PHIL 111** · dangling-course. Bulletin references SOCY 220, absent from the current edition. [Source 1](https://academicbulletins.sc.edu/undergraduate/course-descriptions/phil/)
 - **PHIL 115** · dangling-course. Bulletin references PHIL 110, absent from the current edition. [Source 1](https://academicbulletins.sc.edu/undergraduate/course-descriptions/phil/)
 - **PORT 201** · dangling-course. Bulletin references PORT 130, absent from the current edition. [Source 1](https://academicbulletins.sc.edu/undergraduate/course-descriptions/port/)
