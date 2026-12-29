@@ -172,6 +172,10 @@ class _Model:
             self.m.add(_sum(shared) <= rule.max_courses)
         all_credit = {k for k, s in self.slots.items() if s.program == p.id and not s.prerequisite}
         self.total_gaps.append(self._positive(ticks(p.total_hours.min) - self._hours(all_credit)))
+        if p.kind == "major" and (band := self.data.catalog.regulations.residency_for(p)):
+            self.total_gaps.append(
+                self._positive(ticks(band) - self._hours(all_credit, resident=True))
+            )
         degree = {k for k in all_credit if not self.slots[k].reuse}
         core = {k for k in degree if self.slots[k].component == "carolina_core"}
         if core:

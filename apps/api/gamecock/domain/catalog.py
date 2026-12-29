@@ -262,6 +262,18 @@ class Regulations(Model):
     )
     sources: tuple[SourceRef, ...] = Field(min_length=1)
 
+    def residency_for(self, program: Program) -> float | None:
+        """Hours a degree must earn at the University, or None when no band covers it."""
+        total = program.total_hours.min
+        return next(
+            (
+                band.minimum_hours
+                for band in self.residency
+                if band.total_hours.min <= total <= band.total_hours.max
+            ),
+            None,
+        )
+
 
 class Discrepancy(Model):
     """A difference between official sources. Never resolved without evidence."""
