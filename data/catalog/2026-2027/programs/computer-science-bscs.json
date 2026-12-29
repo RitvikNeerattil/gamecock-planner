@@ -1,0 +1,1440 @@
+{
+  "id": "computer-science-bscs",
+  "year": "2026-2027",
+  "kind": "major",
+  "title": "Computer Science, B.S.C.S.",
+  "degree": "B.S.C.S.",
+  "college": "Molinaroli College of Engineering and Computing",
+  "total_hours": {
+    "min": 120.0,
+    "max": 120.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "hours": {
+        "min": 35.0,
+        "max": 41.0
+      },
+      "source_ids": [
+        "source-8cca200295c1c6234c300f87c1761b077a895fc7cd8f2c2809053e2416171273"
+      ],
+      "children": [
+        {
+          "id": "cmw-effective-engaged-and-persuasive-communication-written",
+          "label": "CMW - Effective, Engaged, and Persuasive Communication: Written",
+          "component": "carolina_core",
+          "min_grade": "C",
+          "children": [
+            {
+              "id": "engl-101",
+              "label": "ENGL 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "course": "ENGL 101"
+            },
+            {
+              "id": "engl-102",
+              "label": "ENGL 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "course": "ENGL 102"
+            }
+          ]
+        },
+        {
+          "id": "arp-analytical-reasoning-and-problem-solving",
+          "label": "ARP - Analytical Reasoning and Problem Solving",
+          "component": "carolina_core",
+          "min_grade": "C",
+          "children": [
+            {
+              "id": "math-141",
+              "label": "MATH 141",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "course": "MATH 141"
+            },
+            {
+              "id": "math-142",
+              "label": "MATH 142",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "course": "MATH 142"
+            }
+          ]
+        },
+        {
+          "id": "sci-scientific-literacy",
+          "label": "SCI - Scientific Literacy",
+          "component": "carolina_core",
+          "children": [
+            {
+              "id": "lab-science",
+              "label": "Laboratory science",
+              "hours": {
+                "min": 8.0,
+                "max": 8.0
+              },
+              "n": 2,
+              "filter": {
+                "outcomes": [
+                  "SCI"
+                ],
+                "course_hours": {
+                  "min": 4.0,
+                  "max": 4.0
+                },
+                "bundle_companions": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "gfl-global-citizenship-and-multicultural-understanding-foreign-language",
+          "label": "GFL - Global Citizenship and Multicultural Understanding: Foreign Language",
+          "component": "carolina_core",
+          "children": [
+            {
+              "id": "foreign-language-path",
+              "label": "Foreign language pathway",
+              "hours": {
+                "min": 0.0,
+                "max": 6.0
+              },
+              "children": [
+                {
+                  "id": "language-placement",
+                  "label": "Language placement",
+                  "prompt": "Did you score at least two on the foreign language placement test?"
+                },
+                {
+                  "id": "fren-sequence",
+                  "label": "FREN sequence",
+                  "children": [
+                    {
+                      "id": "fren-109",
+                      "label": "FREN 109",
+                      "course": "FREN 109"
+                    },
+                    {
+                      "id": "fren-110",
+                      "label": "FREN 110",
+                      "course": "FREN 110"
+                    }
+                  ]
+                },
+                {
+                  "id": "germ-sequence",
+                  "label": "GERM sequence",
+                  "children": [
+                    {
+                      "id": "germ-109",
+                      "label": "GERM 109",
+                      "course": "GERM 109"
+                    },
+                    {
+                      "id": "germ-110",
+                      "label": "GERM 110",
+                      "course": "GERM 110"
+                    }
+                  ]
+                },
+                {
+                  "id": "latn-sequence",
+                  "label": "LATN sequence",
+                  "children": [
+                    {
+                      "id": "latn-109",
+                      "label": "LATN 109",
+                      "course": "LATN 109"
+                    },
+                    {
+                      "id": "latn-110",
+                      "label": "LATN 110",
+                      "course": "LATN 110"
+                    }
+                  ]
+                },
+                {
+                  "id": "span-sequence",
+                  "label": "SPAN sequence",
+                  "children": [
+                    {
+                      "id": "span-109",
+                      "label": "SPAN 109",
+                      "course": "SPAN 109"
+                    },
+                    {
+                      "id": "span-110",
+                      "label": "SPAN 110",
+                      "course": "SPAN 110"
+                    }
+                  ]
+                },
+                {
+                  "id": "other-language",
+                  "label": "Another language",
+                  "n": 1,
+                  "filter": {
+                    "ranges": [
+                      {
+                        "min_number": 121,
+                        "max_number": 121
+                      }
+                    ],
+                    "outcomes": [
+                      "GFL"
+                    ],
+                    "match": "all",
+                    "exclude_ranges": [
+                      {
+                        "subject": "FREN",
+                        "min_number": 121,
+                        "max_number": 121
+                      },
+                      {
+                        "subject": "GERM",
+                        "min_number": 121,
+                        "max_number": 121
+                      },
+                      {
+                        "subject": "LATN",
+                        "min_number": 121,
+                        "max_number": 121
+                      },
+                      {
+                        "subject": "SPAN",
+                        "min_number": 121,
+                        "max_number": 121
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ghs-global-citizenship-and-multicultural-understanding-historical-thinking",
+          "label": "GHS - Global Citizenship and Multicultural Understanding: Historical Thinking",
+          "component": "carolina_core",
+          "children": [
+            {
+              "id": "core-ghs",
+              "label": "Core GHS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "required_hours": 3.0,
+              "filter": {
+                "outcomes": [
+                  "GHS"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "gss-global-citizenship-and-multicultural-understanding-social-sciences",
+          "label": "GSS - Global Citizenship and Multicultural Understanding: Social Sciences",
+          "component": "carolina_core",
+          "children": [
+            {
+              "id": "core-gss",
+              "label": "Core GSS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "required_hours": 3.0,
+              "filter": {
+                "outcomes": [
+                  "GSS"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "aiu-aesthetic-and-interpretive-understanding",
+          "label": "AIU - Aesthetic and Interpretive Understanding",
+          "component": "carolina_core",
+          "children": [
+            {
+              "id": "core-aiu",
+              "label": "Core AIU",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "required_hours": 3.0,
+              "filter": {
+                "outcomes": [
+                  "AIU"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "cms-effective-engaged-and-persuasive-communication-spoken-component",
+          "label": "CMS - Effective, Engaged, and Persuasive Communication: Spoken Component",
+          "component": "carolina_core",
+          "children": [
+            {
+              "id": "core-cms",
+              "label": "Core CMS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "required_hours": 3.0,
+              "filter": {
+                "outcomes": [
+                  "CMS"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "inf-information-literacy",
+          "label": "INF - Information Literacy",
+          "component": "carolina_core",
+          "children": [
+            {
+              "id": "engl-102.2",
+              "label": "ENGL 102",
+              "co_satisfy": true,
+              "course": "ENGL 102"
+            }
+          ]
+        },
+        {
+          "id": "vsr-values-ethics-and-social-responsibility",
+          "label": "VSR - Values, Ethics, and Social Responsibility",
+          "component": "carolina_core",
+          "children": [
+            {
+              "id": "csce-390",
+              "label": "CSCE 390",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "min_grade": "C",
+              "course": "CSCE 390"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "program-requirements",
+      "label": "Program Requirements",
+      "component": "program",
+      "hours": {
+        "min": 46.0,
+        "max": 55.0
+      },
+      "source_ids": [
+        "source-8cca200295c1c6234c300f87c1761b077a895fc7cd8f2c2809053e2416171273"
+      ],
+      "children": [
+        {
+          "id": "supporting-courses",
+          "label": "Supporting Courses",
+          "component": "program",
+          "hours": {
+            "min": 42.0,
+            "max": 42.0
+          },
+          "children": [
+            {
+              "id": "foundational-courses",
+              "label": "Foundational Courses",
+              "component": "program",
+              "hours": {
+                "min": 16.0,
+                "max": 16.0
+              },
+              "children": [
+                {
+                  "id": "math-241",
+                  "label": "MATH 241",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "course": "MATH 241"
+                },
+                {
+                  "id": "math-344",
+                  "label": "MATH 344",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "course": "MATH 344"
+                },
+                {
+                  "id": "math-344l",
+                  "label": "MATH 344L",
+                  "hours": {
+                    "min": 1.0,
+                    "max": 1.0
+                  },
+                  "course": "MATH 344L"
+                },
+                {
+                  "id": "math-374",
+                  "label": "MATH 374",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "course": "MATH 374"
+                },
+                {
+                  "id": "stat-509",
+                  "label": "STAT 509",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "course": "STAT 509"
+                },
+                {
+                  "id": "choose-course",
+                  "label": "Choose a course",
+                  "children": [
+                    {
+                      "id": "engl-462",
+                      "label": "ENGL 462",
+                      "hours": {
+                        "min": 3.0,
+                        "max": 3.0
+                      },
+                      "course": "ENGL 462"
+                    },
+                    {
+                      "id": "engl-463",
+                      "label": "ENGL 463",
+                      "course": "ENGL 463"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "laboratory-science-requirement",
+              "label": "Laboratory Science Requirement",
+              "component": "program",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "children": [
+                {
+                  "id": "lab-science.2",
+                  "label": "Laboratory science",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "n": 1,
+                  "filter": {
+                    "outcomes": [
+                      "SCI"
+                    ],
+                    "course_hours": {
+                      "min": 4.0,
+                      "max": 4.0
+                    },
+                    "bundle_companions": true
+                  }
+                }
+              ]
+            },
+            {
+              "id": "lower-division-computing",
+              "label": "Lower Division Computing",
+              "component": "program",
+              "hours": {
+                "min": 22.0,
+                "max": 22.0
+              },
+              "min_grade": "C",
+              "children": [
+                {
+                  "id": "csce-145",
+                  "label": "CSCE 145",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "course": "CSCE 145"
+                },
+                {
+                  "id": "csce-146",
+                  "label": "CSCE 146",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "course": "CSCE 146"
+                },
+                {
+                  "id": "csce-190",
+                  "label": "CSCE 190",
+                  "hours": {
+                    "min": 1.0,
+                    "max": 1.0
+                  },
+                  "course": "CSCE 190"
+                },
+                {
+                  "id": "csce-211",
+                  "label": "CSCE 211",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "course": "CSCE 211"
+                },
+                {
+                  "id": "csce-212",
+                  "label": "CSCE 212",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "course": "CSCE 212"
+                },
+                {
+                  "id": "csce-215",
+                  "label": "CSCE 215",
+                  "hours": {
+                    "min": 1.0,
+                    "max": 1.0
+                  },
+                  "course": "CSCE 215"
+                },
+                {
+                  "id": "csce-240",
+                  "label": "CSCE 240",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "course": "CSCE 240"
+                },
+                {
+                  "id": "csce-247",
+                  "label": "CSCE 247",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "course": "CSCE 247"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "electives",
+          "label": "Electives",
+          "component": "program",
+          "hours": {
+            "min": 4.0,
+            "max": 13.0
+          },
+          "children": [
+            {
+              "id": "free-electives",
+              "label": "Free electives",
+              "component": "elective",
+              "hours": {
+                "min": 4.0,
+                "max": 13.0
+              },
+              "required_hours": 4.0,
+              "fill_to_total": true,
+              "filter": {
+                "ranges": [
+                  {}
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "major-requirements",
+      "label": "Major Requirements",
+      "component": "major",
+      "hours": {
+        "min": 30.0,
+        "max": 33.0
+      },
+      "min_grade": "C",
+      "source_ids": [
+        "source-8cca200295c1c6234c300f87c1761b077a895fc7cd8f2c2809053e2416171273"
+      ],
+      "children": [
+        {
+          "id": "major-courses",
+          "label": "Major Courses",
+          "component": "major",
+          "hours": {
+            "min": 21.0,
+            "max": 21.0
+          },
+          "children": [
+            {
+              "id": "csce-311",
+              "label": "CSCE 311",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "course": "CSCE 311"
+            },
+            {
+              "id": "csce-330",
+              "label": "CSCE 330",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "course": "CSCE 330"
+            },
+            {
+              "id": "csce-350",
+              "label": "CSCE 350",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "course": "CSCE 350"
+            },
+            {
+              "id": "csce-355",
+              "label": "CSCE 355",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "course": "CSCE 355"
+            },
+            {
+              "id": "csce-416",
+              "label": "CSCE 416",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "course": "CSCE 416"
+            },
+            {
+              "id": "csce-490",
+              "label": "CSCE 490",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "course": "CSCE 490"
+            },
+            {
+              "id": "csce-492",
+              "label": "CSCE 492",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "course": "CSCE 492"
+            }
+          ]
+        },
+        {
+          "id": "major-electives-or-concentration",
+          "label": "Major electives or concentration",
+          "children": [
+            {
+              "id": "major-electives",
+              "label": "Major Electives",
+              "component": "major",
+              "hours": {
+                "min": 9.0,
+                "max": 9.0
+              },
+              "children": [
+                {
+                  "id": "subject-electives",
+                  "label": "Subject electives",
+                  "hours": {
+                    "min": 9.0,
+                    "max": 9.0
+                  },
+                  "required_hours": 9.0,
+                  "filter": {
+                    "ranges": [
+                      {
+                        "subject": "CSCE",
+                        "min_number": 500
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "artificial-intelligence-concentration-optional",
+              "label": "Artificial Intelligence Concentration Optional",
+              "component": "major",
+              "hours": {
+                "min": 12.0,
+                "max": 12.0
+              },
+              "children": [
+                {
+                  "id": "csce-580",
+                  "label": "CSCE 580",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "course": "CSCE 580"
+                },
+                {
+                  "id": "course-options",
+                  "label": "Course options",
+                  "hours": {
+                    "min": 9.0,
+                    "max": 9.0
+                  },
+                  "n": 3,
+                  "children": [
+                    {
+                      "id": "csce-555",
+                      "label": "CSCE 555",
+                      "course": "CSCE 555"
+                    },
+                    {
+                      "id": "csce-567",
+                      "label": "CSCE 567",
+                      "course": "CSCE 567"
+                    },
+                    {
+                      "id": "csce-574",
+                      "label": "CSCE 574",
+                      "course": "CSCE 574"
+                    },
+                    {
+                      "id": "csce-578",
+                      "label": "CSCE 578",
+                      "course": "CSCE 578"
+                    },
+                    {
+                      "id": "csce-582",
+                      "label": "CSCE 582",
+                      "course": "CSCE 582"
+                    },
+                    {
+                      "id": "csce-585",
+                      "label": "CSCE 585",
+                      "course": "CSCE 585"
+                    },
+                    {
+                      "id": "csce-587",
+                      "label": "CSCE 587",
+                      "course": "CSCE 587"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cybersecurity-concentration-optional",
+              "label": "Cybersecurity Concentration Optional",
+              "component": "major",
+              "hours": {
+                "min": 12.0,
+                "max": 12.0
+              },
+              "children": [
+                {
+                  "id": "csce-201",
+                  "label": "CSCE 201",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "course": "CSCE 201"
+                },
+                {
+                  "id": "csce-522",
+                  "label": "CSCE 522",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "course": "CSCE 522"
+                },
+                {
+                  "id": "csce-548",
+                  "label": "CSCE 548",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "course": "CSCE 548"
+                },
+                {
+                  "id": "choose-course.2",
+                  "label": "Choose a course",
+                  "children": [
+                    {
+                      "id": "csce-520",
+                      "label": "CSCE 520",
+                      "hours": {
+                        "min": 3.0,
+                        "max": 3.0
+                      },
+                      "course": "CSCE 520"
+                    },
+                    {
+                      "id": "csce-557",
+                      "label": "CSCE 557",
+                      "course": "CSCE 557"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "founding-documents",
+      "label": "Founding Documents",
+      "component": "program",
+      "co_satisfy": true,
+      "source_ids": [
+        "source-8cca200295c1c6234c300f87c1761b077a895fc7cd8f2c2809053e2416171273",
+        "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3"
+      ],
+      "required_hours": 3.0,
+      "filter": {
+        "courses": [
+          "AFAM 200",
+          "HIST 111",
+          "HIST 201",
+          "HIST 470",
+          "POLI 201",
+          "POLI 304",
+          "POLI 450",
+          "POLI 451",
+          "POLI 452",
+          "SCHC 327"
+        ]
+      }
+    },
+    {
+      "id": "integrative-course",
+      "label": "Integrative course",
+      "component": "major",
+      "co_satisfy": true,
+      "source_ids": [
+        "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e"
+      ],
+      "n": 1,
+      "filter": {
+        "courses": [
+          "CSCE 490"
+        ]
+      }
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.0,
+      "scope": "institutional",
+      "apply_forgiveness": true
+    },
+    {
+      "label": "Program GPA",
+      "minimum": 2.0,
+      "scope": "nodes",
+      "node_ids": [
+        "subject-electives"
+      ],
+      "extra_courses": [
+        "CSCE 145",
+        "CSCE 146",
+        "CSCE 190",
+        "CSCE 211",
+        "CSCE 212",
+        "CSCE 215",
+        "CSCE 240",
+        "CSCE 247",
+        "CSCE 311",
+        "CSCE 330",
+        "CSCE 350",
+        "CSCE 355",
+        "CSCE 390",
+        "CSCE 416",
+        "CSCE 490",
+        "CSCE 492"
+      ]
+    }
+  ],
+  "major_map": [
+    {
+      "index": 1,
+      "items": [
+        {
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 101"
+          ],
+          "outcome": "CMW",
+          "min_grade": "C"
+        },
+        {
+          "label": "MATH 141",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "MATH 141"
+          ],
+          "outcome": "ARP",
+          "critical": true,
+          "min_grade": "C"
+        },
+        {
+          "label": "CSCE 145",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "CSCE 145"
+          ],
+          "critical": true,
+          "min_grade": "C"
+        },
+        {
+          "label": "CSCE 190",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [
+            "CSCE 190"
+          ],
+          "min_grade": "C"
+        },
+        {
+          "label": "Carolina Core AIU",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "outcome": "AIU"
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 2,
+      "items": [
+        {
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 102"
+          ],
+          "min_grade": "C"
+        },
+        {
+          "label": "MATH 142",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "MATH 142"
+          ],
+          "outcome": "ARP",
+          "critical": true,
+          "min_grade": "C"
+        },
+        {
+          "label": "Carolina Core SCI",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "outcome": "SCI",
+          "min_grade": "C"
+        },
+        {
+          "label": "CSCE 146",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "CSCE 146"
+          ],
+          "critical": true,
+          "min_grade": "C"
+        },
+        {
+          "label": "CSCE 215",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [
+            "CSCE 215"
+          ],
+          "critical": true,
+          "min_grade": "C"
+        }
+      ],
+      "published_hours": {
+        "min": 16.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 3,
+      "items": [
+        {
+          "label": "CSCE 211",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "CSCE 211"
+          ],
+          "critical": true,
+          "min_grade": "C"
+        },
+        {
+          "label": "CSCE 240",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "CSCE 240"
+          ],
+          "critical": true,
+          "min_grade": "C"
+        },
+        {
+          "label": "MATH 374",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MATH 374"
+          ],
+          "critical": true,
+          "min_grade": "C"
+        },
+        {
+          "label": "Carolina Core SCI",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "outcome": "SCI",
+          "min_grade": "C"
+        },
+        {
+          "label": "Carolina Core CMS",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "outcome": "CMS"
+        }
+      ],
+      "published_hours": {
+        "min": 16.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 4,
+      "items": [
+        {
+          "label": "CSCE 212",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "CSCE 212"
+          ],
+          "critical": true,
+          "min_grade": "C"
+        },
+        {
+          "label": "CSCE 247",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "CSCE 247"
+          ],
+          "min_grade": "C"
+        },
+        {
+          "label": "Laboratory Science Requirement",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          }
+        },
+        {
+          "label": "MATH 241",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MATH 241"
+          ]
+        },
+        {
+          "label": "Carolina Core GSS",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "outcome": "GSS"
+        }
+      ],
+      "published_hours": {
+        "min": 16.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 5,
+      "items": [
+        {
+          "label": "CSCE 311",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "CSCE 311"
+          ],
+          "min_grade": "C"
+        },
+        {
+          "label": "CSCE 330",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "CSCE 330"
+          ],
+          "min_grade": "C",
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "CSCE 350",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "CSCE 350"
+          ],
+          "min_grade": "C"
+        },
+        {
+          "label": "CSCE 390",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [
+            "CSCE 390"
+          ],
+          "outcome": "VSR",
+          "min_grade": "C"
+        },
+        {
+          "label": "ENGL 462 or ENGL 463",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 462",
+            "ENGL 463"
+          ]
+        },
+        {
+          "label": "Carolina Core GFL or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "outcome": "GFL"
+        }
+      ],
+      "published_hours": {
+        "min": 16.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 6,
+      "items": [
+        {
+          "label": "CSCE 416",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "CSCE 416"
+          ],
+          "min_grade": "C"
+        },
+        {
+          "label": "CSCE Major Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C"
+        },
+        {
+          "label": "STAT 509",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "STAT 509"
+          ]
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          }
+        },
+        {
+          "label": "Carolina Core GFL or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "outcome": "GFL"
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 7,
+      "items": [
+        {
+          "label": "CSCE 490",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "CSCE 490"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "CSCE 355",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "CSCE 355"
+          ],
+          "min_grade": "C"
+        },
+        {
+          "label": "CSCE Major Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C"
+        },
+        {
+          "label": "MATH 344",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MATH 344"
+          ]
+        },
+        {
+          "label": "MATH 344L",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [
+            "MATH 344L"
+          ]
+        }
+      ],
+      "published_hours": {
+        "min": 13.0,
+        "max": 13.0
+      }
+    },
+    {
+      "index": 8,
+      "items": [
+        {
+          "label": "CSCE 492",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "CSCE 492"
+          ],
+          "min_grade": "C",
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "label": "CSCE Major Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C"
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          }
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          }
+        },
+        {
+          "label": "Carolina Core GHS",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "outcome": "GHS"
+        }
+      ],
+      "published_hours": {
+        "min": 13.0,
+        "max": 13.0
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "source-8cca200295c1c6234c300f87c1761b077a895fc7cd8f2c2809053e2416171273",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/computer-science-engineering/computer-science-bscs/",
+      "retrieved_at": "2026-12-29T17:20:42.850874Z",
+      "sha256": "19880073bb0a80b7dbae041cc0a6309ce00685cbbde0233321a130b952f90983"
+    },
+    {
+      "id": "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/founding-document-courses/",
+      "retrieved_at": "2026-12-29T17:20:48.044642Z",
+      "sha256": "7f6cfbe5f7a99d92ab9591b19aa19b7dba054aed06a40a14b950d720c049869d"
+    },
+    {
+      "id": "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/carolina-core-courses/",
+      "retrieved_at": "2026-12-29T17:20:46.765919Z",
+      "sha256": "d340592c4f3c02133464902c0e75fd93af188dbca1beef19092c04045686db0a"
+    },
+    {
+      "id": "source-23a2e8bf883d87d008acc2648e3981f92e2cba95ff7699c612398968e0ce3ba3",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_cs_map.pdf",
+      "retrieved_at": "2026-12-29T17:22:53.701269Z",
+      "sha256": "c14bb1f2954afc193e08d1ab83f50972dc3ec978dffbc9fffcbf17f8d31b0036"
+    }
+  ],
+  "trust": "ingested",
+  "discrepancy_ids": [
+    "computer-science-bscs-course-4a7ed080b7d2cb",
+    "computer-science-bscs-hours-af43f62591b968"
+  ]
+}

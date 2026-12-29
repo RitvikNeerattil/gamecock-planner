@@ -1,0 +1,527 @@
+{
+  "id": "data-science-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Data Science Minor",
+  "college": "Molinaroli College of Engineering and Computing",
+  "total_hours": {
+    "min": 18.0,
+    "max": 19.0
+  },
+  "prerequisites": {
+    "id": "prerequisites",
+    "label": "Prerequisites",
+    "hours": {
+      "min": 3.0,
+      "max": 4.0
+    },
+    "source_ids": [
+      "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012"
+    ],
+    "children": [
+      {
+        "id": "choose-course",
+        "label": "Choose a course",
+        "children": [
+          {
+            "id": "math-122",
+            "label": "MATH 122",
+            "hours": {
+              "min": 3.0,
+              "max": 3.0
+            },
+            "source_ids": [
+              "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
+              "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
+            ],
+            "course": "MATH 122"
+          },
+          {
+            "id": "math-141",
+            "label": "MATH 141",
+            "source_ids": [
+              "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
+              "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
+            ],
+            "course": "MATH 141"
+          }
+        ]
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "minor-core-courses",
+      "label": "Minor Core Courses",
+      "component": "minor",
+      "hours": {
+        "min": 12.0,
+        "max": 13.0
+      },
+      "min_grade": "C",
+      "source_ids": [
+        "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012"
+      ],
+      "children": [
+        {
+          "id": "minor-core-choice",
+          "label": "Minor core course",
+          "children": [
+            {
+              "id": "choose-course.2",
+              "label": "Choose a course",
+              "children": [
+                {
+                  "id": "csce-106",
+                  "label": "CSCE 106",
+                  "source_ids": [
+                    "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
+                    "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
+                  ],
+                  "course": "CSCE 106"
+                },
+                {
+                  "id": "csce-145",
+                  "label": "CSCE 145",
+                  "source_ids": [
+                    "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
+                    "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
+                  ],
+                  "course": "CSCE 145"
+                }
+              ]
+            },
+            {
+              "id": "minor-core-substitution",
+              "label": "Minor elective substitution",
+              "fallback": true,
+              "note": "Available when the minor core course conflicts.",
+              "n": 1,
+              "filter": {
+                "courses": [
+                  "BIOL 588",
+                  "CSCE 146",
+                  "CSCE 520",
+                  "CSCE 556",
+                  "CSCE 564",
+                  "CSCE 567",
+                  "CSCE 569",
+                  "CSCE 580",
+                  "CSCE 582",
+                  "CSCE 585",
+                  "CSCE 587",
+                  "CSCE 588",
+                  "MATH 328",
+                  "MATH 344",
+                  "MATH 374",
+                  "MATH 511",
+                  "MATH 524",
+                  "MATH 528",
+                  "MATH 529",
+                  "MATH 544",
+                  "MATH 572",
+                  "MATH 574",
+                  "STAT 506",
+                  "STAT 511",
+                  "STAT 512",
+                  "STAT 516",
+                  "STAT 517",
+                  "STAT 519",
+                  "STAT 530",
+                  "STAT 531",
+                  "STAT 535",
+                  "STAT 540",
+                  "STAT 541",
+                  "STAT 542",
+                  "STAT 582",
+                  "STAT 587",
+                  "STAT 588"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "minor-core-choice.2",
+          "label": "Minor core course",
+          "children": [
+            {
+              "id": "choose-course.3",
+              "label": "Choose a course",
+              "children": [
+                {
+                  "id": "stat-509",
+                  "label": "STAT 509",
+                  "source_ids": [
+                    "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
+                    "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
+                  ],
+                  "course": "STAT 509"
+                },
+                {
+                  "id": "stat-515",
+                  "label": "STAT 515",
+                  "source_ids": [
+                    "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
+                    "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
+                  ],
+                  "course": "STAT 515"
+                },
+                {
+                  "id": "stat-301",
+                  "label": "STAT 301",
+                  "source_ids": [
+                    "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
+                    "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
+                  ],
+                  "course": "STAT 301"
+                }
+              ]
+            },
+            {
+              "id": "minor-core-substitution.2",
+              "label": "Minor elective substitution",
+              "fallback": true,
+              "note": "Available when the minor core course conflicts.",
+              "n": 1,
+              "filter": {
+                "courses": [
+                  "BIOL 588",
+                  "CSCE 146",
+                  "CSCE 520",
+                  "CSCE 556",
+                  "CSCE 564",
+                  "CSCE 567",
+                  "CSCE 569",
+                  "CSCE 580",
+                  "CSCE 582",
+                  "CSCE 585",
+                  "CSCE 587",
+                  "CSCE 588",
+                  "MATH 328",
+                  "MATH 344",
+                  "MATH 374",
+                  "MATH 511",
+                  "MATH 524",
+                  "MATH 528",
+                  "MATH 529",
+                  "MATH 544",
+                  "MATH 572",
+                  "MATH 574",
+                  "STAT 506",
+                  "STAT 511",
+                  "STAT 512",
+                  "STAT 516",
+                  "STAT 517",
+                  "STAT 519",
+                  "STAT 530",
+                  "STAT 531",
+                  "STAT 535",
+                  "STAT 540",
+                  "STAT 541",
+                  "STAT 542",
+                  "STAT 582",
+                  "STAT 587",
+                  "STAT 588"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "minor-core-choice.3",
+          "label": "Minor core course",
+          "children": [
+            {
+              "id": "choose-course.4",
+              "label": "Choose a course",
+              "children": [
+                {
+                  "id": "csce-587-or-stat-587",
+                  "label": "CSCE 587 or STAT 587",
+                  "children": [
+                    {
+                      "id": "csce-587",
+                      "label": "CSCE 587",
+                      "source_ids": [
+                        "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
+                        "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
+                      ],
+                      "course": "CSCE 587"
+                    },
+                    {
+                      "id": "stat-587",
+                      "label": "STAT 587",
+                      "source_ids": [
+                        "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
+                        "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
+                      ],
+                      "course": "STAT 587"
+                    }
+                  ]
+                },
+                {
+                  "id": "stat-530",
+                  "label": "STAT 530",
+                  "source_ids": [
+                    "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
+                    "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
+                  ],
+                  "course": "STAT 530"
+                }
+              ]
+            },
+            {
+              "id": "minor-core-substitution.3",
+              "label": "Minor elective substitution",
+              "fallback": true,
+              "note": "Available when the minor core course conflicts.",
+              "n": 1,
+              "filter": {
+                "courses": [
+                  "BIOL 588",
+                  "CSCE 146",
+                  "CSCE 520",
+                  "CSCE 556",
+                  "CSCE 564",
+                  "CSCE 567",
+                  "CSCE 569",
+                  "CSCE 580",
+                  "CSCE 582",
+                  "CSCE 585",
+                  "CSCE 587",
+                  "CSCE 588",
+                  "MATH 328",
+                  "MATH 344",
+                  "MATH 374",
+                  "MATH 511",
+                  "MATH 524",
+                  "MATH 528",
+                  "MATH 529",
+                  "MATH 544",
+                  "MATH 572",
+                  "MATH 574",
+                  "STAT 506",
+                  "STAT 511",
+                  "STAT 512",
+                  "STAT 516",
+                  "STAT 517",
+                  "STAT 519",
+                  "STAT 530",
+                  "STAT 531",
+                  "STAT 535",
+                  "STAT 540",
+                  "STAT 541",
+                  "STAT 542",
+                  "STAT 582",
+                  "STAT 587",
+                  "STAT 588"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "minor-core-choice.4",
+          "label": "Minor core course",
+          "children": [
+            {
+              "id": "choose-course.5",
+              "label": "Choose a course",
+              "children": [
+                {
+                  "id": "csce-567",
+                  "label": "CSCE 567",
+                  "source_ids": [
+                    "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
+                    "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
+                  ],
+                  "course": "CSCE 567"
+                },
+                {
+                  "id": "stat-542",
+                  "label": "STAT 542",
+                  "source_ids": [
+                    "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
+                    "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c"
+                  ],
+                  "course": "STAT 542"
+                }
+              ]
+            },
+            {
+              "id": "minor-core-substitution.4",
+              "label": "Minor elective substitution",
+              "fallback": true,
+              "note": "Available when the minor core course conflicts.",
+              "n": 1,
+              "filter": {
+                "courses": [
+                  "BIOL 588",
+                  "CSCE 146",
+                  "CSCE 520",
+                  "CSCE 556",
+                  "CSCE 564",
+                  "CSCE 567",
+                  "CSCE 569",
+                  "CSCE 580",
+                  "CSCE 582",
+                  "CSCE 585",
+                  "CSCE 587",
+                  "CSCE 588",
+                  "MATH 328",
+                  "MATH 344",
+                  "MATH 374",
+                  "MATH 511",
+                  "MATH 524",
+                  "MATH 528",
+                  "MATH 529",
+                  "MATH 544",
+                  "MATH 572",
+                  "MATH 574",
+                  "STAT 506",
+                  "STAT 511",
+                  "STAT 512",
+                  "STAT 516",
+                  "STAT 517",
+                  "STAT 519",
+                  "STAT 530",
+                  "STAT 531",
+                  "STAT 535",
+                  "STAT 540",
+                  "STAT 541",
+                  "STAT 542",
+                  "STAT 582",
+                  "STAT 587",
+                  "STAT 588"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minor-elective-courses",
+      "label": "Minor Elective Courses",
+      "component": "minor",
+      "hours": {
+        "min": 6.0,
+        "max": 6.0
+      },
+      "min_grade": "C",
+      "source_ids": [
+        "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012"
+      ],
+      "children": [
+        {
+          "id": "elective-options",
+          "label": "Elective options",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "note": "Count only courses unused in the core.",
+          "n": 2,
+          "filter": {
+            "courses": [
+              "BIOL 588",
+              "CSCE 146",
+              "CSCE 520",
+              "CSCE 556",
+              "CSCE 564",
+              "CSCE 567",
+              "CSCE 569",
+              "CSCE 580",
+              "CSCE 582",
+              "CSCE 585",
+              "CSCE 587",
+              "CSCE 588",
+              "MATH 328",
+              "MATH 344",
+              "MATH 374",
+              "MATH 511",
+              "MATH 524",
+              "MATH 528",
+              "MATH 529",
+              "MATH 544",
+              "MATH 572",
+              "MATH 574",
+              "STAT 506",
+              "STAT 511",
+              "STAT 512",
+              "STAT 516",
+              "STAT 517",
+              "STAT 519",
+              "STAT 530",
+              "STAT 531",
+              "STAT 535",
+              "STAT 540",
+              "STAT 541",
+              "STAT 542",
+              "STAT 582",
+              "STAT 587",
+              "STAT 588"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sharing": [
+    {
+      "a": {
+        "component": "minor"
+      },
+      "b": {
+        "component": "carolina_core",
+        "where": "others"
+      },
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012"
+    },
+    {
+      "a": {
+        "component": "minor"
+      },
+      "b": {
+        "component": "major",
+        "where": "others"
+      },
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012"
+    },
+    {
+      "a": {
+        "component": "minor"
+      },
+      "b": {
+        "component": "minor",
+        "where": "others"
+      },
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012"
+    }
+  ],
+  "excluded_with": [
+    "data-analytics-bs",
+    "data-science-bs"
+  ],
+  "sources": [
+    {
+      "id": "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/computer-science-engineering/data-science-minor/",
+      "retrieved_at": "2026-12-29T17:20:44.136772Z",
+      "sha256": "ae9ee69024ff954a56f7cd6161a83d4d75724435f92e8f6c30579e77faff29ea"
+    },
+    {
+      "id": "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c",
+      "kind": "department_page",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/september2025dataadvising.pdf",
+      "retrieved_at": "2026-12-29T17:27:15.434543Z",
+      "sha256": "3adac5cff64321f962161cc28f5e3f8098102e091aa9ed9eb69052d011c57543"
+    }
+  ],
+  "trust": "ingested"
+}
