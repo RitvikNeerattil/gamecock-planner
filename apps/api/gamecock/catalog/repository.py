@@ -1,20 +1,17 @@
 from dataclasses import dataclass
-from typing import Literal, Protocol
+from typing import Protocol
 
-from pydantic import HttpUrl
+from gamecock.domain.catalog import (
+    CarolinaCore,
+    Course,
+    Discrepancy,
+    Manifest,
+    Program,
+    ProgramSummary,
+    Regulations,
+)
 
-from gamecock.domain.base import Model, Slug
-from gamecock.domain.catalog import CarolinaCore, Course, Discrepancy, Manifest, Program, Regulations
-
-
-class ProgramSummary(Model):
-    id: Slug
-    kind: Literal["major", "minor", "certificate"]
-    title: str
-    college: str
-    excluded_with: tuple[Slug, ...] = ()
-    trust: Literal["not_yet", "ingested", "verified"]
-    bulletin_url: HttpUrl
+__all__ = ["Catalog", "CatalogRepository", "ProgramSummary"]
 
 
 @dataclass(frozen=True)

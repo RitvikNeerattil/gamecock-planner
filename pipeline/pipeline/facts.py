@@ -14,7 +14,7 @@ from pydantic import TypeAdapter
 COURSE_PATTERN = r"[A-Z]{4}\s*[A-Z]?\d{3}[A-Z]{0,2}"
 COURSE = re.compile(rf"\b{COURSE_PATTERN}\b")
 NUMBER_PATTERN = r"\d+(?:\.\d+)?"
-HOUR_PATTERN = rf"({NUMBER_PATTERN})(?:\s*(?:[-–—]|to|or)\s*({NUMBER_PATTERN}))?"
+HOUR_PATTERN = rf"({NUMBER_PATTERN})(?:\s*(?:[-\u2013\u2014]|to|or)\s*({NUMBER_PATTERN}))?"
 HOURS = re.compile(HOUR_PATTERN, re.I)
 OUTCOMES: tuple[CoreOutcome, ...] = get_args(CoreOutcome)
 GRADE = TypeAdapter(MinGrade)
@@ -31,8 +31,9 @@ def code(raw: str) -> str:
 
 def course_codes(raw: str) -> tuple[str, ...]:
     # CourseLeaf also prints shared-number cross listings as SUBJ/SUBJ 123.
-    expanded = re.sub(r"\b([A-Z]{4})\s*/\s*([A-Z]{4})\s*([A-Z]?\d{3}[A-Z]{0,2})\b",
-                      r"\1 \3 / \2 \3", raw)
+    expanded = re.sub(
+        r"\b([A-Z]{4})\s*/\s*([A-Z]{4})\s*([A-Z]?\d{3}[A-Z]{0,2})\b", r"\1 \3 / \2 \3", raw
+    )
     return tuple(dict.fromkeys(code(match[0]) for match in COURSE.finditer(expanded)))
 
 

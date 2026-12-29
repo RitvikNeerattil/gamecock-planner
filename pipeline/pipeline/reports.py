@@ -14,8 +14,9 @@ from pipeline.validate import has_unparsed
 
 
 def catalog_years(root: Path, years: tuple[str, ...] = ()) -> tuple[Catalog, ...]:
-    selected = years or tuple(sorted(path.name for path in root.iterdir()
-                                     if path.is_dir() and YEAR.fullmatch(path.name)))
+    selected = years or tuple(
+        sorted(path.name for path in root.iterdir() if path.is_dir() and YEAR.fullmatch(path.name))
+    )
     if not selected:
         raise ValueError(f"No generated catalog snapshots in {root}")
     return tuple(read_catalog(root / year) for year in sorted(set(selected)))
@@ -34,7 +35,10 @@ def coverage_text(catalogs: tuple[Catalog, ...]) -> str:
         with_coreqs = [course for course in catalog.courses if course.corequisites is not None]
         coreq_partial = sum(has_unparsed(course.corequisites) for course in with_coreqs)
         lines += [
-            f"## {manifest.year}", "", f"Source data retrieved through {manifest.updated_at.date()}.", "",
+            f"## {manifest.year}",
+            "",
+            f"Source data retrieved through {manifest.updated_at.date()}.",
+            "",
             f"- {len(catalog.courses):,} undergraduate course records.",
             f"- {len(with_prereqs) - partial:,} fully structured prerequisites, "
             f"{partial:,} with unresolved clauses, and "
@@ -44,16 +48,34 @@ def coverage_text(catalogs: tuple[Catalog, ...]) -> str:
             f"- {len(catalog.core_details.foundational):,} foundational Carolina Core courses, "
             f"{len(catalog.core.integrative):,} integrative program entries, and "
             f"{len(catalog.core.founding_documents):,} Founding Documents courses.",
+            *(
+                [
+                    f"- {len(catalog.programs):,} of {len(catalog.program_index):,} bulletin "
+                    "programs ingested "
+                    f"({sum(p.trust == 'not_yet' for p in catalog.program_index):,} "
+                    "not yet ingested)."
+                ]
+                if catalog.program_index
+                else []
+            ),
             f"- {len(catalog.discrepancies):,} cross-source differences and "
-            f"{len(catalog.findings):,} catalog validation findings.", "",
+            f"{len(catalog.findings):,} catalog validation findings.",
+            "",
             "| Program | Trust | Manual rules | Map terms |",
             "| --- | --- | ---: | ---: |",
         ]
         for program in catalog.programs:
-            roots = (*program.requirements, *((program.prerequisites,) if program.prerequisites else ()))
-            manual = sum(isinstance(node, ManualNode) for root in roots for node in iter_nodes(root))
-            lines.append(f"| {_markdown(program.title)} | {program.trust} | {manual} | "
-                         f"{len(program.major_map)} |")
+            roots = (
+                *program.requirements,
+                *((program.prerequisites,) if program.prerequisites else ()),
+            )
+            manual = sum(
+                isinstance(node, ManualNode) for root in roots for node in iter_nodes(root)
+            )
+            lines.append(
+                f"| {_markdown(program.title)} | {program.trust} | {manual} | "
+                f"{len(program.major_map)} |"
+            )
         if catalog.findings:
             lines.append("")
             for kind, count in sorted(Counter(item.kind for item in catalog.findings).items()):
@@ -63,26 +85,33 @@ def coverage_text(catalogs: tuple[Catalog, ...]) -> str:
 
 
 def discrepancy_text(catalogs: tuple[Catalog, ...]) -> str:
-    lines = ["# Catalog data discrepancies", "",
-             "Generated from the catalog evidence by `python -m pipeline coverage`.", ""]
+    lines = [
+        "# Catalog data discrepancies",
+        "",
+        "Generated from the catalog evidence by `python -m pipeline coverage`.",
+        "",
+    ]
     for catalog in catalogs:
         urls = {source.id: str(source.url) for source in catalog.manifest.sources}
         lines += [f"## {catalog.manifest.year}", "", "### Differences between sources", ""]
         if not catalog.discrepancies:
             lines += ["The ingested sources produced no cross-source discrepancies.", ""]
         for item in catalog.discrepancies:
-            citations = ", ".join(f"[Source {i}]({urls[source]})"
-                                  for i, source in enumerate(item.source_ids, 1))
-            lines.append(f"- **{item.program_id}** · {item.kind} · {item.status}. "
-                         f"{item.detail} {citations}")
+            citations = ", ".join(
+                f"[Source {i}]({urls[source]})" for i, source in enumerate(item.source_ids, 1)
+            )
+            lines.append(
+                f"- **{item.program_id}** · {item.kind} · {item.status}. {item.detail} {citations}"
+            )
             if item.resolution:
                 lines.append(f"  Reviewed by {item.reviewed_by}. {item.resolution}")
         lines += ["", "### Catalog validation findings", ""]
         if not catalog.findings:
             lines.append("The snapshot produced no validation findings.")
         for finding in catalog.findings:
-            citations = ", ".join(f"[Source {i}]({urls[source]})"
-                                  for i, source in enumerate(finding.source_ids, 1))
+            citations = ", ".join(
+                f"[Source {i}]({urls[source]})" for i, source in enumerate(finding.source_ids, 1)
+            )
             lines.append(f"- **{finding.target}** · {finding.kind}. {finding.detail} {citations}")
         lines.append("")
     return "\n".join(lines)
@@ -91,5 +120,9 @@ def discrepancy_text(catalogs: tuple[Catalog, ...]) -> str:
 def write_reports(catalogs: tuple[Catalog, ...], *, reports_root: Path = REPO_ROOT) -> None:
     docs = reports_root / "docs"
     docs.mkdir(parents=True, exist_ok=True)
-    (reports_root / "COVERAGE.md").write_text(coverage_text(catalogs), encoding="utf-8", newline="\n")
-    (docs / "DATA_DISCREPANCIES.md").write_text(discrepancy_text(catalogs), encoding="utf-8", newline="\n")
+    (reports_root / "COVERAGE.md").write_text(
+        coverage_text(catalogs), encoding="utf-8", newline="\n"
+    )
+    (docs / "DATA_DISCREPANCIES.md").write_text(
+        discrepancy_text(catalogs), encoding="utf-8", newline="\n"
+    )

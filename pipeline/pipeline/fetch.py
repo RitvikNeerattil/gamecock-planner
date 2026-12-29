@@ -98,13 +98,19 @@ class Robots:
         longest = max((score for score, _ in matches), default=-1)
         selected = [entry for score, rules in matches if score == longest for entry in rules]
         delay = max(
-            (float(value) for field, value in selected
-             if field == "crawl-delay" and re.fullmatch(r"\d+(?:\.\d+)?", value)),
+            (
+                float(value)
+                for field, value in selected
+                if field == "crawl-delay" and re.fullmatch(r"\d+(?:\.\d+)?", value)
+            ),
             default=1.0,
         )
         return cls(
-            tuple((_robots_path(value), field == "allow") for field, value in selected
-                  if value.startswith("/") and field != "crawl-delay"),
+            tuple(
+                (_robots_path(value), field == "allow")
+                for field, value in selected
+                if value.startswith("/") and field != "crawl-delay"
+            ),
             max(1.0, delay),
         )
 
@@ -131,15 +137,21 @@ class Response:
     location: str | None = None
 
     def source(self, *, kind: str = "bulletin") -> SourceRef:
-        return SourceRef.model_validate({
-            "id": "source-" + _key(self.url), "kind": kind, "url": self.url,
-            "retrieved_at": self.retrieved_at, "sha256": self.sha256,
-        })
+        return SourceRef.model_validate(
+            {
+                "id": "source-" + _key(self.url),
+                "kind": kind,
+                "url": self.url,
+                "retrieved_at": self.retrieved_at,
+                "sha256": self.sha256,
+            }
+        )
 
 
 class _NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, req: Request, fp: object, code: int, msg: str,
-                         headers: object, newurl: str) -> None:
+    def redirect_request(
+        self, req: Request, fp: object, code: int, msg: str, headers: object, newurl: str
+    ) -> None:
         return None
 
 
@@ -157,9 +169,12 @@ def _backoff(retry_after: str | None, attempt: int) -> float:
     delay = 2.0**attempt
     if retry_after:
         try:
-            requested = (float(retry_after) if retry_after.isdigit() else
-                         (parsedate_to_datetime(retry_after) - datetime.now(UTC)).total_seconds())
-        except (ValueError, TypeError, OverflowError):
+            requested = (
+                float(retry_after)
+                if retry_after.isdigit()
+                else (parsedate_to_datetime(retry_after) - datetime.now(UTC)).total_seconds()
+            )
+        except ValueError, TypeError, OverflowError:
             return delay
         return max(delay, requested)
     return delay
@@ -181,8 +196,14 @@ class Fetcher:
             return None
         if metadata["url"] != url or metadata["sha256"] != digest(body):
             raise FetchError(f"Cache integrity failure for {url}; use --refresh")
-        return Response(url, body, datetime.fromisoformat(metadata["retrieved_at"]),
-                        metadata["sha256"], metadata["status"], metadata["location"])
+        return Response(
+            url,
+            body,
+            datetime.fromisoformat(metadata["retrieved_at"]),
+            metadata["sha256"],
+            metadata["status"],
+            metadata["location"],
+        )
 
     def _request(self, url: str, delay: float, *, refresh: bool) -> Response:
         host_file = self.cache / ("host-" + _key(urlsplit(url).hostname or ""))
@@ -202,17 +223,21 @@ class Fetcher:
                 if attempt == 4:
                     raise FetchError(f"HTTP {response.status} after retries: {url}")
                 time.sleep(_backoff(retry_after, attempt))
-            meta = json.dumps({
-                "url": url, "retrieved_at": response.retrieved_at.isoformat(),
-                "sha256": response.sha256, "status": response.status,
-                "location": response.location,
-            }).encode()
+            meta = json.dumps(
+                {
+                    "url": url,
+                    "retrieved_at": response.retrieved_at.isoformat(),
+                    "sha256": response.sha256,
+                    "status": response.status,
+                    "location": response.location,
+                }
+            ).encode()
             _atomic_write(self.cache / (_key(url) + ".response"), meta + b"\n" + response.body)
             return response
 
     @staticmethod
     def _send(url: str) -> tuple[Response, str | None]:
-        request = Request(url, headers={"User-Agent": USER_AGENT})
+        request = Request(url, headers={"User-Agent": USER_AGENT})  # noqa: S310
         try:
             stream = build_opener(_NoRedirect()).open(request, timeout=30)
         except HTTPError as exc:
@@ -224,8 +249,14 @@ class Fetcher:
             if len(body) > MAX_BYTES:
                 raise FetchError(f"Response exceeds {MAX_BYTES} bytes: {url}")
             return (
-                Response(url, body, datetime.now(UTC), digest(body), stream.status,
-                         stream.headers.get("Location")),
+                Response(
+                    url,
+                    body,
+                    datetime.now(UTC),
+                    digest(body),
+                    stream.status,
+                    stream.headers.get("Location"),
+                ),
                 stream.headers.get("Retry-After"),
             )
 

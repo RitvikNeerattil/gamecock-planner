@@ -12,13 +12,21 @@ depends_on = None
 
 def upgrade() -> None:
     for name in ("regulations", "discrepancies", "program_index"):
-        columns = [sa.Column("year", sa.String(9),
-                             sa.ForeignKey("catalog_years.year", ondelete="CASCADE"), primary_key=True)]
+        columns = [
+            sa.Column(
+                "year",
+                sa.String(9),
+                sa.ForeignKey("catalog_years.year", ondelete="CASCADE"),
+                primary_key=True,
+            )
+        ]
         if name != "regulations":
             columns.append(sa.Column("id", sa.String(), primary_key=True))
         if name == "program_index":
-            columns.extend(sa.Column(field, sa.String(), nullable=False)
-                           for field in ("kind", "title", "college", "trust"))
+            columns.extend(
+                sa.Column(field, sa.String(), nullable=False)
+                for field in ("kind", "title", "college", "trust")
+            )
         columns.append(sa.Column("document", JSONB(), nullable=False))
         op.create_table(name, *columns)
     for field in ("id", "kind", "title", "college", "trust"):

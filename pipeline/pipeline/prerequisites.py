@@ -13,13 +13,21 @@ from dataclasses import dataclass
 
 from gamecock.domain.grades import MinGrade
 from gamecock.domain.prerequisites import (
-    PrereqAll, PrereqAny, PrereqCourse, PrereqExpr, PrereqOther, PrereqRange,
+    PrereqAll,
+    PrereqAny,
+    PrereqCourse,
+    PrereqExpr,
+    PrereqOther,
+    PrereqRange,
 )
 from gamecock.domain.requirements import SubjectRange
 
 from pipeline.facts import COURSE_PATTERN, GRADE, code, normalize
 
-_GRADE = r"(?:a\s+)?(?:grade\s+(?:of\s+)?)?(?P<letter>[ABCD]\+?)\s+(?:or\s+(?:better|higher)\s+(?:or\s+concurrent\s+enrollment\s+)?(?:in|of)|in)\b"
+_GRADE = (
+    r"(?:a\s+)?(?:grade\s+(?:of\s+)?)?(?P<letter>[ABCD]\+?)"
+    r"\s+(?:or\s+(?:better|higher)\s+(?:or\s+concurrent\s+enrollment\s+)?(?:in|of)|in)\b"
+)
 _MINIMUM = r"(?:minimum\s+(?:grade\s+of\s+)?)"
 _CONCURRENT = (
     r"(?:\(\s*(?:may be taken concurrently|concurrent(?:\s+enrollment)?(?:\s+allowed)?)\s*\)"
@@ -27,11 +35,13 @@ _CONCURRENT = (
 )
 _TOKEN = re.compile(
     rf"(?P<grade>(?:{_MINIMUM})?{_GRADE})|(?P<concurrent>{_CONCURRENT})"
-    rf"|(?P<one>\b(?:one of(?: the following)?|either)\b\s*:?)"
+    rf"|(?P<one>\b(?:(?:at\s+least\s+)?one\s+of(?:\s+the\s+following)?|either)\b\s*:?)"
+    rf"|(?P<both>\b(?:both|each\s+of)\b\s*:?)"
     rf"|(?P<range>\b(?-i:{COURSE_PATTERN})\s+or\s+higher(?:\s+math)?\b)"
     rf"|(?P<course>\b(?-i:{COURSE_PATTERN})\b)|(?P<number>\b[A-Z]?\d{{3}}[A-Z]{{0,2}}\b)"
     r"|(?P<or>\bor\b|/)|(?P<and>\band\b|&)|(?P<comma>,)|(?P<semi>;)"
-    r"|(?P<open>\()|(?P<close>\))|(?P<word>[^\s(),;/&]+|\S)", re.I,
+    r"|(?P<open>\()|(?P<close>\))|(?P<word>[^\s(),;/&]+|\S)",
+    re.I,
 )
 _SEPARATOR = frozenset({"and", "or", "comma", "semi"})
 
@@ -74,62 +84,104 @@ class Parser:
     concurrent: bool
 
     def fallback(self, tokens: tuple[Token, ...]) -> PrereqExpr:
-        return unresolved(self.raw[tokens[0].start:tokens[-1].end])
+        return unresolved(self.raw[tokens[0].start : tokens[-1].end])
 
-    def expression(self, tokens: tuple[Token, ...], grade: MinGrade | None = None,
-                   subject: str | None = None, *, concurrent: bool = False) -> PrereqExpr:
+    def expression(
+        self,
+        tokens: tuple[Token, ...],
+        grade: MinGrade | None = None,
+        subject: str | None = None,
+        *,
+        concurrent: bool = False,
+    ) -> PrereqExpr:
         original = tokens
         if not tokens:
             raise ValueError("empty term in prerequisite")
         one = False
+        both = False
+        # Handle "one of the following: A; B; C" where semicolons separate alternatives.
+        if tokens[0].kind == "one" and (
+            tokens[0].value.rstrip().endswith(":") or "following" in tokens[0].value.lower()
+        ):
+            clauses, _ = self.split(tokens[1:], frozenset({"semi"}))
+            if len(clauses) > 1:
+                return any_of(
+                    tuple(
+                        self.expression(part, grade, subject, concurrent=concurrent)
+                        for part in clauses
+                    )
+                )
         # Split semicolon-delimited clauses before applying leading modifiers.
         clauses, _ = self.split(tokens, frozenset({"semi"}))
         if len(clauses) > 1:
-            return all_of(tuple(self.expression(part, grade, subject, concurrent=concurrent)
-                                for part in clauses))
-        # Prefix grade and "one of" apply to the following list. A locally
+            return all_of(
+                tuple(
+                    self.expression(part, grade, subject, concurrent=concurrent) for part in clauses
+                )
+            )
+        # Prefix grade, "one of", and "both" apply to the following list. A locally
         # printed grade replaces the inherited grade for that atom or group.
-        while tokens and tokens[0].kind in {"one", "grade", "concurrent"}:
+        while tokens and tokens[0].kind in {"one", "grade", "concurrent", "both"}:
             head, *rest = tokens
             if head.kind == "grade":
                 grade = GRADE.validate_python(self.grade(head))
                 concurrent = concurrent or "concurrent" in head.value.lower()
             elif head.kind == "one":
                 one = True
+            elif head.kind == "both":
+                both = True
             else:
                 concurrent = True
             tokens = tuple(rest)
-        if not tokens:
+        if not tokens or (one and both):
             return self.fallback(original)
         parts, separators = self.split(tokens)
         operators = set(separators) - {"comma"}
+        if both and "and" not in operators:
+            return self.fallback(original)
         if "and" in operators and "or" in operators:
             for index, separator in enumerate(separators):
                 start = parts[index + 1][0].start
                 end = parts[index][-1].end
                 boundary = self.raw[end:start].strip().lower()
-                prefixed = next((token.kind for token in parts[index + 1]
-                                 if token.kind not in {"grade", "concurrent"}), None)
-                if separator == "or" and boundary.startswith(",") and "and" in separators[:index]:
+                prefixed_tokens = [
+                    token for token in parts[index + 1] if token.kind not in {"grade", "concurrent"}
+                ]
+                prefixed = prefixed_tokens[0].kind if prefixed_tokens else None
+                after_one = prefixed_tokens[1].kind if len(prefixed_tokens) > 1 else None
+                if (
+                    separator == "or"
+                    and boundary.startswith(",")
+                    and index > 0
+                    and separators[index - 1] == "and"
+                    and "comma" not in separators[index + 1 :]
+                    and "and" not in separators[index + 1 :]
+                ):
                     operation = any_of
-                elif separator == "and" and prefixed == "one" and "and" not in separators[index + 1:]:
+                elif (
+                    separator == "and"
+                    and prefixed == "one"
+                    and after_one in {"course", "range", "open", "number"}
+                    and "and" not in separators[index + 1 :]
+                ):
                     operation = all_of
                 else:
                     continue
                 left = tuple(token for token in tokens if token.end <= end)
                 right = tuple(token for token in tokens if token.start >= start)
-                return operation((self.expression(left, grade, subject, concurrent=concurrent),
-                                  self.expression(right, grade, subject, concurrent=concurrent)))
+                return operation(
+                    (
+                        self.expression(left, grade, subject, concurrent=concurrent),
+                        self.expression(right, grade, subject, concurrent=concurrent),
+                    )
+                )
         if len(operators) > 1 or (one and "and" in operators):
             return self.fallback(original)
         if len(parts) > 1:
             children: list[PrereqExpr] = []
             for part in parts:
                 child = self.expression(part, grade, subject, concurrent=concurrent)
-                if isinstance(child, PrereqCourse):
-                    subject = child.course[:4]
-                else:
-                    subject = None
+                subject = child.course[:4] if isinstance(child, PrereqCourse) else None
                 children.append(child)
             return any_of(tuple(children)) if one or "or" in operators else all_of(tuple(children))
         if tokens[0].kind == "open" and tokens[-1].kind == "close" and len(tokens) > 2:
@@ -144,13 +196,16 @@ class Parser:
                 range_course = code(re.split(r"\s+or\s+", token.value, flags=re.I)[0])
                 level = re.search(r"\d{3}", range_course)
                 if level is not None:
-                    return PrereqRange(range=SubjectRange(subject=range_course[:4],
-                                                          min_number=int(level[0])),
-                                       min_grade=grade, concurrent=concurrent or self.concurrent)
+                    return PrereqRange(
+                        range=SubjectRange(subject=range_course[:4], min_number=int(level[0])),
+                        min_grade=grade,
+                        concurrent=concurrent or self.concurrent,
+                    )
             if token.kind == "course" or (token.kind == "number" and subject is not None):
                 course = code(token.value if token.kind == "course" else f"{subject} {token.value}")
-                return PrereqCourse(course=course, min_grade=grade,
-                                    concurrent=concurrent or self.concurrent)
+                return PrereqCourse(
+                    course=course, min_grade=grade, concurrent=concurrent or self.concurrent
+                )
         return self.fallback(original)
 
     @staticmethod
@@ -161,8 +216,10 @@ class Parser:
         return match["letter"].upper()
 
     @staticmethod
-    def split(tokens: tuple[Token, ...], delimiters: frozenset[str] = _SEPARATOR,
-              ) -> tuple[list[tuple[Token, ...]], list[str]]:
+    def split(
+        tokens: tuple[Token, ...],
+        delimiters: frozenset[str] = _SEPARATOR,
+    ) -> tuple[list[tuple[Token, ...]], list[str]]:
         depth = 0
         start = 0
         parts: list[tuple[Token, ...]] = []
@@ -173,11 +230,17 @@ class Parser:
             elif token.kind == "close":
                 depth -= 1
             elif not depth and token.kind in delimiters:
-                if token.kind == "comma" and index + 1 < len(tokens):
-                    if tokens[index + 1].kind in {"and", "or"}:
-                        continue
-                end = (index - 1 if token.kind in {"and", "or"} and index
-                       and tokens[index - 1].kind == "comma" else index)
+                if (
+                    token.kind == "comma"
+                    and index + 1 < len(tokens)
+                    and tokens[index + 1].kind in {"and", "or"}
+                ):
+                    continue
+                end = (
+                    index - 1
+                    if token.kind in {"and", "or"} and index and tokens[index - 1].kind == "comma"
+                    else index
+                )
                 if end <= start:
                     raise ValueError("adjacent separators in prerequisite")
                 parts.append(tokens[start:end])
@@ -197,5 +260,5 @@ def parse_prerequisite(raw: str, *, concurrent: bool = False) -> PrereqExpr | No
         return None
     try:
         return Parser(clean, concurrent).expression(tokenize(clean))
-    except (ValueError, RecursionError):
+    except ValueError, RecursionError:
         return unresolved(clean)

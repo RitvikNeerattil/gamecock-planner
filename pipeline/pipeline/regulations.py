@@ -28,16 +28,31 @@ def parse_regulations(response: Response, year: str) -> Regulations:
         bands.append(ResidencyBand(total_hours=total, minimum_hours=minimum.min))
     content = text(page.select_one("#textcontainer") or page)
     floor = re.search(r"courses numbered\s+(\d+)\s+or below", content, re.I)
-    forgiveness = re.search(r"maximum of\s+(two|\d+)\s+courses[^.]{0,90}not to exceed", content, re.I)
-    residency = re.search(r"at least half of the hours in the student.s major courses and in "
-                          r"the student.s minor courses", content, re.I)
-    exclusive = re.search(r"courses may not be applied toward more than one required academic "
-                          r"program component\s*\(Carolina Core, College Requirements, Program "
-                          r"Requirements, Major Requirements\)", content, re.I)
+    forgiveness = re.search(
+        r"maximum of\s+(two|\d+)\s+courses[^.]{0,90}not to exceed", content, re.I
+    )
+    residency = re.search(
+        r"at least half of the hours in the student.s major courses and in "
+        r"the student.s minor courses",
+        content,
+        re.I,
+    )
+    exclusive = re.search(
+        r"courses may not be applied toward more than one required academic "
+        r"program component\s*\(Carolina Core, College Requirements, Program "
+        r"Requirements, Major Requirements\)",
+        content,
+        re.I,
+    )
     if floor is None or forgiveness is None or residency is None or exclusive is None:
         raise ValueError("A published undergraduate regulation is missing or has changed wording")
-    return Regulations(year=year, residency=tuple(bands), major_residency_share=0.5,
-                       minor_residency_share=0.5, max_remedial_number=int(floor[1]),
-                       max_forgiven_courses=2 if forgiveness[1].lower() == "two" else int(forgiveness[1]),
-                       exclusive_components=("carolina_core", "college", "program", "major"),
-                       sources=(response.source(kind="regulation"),))
+    return Regulations(
+        year=year,
+        residency=tuple(bands),
+        major_residency_share=0.5,
+        minor_residency_share=0.5,
+        max_remedial_number=int(floor[1]),
+        max_forgiven_courses=2 if forgiveness[1].lower() == "two" else int(forgiveness[1]),
+        exclusive_components=("carolina_core", "college", "program", "major"),
+        sources=(response.source(kind="regulation"),),
+    )

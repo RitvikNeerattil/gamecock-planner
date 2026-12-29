@@ -34,33 +34,46 @@ def _patch(original: dict[str, Any], patch: dict[str, Any]) -> dict[str, Any]:
         if key not in original:
             raise ValueError(f"Override targets missing field {key!r}")
         before = original[key]
-        updated[key] = _patch(before, change) if isinstance(before, dict) and isinstance(change, dict) else change
+        updated[key] = (
+            _patch(before, change)
+            if isinstance(before, dict) and isinstance(change, dict)
+            else change
+        )
     return updated
 
 
 def load_overrides(directory: Path) -> tuple[Override, ...]:
-    return tuple(Override.model_validate_json(path.read_bytes())
-                 for path in sorted(directory.glob("*.json")))
+    return tuple(
+        Override.model_validate_json(path.read_bytes()) for path in sorted(directory.glob("*.json"))
+    )
 
 
-def apply_overrides(year: str, rules: tuple[Override, ...], courses: dict[str, Course],
-                    programs: dict[str, Program], fetcher: Fetcher,
-                    ) -> tuple[tuple[Override, ...], tuple[SourceRef, ...]]:
+def apply_overrides(
+    year: str,
+    rules: tuple[Override, ...],
+    courses: dict[str, Course],
+    programs: dict[str, Program],
+    fetcher: Fetcher,
+) -> tuple[tuple[Override, ...], tuple[SourceRef, ...]]:
     applied: list[Override] = []
     sources: list[SourceRef] = []
     for rule in rules:
         target = rule.target
         if target.year != year:
             continue
-        if (target.kind == "course" and target.id not in courses
-            or target.kind == "program" and target.id not in programs):
-            raise ValueError(f"Override target no longer exists: {target.kind} {target.id} ({year})")
+        if (target.kind == "course" and target.id not in courses) or (
+            target.kind == "program" and target.id not in programs
+        ):
+            raise ValueError(
+                f"Override target no longer exists: {target.kind} {target.id} ({year})"
+            )
         if set(rule.change) & {"code", "id", "year", "url", "trust", "sources"}:
             raise ValueError(f"Override modifies immutable identity or source fields: {target.id}")
         source = fetcher.fetch(str(rule.source_url)).source(kind="regulation")
         if target.kind == "course":
             courses[target.id] = Course.model_validate(
-                _patch(courses[target.id].model_dump(), rule.change))
+                _patch(courses[target.id].model_dump(), rule.change)
+            )
         else:
             raw = _patch(programs[target.id].model_dump(), rule.change)
             if source.id not in {entry.id for entry in programs[target.id].sources}:

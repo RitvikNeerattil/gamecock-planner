@@ -8,12 +8,12 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
-from pydantic import TypeAdapter
 from gamecock.domain.base import CatalogYear
+from pydantic import TypeAdapter
 
 from pipeline.build import DATA_ROOT, OVERRIDES, SOURCES, build
 from pipeline.discover import bulletin_index, map_index, prewarm
-from pipeline.fetch import REPO_ROOT, FetchError, Fetcher
+from pipeline.fetch import REPO_ROOT, Fetcher, FetchError
 from pipeline.reports import catalog_years, write_reports
 from pipeline.validate import inspect
 
@@ -40,7 +40,9 @@ def main(argv: list[str] | None = None) -> int:
     coverage.add_argument("--year", action="append", default=[])
     validate = commands.add_parser("validate", help="validate saved catalog snapshots")
     validate.add_argument("--year", action="append", default=[])
-    validate.add_argument("--strict", action="store_true", help="fail on any published data finding")
+    validate.add_argument(
+        "--strict", action="store_true", help="fail on any published data finding"
+    )
     for command in (builder, coverage, validate):
         command.add_argument("--data-root", type=Path, default=DATA_ROOT)
     for command in (builder, coverage):
@@ -56,27 +58,45 @@ def main(argv: list[str] | None = None) -> int:
                 if args.prewarm:
                     return int(bool(prewarm(args.first, refresh=args.refresh)))
                 fetcher = Fetcher(refresh=args.refresh)
-                data = {"bulletin": asdict(bulletin_index(fetcher)), "maps": {
-                    year: [asdict(item) for item in items] for year, items in map_index(fetcher).items()
-                }}
+                data = {
+                    "bulletin": asdict(bulletin_index(fetcher)),
+                    "maps": {
+                        year: [asdict(item) for item in items]
+                        for year, items in map_index(fetcher).items()
+                    },
+                }
                 print(json.dumps(data, indent=2))
             case "build":
-                build(tuple(_YEAR.validate_python(year) for year in args.year), tuple(args.program),
-                      fetcher=Fetcher(refresh=args.refresh), data_root=args.data_root,
-                      overrides_dir=args.overrides, source_config=args.sources)
+                build(
+                    tuple(_YEAR.validate_python(year) for year in args.year),
+                    tuple(args.program),
+                    fetcher=Fetcher(refresh=args.refresh),
+                    data_root=args.data_root,
+                    overrides_dir=args.overrides,
+                    source_config=args.sources,
+                )
                 write_reports(catalog_years(args.data_root), reports_root=args.reports_root)
             case "coverage":
-                catalogs = catalog_years(args.data_root, tuple(_YEAR.validate_python(y) for y in args.year))
+                catalogs = catalog_years(
+                    args.data_root, tuple(_YEAR.validate_python(y) for y in args.year)
+                )
                 write_reports(catalogs, reports_root=args.reports_root)
             case "validate":
-                catalogs = catalog_years(args.data_root, tuple(_YEAR.validate_python(y) for y in args.year))
+                catalogs = catalog_years(
+                    args.data_root, tuple(_YEAR.validate_python(y) for y in args.year)
+                )
                 status = 0
                 for catalog in catalogs:
                     findings = inspect(catalog)
-                    print(f"{catalog.manifest.year}: {len(catalog.courses)} courses, "
-                          f"{len(catalog.programs)} programs, {len(findings)} catalog findings")
+                    print(
+                        f"{catalog.manifest.year}: {len(catalog.courses)} courses, "
+                        f"{len(catalog.programs)} programs, {len(findings)} catalog findings"
+                    )
                     if findings != catalog.findings:
-                        print("Stored validation findings differ from the current snapshot.", file=sys.stderr)
+                        print(
+                            "Stored validation findings differ from the current snapshot.",
+                            file=sys.stderr,
+                        )
                         status = 1
                     if args.strict and findings:
                         for finding in findings:

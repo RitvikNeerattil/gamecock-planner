@@ -8,7 +8,15 @@ from pathlib import Path
 
 from filelock import FileLock
 from gamecock.domain.base import Model
-from gamecock.domain.catalog import CarolinaCore, Course, Discrepancy, Manifest, Program, Regulations
+from gamecock.domain.catalog import (
+    CarolinaCore,
+    Course,
+    Discrepancy,
+    Manifest,
+    Program,
+    ProgramSummary,
+    Regulations,
+)
 from pydantic import TypeAdapter
 
 from pipeline.core import CoreDetails
@@ -44,6 +52,7 @@ class Catalog(Model):
     discrepancies: tuple[Discrepancy, ...] = ()
     overrides: tuple[Override, ...] = ()
     findings: tuple[Finding, ...] = ()
+    program_index: tuple[ProgramSummary, ...] = ()
 
 
 def _dump(value: Model | tuple[Model, ...]) -> str:
@@ -71,6 +80,7 @@ def write_catalog(root: Path, catalog: Catalog) -> None:
             "discrepancies.json": catalog.discrepancies,
             "validation.json": catalog.findings,
             "applied-overrides.json": catalog.overrides,
+            "program-index.json": catalog.program_index,
         }
         for program in catalog.programs:
             records[f"programs/{program.id}.json"] = program
@@ -95,17 +105,34 @@ def read_catalog(directory: Path) -> Catalog:
 
     return Catalog(
         manifest=read("manifest.json", Manifest),
-        courses=TypeAdapter(tuple[Course, ...]).validate_json((directory / "courses.json").read_bytes()),
-        programs=tuple(Program.model_validate_json(path.read_bytes()) for path in
-                       sorted((directory / "programs").glob("*.json"))),
-        core=read("carolina-core.json", CarolinaCore), core_details=read("core-evidence.json", CoreDetails),
+        courses=TypeAdapter(tuple[Course, ...]).validate_json(
+            (directory / "courses.json").read_bytes()
+        ),
+        programs=tuple(
+            Program.model_validate_json(path.read_bytes())
+            for path in sorted((directory / "programs").glob("*.json"))
+        ),
+        core=read("carolina-core.json", CarolinaCore),
+        core_details=read("core-evidence.json", CoreDetails),
         regulations=read("regulations.json", Regulations),
-        evidence=tuple(Evidence.model_validate_json(path.read_bytes()) for path in
-                       sorted((directory / "evidence").glob("*.json"))),
+        evidence=tuple(
+            Evidence.model_validate_json(path.read_bytes())
+            for path in sorted((directory / "evidence").glob("*.json"))
+        ),
         discrepancies=TypeAdapter(tuple[Discrepancy, ...]).validate_json(
-            (directory / "discrepancies.json").read_bytes()),
+            (directory / "discrepancies.json").read_bytes()
+        ),
         overrides=TypeAdapter(tuple[Override, ...]).validate_json(
-            (directory / "applied-overrides.json").read_bytes()),
+            (directory / "applied-overrides.json").read_bytes()
+        ),
         findings=TypeAdapter(tuple[Finding, ...]).validate_json(
-            (directory / "validation.json").read_bytes()),
+            (directory / "validation.json").read_bytes()
+        ),
+        program_index=(
+            TypeAdapter(tuple[ProgramSummary, ...]).validate_json(
+                (directory / "program-index.json").read_bytes()
+            )
+            if (directory / "program-index.json").is_file()
+            else ()
+        ),
     )

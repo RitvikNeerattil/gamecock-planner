@@ -4,7 +4,14 @@ from pydantic import TypeAdapter
 
 from gamecock.catalog.repository import Catalog, ProgramSummary
 from gamecock.domain.base import CatalogYear
-from gamecock.domain.catalog import CarolinaCore, Course, Discrepancy, Manifest, Program, Regulations
+from gamecock.domain.catalog import (
+    CarolinaCore,
+    Course,
+    Discrepancy,
+    Manifest,
+    Program,
+    Regulations,
+)
 
 _year = TypeAdapter(CatalogYear)
 _courses = TypeAdapter(tuple[Course, ...])
@@ -48,12 +55,20 @@ class FileCatalogRepository:
         regulation_path = directory / "regulations.json"
         discrepancy_path = directory / "discrepancies.json"
         index_path = directory / "program-index.json"
-        regulations = (Regulations.model_validate_json(regulation_path.read_bytes())
-                       if regulation_path.is_file() else None)
-        discrepancies = (_discrepancies.validate_json(discrepancy_path.read_bytes())
-                         if discrepancy_path.is_file() else ())
+        regulations = (
+            Regulations.model_validate_json(regulation_path.read_bytes())
+            if regulation_path.is_file()
+            else None
+        )
+        discrepancies = (
+            _discrepancies.validate_json(discrepancy_path.read_bytes())
+            if discrepancy_path.is_file()
+            else ()
+        )
         index = _index.validate_json(index_path.read_bytes()) if index_path.is_file() else ()
-        if (regulations and regulations.year != year) or any(row.year != year for row in discrepancies):
+        if (regulations and regulations.year != year) or any(
+            row.year != year for row in discrepancies
+        ):
             raise ValueError(f"Catalog supplemental data year mismatch in {year}")
         if len({row.id for row in index}) != len(index):
             raise ValueError(f"Duplicate program index ID in {year}")

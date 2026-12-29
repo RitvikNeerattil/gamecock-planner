@@ -6,12 +6,24 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session
 
 from gamecock.catalog.database import (
-    CarolinaCoreRow, CatalogYearRow, CourseRow, DiscrepancyRow, ProgramIndexRow, ProgramRow,
+    CarolinaCoreRow,
+    CatalogYearRow,
+    CourseRow,
+    DiscrepancyRow,
+    ProgramIndexRow,
+    ProgramRow,
     RegulationsRow,
 )
 from gamecock.catalog.repository import Catalog, ProgramSummary
 from gamecock.domain.base import subject_of
-from gamecock.domain.catalog import CarolinaCore, Course, Discrepancy, Manifest, Program, Regulations
+from gamecock.domain.catalog import (
+    CarolinaCore,
+    Course,
+    Discrepancy,
+    Manifest,
+    Program,
+    Regulations,
+)
 
 
 class PostgresCatalogRepository:
@@ -37,11 +49,16 @@ class PostgresCatalogRepository:
                 select(CourseRow.document).where(CourseRow.year == year).order_by(CourseRow.code)
             )
             regulations = session.get(RegulationsRow, year)
-            discrepancies = session.scalars(select(DiscrepancyRow.document)
-                                            .where(DiscrepancyRow.year == year)
-                                            .order_by(DiscrepancyRow.id))
-            index = session.scalars(select(ProgramIndexRow.document)
-                                   .where(ProgramIndexRow.year == year).order_by(ProgramIndexRow.id))
+            discrepancies = session.scalars(
+                select(DiscrepancyRow.document)
+                .where(DiscrepancyRow.year == year)
+                .order_by(DiscrepancyRow.id)
+            )
+            index = session.scalars(
+                select(ProgramIndexRow.document)
+                .where(ProgramIndexRow.year == year)
+                .order_by(ProgramIndexRow.id)
+            )
             return Catalog(
                 Manifest.model_validate(year_row.manifest),
                 tuple(Program.model_validate(document) for document in programs),
@@ -81,14 +98,27 @@ class PostgresCatalogRepository:
                 session.execute(delete(DiscrepancyRow).where(DiscrepancyRow.year == year))
                 session.execute(delete(ProgramIndexRow).where(ProgramIndexRow.year == year))
                 if catalog.regulations is not None:
-                    session.add(RegulationsRow(year=year,
-                                               document=catalog.regulations.model_dump(mode="json")))
-                session.add_all(DiscrepancyRow(year=year, id=item.id, document=item.model_dump(mode="json"))
-                                for item in catalog.discrepancies)
-                session.add_all(ProgramIndexRow(year=year, id=item.id, kind=item.kind, title=item.title,
-                                                college=item.college, trust=item.trust,
-                                                document=item.model_dump(mode="json"))
-                                for item in catalog.program_index)
+                    session.add(
+                        RegulationsRow(
+                            year=year, document=catalog.regulations.model_dump(mode="json")
+                        )
+                    )
+                session.add_all(
+                    DiscrepancyRow(year=year, id=item.id, document=item.model_dump(mode="json"))
+                    for item in catalog.discrepancies
+                )
+                session.add_all(
+                    ProgramIndexRow(
+                        year=year,
+                        id=item.id,
+                        kind=item.kind,
+                        title=item.title,
+                        college=item.college,
+                        trust=item.trust,
+                        document=item.model_dump(mode="json"),
+                    )
+                    for item in catalog.program_index
+                )
                 session.add_all(
                     ProgramRow(
                         year=year,

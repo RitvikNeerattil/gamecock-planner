@@ -19,7 +19,19 @@ from gamecock.domain.requirements import (
 )
 
 Trust = Literal["verified", "ingested"]
+SummaryTrust = Literal["not_yet", "ingested", "verified"]
+ProgramKind = Literal["major", "minor", "certificate"]
 Season = Literal["fall", "spring", "summer"]
+
+
+class ProgramSummary(Model):
+    id: Slug
+    kind: ProgramKind
+    title: str
+    college: str
+    excluded_with: tuple[Slug, ...] = ()
+    trust: SummaryTrust
+    bulletin_url: HttpUrl
 
 
 class SourceRef(Model):

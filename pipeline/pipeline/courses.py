@@ -41,7 +41,7 @@ def parse_courses(response: Response) -> tuple[Course, ...]:
                 offerings.extend(re.split(r"[.!?]\s+", text(field)))
                 continue
             key = text(label).rstrip(":. ")
-            value = text(field)[len(text(label)):].lstrip(": ")
+            value = text(field)[len(text(label)) :].lstrip(": ")
             if _PREREQ.fullmatch(key) or _EITHER.fullmatch(key):
                 expr = parse_prerequisite(value, concurrent=bool(_EITHER.fullmatch(key)))
                 if expr is not None:
@@ -67,23 +67,37 @@ def parse_courses(response: Response) -> tuple[Course, ...]:
                 repeatable = True
                 if cap := printed_hours(item):
                     maximum = cap.max
-            if re.search(r"(?:credit (?:will|may|can) not be (?:given|earned)|no credit).{0,55}\bboth\b",
-                         item, re.I):
+            if re.search(
+                r"(?:credit (?:will|may|can) not be (?:given|earned)|no credit).{0,55}\bboth\b",
+                item,
+                re.I,
+            ):
                 incompatible.update(course_codes(item))
-        companions = {item.course for expr in (*prerequisites, *corequisites)
-                      for item in iter_prereq_courses(expr) if item.concurrent
-                      and (item.course == identifier + "L" or identifier == item.course + "L")}
-        courses.append(Course(
-            code=identifier, title=text(title_tag).lstrip(" -–—"), hours=hours,
-            prerequisites=all_of(tuple(prerequisites)) if prerequisites else None,
-            corequisites=all_of(tuple(corequisites)) if corequisites else None,
-            cross_listed=tuple(sorted(cross_listed - {identifier})),
-            mutually_exclusive_with=tuple(sorted(incompatible - {identifier} - cross_listed)),
-            companion=next(iter(companions)) if len(companions) == 1 else None,
-            repeatable=repeatable, max_degree_hours=maximum,
-            seasons=seasons, url=HttpUrl(response.url),
-        ))
-    if not courses and (page.select_one("h1.page-title") is None
-                        or page.select_one("#textcontainer") is None):
+        companions = {
+            item.course
+            for expr in (*prerequisites, *corequisites)
+            for item in iter_prereq_courses(expr)
+            if item.concurrent
+            and (item.course == identifier + "L" or identifier == item.course + "L")
+        }
+        courses.append(
+            Course(
+                code=identifier,
+                title=text(title_tag).lstrip(" -\u2013\u2014"),
+                hours=hours,
+                prerequisites=all_of(tuple(prerequisites)) if prerequisites else None,
+                corequisites=all_of(tuple(corequisites)) if corequisites else None,
+                cross_listed=tuple(sorted(cross_listed - {identifier})),
+                mutually_exclusive_with=tuple(sorted(incompatible - {identifier} - cross_listed)),
+                companion=next(iter(companions)) if len(companions) == 1 else None,
+                repeatable=repeatable,
+                max_degree_hours=maximum,
+                seasons=seasons,
+                url=HttpUrl(response.url),
+            )
+        )
+    if not courses and (
+        page.select_one("h1.page-title") is None or page.select_one("#textcontainer") is None
+    ):
         raise ValueError(f"No CourseLeaf course blocks at {response.url}")
     return tuple(sorted(courses, key=lambda course: course.code))

@@ -8,7 +8,11 @@ from collections import defaultdict
 from bs4 import Tag
 from gamecock.domain.base import CourseCode, Model
 from gamecock.domain.catalog import (
-    CarolinaCore, CoreCredit, CoreRequirement, IntegrativeCourses, SourceRef,
+    CarolinaCore,
+    CoreCredit,
+    CoreRequirement,
+    IntegrativeCourses,
+    SourceRef,
 )
 from gamecock.domain.requirements import CoreOutcome
 from pydantic import Field
@@ -35,10 +39,18 @@ class FoundationalEntry(Model):
     credit: tuple[CoreCredit, ...] = Field(min_length=1)
 
 
+class InferredCompanion(Model):
+    lecture: CourseCode
+    lab: CourseCode
+    reason: str = Field(min_length=1, max_length=300)
+    source_ids: tuple[str, ...] = Field(min_length=1)
+
+
 class CoreDetails(Model):
     source: SourceRef
     foundational: tuple[FoundationalEntry, ...] = Field(min_length=1)
     integrative: tuple[IntegrativeEntry, ...] = Field(min_length=1)
+    inferred_companions: tuple[InferredCompanion, ...] = ()
 
 
 def _code_cells(table: Tag) -> tuple[str, ...]:
@@ -56,7 +68,9 @@ def _integrative(container: Tag) -> tuple[IntegrativeEntry, ...]:
         elif item.name == "h4":
             major = text(item)
         elif college and major and (item.name == "table" or text(item).casefold() == "none"):
-            entries.append(IntegrativeEntry(college=college, major=major, courses=_code_cells(item)))
+            entries.append(
+                IntegrativeEntry(college=college, major=major, courses=_code_cells(item))
+            )
             major = None
     return tuple(sorted(entries, key=lambda record: (record.college, record.major)))
 
@@ -77,10 +91,22 @@ def _foundational(tables: list[Tag]) -> dict[str, tuple[CoreCredit, ...]]:
             for code in codes:
                 by_course[code].update((outcome, term[0].title(), eligible) for outcome in outcomes)
     return {
-        code: tuple(CoreCredit(outcome=outcome, effective_from=term, overlay_with=tuple(
-            sorted({other for other, _, overlay in records
-                    if eligible and overlay and other != outcome})
-        )) for outcome, term, eligible in sorted(records))
+        code: tuple(
+            CoreCredit(
+                outcome=outcome,
+                effective_from=term,
+                overlay_with=tuple(
+                    sorted(
+                        {
+                            other
+                            for other, _, overlay in records
+                            if eligible and overlay and other != outcome
+                        }
+                    )
+                ),
+            )
+            for outcome, term, eligible in sorted(records)
+        )
         for code, records in sorted(by_course.items())
     }
 
@@ -104,16 +130,25 @@ def _requirements(response: Response) -> tuple[CoreRequirement, ...]:
             sibling = tag.find_next_sibling("td")
             hours = printed_hours(text(sibling)) if sibling else None
         if hours is not None:
-            name = re.split(r"\s*[(:–-]\s*(?=\d)", label)[0].rstrip(" (")
-            found[outcome] = CoreRequirement(outcome=outcome, label=name, hours=hours.min,
-                                             overlay_allowed=outcome in {"CMS", "INF", "VSR"})
+            name = re.split(r"\s*[(:-\u2013]\s*(?=\d)", label)[0].rstrip(" (")
+            found[outcome] = CoreRequirement(
+                outcome=outcome,
+                label=name,
+                hours=hours.min,
+                overlay_allowed=outcome in {"CMS", "INF", "VSR"},
+            )
     if found.keys() != set(OUTCOMES):
-        raise ValueError(f"Carolina Core policy is missing outcomes: {set(OUTCOMES) - found.keys()}")
+        raise ValueError(
+            f"Carolina Core policy is missing outcomes: {set(OUTCOMES) - found.keys()}"
+        )
     return tuple(found[key] for key in sorted(found))
 
 
 def parse_core(
-    bulletin: Response, founding: Response, policy: Response, year: str,
+    bulletin: Response,
+    founding: Response,
+    policy: Response,
+    year: str,
     program_ids: dict[str, str] | None = None,
 ) -> tuple[CarolinaCore, dict[str, tuple[CoreCredit, ...]], CoreDetails]:
     page = soup(bulletin)
@@ -131,17 +166,31 @@ def parse_core(
     overlays = re.search(r"(?:up to|max(?:imum)? of)\s+(two|\d+)\s+overlays?\b", rules, re.I)
     if minimum is None or overlays is None:
         raise ValueError("Missing overall Carolina Core minimum or overlay limit")
-    core = CarolinaCore(year=year, minimum_hours=int(minimum[1]),
-                        max_overlays=2 if overlays[1].lower() == "two" else int(overlays[1]),
-                        outcomes=_requirements(policy), founding_documents=_code_cells(found),
-                        integrative=tuple(IntegrativeCourses(
-                            program_id=(program_ids or {}).get(title_id(entry.major),
-                                                               title_id(entry.major)),
-                            courses=entry.courses)
-                                          for entry in entries if entry.courses),
-                        sources=(source, founding.source(), policy.source(kind="regulation")))
-    return core, foundational, CoreDetails(
-        source=source, integrative=entries,
-        foundational=tuple(FoundationalEntry(course=code, credit=credit)
-                           for code, credit in foundational.items()),
+    core = CarolinaCore(
+        year=year,
+        minimum_hours=int(minimum[1]),
+        max_overlays=2 if overlays[1].lower() == "two" else int(overlays[1]),
+        outcomes=_requirements(policy),
+        founding_documents=_code_cells(found),
+        integrative=tuple(
+            IntegrativeCourses(
+                program_id=(program_ids or {}).get(title_id(entry.major), title_id(entry.major)),
+                courses=entry.courses,
+            )
+            for entry in entries
+            if entry.courses
+        ),
+        sources=(source, founding.source(), policy.source(kind="regulation")),
+    )
+    return (
+        core,
+        foundational,
+        CoreDetails(
+            source=source,
+            integrative=entries,
+            foundational=tuple(
+                FoundationalEntry(course=code, credit=credit)
+                for code, credit in foundational.items()
+            ),
+        ),
     )

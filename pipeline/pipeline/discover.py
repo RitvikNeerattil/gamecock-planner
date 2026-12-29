@@ -27,7 +27,7 @@ REGULATIONS = UNDERGRAD + "policies-regulations/undergraduate-academic-regulatio
 MAP_BASE = "https://sc.edu/about/offices_and_divisions/advising/advisor_toolbox/major_maps/"
 ARCHIVE = MAP_BASE + "major-map-archive/"
 REPOSITORY = MAP_BASE + "major-map-repository/"
-YEAR = re.compile(r"\b(20\d{2})\s*[-–]\s*(20\d{2})\b")
+YEAR = re.compile(r"\b(20\d{2})\s*[-\u2013]\s*(20\d{2})\b")
 
 
 def soup(response: Response) -> BeautifulSoup:
@@ -48,13 +48,15 @@ def page_id(url: str) -> str:
 
 def title_id(value: str) -> str:
     value = re.sub(r"\b(?:[A-Z]\.\s*){2,}", lambda m: re.sub(r"[.\s]", "", m[0]), value)
-    return slug(value.replace("’", "").replace("'", ""))
+    return slug(value.replace("\u2019", "").replace("'", ""))
 
 
 def bulletin_program_ids(index: Response) -> dict[str, str]:
-    return {title_id(text(link)): page_id(url) for link, url in
-            _links(index, "#textcontainer a[href], main a[href]")
-            if url.startswith(UNDERGRAD) and len(urlsplit(url).path.strip("/").split("/")) >= 3}
+    return {
+        title_id(text(link)): page_id(url)
+        for link, url in _links(index, "#textcontainer a[href], main a[href]")
+        if url.startswith(UNDERGRAD) and len(urlsplit(url).path.strip("/").split("/")) >= 3
+    }
 
 
 def _links(page: Response, selector: str) -> Iterable[tuple[Tag, str]]:
@@ -76,20 +78,35 @@ def bulletin_index(fetcher: Fetcher) -> BulletinIndex:
     sitemap = fetcher.fetch(SITEMAP)
     # ElementTree rejects external entities; the official sitemap is treated as data.
     root = ElementTree.fromstring(sitemap.body)  # noqa: S314
-    pages = {node.text.strip() for node in root.iterfind(".//{*}loc")
-             if node.text and node.text.strip().startswith(UNDERGRAD)
-             and not urlsplit(node.text.strip()).query and node.text.strip().endswith("/")}
-    courses = {url for url in pages
-               if re.fullmatch(r"/undergraduate/course-descriptions/[^/]+/", urlsplit(url).path)}
+    pages = {
+        node.text.strip()
+        for node in root.iterfind(".//{*}loc")
+        if node.text
+        and node.text.strip().startswith(UNDERGRAD)
+        and not urlsplit(node.text.strip()).query
+        and node.text.strip().endswith("/")
+    }
+    courses = {
+        url
+        for url in pages
+        if re.fullmatch(r"/undergraduate/course-descriptions/[^/]+/", urlsplit(url).path)
+    }
     index = fetcher.fetch(PROGRAM_INDEX)
     edition = soup(index).select_one("#edition")
     match = YEAR.search(text(edition)) if edition is not None else None
-    programs = {url for _, url in _links(index, "#textcontainer a[href], main a[href]")
-                if url in pages and len(urlsplit(url).path.strip("/").split("/")) >= 3}
+    programs = {
+        url
+        for _, url in _links(index, "#textcontainer a[href], main a[href]")
+        if url in pages and len(urlsplit(url).path.strip("/").split("/")) >= 3
+    }
     if match is None or not courses or not programs:
         raise ValueError("Bulletin index is missing the edition, course pages, or program links")
-    return BulletinIndex("-".join(match.groups()), tuple(sorted(pages)), tuple(sorted(courses)),
-                         tuple(sorted(programs)))
+    return BulletinIndex(
+        "-".join(match.groups()),
+        tuple(sorted(pages)),
+        tuple(sorted(courses)),
+        tuple(sorted(programs)),
+    )
 
 
 @dataclass(frozen=True, order=True)
@@ -122,21 +139,34 @@ def map_links(page: Response, *, program_id: str | None = None) -> tuple[MapLink
         title = text(cells[4]) if archive_row else text(link)
         catalog_year = "-".join(year.groups()) if year else page_year
         if catalog_year is not None:
-            found[url] = MapLink(catalog_year, url, title, program_id,
-                                 text(cells[3]) if archive_row else None,
-                                 text(cells[1]) if archive_row else None)
+            found[url] = MapLink(
+                catalog_year,
+                url,
+                title,
+                program_id,
+                text(cells[3]) if archive_row else None,
+                text(cells[1]) if archive_row else None,
+            )
     return tuple(sorted(found.values()))
 
 
 def repository_pages(page: Response) -> tuple[str, ...]:
-    return tuple(sorted({
-        url for _, url in _links(page, "a[href]")
-        if url.startswith(REPOSITORY) and page_id(url) != page_id(REPOSITORY)
-        and (url.endswith("/") or url.endswith("/index.php"))
-    }))
+    return tuple(
+        sorted(
+            {
+                url
+                for _, url in _links(page, "a[href]")
+                if url.startswith(REPOSITORY)
+                and page_id(url) != page_id(REPOSITORY)
+                and (url.endswith("/") or url.endswith("/index.php"))
+            }
+        )
+    )
 
 
-def map_index(fetcher: Fetcher, *, follow_repository: bool = True) -> dict[str, tuple[MapLink, ...]]:
+def map_index(
+    fetcher: Fetcher, *, follow_repository: bool = True
+) -> dict[str, tuple[MapLink, ...]]:
     archive = fetcher.fetch(ARCHIVE)
     repository = fetcher.fetch(REPOSITORY)
     found = {entry.url: entry for entry in (*map_links(archive), *map_links(repository))}
@@ -172,8 +202,9 @@ def prewarm(first: Iterable[str] = (), *, refresh: bool = False) -> list[str]:
         fetcher = Fetcher(refresh=refresh)
         index = bulletin_index(fetcher)
         preferred = (url for url in index.programs if page_id(url) in priorities)
-        return cache_urls(fetcher, (*preferred, CORE, FOUNDING, REGULATIONS,
-                                   *index.courses, *index.pages))
+        return cache_urls(
+            fetcher, (*preferred, CORE, FOUNDING, REGULATIONS, *index.courses, *index.pages)
+        )
 
     def advising() -> list[str]:
         fetcher = Fetcher(refresh=refresh)
@@ -181,10 +212,19 @@ def prewarm(first: Iterable[str] = (), *, refresh: bool = False) -> list[str]:
         repository = fetcher.fetch(REPOSITORY)
         archive_maps = map_links(archive)
         preferred_names = {re.sub(r"-[a-z]+$", "", name) for name in priorities}
-        preferred = tuple(entry.url for entry in sorted(archive_maps, reverse=True)
-                          if slug(entry.title) in preferred_names)
-        errors = cache_urls(fetcher, (*preferred, *(entry.url for entry in archive_maps),
-                                      *(entry.url for entry in map_links(repository))))
+        preferred = tuple(
+            entry.url
+            for entry in sorted(archive_maps, reverse=True)
+            if slug(entry.title) in preferred_names
+        )
+        errors = cache_urls(
+            fetcher,
+            (
+                *preferred,
+                *(entry.url for entry in archive_maps),
+                *(entry.url for entry in map_links(repository)),
+            ),
+        )
         for url in repository_pages(repository):
             try:
                 page = fetcher.fetch(url)
@@ -192,8 +232,11 @@ def prewarm(first: Iterable[str] = (), *, refresh: bool = False) -> list[str]:
                 print(exc, file=sys.stderr, flush=True)
                 errors.append(str(exc))
                 continue
-            errors.extend(cache_urls(fetcher, (entry.url for entry in
-                                               map_links(page, program_id=page_id(url)))))
+            errors.extend(
+                cache_urls(
+                    fetcher, (entry.url for entry in map_links(page, program_id=page_id(url)))
+                )
+            )
         return errors
 
     with ThreadPoolExecutor(max_workers=2) as pool:
@@ -211,9 +254,18 @@ def main() -> int:
     if args.prewarm:
         return int(bool(prewarm(args.first, refresh=args.refresh)))
     fetcher = Fetcher(refresh=args.refresh)
-    print(json.dumps({"bulletin": asdict(bulletin_index(fetcher)),
-                      "maps": {year: [asdict(entry) for entry in entries]
-                               for year, entries in map_index(fetcher).items()}}, indent=2))
+    print(
+        json.dumps(
+            {
+                "bulletin": asdict(bulletin_index(fetcher)),
+                "maps": {
+                    year: [asdict(entry) for entry in entries]
+                    for year, entries in map_index(fetcher).items()
+                },
+            },
+            indent=2,
+        )
+    )
     return 0
 
 
