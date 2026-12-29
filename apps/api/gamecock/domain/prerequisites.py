@@ -9,6 +9,7 @@ from pydantic import Field
 
 from gamecock.domain.base import CourseCode, Model
 from gamecock.domain.grades import MinGrade
+from gamecock.domain.requirements import SubjectRange
 
 
 class PrereqCourse(Model):
@@ -16,6 +17,15 @@ class PrereqCourse(Model):
     course: CourseCode
     min_grade: MinGrade | None = None
     concurrent: bool = Field(default=False, description="May be taken in the same term.")
+
+
+class PrereqRange(Model):
+    """Any one course in a range, for example "MATH 111 or higher"."""
+
+    op: Literal["range"] = "range"
+    range: SubjectRange
+    min_grade: MinGrade | None = None
+    concurrent: bool = False
 
 
 class PrereqOther(Model):
@@ -36,7 +46,7 @@ class PrereqAny(Model):
 
 
 type PrereqExpr = Annotated[
-    PrereqCourse | PrereqOther | PrereqAll | PrereqAny, Field(discriminator="op")
+    PrereqCourse | PrereqRange | PrereqOther | PrereqAll | PrereqAny, Field(discriminator="op")
 ]
 
 PrereqAll.model_rebuild()
