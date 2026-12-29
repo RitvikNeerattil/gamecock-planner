@@ -7,8 +7,9 @@ from io import BytesIO
 from pathlib import Path
 from textwrap import wrap
 
-from gamecock.domain.student import CourseRecord, ParsedTranscript, TranscriptTotals
 from reportlab.pdfgen.canvas import Canvas
+
+from gamecock.domain.student import CourseRecord, ParsedTranscript, TranscriptTotals
 
 type Line = str | dict[int, str] | None
 
@@ -117,7 +118,7 @@ def generate(
     if scenario not in SCENARIOS:
         raise ValueError("Unknown scenario")
     variant = seed // len(SCENARIOS) % 8 if layout is None else layout
-    rng = random.Random(seed)
+    rng = random.Random(seed)  # noqa: S311 - reproducible fixtures
     lines: list[Line] = list(HEADER)
     rows: list[CourseRecord] = []
     institution: list[CourseRecord] = []
@@ -139,9 +140,7 @@ def generate(
         if not progress:
             fields.update({"Grade": 375, "Quality Points": 479, "R": 576})
             if variant & 1:
-                fields.update(
-                    {"Grade": 479, "Quality Points": 347, "Credit Hours": 418}
-                )
+                fields.update({"Grade": 479, "Quality Points": 347, "Credit Hours": 418})
         if variant & 4:
             fields.update(Subject=78, Course=28)
         header = {x: k for k, x in fields.items()}
@@ -190,13 +189,7 @@ def generate(
                 "Grade": grade,
                 "Credit Hours": f"{hours:.3f}",
                 "Quality Points": f"{hours * FACTORS.get(grade, 0):.2f}",
-                "R": "E"
-                if forgiven
-                else "A"
-                if repeated
-                else "I"
-                if scenario == "repeats"
-                else "",
+                "R": "E" if forgiven else "A" if repeated else "I" if scenario == "repeats" else "",
             }
             lines.append({x: values[k] for k, x in fields.items()})
             lines.extend({fields["Title"]: s} for s in parts[1:])
@@ -287,9 +280,7 @@ def generate(
     expected = totals(rows)
     return draw(
         lines, ("Helvetica", "Times-Roman")[variant % 2], 12 + variant % 4
-    ), ParsedTranscript(
-        records=tuple(rows), printed=expected, computed=expected, totals_match=True
-    )
+    ), ParsedTranscript(records=tuple(rows), printed=expected, computed=expected, totals_match=True)
 
 
 if __name__ == "__main__":
@@ -301,6 +292,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
     data, truth = generate(args.seed, args.scenario, args.layout)
     args.prefix.with_suffix(".pdf").write_bytes(data)
-    args.prefix.with_suffix(".json").write_text(
-        truth.model_dump_json(indent=2), encoding="utf8"
-    )
+    args.prefix.with_suffix(".json").write_text(truth.model_dump_json(indent=2), encoding="utf8")
