@@ -1,0 +1,21 @@
+# Orchestration log
+
+Three model families work on this repo through T3 Code. This file records what actually happened, written when it happened. Entries are not backfilled.
+
+| Role | Model | Responsibilities |
+|---|---|---|
+| Lead | Claude Opus 5.6 | Architecture, hard debugging, security review, final code review, integration |
+| Spec and critique | Gemini (Antigravity) | Spec writing, large-context reads, test plans, docs, UI and accessibility critique |
+| Implementation | GPT (Codex) | Well-scoped tickets, tests, refactors |
+
+Rules: an agent never reviews its own work, and every merge to `main` is reviewed by a different model from the one that wrote it.
+
+The first commit (`.gitignore`, `.gitattributes`) was pushed straight to `main` by Claude without review, because the repo had to exist before a branch could.
+
+## Log
+
+| # | Date | Task | Model | Asked to | Outcome | Disagreements and resolution |
+|---|---|---|---|---|---|---|
+| 1 | 2026-12-29 | Source reconnaissance | Claude Opus 5.6 | Find official sources, robots.txt limits, page formats and published audit rules | `docs/DATA_SOURCES.md` | None |
+| 2 | 2026-12-29 | Product spec | Gemini Hydrogen | Write `docs/SPEC.md` from the brief and the sourcing facts, and challenge the fixed decisions | 247-line spec, 19 functional requirements with acceptance criteria, 8 open questions | Gemini argued for parsing PDFs in the browser so identifiers never reach the server. Claude kept server parsing because the brief fixes it, and recorded the trade-off in `ARCHITECTURE.md`. Gemini's point that a refresh loses all work was accepted: local JSON export and a leave warning were added. |
+| 3 | 2026-12-29 | Architecture and milestones | Claude Opus 5.6 | Design the system and answer the spec's open questions | `docs/ARCHITECTURE.md`, `docs/MILESTONES.md` | See row 2 |
