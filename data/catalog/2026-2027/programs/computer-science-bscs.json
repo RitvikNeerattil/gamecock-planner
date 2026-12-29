@@ -1412,31 +1412,90 @@
       "minimum": 2.0,
       "scope": "nodes",
       "node_ids": [
-        "subject-electives"
+        "lower-division-computing",
+        "major-courses",
+        "major-electives-or-concentration"
       ],
       "extra_courses": [
-        "CSCE 145",
-        "CSCE 146",
-        "CSCE 190",
-        "CSCE 211",
-        "CSCE 212",
-        "CSCE 215",
-        "CSCE 240",
-        "CSCE 247",
-        "CSCE 311",
-        "CSCE 330",
-        "CSCE 350",
-        "CSCE 355",
-        "CSCE 390",
-        "CSCE 416",
-        "CSCE 490",
-        "CSCE 492"
+        "CSCE 390"
       ],
-      "apply_forgiveness": false
+      "apply_forgiveness": true
     }
   ],
-  "repeat_rules": [],
-  "sharing": [],
+  "repeat_rules": [
+    {
+      "subjects": [
+        "AESP",
+        "BMEN",
+        "CSCE",
+        "ECHE",
+        "ECIV",
+        "ELCT",
+        "EMCH",
+        "ENCP",
+        "INDE",
+        "ITEC"
+      ],
+      "max_attempts": 2,
+      "max_repeated_courses": 4,
+      "no_repeat_at_or_above": "C",
+      "source_id": "source-a219575084d5ba4665b59f07ed2ba249a49e7df482c393bd6e6298340a5e1c1f"
+    }
+  ],
+  "sharing": [
+    {
+      "a": {
+        "node_id": "carolina-core",
+        "where": "this"
+      },
+      "b": {
+        "component": "minor",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Bulletin excludes this requirement from minor sharing.",
+      "source_id": "source-8cca200295c1c6234c300f87c1761b077a895fc7cd8f2c2809053e2416171273"
+    },
+    {
+      "a": {
+        "node_id": "lower-division-computing",
+        "where": "this"
+      },
+      "b": {
+        "component": "minor",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Bulletin excludes this requirement from minor sharing.",
+      "source_id": "source-8cca200295c1c6234c300f87c1761b077a895fc7cd8f2c2809053e2416171273"
+    },
+    {
+      "a": {
+        "node_id": "major-courses",
+        "where": "this"
+      },
+      "b": {
+        "component": "minor",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Bulletin excludes this requirement from minor sharing.",
+      "source_id": "source-8cca200295c1c6234c300f87c1761b077a895fc7cd8f2c2809053e2416171273"
+    },
+    {
+      "a": {
+        "node_id": "major-electives-or-concentration",
+        "where": "this"
+      },
+      "b": {
+        "component": "minor",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Bulletin excludes this requirement from minor sharing.",
+      "source_id": "source-8cca200295c1c6234c300f87c1761b077a895fc7cd8f2c2809053e2416171273"
+    }
+  ],
   "excluded_with": [],
   "major_map": [
     {
@@ -2047,11 +2106,76 @@
       "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_cs_map.pdf",
       "retrieved_at": "2026-12-29T17:22:53.701269Z",
       "sha256": "c14bb1f2954afc193e08d1ab83f50972dc3ec978dffbc9fffcbf17f8d31b0036"
+    },
+    {
+      "id": "source-a219575084d5ba4665b59f07ed2ba249a49e7df482c393bd6e6298340a5e1c1f",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/",
+      "retrieved_at": "2026-12-29T17:28:08.639184Z",
+      "sha256": "6ffb7b4bca5cf71f36ee1f8adfc1a4ecdf18e9f4522b3e49a74074ab5d731e9b"
+    },
+    {
+      "id": "source-64bc96fb82cfba572abebfd79902ff44b1e30034fa364f04afdb5444dcd843ef",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/biomedical-engineering/",
+      "retrieved_at": "2026-12-29T17:28:09.922873Z",
+      "sha256": "7f61aac94811e93ff2407b176979ac815d9c7cdff18e6694518dc3160f8a72a2"
+    },
+    {
+      "id": "source-042864b0f33e0f98b270cff6631efb1f18e3dd620b9c1c504318a4aa097c418b",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/chemical-engineering/",
+      "retrieved_at": "2026-12-29T17:28:13.909907Z",
+      "sha256": "2f3d52cd5e205f5de43af4c14aef979c9e2076ce7a7cc111a1c5583d1c3e0506"
+    },
+    {
+      "id": "source-bb33e54279bccebf71c8e66786ea9c1ac26f47fb335de53b084ecfdd0008146f",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/civil-environmental-engineering/",
+      "retrieved_at": "2026-12-29T17:28:17.794164Z",
+      "sha256": "f8966d5b3787e347654d9f6615744ee9a3def393d29d7a06c3fdcad5b7951c2f"
+    },
+    {
+      "id": "source-5dce94cefc65fd185fc6eb4d9a38b487bee9bf07a142bd325bcee80f8e9d3818",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/computer-science-engineering/",
+      "retrieved_at": "2026-12-29T17:28:21.718023Z",
+      "sha256": "bd72b3a89e15560065ca9baefb5cdbe43f1fdba53c7f1d465c0134b162854089"
+    },
+    {
+      "id": "source-533709c148b3e81fffae92f8a552bf3338133ca81dd9cf24e8f276216a036311",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/electrical-engineering/",
+      "retrieved_at": "2026-12-29T17:28:30.694787Z",
+      "sha256": "0bca9a5b41ea702ed572435180a1686728244e20d4b8d917c72616a4c274f7f7"
+    },
+    {
+      "id": "source-401c497cdeb1dd1e56dbaf96377e7a767f9a49fa3b2279693fb2e8d39afb2f5e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/integrated-information-technology/",
+      "retrieved_at": "2026-12-29T17:28:34.548016Z",
+      "sha256": "241d96e49372819507630ff3c08fb7a8bf56c4f8c57994062fb5fc0c3d15141a"
+    },
+    {
+      "id": "source-18973858b95fc1047255883774c768449c3ac0d1bf4d6570b3b1f68fffeb34ce",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/interprofessional-programs/",
+      "retrieved_at": "2026-12-29T17:28:38.430496Z",
+      "sha256": "3c303489c2d210a332cca07caefb2b4c0116f78e1bde81a339888fb5efa1c7b7"
+    },
+    {
+      "id": "source-8618886457e9d722759b1062577d945838ba12048433d436b1f8daf081240841",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/mechanical-engineering/",
+      "retrieved_at": "2026-12-29T17:28:41.038858Z",
+      "sha256": "600084b84aa4c436b564633c83412ecc967f02f8b382664c12a6361ff48237c4"
     }
   ],
   "trust": "ingested",
   "discrepancy_ids": [
-    "computer-science-bscs-course-4a7ed080b7d2cb",
-    "computer-science-bscs-hours-af43f62591b968"
+    "computer-science-bscs-grade-0d8d0963ad3e88",
+    "computer-science-bscs-grade-65527c674de6bf",
+    "computer-science-bscs-hours-af43f62591b968",
+    "computer-science-bscs-rule-5ad71262ad10c5"
   ]
 }

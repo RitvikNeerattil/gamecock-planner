@@ -10,7 +10,9 @@ from typing import Literal
 from gamecock.domain.base import HourRange
 from gamecock.domain.catalog import Course, Discrepancy, MapItem, Program, SourceRef
 from gamecock.domain.grades import MinGrade
-from gamecock.domain.requirements import AllNode, AnyNode, Component, CourseNode, RequirementNode
+from gamecock.domain.requirements import (
+    AllNode, AnyNode, Component, CountNode, CourseNode, CreditsNode, RequirementNode, iter_nodes,
+)
 
 from pipeline.maps import MapEvidence, planned_season
 from pipeline.programs import ProgramEvidence
@@ -99,10 +101,24 @@ def compare_maps(program: Program, evidence: ProgramEvidence, advising: MapEvide
                 record("hours", f"{code}:{term}",
                        f"{code}: bulletin hours {', '.join(sorted(map(_hours, published_hours)))}; "
                        f"PDF term {term} shows {_hours(item.hours)}.")
-            if grades and item.min_grade not in grades:
+            if (grades and item.min_grade not in grades) or (not grades and item.min_grade):
                 grade_label = item.min_grade or "unspecified"
+                bulletin_grade = ", ".join(sorted(grades)) or "unspecified"
                 record("grade", f"{code}:{term}",
-                       f"{code}: bulletin minimum {', '.join(sorted(grades))}; PDF shows {grade_label}.")
+                       f"{code}: bulletin minimum {bulletin_grade}; PDF shows {grade_label}.")
+    core_rules = [node for root in program.requirements if root.component == "carolina_core"
+                  for node in iter_nodes(root) if isinstance(node, CountNode | CreditsNode)]
+    grade_conflicts: dict[tuple[str, str], list[int]] = defaultdict(list)
+    for semester in advising.terms:
+        for item in semester.items:
+            if item.courses or item.outcome is None or item.min_grade is None:
+                continue
+            candidates = [rule for rule in core_rules if item.outcome in rule.filter.outcomes]
+            if candidates and all(rule.min_grade != item.min_grade for rule in candidates):
+                grade_conflicts[item.outcome, item.min_grade].append(semester.index)
+    for (outcome, grade), terms in sorted(grade_conflicts.items()):
+        record("grade", f"core:{outcome}", f"Carolina Core {outcome}: bulletin lists no matching "
+               f"minimum; PDF shows {grade} in terms {', '.join(map(str, sorted(set(terms))))}.")
     for code, placements in sorted(mapped.items()):
         listing = courses.get(code)
         for term, item in placements:

@@ -23,6 +23,7 @@ from pipeline.discover import (
 from pipeline.fetch import REPO_ROOT, Fetcher, Response
 from pipeline.maps import MapEvidence, parse_bulletin_map, parse_pdf_map
 from pipeline.overrides import apply_overrides, load_overrides
+from pipeline.policies import apply_major_policies, policy_sources
 from pipeline.programs import parse_program
 from pipeline.regulations import parse_regulations
 from pipeline.courses import parse_courses
@@ -194,6 +195,12 @@ def build(years: tuple[str, ...], identifiers: tuple[str, ...], *, fetcher: Fetc
                 program = _map_rules(program, map_evidence, pdf)
             elif bulletin_map is not None:
                 program = program.model_copy(update={"major_map": bulletin_map.terms})
+            if program.kind == "major":
+                college, department_pages = policy_sources(program_page.url, index, fetcher)
+                program, policy_findings = apply_major_policies(
+                    program, program_page, college, department_pages, map_evidence,
+                )
+                findings.extend(policy_findings)
             additional: list[Corroboration] = []
             for spec in source_entries:
                 if spec.program == identifier and spec.year == year:

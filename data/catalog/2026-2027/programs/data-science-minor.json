@@ -586,55 +586,464 @@
           "fallback": false,
           "source_ids": [],
           "note": "Count only courses unused in the core.",
-          "type": "count",
+          "type": "any",
           "n": 2,
-          "filter": {
-            "courses": [
-              "BIOL 588",
-              "CSCE 146",
-              "CSCE 520",
-              "CSCE 556",
-              "CSCE 564",
-              "CSCE 567",
-              "CSCE 569",
-              "CSCE 580",
-              "CSCE 582",
-              "CSCE 585",
-              "CSCE 587",
-              "CSCE 588",
-              "MATH 328",
-              "MATH 344",
-              "MATH 374",
-              "MATH 511",
-              "MATH 524",
-              "MATH 528",
-              "MATH 529",
-              "MATH 544",
-              "MATH 572",
-              "MATH 574",
-              "STAT 506",
-              "STAT 511",
-              "STAT 512",
-              "STAT 516",
-              "STAT 517",
-              "STAT 519",
-              "STAT 530",
-              "STAT 531",
-              "STAT 535",
-              "STAT 540",
-              "STAT 541",
-              "STAT 542",
-              "STAT 582",
-              "STAT 587",
-              "STAT 588"
-            ],
-            "ranges": [],
-            "outcomes": [],
-            "match": "any",
-            "bundle_companions": false,
-            "exclude_courses": [],
-            "exclude_ranges": []
-          }
+          "children": [
+            {
+              "id": "csce-146",
+              "label": "CSCE 146",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CSCE 146"
+            },
+            {
+              "id": "csce-520",
+              "label": "CSCE 520",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CSCE 520"
+            },
+            {
+              "id": "csce-556",
+              "label": "CSCE 556",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CSCE 556"
+            },
+            {
+              "id": "csce-564",
+              "label": "CSCE 564",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CSCE 564"
+            },
+            {
+              "id": "csce-569",
+              "label": "CSCE 569",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CSCE 569"
+            },
+            {
+              "id": "csce-580",
+              "label": "CSCE 580",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CSCE 580"
+            },
+            {
+              "id": "csce-582-or-stat-582",
+              "label": "CSCE 582 or STAT 582",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "csce-582",
+                  "label": "CSCE 582",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CSCE 582"
+                },
+                {
+                  "id": "stat-582",
+                  "label": "STAT 582",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "STAT 582"
+                }
+              ]
+            },
+            {
+              "id": "csce-585",
+              "label": "CSCE 585",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CSCE 585"
+            },
+            {
+              "id": "csce-588-or-stat-531",
+              "label": "CSCE 588 or STAT 531",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "csce-588",
+                  "label": "CSCE 588",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CSCE 588"
+                },
+                {
+                  "id": "stat-531",
+                  "label": "STAT 531",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "STAT 531"
+                }
+              ]
+            },
+            {
+              "id": "math-328",
+              "label": "MATH 328",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 328"
+            },
+            {
+              "id": "choose-course.6",
+              "label": "Choose a course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "math-344",
+                  "label": "MATH 344",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MATH 344"
+                },
+                {
+                  "id": "math-544",
+                  "label": "MATH 544",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MATH 544"
+                }
+              ]
+            },
+            {
+              "id": "choose-course.7",
+              "label": "Choose a course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "math-374",
+                  "label": "MATH 374",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MATH 374"
+                },
+                {
+                  "id": "math-574",
+                  "label": "MATH 574",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MATH 574"
+                }
+              ]
+            },
+            {
+              "id": "math-511-or-stat-511",
+              "label": "MATH 511 or STAT 511",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "math-511",
+                  "label": "MATH 511",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MATH 511"
+                },
+                {
+                  "id": "stat-511",
+                  "label": "STAT 511",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "STAT 511"
+                }
+              ]
+            },
+            {
+              "id": "math-524",
+              "label": "MATH 524",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 524"
+            },
+            {
+              "id": "math-528",
+              "label": "MATH 528",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 528"
+            },
+            {
+              "id": "math-529",
+              "label": "MATH 529",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 529"
+            },
+            {
+              "id": "math-572",
+              "label": "MATH 572",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 572"
+            },
+            {
+              "id": "stat-506",
+              "label": "STAT 506",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 506"
+            },
+            {
+              "id": "stat-512",
+              "label": "STAT 512",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 512"
+            },
+            {
+              "id": "stat-516",
+              "label": "STAT 516",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 516"
+            },
+            {
+              "id": "stat-517",
+              "label": "STAT 517",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 517"
+            },
+            {
+              "id": "stat-519",
+              "label": "STAT 519",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 519"
+            },
+            {
+              "id": "stat-535",
+              "label": "STAT 535",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 535"
+            },
+            {
+              "id": "stat-540",
+              "label": "STAT 540",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 540"
+            },
+            {
+              "id": "stat-541",
+              "label": "STAT 541",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 541"
+            },
+            {
+              "id": "stat-588-or-biol-588",
+              "label": "STAT 588 or BIOL 588",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "stat-588",
+                  "label": "STAT 588",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "STAT 588"
+                },
+                {
+                  "id": "biol-588",
+                  "label": "BIOL 588",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 588"
+                }
+              ]
+            },
+            {
+              "id": "csce-567.2",
+              "label": "CSCE 567",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CSCE 567"
+            },
+            {
+              "id": "csce-587-or-stat-587.2",
+              "label": "CSCE 587 or STAT 587",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "csce-587.2",
+                  "label": "CSCE 587",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CSCE 587"
+                },
+                {
+                  "id": "stat-587.2",
+                  "label": "STAT 587",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "STAT 587"
+                }
+              ]
+            },
+            {
+              "id": "stat-530.2",
+              "label": "STAT 530",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 530"
+            },
+            {
+              "id": "stat-542.2",
+              "label": "STAT 542",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 542"
+            }
+          ]
         }
       ]
     }

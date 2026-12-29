@@ -22,7 +22,7 @@ from pipeline.fetch import Response
 
 _WORDS = dict(zip("one two three four five six seven eight nine ten".split(), range(1, 11),
                   strict=True))
-_SELECT = re.compile(r"^(?:select|choose|take|complete)\s+(\d+|[a-z]+)\s*(courses?|hours?|credits?)?"
+_SELECT = re.compile(r"^(?:select|choose|take|complete)\s+(\d+|[a-z]+)\s*(courses?|(?:credit )?hours?|credits?)?"
                      r"(?:\s+from(?:\s+the following)?)?\s*:?$", re.I)
 _MIN_GRADE = re.compile(r"(?:grade of\s+([ABCD]\+?)\s+or\s+(?:better|higher)|"
                         r"([ABCD]\+?)\s+or\s+(?:better|higher)\s+(?:grade|required))", re.I)
@@ -268,19 +268,25 @@ class Tree:
             isinstance(leaf, AllNode | AnyNode | CourseNode) and leaf.min_grade is None
             and not leaf.co_satisfy for leaf in iter_nodes(node)
         ) for node in nodes)
-        if quantity and choices and simple and (conditioned or not measure.startswith("course")):
+        if quantity and choices and simple and not measure.startswith("course"):
             selector = CourseFilter(courses=tuple(sorted(choices)))
-            if conditioned:
-                self.substitution_filter = selector
-            if measure.startswith("course"):
-                return CountNode(id=self.node_id(title), label=title, n=quantity,
-                                 hours=hours, filter=selector,
-                                 note="Count only courses unused in the core." if conditioned else None)
             return CreditsNode(id=self.node_id(title), label=title, required_hours=quantity,
                                hours=hours, filter=selector)
-        if measure.startswith("course") and 0 < quantity <= len(nodes) and not instructions:
+        if conditioned and simple:
+            self.substitution_filter = CourseFilter(courses=tuple(sorted(choices)))
+            for rule in conditioned:
+                for option in re.split(r"\s*(?:,|\bor\b)\s*", rule.label, flags=re.I):
+                    codes = course_codes(option)
+                    if codes:
+                        nodes.append(self.course_row(Row(label=" or ".join(codes), codes=codes)))
+            by_options: dict[frozenset[str], RequirementNode] = {}
+            for node in nodes:
+                by_options.setdefault(frozenset(referenced_courses(node)), node)
+            nodes = list(by_options.values())
+        if measure.startswith("course") and 0 < quantity <= len(nodes) and (not instructions or simple):
             return AnyNode(id=self.node_id(title), label=title, n=quantity,
-                           hours=hours, children=tuple(nodes))
+                           hours=hours, children=tuple(nodes),
+                           note="Count only courses unused in the core." if conditioned else None)
         return self.manual(title, "Choice count or filters require advisor review.", hours=hours)
 
     def children(self, group: Group, component: Component) -> list[RequirementNode]:
@@ -469,7 +475,7 @@ def parse_program(response: Response, *, year: str, founding: tuple[str, ...] = 
     if any("may petition" in paragraph.casefold() and "substitute" in paragraph.casefold()
            for paragraph in paragraphs):
         roots.append(tree.manual("Petition for substitution", "An advisor must approve substitutions.")
-                     .model_copy(update={"component": component}))
+                     .model_copy(update={"component": component, "optional": True}))
     for table_row in container.select("table.tbl_summary tr"):
         cells = table_row.find_all("td", recursive=False)
         if len(cells) == 2 and (hours := hour_range(text(cells[1]))) is not None:

@@ -103,6 +103,23 @@ class Parser:
             return self.fallback(original)
         parts, separators = self.split(tokens)
         operators = set(separators) - {"comma"}
+        if "and" in operators and "or" in operators:
+            for index, separator in enumerate(separators):
+                start = parts[index + 1][0].start
+                end = parts[index][-1].end
+                boundary = self.raw[end:start].strip().lower()
+                prefixed = next((token.kind for token in parts[index + 1]
+                                 if token.kind not in {"grade", "concurrent"}), None)
+                if separator == "or" and boundary.startswith(",") and "and" in separators[:index]:
+                    operation = any_of
+                elif separator == "and" and prefixed == "one" and "and" not in separators[index + 1:]:
+                    operation = all_of
+                else:
+                    continue
+                left = tuple(token for token in tokens if token.end <= end)
+                right = tuple(token for token in tokens if token.start >= start)
+                return operation((self.expression(left, grade, subject, concurrent=concurrent),
+                                  self.expression(right, grade, subject, concurrent=concurrent)))
         if len(operators) > 1 or (one and "and" in operators):
             return self.fallback(original)
         if len(parts) > 1:

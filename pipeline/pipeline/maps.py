@@ -13,7 +13,7 @@ from gamecock.domain.catalog import MapItem, MapTerm, Season, SourceRef
 from pydantic import Field
 
 from pipeline.discover import YEAR, soup, text
-from pipeline.facts import course_codes, hour_range, normalize, outcomes_in, printed_hours
+from pipeline.facts import COURSE, course_codes, hour_range, normalize, outcomes_in, printed_hours
 from pipeline.facts import restricted_seasons
 from pipeline.fetch import Response
 
@@ -64,6 +64,8 @@ def _label(raw: str, codes: tuple[str, ...]) -> str:
 def _item(raw: str, hours: HourRange, codes: tuple[str, ...], *, requirements: str = "",
           grade: str = "", notes: str = "", critical: bool = False) -> MapItem:
     outcomes = outcomes_in(re.sub(r"(?<=[A-Z])\d+\b", "", raw + " " + requirements))
+    if not outcomes and re.match(r"^laboratory science requirement\b", raw, re.I):
+        outcomes = ("SCI",)
     match = _GRADE.match(grade)
     return MapItem(label=_label(raw, codes), hours=hours, courses=codes,
                    outcome=outcomes[0] if len(outcomes) == 1 else None,
@@ -73,6 +75,14 @@ def _item(raw: str, hours: HourRange, codes: tuple[str, ...], *, requirements: s
 
 def _footnotes(tag: Tag) -> tuple[str, ...]:
     return tuple(dict.fromkeys(text(note) for note in tag.select("sup") if text(note).isdigit()))
+
+
+def _map_codes(raw: str) -> tuple[str, ...]:
+    def add_subject(match: re.Match[str]) -> str:
+        prefix = list(COURSE.finditer(raw[:match.start()]))
+        return f"or {prefix[-1][0][:4]} {match[1]}" if prefix else match[0]
+
+    return course_codes(re.sub(r"\bor\s+(\d{3}[A-Z]{0,2})(?=\s*[-–—])", add_subject, raw))
 
 
 def parse_bulletin_map(response: Response) -> MapEvidence | None:
@@ -96,7 +106,7 @@ def parse_bulletin_map(response: Response) -> MapEvidence | None:
             for sup in name.select("sup"):
                 sup.decompose()
             raw = text(name)
-            items.append(_item(raw, hours, course_codes(raw), critical=raw.startswith("!")))
+            items.append(_item(raw, hours, _map_codes(raw), critical=raw.startswith("!")))
             metadata.append(MapRow(term=index, item=len(items), footnotes=refs))
         terms.append(MapTerm(index=index, items=tuple(items),
                              published_hours=hour_range(text(total)) if total else None))
@@ -180,7 +190,7 @@ def parse_map_tables(
                 ):
                     raise ValueError(f"Unreadable major map row in term {current}: {source.url}")
                 continue
-            codes = course_codes(name)
+            codes = _map_codes(name)
             requirements = tuple(dict.fromkeys(_CODE.findall(cell("code"))))
             marked = bool(re.search(r"[*✓×]|\b(?:yes|x)\b", cell("gpa"), re.I))
             critical = "!" in cell("critical") or name.startswith("!")

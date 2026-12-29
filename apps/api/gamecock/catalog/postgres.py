@@ -5,10 +5,13 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session
 
-from gamecock.catalog.database import CarolinaCoreRow, CatalogYearRow, CourseRow, ProgramRow
-from gamecock.catalog.repository import Catalog
+from gamecock.catalog.database import (
+    CarolinaCoreRow, CatalogYearRow, CourseRow, DiscrepancyRow, ProgramIndexRow, ProgramRow,
+    RegulationsRow,
+)
+from gamecock.catalog.repository import Catalog, ProgramSummary
 from gamecock.domain.base import subject_of
-from gamecock.domain.catalog import CarolinaCore, Course, Manifest, Program
+from gamecock.domain.catalog import CarolinaCore, Course, Discrepancy, Manifest, Program, Regulations
 
 
 class PostgresCatalogRepository:
@@ -33,11 +36,20 @@ class PostgresCatalogRepository:
             courses = session.scalars(
                 select(CourseRow.document).where(CourseRow.year == year).order_by(CourseRow.code)
             )
+            regulations = session.get(RegulationsRow, year)
+            discrepancies = session.scalars(select(DiscrepancyRow.document)
+                                            .where(DiscrepancyRow.year == year)
+                                            .order_by(DiscrepancyRow.id))
+            index = session.scalars(select(ProgramIndexRow.document)
+                                   .where(ProgramIndexRow.year == year).order_by(ProgramIndexRow.id))
             return Catalog(
                 Manifest.model_validate(year_row.manifest),
                 tuple(Program.model_validate(document) for document in programs),
                 tuple(Course.model_validate(document) for document in courses),
                 CarolinaCore.model_validate(core.document),
+                Regulations.model_validate(regulations.document) if regulations else None,
+                tuple(Discrepancy.model_validate(document) for document in discrepancies),
+                tuple(ProgramSummary.model_validate(document) for document in index),
             )
 
     def seed(self, catalogs: Iterable[Catalog]) -> None:
@@ -65,6 +77,18 @@ class PostgresCatalogRepository:
                 )
                 session.execute(delete(ProgramRow).where(ProgramRow.year == year))
                 session.execute(delete(CourseRow).where(CourseRow.year == year))
+                session.execute(delete(RegulationsRow).where(RegulationsRow.year == year))
+                session.execute(delete(DiscrepancyRow).where(DiscrepancyRow.year == year))
+                session.execute(delete(ProgramIndexRow).where(ProgramIndexRow.year == year))
+                if catalog.regulations is not None:
+                    session.add(RegulationsRow(year=year,
+                                               document=catalog.regulations.model_dump(mode="json")))
+                session.add_all(DiscrepancyRow(year=year, id=item.id, document=item.model_dump(mode="json"))
+                                for item in catalog.discrepancies)
+                session.add_all(ProgramIndexRow(year=year, id=item.id, kind=item.kind, title=item.title,
+                                                college=item.college, trust=item.trust,
+                                                document=item.model_dump(mode="json"))
+                                for item in catalog.program_index)
                 session.add_all(
                     ProgramRow(
                         year=year,

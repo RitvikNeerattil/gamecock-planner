@@ -8203,8 +8203,19 @@
       "max": 5.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "C or better in ARTS 360 and ARTS 361 OR C or better in ARTS 410 , ARTS 415 , ARTS 416 , ARTS 420 , ARTS 425 , or ARTS 430"
+      "op": "any",
+      "items": [
+        {
+          "op": "other",
+          "text": "ARTS 360 and ARTS 361 OR C or better in ARTS 410 , ARTS 415 , ARTS 416 , ARTS 420 , ARTS 425"
+        },
+        {
+          "op": "course",
+          "course": "ARTS 430",
+          "min_grade": "C",
+          "concurrent": true
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -10908,8 +10919,33 @@
       "max": 1.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "BIOL 301 , BIOL 302 , and BIOL 303 , or Instructor's Permission"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "BIOL 301",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "BIOL 302",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "BIOL 303",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "other",
+          "text": "Instructor's Permission"
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -12534,8 +12570,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "BIOL 550 and either BIOL 301 or MSCI 311"
+      "op": "all",
+      "items": [
+        {
+          "op": "course",
+          "course": "BIOL 550",
+          "concurrent": false
+        },
+        {
+          "op": "any",
+          "items": [
+            {
+              "op": "course",
+              "course": "BIOL 301",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "MSCI 311",
+              "concurrent": false
+            }
+          ]
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -15231,8 +15288,30 @@
           ]
         },
         {
-          "op": "other",
-          "text": "C or higher in MATH 241 and PHYS 212 , or departmental approval"
+          "op": "any",
+          "items": [
+            {
+              "op": "all",
+              "items": [
+                {
+                  "op": "course",
+                  "course": "MATH 241",
+                  "min_grade": "C",
+                  "concurrent": false
+                },
+                {
+                  "op": "course",
+                  "course": "PHYS 212",
+                  "min_grade": "C",
+                  "concurrent": false
+                }
+              ]
+            },
+            {
+              "op": "other",
+              "text": "departmental approval"
+            }
+          ]
         }
       ]
     },
@@ -18668,8 +18747,32 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "D or better in CSCE 211 and D or better in either CSCE 145 or CSCE 106"
+      "op": "all",
+      "items": [
+        {
+          "op": "course",
+          "course": "CSCE 211",
+          "min_grade": "D",
+          "concurrent": false
+        },
+        {
+          "op": "any",
+          "items": [
+            {
+              "op": "course",
+              "course": "CSCE 145",
+              "min_grade": "D",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "CSCE 106",
+              "min_grade": "D",
+              "concurrent": false
+            }
+          ]
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -20429,8 +20532,43 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "C or better in either CSCE 106 or CSCE 145 and either STAT 509 or STAT 515"
+      "op": "all",
+      "items": [
+        {
+          "op": "any",
+          "items": [
+            {
+              "op": "course",
+              "course": "CSCE 106",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "CSCE 145",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "any",
+          "items": [
+            {
+              "op": "course",
+              "course": "STAT 509",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "STAT 515",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
+        }
+      ]
     },
     "cross_listed": [
       "STAT 582"
@@ -22853,8 +22991,30 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "C or better in ECHE 300 and MATH 242 , or graduate standing"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECHE 300",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "MATH 242",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "other",
+          "text": "graduate standing"
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -24762,8 +24922,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -24799,8 +24980,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -24835,8 +25037,44 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224 , MATH 122 or MATH 141"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "any",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 224",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "MATH 122",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "MATH 141",
+              "concurrent": false
+            }
+          ]
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -24853,8 +25091,44 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224 , MATH 122 or MATH 141"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "any",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 224",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "MATH 122",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "MATH 141",
+              "concurrent": false
+            }
+          ]
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -24871,8 +25145,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -24940,8 +25235,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -24958,8 +25274,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -24976,8 +25313,29 @@
       "max": 15.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -24994,8 +25352,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -25012,8 +25391,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -25030,8 +25430,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -25048,8 +25469,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -25066,8 +25508,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -25178,8 +25641,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -25266,8 +25750,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -25287,8 +25792,29 @@
       "op": "all",
       "items": [
         {
-          "op": "other",
-          "text": "ECON 221 and ECON 222 , or ECON 224"
+          "op": "any",
+          "items": [
+            {
+              "op": "all",
+              "items": [
+                {
+                  "op": "course",
+                  "course": "ECON 221",
+                  "concurrent": false
+                },
+                {
+                  "op": "course",
+                  "course": "ECON 222",
+                  "concurrent": false
+                }
+              ]
+            },
+            {
+              "op": "course",
+              "course": "ECON 224",
+              "concurrent": false
+            }
+          ]
         },
         {
           "op": "course",
@@ -25312,8 +25838,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -25330,8 +25877,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -25521,8 +26089,29 @@
       "op": "all",
       "items": [
         {
-          "op": "other",
-          "text": "ECON 221 and ECON 222 , or ECON 224"
+          "op": "any",
+          "items": [
+            {
+              "op": "all",
+              "items": [
+                {
+                  "op": "course",
+                  "course": "ECON 221",
+                  "concurrent": false
+                },
+                {
+                  "op": "course",
+                  "course": "ECON 222",
+                  "concurrent": false
+                }
+              ]
+            },
+            {
+              "op": "course",
+              "course": "ECON 224",
+              "concurrent": false
+            }
+          ]
         },
         {
           "op": "any",
@@ -25560,8 +26149,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -25578,8 +26188,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -25596,8 +26227,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -25614,8 +26266,32 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "C or better in ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "min_grade": "C",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -25755,8 +26431,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -25793,8 +26490,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -25811,8 +26529,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -25832,8 +26571,29 @@
       "op": "all",
       "items": [
         {
-          "op": "other",
-          "text": "ECON 221 and ECON 222 , or ECON 224"
+          "op": "any",
+          "items": [
+            {
+              "op": "all",
+              "items": [
+                {
+                  "op": "course",
+                  "course": "ECON 221",
+                  "concurrent": false
+                },
+                {
+                  "op": "course",
+                  "course": "ECON 222",
+                  "concurrent": false
+                }
+              ]
+            },
+            {
+              "op": "course",
+              "course": "ECON 224",
+              "concurrent": false
+            }
+          ]
         },
         {
           "op": "any",
@@ -25867,8 +26627,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -25888,8 +26669,29 @@
       "op": "all",
       "items": [
         {
-          "op": "other",
-          "text": "ECON 221 and ECON 222 , or ECON 224"
+          "op": "any",
+          "items": [
+            {
+              "op": "all",
+              "items": [
+                {
+                  "op": "course",
+                  "course": "ECON 221",
+                  "concurrent": false
+                },
+                {
+                  "op": "course",
+                  "course": "ECON 222",
+                  "concurrent": false
+                }
+              ]
+            },
+            {
+              "op": "course",
+              "course": "ECON 224",
+              "concurrent": false
+            }
+          ]
         },
         {
           "op": "other",
@@ -31636,8 +32438,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "MATH 242 and either EMCH 310 or ENCP 210"
+      "op": "all",
+      "items": [
+        {
+          "op": "course",
+          "course": "MATH 242",
+          "concurrent": false
+        },
+        {
+          "op": "any",
+          "items": [
+            {
+              "op": "course",
+              "course": "EMCH 310",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ENCP 210",
+              "concurrent": false
+            }
+          ]
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -39044,8 +39867,28 @@
           ]
         },
         {
-          "op": "other",
-          "text": "CHEM 101 and CHEM 102 , or equivalent"
+          "op": "any",
+          "items": [
+            {
+              "op": "all",
+              "items": [
+                {
+                  "op": "course",
+                  "course": "CHEM 101",
+                  "concurrent": false
+                },
+                {
+                  "op": "course",
+                  "course": "CHEM 102",
+                  "concurrent": false
+                }
+              ]
+            },
+            {
+              "op": "other",
+              "text": "equivalent"
+            }
+          ]
         }
       ]
     },
@@ -43185,8 +44028,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ECON 221 and ECON 222 , or ECON 224"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ECON 221",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECON 222",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ECON 224",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -44630,8 +45494,37 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "C or better in both FREN 209 and FREN 210 , or equivalents, or a score of F-6 on the French language placement exam"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "other",
+              "text": "both FREN 209"
+            },
+            {
+              "op": "course",
+              "course": "FREN 210",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "any",
+          "items": [
+            {
+              "op": "other",
+              "text": "equivalents"
+            },
+            {
+              "op": "other",
+              "text": "a score of F-6 on the French language placement exam"
+            }
+          ]
+        }
+      ]
     },
     "cross_listed": [
       "LING 316"
@@ -44650,8 +45543,37 @@
       "max": 1.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "C or better in both FREN 209 and FREN 210 , or equivalents, or a score of F-6 on the French language placement exam"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "other",
+              "text": "both FREN 209"
+            },
+            {
+              "op": "course",
+              "course": "FREN 210",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "any",
+          "items": [
+            {
+              "op": "other",
+              "text": "equivalents"
+            },
+            {
+              "op": "other",
+              "text": "a score of F-6 on the French language placement exam"
+            }
+          ]
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -44668,15 +45590,35 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "all",
+      "op": "any",
       "items": [
         {
-          "op": "other",
-          "text": "C or better in both FREN 209 and FREN 210 , or equivalents, or a score of F-6 on the French language placement exam. Not open to students"
+          "op": "all",
+          "items": [
+            {
+              "op": "other",
+              "text": "both FREN 209"
+            },
+            {
+              "op": "course",
+              "course": "FREN 210",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
         },
         {
-          "op": "other",
-          "text": "with a score of F-7"
+          "op": "any",
+          "items": [
+            {
+              "op": "other",
+              "text": "equivalents"
+            },
+            {
+              "op": "other",
+              "text": "a score of F-6 on the French language placement exam. Not open to students with a score of F-7"
+            }
+          ]
         }
       ]
     },
@@ -44695,15 +45637,35 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "all",
+      "op": "any",
       "items": [
         {
-          "op": "other",
-          "text": "C or better in both FREN 209 and FREN 210 , or equivalents, or a score of F-6 on the French language placement exam. Not open to students"
+          "op": "all",
+          "items": [
+            {
+              "op": "other",
+              "text": "both FREN 209"
+            },
+            {
+              "op": "course",
+              "course": "FREN 210",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
         },
         {
-          "op": "other",
-          "text": "with score of F-7"
+          "op": "any",
+          "items": [
+            {
+              "op": "other",
+              "text": "equivalents"
+            },
+            {
+              "op": "other",
+              "text": "a score of F-6 on the French language placement exam. Not open to students with score of F-7"
+            }
+          ]
         }
       ]
     },
@@ -44722,15 +45684,34 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "all",
+      "op": "any",
       "items": [
         {
-          "op": "other",
-          "text": "Grades of C or better in both FREN 209 and FREN 210 , or equivalents, or a score of F-6 on the French language placement exam. FREN 309"
+          "op": "all",
+          "items": [
+            {
+              "op": "other",
+              "text": "Grades of C or better in both FREN 209"
+            },
+            {
+              "op": "course",
+              "course": "FREN 210",
+              "concurrent": false
+            }
+          ]
         },
         {
-          "op": "other",
-          "text": "strongly recommended. Not open to students with score of F-7"
+          "op": "any",
+          "items": [
+            {
+              "op": "other",
+              "text": "equivalents"
+            },
+            {
+              "op": "other",
+              "text": "a score of F-6 on the French language placement exam. FREN 309 strongly recommended. Not open to students with score of F-7"
+            }
+          ]
         }
       ]
     },
@@ -44749,8 +45730,28 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "C or better in both FREN 309 and FREN 310 , or equivalents"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "other",
+              "text": "both FREN 309"
+            },
+            {
+              "op": "course",
+              "course": "FREN 310",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "other",
+          "text": "equivalents"
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -44767,8 +45768,28 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "C or better in both FREN 309 and FREN 310 , or equivalents"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "other",
+              "text": "both FREN 309"
+            },
+            {
+              "op": "course",
+              "course": "FREN 310",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "other",
+          "text": "equivalents"
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -44890,8 +45911,37 @@
       "max": 6.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "C or better in both FREN 309 and FREN 310 , or equivalents, or a score of F-6 on the French language placement exam"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "other",
+              "text": "both FREN 309"
+            },
+            {
+              "op": "course",
+              "course": "FREN 310",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "any",
+          "items": [
+            {
+              "op": "other",
+              "text": "equivalents"
+            },
+            {
+              "op": "other",
+              "text": "a score of F-6 on the French language placement exam"
+            }
+          ]
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -44908,15 +45958,35 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "all",
+      "op": "any",
       "items": [
         {
-          "op": "other",
-          "text": "C or better in both FREN 309 and FREN 310 , or equivalents, or a score of F-7 on the French language placement exam. FREN 311 strongly"
+          "op": "all",
+          "items": [
+            {
+              "op": "other",
+              "text": "both FREN 309"
+            },
+            {
+              "op": "course",
+              "course": "FREN 310",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
         },
         {
-          "op": "other",
-          "text": "recommended"
+          "op": "any",
+          "items": [
+            {
+              "op": "other",
+              "text": "equivalents"
+            },
+            {
+              "op": "other",
+              "text": "a score of F-7 on the French language placement exam. FREN 311 strongly recommended"
+            }
+          ]
         }
       ]
     },
@@ -44954,15 +46024,35 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "all",
+      "op": "any",
       "items": [
         {
-          "op": "other",
-          "text": "C or better in both FREN 309 and FREN 310 , or equivalents, or a score of F-7 on the French language placement exam. FREN 311 strongly"
+          "op": "all",
+          "items": [
+            {
+              "op": "other",
+              "text": "both FREN 309"
+            },
+            {
+              "op": "course",
+              "course": "FREN 310",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
         },
         {
-          "op": "other",
-          "text": "recommended"
+          "op": "any",
+          "items": [
+            {
+              "op": "other",
+              "text": "equivalents"
+            },
+            {
+              "op": "other",
+              "text": "a score of F-7 on the French language placement exam. FREN 311 strongly recommended"
+            }
+          ]
         }
       ]
     },
@@ -44981,15 +46071,35 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "all",
+      "op": "any",
       "items": [
         {
-          "op": "other",
-          "text": "C or better in both FREN 309 and FREN 310 , or equivalents, or a score of F-7 on the French language placement exam. FREN 311 strongly"
+          "op": "all",
+          "items": [
+            {
+              "op": "other",
+              "text": "both FREN 309"
+            },
+            {
+              "op": "course",
+              "course": "FREN 310",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
         },
         {
-          "op": "other",
-          "text": "recommended"
+          "op": "any",
+          "items": [
+            {
+              "op": "other",
+              "text": "equivalents"
+            },
+            {
+              "op": "other",
+              "text": "a score of F-7 on the French language placement exam. FREN 311 strongly recommended"
+            }
+          ]
         }
       ]
     },
@@ -45008,15 +46118,35 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "all",
+      "op": "any",
       "items": [
         {
-          "op": "other",
-          "text": "C or better in both FREN 309 and FREN 310 , or equivalents, or a score of F-7 on the French language placement exam. FREN 311 strongly"
+          "op": "all",
+          "items": [
+            {
+              "op": "other",
+              "text": "both FREN 309"
+            },
+            {
+              "op": "course",
+              "course": "FREN 310",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
         },
         {
-          "op": "other",
-          "text": "recommended"
+          "op": "any",
+          "items": [
+            {
+              "op": "other",
+              "text": "equivalents"
+            },
+            {
+              "op": "other",
+              "text": "a score of F-7 on the French language placement exam. FREN 311 strongly recommended"
+            }
+          ]
         }
       ]
     },
@@ -45035,15 +46165,35 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "all",
+      "op": "any",
       "items": [
         {
-          "op": "other",
-          "text": "C or better in both FREN 309 and FREN 310 , or equivalents, or a score of F-7 on the French language placement exam. FREN 311 strongly"
+          "op": "all",
+          "items": [
+            {
+              "op": "other",
+              "text": "both FREN 309"
+            },
+            {
+              "op": "course",
+              "course": "FREN 310",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
         },
         {
-          "op": "other",
-          "text": "recommended"
+          "op": "any",
+          "items": [
+            {
+              "op": "other",
+              "text": "equivalents"
+            },
+            {
+              "op": "other",
+              "text": "a score of F-7 on the French language placement exam. FREN 311 strongly recommended"
+            }
+          ]
         }
       ]
     },
@@ -45076,15 +46226,35 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "all",
+      "op": "any",
       "items": [
         {
-          "op": "other",
-          "text": "C or better in both FREN 309 and FREN 310 , or equivalents, or a score of F-7 on the French language placement exam. FREN 311 strongly"
+          "op": "all",
+          "items": [
+            {
+              "op": "other",
+              "text": "both FREN 309"
+            },
+            {
+              "op": "course",
+              "course": "FREN 310",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
         },
         {
-          "op": "other",
-          "text": "recommended"
+          "op": "any",
+          "items": [
+            {
+              "op": "other",
+              "text": "equivalents"
+            },
+            {
+              "op": "other",
+              "text": "a score of F-7 on the French language placement exam. FREN 311 strongly recommended"
+            }
+          ]
         }
       ]
     },
@@ -45103,15 +46273,35 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "all",
+      "op": "any",
       "items": [
         {
-          "op": "other",
-          "text": "C or better in both FREN 309 and FREN 310 , or equivalents, or a score of F-7 on the French language placement exam. FREN 311 strongly"
+          "op": "all",
+          "items": [
+            {
+              "op": "other",
+              "text": "both FREN 309"
+            },
+            {
+              "op": "course",
+              "course": "FREN 310",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
         },
         {
-          "op": "other",
-          "text": "recommended"
+          "op": "any",
+          "items": [
+            {
+              "op": "other",
+              "text": "equivalents"
+            },
+            {
+              "op": "other",
+              "text": "a score of F-7 on the French language placement exam. FREN 311 strongly recommended"
+            }
+          ]
         }
       ]
     },
@@ -45130,8 +46320,43 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "C or better in each of FREN 309 , FREN 310 , and FREN 311 , or equivalents, or a score of F-7 on the French language placement exam"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "other",
+              "text": "each of FREN 309"
+            },
+            {
+              "op": "course",
+              "course": "FREN 310",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "FREN 311",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "any",
+          "items": [
+            {
+              "op": "other",
+              "text": "equivalents"
+            },
+            {
+              "op": "other",
+              "text": "a score of F-7 on the French language placement exam"
+            }
+          ]
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -45148,8 +46373,43 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "C or better in each of FREN 309 , FREN 310 , and FREN 311 , or equivalents, or a score of F-7 on the French language placement exam"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "other",
+              "text": "each of FREN 309"
+            },
+            {
+              "op": "course",
+              "course": "FREN 310",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "FREN 311",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "any",
+          "items": [
+            {
+              "op": "other",
+              "text": "equivalents"
+            },
+            {
+              "op": "other",
+              "text": "a score of F-7 on the French language placement exam"
+            }
+          ]
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -45198,15 +46458,35 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "all",
+      "op": "any",
       "items": [
         {
-          "op": "other",
-          "text": "C or better in both FREN 309 and FREN 310 , or equivalents, or a score of F-7 on the French language placement exam. FREN 311 strongly"
+          "op": "all",
+          "items": [
+            {
+              "op": "other",
+              "text": "both FREN 309"
+            },
+            {
+              "op": "course",
+              "course": "FREN 310",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
         },
         {
-          "op": "other",
-          "text": "recommended"
+          "op": "any",
+          "items": [
+            {
+              "op": "other",
+              "text": "equivalents"
+            },
+            {
+              "op": "other",
+              "text": "a score of F-7 on the French language placement exam. FREN 311 strongly recommended"
+            }
+          ]
         }
       ]
     },
@@ -46167,8 +47447,28 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "GEOG 363 and GEOG 530 , or equivalents"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "GEOG 363",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "GEOG 530",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "other",
+          "text": "equivalents"
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -48441,8 +49741,32 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "C or better in MATH 241 and C or better in either PHYS 201 or PHYS 211"
+      "op": "all",
+      "items": [
+        {
+          "op": "course",
+          "course": "MATH 241",
+          "min_grade": "C",
+          "concurrent": false
+        },
+        {
+          "op": "any",
+          "items": [
+            {
+              "op": "course",
+              "course": "PHYS 201",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "PHYS 211",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
+        }
+      ]
     },
     "cross_listed": [
       "MSCI 582"
@@ -56817,12 +58141,75 @@
       "op": "all",
       "items": [
         {
-          "op": "other",
-          "text": "D or better in MATH 142 and D or better in one of the following: CSCE 102 , CSCE 106 , CSCE 145 , CSCE 146 , ENCP 201 , ECIV 201 , EMCH 201"
+          "op": "course",
+          "course": "MATH 142",
+          "min_grade": "D",
+          "concurrent": false
         },
         {
-          "op": "other",
-          "text": ", ITEC 104 , CSCE 104 , or ITEC 352"
+          "op": "any",
+          "items": [
+            {
+              "op": "course",
+              "course": "CSCE 102",
+              "min_grade": "D",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "CSCE 106",
+              "min_grade": "D",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "CSCE 145",
+              "min_grade": "D",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "CSCE 146",
+              "min_grade": "D",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ENCP 201",
+              "min_grade": "D",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ECIV 201",
+              "min_grade": "D",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "EMCH 201",
+              "min_grade": "D",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ITEC 104",
+              "min_grade": "D",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "CSCE 104",
+              "min_grade": "D",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ITEC 352",
+              "min_grade": "D",
+              "concurrent": false
+            }
+          ]
         }
       ]
     },
@@ -58305,8 +59692,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ITAL 310 and ITAL 311 , or ITAL 350"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ITAL 310",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ITAL 311",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ITAL 350",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -58337,8 +59745,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ITAL 310 and ITAL 311 , or ITAL 350"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ITAL 310",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ITAL 311",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ITAL 350",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -58355,8 +59784,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ITAL 310 and ITAL 311 , or ITAL 350"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ITAL 310",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ITAL 311",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ITAL 350",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -58373,8 +59823,34 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ITAL 310 , ITAL 311 and ITAL 312, or ITAL 350"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ITAL 310",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ITAL 311",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ITAL 312",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ITAL 350",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -58391,8 +59867,29 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "ITAL 310 and ITAL 311 , or ITAL 350"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "ITAL 310",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "ITAL 311",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "course",
+          "course": "ITAL 350",
+          "concurrent": false
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -65225,8 +66722,37 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "C or better in both FREN 209 and FREN 210 , or equivalents, or a score of F-6 on the French language placement exam"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "other",
+              "text": "both FREN 209"
+            },
+            {
+              "op": "course",
+              "course": "FREN 210",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "any",
+          "items": [
+            {
+              "op": "other",
+              "text": "equivalents"
+            },
+            {
+              "op": "other",
+              "text": "a score of F-6 on the French language placement exam"
+            }
+          ]
+        }
+      ]
     },
     "cross_listed": [
       "FREN 300"
@@ -66814,8 +68340,30 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "C or better in both MATH 142 and either CSCE 106 or CSCE 146"
+      "op": "all",
+      "items": [
+        {
+          "op": "other",
+          "text": "both MATH 142"
+        },
+        {
+          "op": "any",
+          "items": [
+            {
+              "op": "course",
+              "course": "CSCE 106",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "CSCE 146",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -66901,8 +68449,43 @@
           ]
         },
         {
-          "op": "other",
-          "text": "CSCE 145 or CSCE 106 and one of the following STAT courses STAT 509 , STAT 512 , STAT 515"
+          "op": "all",
+          "items": [
+            {
+              "op": "any",
+              "items": [
+                {
+                  "op": "course",
+                  "course": "CSCE 145",
+                  "concurrent": false
+                },
+                {
+                  "op": "course",
+                  "course": "CSCE 106",
+                  "concurrent": false
+                }
+              ]
+            },
+            {
+              "op": "any",
+              "items": [
+                {
+                  "op": "other",
+                  "text": "STAT courses STAT 509"
+                },
+                {
+                  "op": "course",
+                  "course": "STAT 512",
+                  "concurrent": false
+                },
+                {
+                  "op": "course",
+                  "course": "STAT 515",
+                  "concurrent": false
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -67127,8 +68710,32 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "C or better in MATH 241 and one of MATH 344 or MATH 544"
+      "op": "all",
+      "items": [
+        {
+          "op": "course",
+          "course": "MATH 241",
+          "min_grade": "C",
+          "concurrent": false
+        },
+        {
+          "op": "any",
+          "items": [
+            {
+              "op": "course",
+              "course": "MATH 344",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "MATH 544",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -67581,15 +69188,112 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "all",
+      "op": "any",
       "items": [
         {
-          "op": "other",
-          "text": "C or better in MATH 241 and two 500-level classes requiring MATH 300 : MATH 525 , MATH 531 , MATH 532 , MATH 533 , MATH 534 , MATH 540 ,"
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "MATH 241",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "other",
+              "text": "two 500-level classes requiring MATH 300 : MATH 525"
+            },
+            {
+              "op": "course",
+              "course": "MATH 531",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "MATH 532",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "MATH 533",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "MATH 534",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "MATH 540",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "MATH 541",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "MATH 544",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "MATH 546",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "MATH 548",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "MATH 551",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "MATH 561",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "MATH 570",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "MATH 574",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "MATH 575",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
         },
         {
-          "op": "other",
-          "text": "MATH 541 , MATH 544 , MATH 546 , MATH 548 , MATH 551 , MATH 561 , MATH 570 , MATH 574 , MATH 575 , or MATH 580"
+          "op": "course",
+          "course": "MATH 580",
+          "min_grade": "C",
+          "concurrent": false
         }
       ]
     },
@@ -71164,8 +72868,32 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "C or better in MATH 241 and C or better in either PHYS 201 or PHYS 211"
+      "op": "all",
+      "items": [
+        {
+          "op": "course",
+          "course": "MATH 241",
+          "min_grade": "C",
+          "concurrent": false
+        },
+        {
+          "op": "any",
+          "items": [
+            {
+              "op": "course",
+              "course": "PHYS 201",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "PHYS 211",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
+        }
+      ]
     },
     "cross_listed": [
       "GEOL 582"
@@ -72242,15 +73970,24 @@
       "max": 2.0
     },
     "prerequisites": {
-      "op": "all",
+      "op": "any",
       "items": [
         {
-          "op": "other",
-          "text": "Passing grade in MUED 200 and C or better in two semesters selected from MUSC 101, MUED 104A - MUED 104D , MUED 105A - MUED 105P or MUED"
+          "op": "all",
+          "items": [
+            {
+              "op": "other",
+              "text": "Passing grade in MUED 200 and C or better in two semesters selected from MUSC 101, MUED 104A - MUED 104D , MUED 105A - MUED 105P or MUED"
+            },
+            {
+              "op": "other",
+              "text": "106A -MUED 106P"
+            }
+          ]
         },
         {
           "op": "other",
-          "text": "106A -MUED 106P, or graduate standing"
+          "text": "graduate standing"
         }
       ]
     },
@@ -76856,8 +78593,27 @@
       "op": "all",
       "items": [
         {
-          "op": "other",
-          "text": "Undergraduate: C or better in MUSC 219 and MUSC 319 , or instructor permission"
+          "op": "any",
+          "items": [
+            {
+              "op": "all",
+              "items": [
+                {
+                  "op": "other",
+                  "text": "Undergraduate: C or better in MUSC 219"
+                },
+                {
+                  "op": "course",
+                  "course": "MUSC 319",
+                  "concurrent": false
+                }
+              ]
+            },
+            {
+              "op": "other",
+              "text": "instructor permission"
+            }
+          ]
         },
         {
           "op": "other",
@@ -88240,8 +89996,35 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "PSYC 101 and 9 hours of upper-level courses all in psychology, business, engineering, or nursing"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "PSYC 101",
+              "concurrent": false
+            },
+            {
+              "op": "other",
+              "text": "9 hours of upper-level courses all in psychology"
+            },
+            {
+              "op": "other",
+              "text": "business"
+            },
+            {
+              "op": "other",
+              "text": "engineering"
+            }
+          ]
+        },
+        {
+          "op": "other",
+          "text": "nursing"
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -97261,8 +99044,47 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "D or better in SPAN 109 and SPAN 110 , or SPAN 111 , or SPAN 121 or by placement examination"
+      "op": "any",
+      "items": [
+        {
+          "op": "all",
+          "items": [
+            {
+              "op": "course",
+              "course": "SPAN 109",
+              "min_grade": "D",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "SPAN 110",
+              "min_grade": "D",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "any",
+          "items": [
+            {
+              "op": "course",
+              "course": "SPAN 111",
+              "min_grade": "D",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "SPAN 121",
+              "min_grade": "D",
+              "concurrent": false
+            },
+            {
+              "op": "other",
+              "text": "by placement examination"
+            }
+          ]
+        }
+      ]
     },
     "cross_listed": [],
     "mutually_exclusive_with": [],
@@ -100895,8 +102717,43 @@
       "max": 3.0
     },
     "prerequisites": {
-      "op": "other",
-      "text": "C or better in either CSCE 106 or CSCE 145 and either STAT 509 or STAT 515"
+      "op": "all",
+      "items": [
+        {
+          "op": "any",
+          "items": [
+            {
+              "op": "course",
+              "course": "CSCE 106",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "CSCE 145",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
+        },
+        {
+          "op": "any",
+          "items": [
+            {
+              "op": "course",
+              "course": "STAT 509",
+              "min_grade": "C",
+              "concurrent": false
+            },
+            {
+              "op": "course",
+              "course": "STAT 515",
+              "min_grade": "C",
+              "concurrent": false
+            }
+          ]
+        }
+      ]
     },
     "cross_listed": [
       "CSCE 582"
