@@ -93,7 +93,7 @@ Never signal status by colour alone: every badge pairs **icon + short text + dis
 
 Copy must never claim client-side PDF parsing or zero network transmission; it must state the exact boundary from `docs/ARCHITECTURE.md`:
 
-- **Step 1 Upload Notice**: *"Your transcript PDF is sent to this site's server and read in memory only. Your name, student ID, birth date, and address are discarded before results return. Nothing is saved to disk, logs, or a database."*
+- **Step 1 Upload Notice**: *"Your transcript PDF is sent to this site's server and read in memory only. Your name, student ID, birth date, and address are discarded before results return. No transcript contents or personal details are saved to disk, logs, or a database."*
 - **Persistent Session Notice (Header / Step 2)**: *"Your course list, selections, and semester plan stay only in this browser tab's memory (never localStorage or cookies). Reloading or closing the tab erases everything."*
 - **Export / Import JSON Dialog**: *"Download a JSON copy of your catalog year, programs, course records, confirmations, and plan (no personal identifiers). Once saved, that file is stored on your device under your control."*
 - **Before-Unload Prompt**: Trigger native `beforeunload` warning whenever `records.length > 0` or `locked.length > 0`.

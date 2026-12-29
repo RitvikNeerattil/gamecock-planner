@@ -94,7 +94,7 @@ Matching courses to requirements is an assignment problem. CSCE 146 may fit thre
 
 **Overlays and totals.** Outcome matches and earned hours are separate. An overlay course satisfies two outcomes but adds its hours once to the Carolina Core total and once to the degree total.
 
-**`any` groups.** At most `n` children are active. Only active children contribute progress, and the group is complete when `n` active children are complete. A finished 3-hour branch therefore beats an unfinished 9-hour branch. If the group could be settled by an undecidable child (a `manual` node, or a grade such as S against a C minimum), the group is `needs_review`.
+**`any` groups.** Exactly `n` children are active. Only active children contribute progress, and the group is complete when `n` active children are complete. A finished 3-hour branch therefore beats an unfinished 9-hour branch. If the group could be settled by an undecidable child (a `manual` node, or a grade such as S against a C minimum), the group is `needs_review`.
 
 **Sharing rules** are scoped to a program instance, so two majors are never confused with two components of one degree.
 
@@ -102,13 +102,19 @@ Matching courses to requirements is an assignment problem. CSCE 146 may fit thre
 
 **Objective**, solved one level at a time, fixing each optimum before the next:
 
-1. Least work left. A leaf that is always required earns its capped hours, so a partly filled leaf counts for what it holds. An `any` group and a policy are one obligation each and earn their demand only when complete.
-2. Completed obligations, weighted by demanded hours, then fewest published substitutions, then capped progress on active branches.
-3. Completed courses over in-progress courses.
-4. The most specific leaf.
-5. A total tie-break: take every (record id, node id) assignment Boolean in sorted order and set each to 1 if still possible, fixing it before the next. This covers records used twice through an overlay or sharing, so no two different assignments can tie.
+1. Most named courses in place: always-required leaves that name one course and hold it. Only that course can fill such a leaf, and it usually cannot be retaken, so using it elsewhere would make the degree impossible to finish.
+2. Least structured work left, in hours:
+   - A leaf leaves its demand minus its applied hours. An `all` group leaves the sum of its required children.
+   - An `any` group has exactly `n` active children and leaves the sum over those. Undecidable children are active only when there are too few others.
+   - A threshold policy (Core minimum hours, half the major or minor in residence) adds only the shortfall that the work already counted would not cover.
+   - `fill_to_total` leaves are not counted here.
+3. Least hours short of the degree total.
+4. Fewest published substitutions.
+5. Completed courses over in-progress courses.
+6. The most specific leaf.
+7. A total tie-break: take every (record id, node id) assignment Boolean in sorted order and set each to 1 if still possible, fixing it before the next. This covers records used twice through an overlay or sharing, so no two different assignments can tie.
 
-Level 1 used to be completed obligations. That could move a course out of the requirement that names it in order to finish a larger one: with one named 3-hour course and a 6-hour elective block, the student was told 3 hours remained when 1 did.
+Counting completed obligations first looks natural but is wrong. It moves a course out of the leaf that names it to finish a bigger block, and the student is told more hours remain than do. Tests must cover: a named course against a larger block, a policy that competes with an overlay, free electives against an `any` group, and an `any` group against named courses.
 
 **Determinism.** Inputs are sorted first. One worker, a fixed seed and a deterministic work limit, not a wall-clock limit. If a level reaches the limit without proof of optimality, the audit returns an error and not a possibly wrong answer.
 
@@ -185,6 +191,7 @@ The student reviews and can correct the parsed list before the audit.
 | `POST /api/v1/audit` | Courses and programs in, audit out |
 | `POST /api/v1/graph` | Nodes and edges for selected programs |
 | `POST /api/v1/plan` | Audit inputs and preferences in, semester plan out |
+| `POST /api/v1/plan/check` | An edited plan in, the same plan with its problems out |
 | `GET /healthz` | Liveness and database check |
 
 TypeScript types are generated from the OpenAPI document. CI fails if they are out of date.
@@ -233,13 +240,15 @@ Numbers match [UI_PLAN.md, section 9](UI_PLAN.md#9-open-questions--contradiction
 
 1. **Smallest width** is 320 px.
 2. **Step order** is upload, review, programs, audit, graph, planner. The header always shows the chosen year and programs, and changing them is possible from any step.
-3. **"Not yet" programs** have no `Program` record. `GET /api/v1/programs` returns summaries (`id`, `kind`, `title`, `college`, `excluded_with`, `trust`, `bulletin_url`), and only the summary's `trust` can be `not_yet`.
+3. **"Not yet" programs** have no `Program` record. `GET /api/v1/programs` returns summaries (new model `ProgramSummary`: `id`, `kind`, `title`, `college`, `excluded_with`, `trust`, `bulletin_url`). Only a summary's `trust` can be `not_yet`, shown as "Not available". The pipeline writes one summary for every program in the bulletin index to `data/catalog/<year>/program-index.json`, and the seeder loads them into their own table. `programs` still holds full records only.
 4. **Status labels.** Audit: `complete` is Met, `in_progress` is In progress, `partial` and `not_started` are Remaining (with the hours left), `needs_review` is Needs advisor review, `placeholder` is Your choice and appears only in plans. Graph: Completed, In progress, Eligible next, Eligible if you pass current courses, Blocked, Needs advisor review.
 5. **Audit panels.** The UI groups nodes by `component` inside each program. Two majors can print different Carolina Core rules, so their Core panels are not merged.
-6. **Editing a plan.** `POST /api/v1/plan/check` takes the plan request plus the edited terms and returns a `PlanResult` without moving anything. `PlannedItem` gains `problems: tuple[str, ...]` for the card. Locking a term locks each of its items. A locked placeholder names its requirement node instead of a course. There is no minimum load.
-7. **Errors and meta.** Every error body is `{"detail": {"code", "message"}}`. `GET /api/v1/meta` also returns the data date and the number of programs per trust level.
-8. **CSP.** No `'unsafe-inline'`. The policy blocks `style` attributes in HTML, not styles set by script, so the graph is rendered in the browser only. This is expected behaviour, not yet tested here: an end-to-end test must fail on any CSP violation.
+6. **Editing a plan.** `POST /api/v1/plan/check` takes the plan request plus the edited terms and returns a `PlanResult` without moving anything. `PlannedItem` gains `problems: tuple[str, ...]` for the card. `PlanPreferences` gains `locked_terms`: nothing is added to, moved into or removed from those terms. `LockedPlacement` takes either a course or a requirement node, so placeholders can be locked too. There is no minimum load.
+7. **Errors and meta.** Every error body is `{"detail": {"code", "message"}}`. `GET /api/v1/meta` also returns, for each catalog year, its data date and the number of programs per trust level.
+8. **CSP.** `style-src` stays without `'unsafe-inline'`. It blocks `style` attributes in served HTML, `setAttribute("style", ...)` and `<style>` tags without the nonce. It allows scripts to set `element.style` properties, which is how React updates styles in the browser. So the graph loads with `ssr: false`, and no server-rendered component uses a `style` prop. Not tested yet: an end-to-end test must fail on any CSP violation. If React Flow breaks this, add `style-src-attr 'unsafe-inline'` and keep `style-src-elem` strict.
 9. **Grade codes** are defined in `domain/grades.py`. Confirmations and branch choices live on the audit step.
-10. **Alternatives in the graph.** Groups can say "(A or C) and (B or C)", which is correct but hard to read for a rule printed as "A and B, or C". The course detail therefore shows the original expression from `GET /api/v1/courses/{code}`.
+10. **`Cache-Control: no-store`** applies to every `POST` route, and the web server's forward route must not cache them. Catalog `GET` routes hold no student data and may be cached.
 
-**Privacy copy.** Do not say "sent over HTTPS": that depends on the host, and a local run uses HTTP. Say the PDF is sent to this site's server and read in memory.
+**Alternatives in the graph.** Edge groups can say "(A or C) and (B or C)", which is correct but hard to read for a rule printed as "A and B, or C". The course detail therefore formats the unflattened `Course.prerequisites` tree from `GET /api/v1/courses/{code}`.
+
+**Privacy copy.** Do not say "sent over HTTPS": that depends on the host, and a local run uses HTTP. Say the PDF is sent to this site's server and read in memory. Say no transcript contents or personal details are saved, not "nothing is saved": the access log keeps the method, route, status and duration.
