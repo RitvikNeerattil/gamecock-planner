@@ -9,6 +9,7 @@ from __future__ import annotations
 from typing import Literal
 
 MinGrade = Literal["A", "B+", "B", "C+", "C", "D+", "D"]
+CreditOrigin = Literal["usc", "transfer", "exam"]
 
 GRADE_POINTS: dict[str, float] = {
     "A": 4.0,
@@ -24,45 +25,82 @@ GRADE_POINTS: dict[str, float] = {
     "FN": 0.0,
 }
 
-# Spring 2020 scale: SC (also written S+) stands for C or better, S for D or D+.
-_SPRING_2020_EQUIVALENT: dict[str, float] = {"SC": 2.0, "S+": 2.0}
-
 PASSING_NO_POINTS = frozenset({"S", "SC", "S+"})
 NO_CREDIT = frozenset({"F", "FN", "WF", "W", "U", "UN", "I", "AUD", "NR"})
+
+# Transfer and exam sections. The regulations say transfer work below 2.0 "is not
+# applicable towards any University of South Carolina academic program or degree".
+AWARDED_WITHOUT_LEVEL = frozenset({"T", "TR", "CR"})
+_TRANSFER_MINIMUM = 2.0
+
+# Spring 2020 scale: SC (also written S+) replaced C or better, S replaced D or D+.
+_SPRING_2020 = "Spring 2020"
 
 
 def normalize_grade(raw: str) -> str:
     return raw.strip().upper().replace(" ", "")
 
 
-def counts_in_gpa(grade: str) -> bool:
-    """True for grades that enter the institutional GPA."""
-    return normalize_grade(grade) in GRADE_POINTS
+def _transfer_letter(grade: str) -> str | None:
+    """``TB+`` gives ``B+``; plain letters pass through; anything else gives None."""
+    letter = grade[1:] if grade.startswith("T") else grade
+    return letter if letter in GRADE_POINTS else None
 
 
-def grade_value(grade: str) -> float | None:
-    """Comparable value of a grade, or None when the grade carries no level."""
+def is_recognised(grade: str, origin: CreditOrigin = "usc") -> bool:
+    """False for a token we cannot interpret. Such a record must stay ``unresolved``."""
     key = normalize_grade(grade)
-    return GRADE_POINTS.get(key, _SPRING_2020_EQUIVALENT.get(key))
+    if key in GRADE_POINTS or key in NO_CREDIT or key in PASSING_NO_POINTS:
+        return True
+    if origin == "usc":
+        return False
+    return key in AWARDED_WITHOUT_LEVEL or _transfer_letter(key) is not None
 
 
-def earns_credit(grade: str) -> bool:
-    """True when a USC grade earns credit hours."""
+def counts_in_gpa(grade: str, origin: CreditOrigin = "usc") -> bool:
+    """True for grades that enter the institutional GPA. Transfer work never does."""
+    return origin == "usc" and normalize_grade(grade) in GRADE_POINTS
+
+
+def _level(grade: str, origin: CreditOrigin, term: str | None) -> tuple[float, float] | None:
+    """Lowest and highest grade value this grade can stand for, or None if it earns nothing."""
     key = normalize_grade(grade)
-    return key in PASSING_NO_POINTS or GRADE_POINTS.get(key, 0.0) > 0
+    letter = _transfer_letter(key) if origin != "usc" else key
+    if letter in GRADE_POINTS:
+        value = GRADE_POINTS[letter]
+        floor = _TRANSFER_MINIMUM if origin != "usc" else 1.0
+        return (value, value) if value >= floor else None
+    if key in {"SC", "S+"}:
+        return (2.0, 4.0)
+    if key == "S":
+        return (1.0, 1.5) if term == _SPRING_2020 else (1.0, 4.0)
+    if origin != "usc" and key in AWARDED_WITHOUT_LEVEL:
+        # T, TR and CR prove credit was awarded, not which grade was earned.
+        return (1.0, 4.0)
+    return None
 
 
-def meets_minimum(grade: str, minimum: MinGrade | None) -> bool | None:
+def earns_credit(grade: str, origin: CreditOrigin = "usc", term: str | None = None) -> bool:
+    """True when the grade earns hours that can apply to a degree."""
+    return _level(grade, origin, term) is not None
+
+
+def meets_minimum(
+    grade: str,
+    minimum: MinGrade | None,
+    origin: CreditOrigin = "usc",
+    term: str | None = None,
+) -> bool | None:
     """Whether ``grade`` satisfies ``minimum``.
 
-    Returns None when it cannot be decided from the grade alone: a plain S proves a
-    pass but not a C. Callers must surface that as "needs advisor review".
+    None means the grade alone cannot decide it: a plain S or CR proves a pass but not a
+    C. Callers must surface that as "needs advisor review".
     """
-    if not earns_credit(grade):
+    level = _level(grade, origin, term)
+    if level is None:
         return False
-    if minimum is None or minimum == "D":
+    needed = GRADE_POINTS[minimum or "D"]
+    lowest, highest = level
+    if lowest >= needed:
         return True
-    value = grade_value(grade)
-    if value is None:
-        return None
-    return value >= GRADE_POINTS[minimum]
+    return None if highest >= needed else False

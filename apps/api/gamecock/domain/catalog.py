@@ -8,11 +8,13 @@ from typing import Annotated, Literal, Self
 from pydantic import Field, HttpUrl, model_validator
 
 from gamecock.domain.base import CatalogYear, CourseCode, HourRange, Hours, Model, Slug
+from gamecock.domain.grades import MinGrade
 from gamecock.domain.prerequisites import PrereqExpr
 from gamecock.domain.requirements import (
     Component,
     CoreOutcome,
     RequirementNode,
+    iter_leaf_sources,
     iter_nodes,
 )
 
@@ -40,7 +42,17 @@ class Course(Model):
     hours: HourRange
     prerequisites: PrereqExpr | None = None
     corequisites: PrereqExpr | None = None
-    cross_listed: tuple[CourseCode, ...] = ()
+    cross_listed: tuple[CourseCode, ...] = Field(
+        default=(), description="Interchangeable: the same course under another code."
+    )
+    mutually_exclusive_with: tuple[CourseCode, ...] = Field(
+        default=(), description="Not interchangeable, but credit is given for only one."
+    )
+    companion: CourseCode | None = Field(
+        default=None, description="Paired lecture or lab, for example CHEM 111 and CHEM 111L."
+    )
+    repeatable: bool = Field(default=False, description="May be repeated for credit.")
+    max_degree_hours: Hours | None = None
     core: tuple[CoreCredit, ...] = ()
     seasons: tuple[Season, ...] = Field(
         default=(), description="Published term restriction. Empty means unknown."
@@ -54,12 +66,27 @@ class GpaRule(Model):
     scope: Literal["institutional", "nodes"]
     node_ids: tuple[Slug, ...] = ()
     extra_courses: tuple[CourseCode, ...] = ()
+    apply_forgiveness: bool = Field(
+        default=False,
+        description="Institutional GPA honours grade forgiveness. Program GPAs do not, unless "
+        "the college says so.",
+    )
 
     @model_validator(mode="after")
     def _scoped(self) -> Self:
         if self.scope == "nodes" and not (self.node_ids or self.extra_courses):
             raise ValueError("a node-scoped GPA rule needs node_ids or extra_courses")
         return self
+
+
+class RepeatRule(Model):
+    """A college's limits on repeating its own courses. Breaches are warnings, not failures."""
+
+    subjects: tuple[Annotated[str, Field(pattern=r"^[A-Z]{4}$")], ...] = Field(min_length=1)
+    max_attempts: int = Field(ge=1)
+    max_repeated_courses: int | None = Field(default=None, ge=0)
+    no_repeat_at_or_above: MinGrade | None = None
+    source_id: Slug
 
 
 class ScopeRef(Model):
@@ -94,7 +121,7 @@ class MapItem(Model):
     courses: tuple[CourseCode, ...] = Field(default=(), description="Any one of these.")
     outcome: CoreOutcome | None = None
     critical: bool = False
-    min_grade: str | None = None
+    min_grade: MinGrade | None = None
     seasons: tuple[Season, ...] = ()
 
 
@@ -112,8 +139,12 @@ class Program(Model):
     degree: str | None = None
     college: str
     total_hours: HourRange = Field(description="Degree total for a major, minor total for a minor.")
+    prerequisites: RequirementNode | None = Field(
+        default=None, description="Needed to start the program. Outside its published hours."
+    )
     requirements: tuple[RequirementNode, ...] = Field(min_length=1)
     gpa_rules: tuple[GpaRule, ...] = ()
+    repeat_rules: tuple[RepeatRule, ...] = ()
     sharing: tuple[SharingRule, ...] = ()
     excluded_with: tuple[Slug, ...] = Field(
         default=(), description="Programs that may not be combined with this one."
@@ -126,7 +157,9 @@ class Program(Model):
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:
-        ids = [n.id for root in self.requirements for n in iter_nodes(root)]
+        roots = (*self.requirements, *((self.prerequisites,) if self.prerequisites else ()))
+        nodes = [n for root in roots for n in iter_nodes(root)]
+        ids = [n.id for n in nodes]
         duplicates = sorted({i for i in ids if ids.count(i) > 1})
         if duplicates:
             raise ValueError(f"duplicate node ids: {', '.join(duplicates)}")
@@ -136,12 +169,18 @@ class Program(Model):
         if missing := sorted(used - known):
             raise ValueError(f"unknown node ids: {', '.join(missing)}")
         source_ids = {s.id for s in self.sources}
-        if bad := sorted({r.source_id for r in self.sharing} - source_ids):
+        cited = {r.source_id for r in self.sharing} | {r.source_id for r in self.repeat_rules}
+        cited |= {s for n in nodes for s in n.source_ids}
+        if bad := sorted(cited - source_ids):
             raise ValueError(f"unknown source ids: {', '.join(bad)}")
-        if any(root.component is None for root in self.requirements):
+        if any(root.component is None for root in roots):
             raise ValueError("every top-level requirement needs a component")
-        if self.trust == "verified" and len({str(s.url) for s in self.sources}) < 2:
-            raise ValueError("a verified program needs at least two sources")
+        if self.trust == "verified":
+            url = {s.id: str(s.url) for s in self.sources}
+            for root in roots:
+                for leaf, cites in iter_leaf_sources(root):
+                    if len({url[c] for c in cites}) < 2:
+                        raise ValueError(f"verified, but {leaf.id} has fewer than two sources")
         return self
 
 
@@ -152,12 +191,20 @@ class CoreRequirement(Model):
     overlay_allowed: bool
 
 
+class IntegrativeCourses(Model):
+    """Courses a major accepts for the Carolina Core integrative requirement."""
+
+    program_title: str
+    courses: tuple[CourseCode, ...] = Field(min_length=1)
+
+
 class CarolinaCore(Model):
     year: CatalogYear
     minimum_hours: Hours
     max_overlays: int = Field(ge=0)
     outcomes: tuple[CoreRequirement, ...]
     founding_documents: tuple[CourseCode, ...] = Field(min_length=1)
+    integrative: tuple[IntegrativeCourses, ...] = ()
     sources: tuple[SourceRef, ...] = Field(min_length=1)
 
 
@@ -167,3 +214,43 @@ class Manifest(Model):
     program_count: int = Field(ge=0)
     course_count: int = Field(ge=0)
     sources: tuple[SourceRef, ...]
+
+
+class ResidencyBand(Model):
+    total_hours: HourRange
+    minimum_hours: Hours
+
+
+class Regulations(Model):
+    """University-wide rules that apply to every program of a catalog year."""
+
+    year: CatalogYear
+    residency: tuple[ResidencyBand, ...] = Field(min_length=1)
+    major_residency_share: float = Field(ge=0, le=1)
+    minor_residency_share: float = Field(ge=0, le=1)
+    max_remedial_number: int = Field(description="Courses at or below this earn no degree credit.")
+    max_forgiven_courses: int = Field(ge=0)
+    exclusive_components: tuple[Component, ...] = Field(
+        description="Within one program a course may count toward only one of these."
+    )
+    sources: tuple[SourceRef, ...] = Field(min_length=1)
+
+
+class Discrepancy(Model):
+    """A difference between official sources. Never resolved without evidence."""
+
+    id: Slug
+    program_id: Slug
+    year: CatalogYear
+    kind: Literal["course", "hours", "grade", "total", "term", "rule"]
+    detail: str = Field(min_length=1, max_length=600)
+    source_ids: tuple[Slug, ...] = Field(min_length=2)
+    status: Literal["open", "resolved"]
+    resolution: str | None = Field(default=None, max_length=600)
+    reviewed_by: str | None = None
+
+    @model_validator(mode="after")
+    def _resolved_has_reason(self) -> Self:
+        if self.status == "resolved" and not (self.resolution and self.reviewed_by):
+            raise ValueError("a resolved discrepancy needs a resolution and a reviewer")
+        return self

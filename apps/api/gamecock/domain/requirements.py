@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from typing import Annotated, Literal, Self
 
 from pydantic import Field, model_validator
@@ -10,9 +10,8 @@ from pydantic import Field, model_validator
 from gamecock.domain.base import CourseCode, HourRange, Hours, Model, Slug, number_of, subject_of
 from gamecock.domain.grades import MinGrade
 
-Component = Literal[
-    "carolina_core", "college", "program", "major", "minor", "concentration", "elective"
-]
+# A concentration inside a major is `major`: sharing rules must not be able to miss it.
+Component = Literal["carolina_core", "college", "program", "major", "minor", "elective"]
 CoreOutcome = Literal["AIU", "ARP", "CMS", "CMW", "GFL", "GHS", "GSS", "INF", "SCI", "VSR"]
 
 
@@ -38,14 +37,20 @@ class SubjectRange(Model):
 class CourseFilter(Model):
     """Selects courses.
 
-    A course is selected when it matches ANY of ``courses``, ``ranges`` or ``outcomes``,
-    AND satisfies ``course_hours`` when given, AND is not excluded.
+    ``courses``, ``ranges`` and ``outcomes`` are selectors. With ``match="any"`` one hit is
+    enough; with ``match="all"`` every selector that is set must hit, for example "course
+    121 that carries GFL". Then ``course_hours`` must hold and no exclusion may apply.
+
+    With ``bundle_companions`` a course and its companion, such as a 3-hour lecture and its
+    1-hour lab, are judged and applied as one unit with their hours added.
     """
 
     courses: tuple[CourseCode, ...] = ()
     ranges: tuple[SubjectRange, ...] = ()
     outcomes: tuple[CoreOutcome, ...] = ()
+    match: Literal["any", "all"] = "any"
     course_hours: HourRange | None = None
+    bundle_companions: bool = False
     exclude_courses: tuple[CourseCode, ...] = ()
     exclude_ranges: tuple[SubjectRange, ...] = ()
 
@@ -55,17 +60,27 @@ class CourseFilter(Model):
             raise ValueError("a filter needs courses, ranges or outcomes")
         return self
 
-    def matches(self, code: str, *, hours: float, outcomes: frozenset[str]) -> bool:
-        if code in self.exclude_courses or any(r.matches(code) for r in self.exclude_ranges):
+    def matches(self, codes: Iterable[str], *, hours: float, outcomes: frozenset[str]) -> bool:
+        """``codes`` is the course and its cross-listed equivalents.
+
+        ``outcomes`` holds only outcomes in effect when the course was taken.
+        """
+        names = frozenset(codes)
+        if names & set(self.exclude_courses):
+            return False
+        if any(r.matches(c) for r in self.exclude_ranges for c in names):
             return False
         limits = self.course_hours
         if limits is not None and not limits.min <= hours <= limits.max:
             return False
-        return (
-            code in self.courses
-            or any(r.matches(code) for r in self.ranges)
-            or not outcomes.isdisjoint(self.outcomes)
-        )
+        hits = []
+        if self.courses:
+            hits.append(bool(names & set(self.courses)))
+        if self.ranges:
+            hits.append(any(r.matches(c) for r in self.ranges for c in names))
+        if self.outcomes:
+            hits.append(bool(outcomes & set(self.outcomes)))
+        return all(hits) if self.match == "all" else any(hits)
 
 
 class NodeBase(Model):
@@ -79,6 +94,18 @@ class NodeBase(Model):
         default=None, description="Inherited by descendants unless they set their own."
     )
     optional: bool = Field(default=False, description="Shown, but not needed to graduate.")
+    co_satisfy: bool = Field(
+        default=False,
+        description="May reuse a course applied anywhere else, and adds no hours of its own.",
+    )
+    fallback: bool = Field(
+        default=False,
+        description="Permitted substitution inside an `any` node. Siblings are preferred, and "
+        "using it is reported to the student for confirmation.",
+    )
+    source_ids: tuple[Slug, ...] = Field(
+        default=(), description="Sources supporting this rule. Inherited when omitted."
+    )
     note: str | None = Field(default=None, max_length=600)
 
 
@@ -107,6 +134,11 @@ class CourseNode(NodeBase):
 class CreditsNode(NodeBase):
     type: Literal["credits"] = "credits"
     required_hours: Hours
+    fill_to_total: bool = Field(
+        default=False,
+        description="Free electives: at least `required_hours`, then whatever is still needed "
+        "to reach the program's total hours.",
+    )
     filter: CourseFilter
 
 
@@ -154,3 +186,15 @@ def referenced_courses(node: RequirementNode) -> Iterator[str]:
         elif isinstance(item, CreditsNode | CountNode):
             yield from item.filter.courses
             yield from item.filter.exclude_courses
+
+
+def iter_leaf_sources(
+    node: RequirementNode, inherited: tuple[str, ...] = ()
+) -> Iterator[tuple[RequirementNode, tuple[str, ...]]]:
+    """Each leaf with the source ids that support it, after inheritance."""
+    cites = node.source_ids or inherited
+    if isinstance(node, AllNode | AnyNode):
+        for child in node.children:
+            yield from iter_leaf_sources(child, cites)
+    else:
+        yield node, cites

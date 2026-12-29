@@ -6,10 +6,11 @@ from typing import Annotated, Literal
 
 from pydantic import Field
 
-from gamecock.domain.base import CatalogYear, HourRange, Hours, Model, Slug
+from gamecock.domain.base import CatalogYear, CourseCode, Hours, Model, Slug
+from gamecock.domain.grades import CreditOrigin
 
-RecordStatus = Literal["completed", "in_progress", "withdrawn", "no_credit"]
-CreditOrigin = Literal["usc", "transfer", "exam"]
+# `unresolved`: the grade was not recognised. It earns nothing until the student confirms it.
+RecordStatus = Literal["completed", "in_progress", "withdrawn", "no_credit", "unresolved"]
 TermLabel = Annotated[str, Field(pattern=r"^(Spring|Summer|Fall) (19|20)\d{2}$")]
 
 
@@ -60,6 +61,12 @@ class AuditRequest(Model):
     attested: tuple[str, ...] = Field(
         default=(), max_length=50, description="Attest nodes as 'program-id/node-id'."
     )
+    choices: tuple[str, ...] = Field(
+        default=(),
+        max_length=50,
+        description="Children of `any` nodes the student picked, as 'program-id/node-id', "
+        "for example a concentration in place of major electives.",
+    )
 
 
 class PlanPreferences(Model):
@@ -69,25 +76,18 @@ class PlanPreferences(Model):
     max_terms: int = Field(default=12, ge=1, le=18)
 
 
+class LockedPlacement(Model):
+    course: CourseCode
+    term: TermLabel
+
+
 class PlanRequest(Model):
     audit: AuditRequest
     preferences: PlanPreferences
+    locked: tuple[LockedPlacement, ...] = Field(default=(), max_length=80)
 
 
 class GraphRequest(Model):
     year: CatalogYear
     program_ids: tuple[Slug, ...] = Field(min_length=1, max_length=6)
     records: tuple[CourseRecord, ...] = Field(default=(), max_length=200)
-
-
-__all__ = [
-    "AuditRequest",
-    "CourseRecord",
-    "GraphRequest",
-    "HourRange",
-    "ParseIssue",
-    "ParsedTranscript",
-    "PlanPreferences",
-    "PlanRequest",
-    "TranscriptTotals",
-]
