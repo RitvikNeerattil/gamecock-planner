@@ -1,0 +1,221 @@
+{
+  "description": "Summer term courses with L lab suffixes (CHEM 111L, MATH 344L) plus Fall 2024 in-progress lab courses. Summer 2024: 3*3.5 + 1*4.0 + 3*3.0 + 1*4.0 = 10.5 + 4.0 + 9.0 + 4.0 = 27.5 QP / 8.0 hrs = 3.4375 -> 3.44 GPA. Fall 2024 in-progress (4.0 hrs) excluded from totals.",
+  "font": "Helvetica",
+  "spacing": 12,
+  "lines": [
+    "UNIVERSITY OF SOUTH CAROLINA - COLUMBIA",
+    "UNOFFICIAL ACADEMIC TRANSCRIPT",
+    "Not an official University transcript.",
+    "Student Name: Summerlin Mock",
+    "Student ID: X00000011",
+    "Birth Date: 2005-10-11",
+    "Address: 888 Heatwave Dr, Columbia, SC 29201",
+    "Major: Computer Science",
+    "INSTITUTION CREDIT",
+    "Term: Summer 2024",
+    {
+      "28": "Subject",
+      "74": "Course",
+      "118": "Campus",
+      "162": "Level",
+      "196": "Title",
+      "384": "Grade",
+      "424": "Credit Hours",
+      "496": "Quality Points",
+      "576": "R"
+    },
+    {
+      "28": "CHEM",
+      "74": "111",
+      "118": "COL",
+      "162": "UG",
+      "196": "General Chemistry I",
+      "384": "B+",
+      "424": "3.000",
+      "496": "10.500",
+      "576": ""
+    },
+    {
+      "28": "CHEM",
+      "74": "111L",
+      "118": "COL",
+      "162": "UG",
+      "196": "General Chemistry I Laboratory",
+      "384": "A",
+      "424": "1.000",
+      "496": "4.000",
+      "576": ""
+    },
+    {
+      "28": "MATH",
+      "74": "344",
+      "118": "COL",
+      "162": "UG",
+      "196": "Applied Linear Algebra",
+      "384": "B",
+      "424": "3.000",
+      "496": "9.000",
+      "576": ""
+    },
+    {
+      "28": "MATH",
+      "74": "344L",
+      "118": "COL",
+      "162": "UG",
+      "196": "Applied Linear Algebra Lab",
+      "384": "A",
+      "424": "1.000",
+      "496": "4.000",
+      "576": ""
+    },
+    {
+      "180": "Attempt Hours",
+      "260": "Earned Hours",
+      "340": "GPA Hours",
+      "420": "Quality Points",
+      "510": "GPA"
+    },
+    {
+      "32": "Term Totals:",
+      "180": "8.000",
+      "260": "8.000",
+      "340": "8.000",
+      "420": "27.500",
+      "510": "3.44"
+    },
+    "TRANSCRIPT TOTALS",
+    {
+      "180": "Attempt Hours",
+      "260": "Earned Hours",
+      "340": "GPA Hours",
+      "420": "Quality Points",
+      "510": "GPA"
+    },
+    {
+      "32": "Total Institution:",
+      "180": "8.000",
+      "260": "8.000",
+      "340": "8.000",
+      "420": "27.500",
+      "510": "3.44"
+    },
+    {
+      "32": "Overall:",
+      "180": "8.000",
+      "260": "8.000",
+      "340": "8.000",
+      "420": "27.500",
+      "510": "3.44"
+    },
+    "COURSES IN PROGRESS",
+    "Term: Fall 2024",
+    {
+      "28": "Subject",
+      "74": "Course",
+      "118": "Campus",
+      "162": "Level",
+      "196": "Title",
+      "424": "Credit Hours"
+    },
+    {
+      "28": "CHEM",
+      "74": "112",
+      "118": "COL",
+      "162": "UG",
+      "196": "General Chemistry II",
+      "424": "3.000"
+    },
+    {
+      "28": "CHEM",
+      "74": "112L",
+      "118": "COL",
+      "162": "UG",
+      "196": "General Chemistry II Laboratory",
+      "424": "1.000"
+    }
+  ],
+  "expected": {
+    "records": [
+      {
+        "id": "r1",
+        "code": "CHEM 111",
+        "title": "General Chemistry I",
+        "hours": 3.0,
+        "grade": "B+",
+        "term": "Summer 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r2",
+        "code": "CHEM 111L",
+        "title": "General Chemistry I Laboratory",
+        "hours": 1.0,
+        "grade": "A",
+        "term": "Summer 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r3",
+        "code": "MATH 344",
+        "title": "Applied Linear Algebra",
+        "hours": 3.0,
+        "grade": "B",
+        "term": "Summer 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r4",
+        "code": "MATH 344L",
+        "title": "Applied Linear Algebra Lab",
+        "hours": 1.0,
+        "grade": "A",
+        "term": "Summer 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r5",
+        "code": "CHEM 112",
+        "title": "General Chemistry II",
+        "hours": 3.0,
+        "grade": null,
+        "term": "Fall 2024",
+        "status": "in_progress",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r6",
+        "code": "CHEM 112L",
+        "title": "General Chemistry II Laboratory",
+        "hours": 1.0,
+        "grade": null,
+        "term": "Fall 2024",
+        "status": "in_progress",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      }
+    ],
+    "computed": {
+      "attempted": 8.0,
+      "earned": 8.0,
+      "gpa_hours": 8.0,
+      "quality_points": 27.5,
+      "gpa": 3.44
+    },
+    "totals_match": true
+  }
+}
