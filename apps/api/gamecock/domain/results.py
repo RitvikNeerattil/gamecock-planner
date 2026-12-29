@@ -87,14 +87,41 @@ class AuditResult(Model):
     disclaimer: str
 
 
+class GraphGroup(Model):
+    """One printed condition of a course. Every group must be met; one alternative meets it."""
+
+    id: str = Field(description="The same value as `GraphEdge.group`.")
+    kind: Literal["prerequisite", "corequisite"]
+    text: str = Field(description="Every alternative, including text we could not structure.")
+    status: PrereqStatus = Field(description="From the student's own records.")
+    drawn: bool = Field(
+        description="True when every course in the group has a node and an edge. Otherwise the "
+        "group has no edges at all, so a partly drawn group never looks complete."
+    )
+
+
 class GraphNode(Model):
+    """One course. Cross-listed codes share a node."""
+
     code: str
     title: str
-    hours: HourRange | None
+    hours: HourRange | None = Field(description="None when the course is not in this catalog.")
     status: Literal["complete", "in_progress", "available", "conditional", "locked", "needs_review"]
-    required: bool
-    depth: int = Field(ge=0)
+    required: bool = Field(description="False for an alternative, a prerequisite or an elective.")
+    depth: int = Field(
+        ge=0,
+        description="Longest chain of drawn prerequisites before this course. Courses that are "
+        "prerequisites of each other share a depth.",
+    )
+    aliases: tuple[str, ...] = Field(default=(), description="Cross-listed codes, same course.")
+    program_ids: tuple[Slug, ...] = Field(
+        default=(), description="Selected programs that name this course."
+    )
+    groups: tuple[GraphGroup, ...] = Field(
+        default=(), description="All printed prerequisites and corequisites, drawn or not."
+    )
     unparsed: tuple[str, ...] = Field(default=(), description="Conditions we could not structure.")
+    notes: tuple[str, ...] = Field(default=(), description="Plain-language warnings to show.")
 
 
 class GraphEdge(Model):
@@ -106,9 +133,25 @@ class GraphEdge(Model):
     kind: Literal["prerequisite", "corequisite"] = "prerequisite"
 
 
+class GraphList(Model):
+    """A choice too long to draw, such as any course of a subject above a level."""
+
+    program_id: Slug
+    node_id: Slug
+    label: str
+    required: bool
+    rule: str = Field(description="What to choose, in plain language.")
+    course_count: int = Field(ge=0, description="Catalog courses that match.")
+    courses: tuple[str, ...] = Field(description="Matching codes, at most the first 100.")
+
+
 class PrereqGraph(Model):
     nodes: tuple[GraphNode, ...]
     edges: tuple[GraphEdge, ...]
+    lists: tuple[GraphList, ...] = Field(
+        default=(),
+        description="Choices left out of `nodes`. The student's own courses are always nodes.",
+    )
 
 
 class PlannedItem(Model):
