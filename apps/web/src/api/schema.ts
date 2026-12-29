@@ -21,6 +21,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/transcripts/parse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Parse Upload */
+        post: operations["parseTranscript"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/healthz": {
         parameters: {
             query?: never;
@@ -42,10 +59,60 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * CourseRecord
+         * @description One transcript line. ``code`` is free text: transfer credit may have no USC match.
+         */
+        CourseRecord: {
+            /** Code */
+            code: string;
+            /**
+             * Excluded From Gpa
+             * @description Grade forgiveness was applied.
+             * @default false
+             */
+            excluded_from_gpa: boolean;
+            /** Grade */
+            grade?: string | null;
+            /** Hours */
+            hours: number;
+            /** Id */
+            id: string;
+            /**
+             * Origin
+             * @default usc
+             * @enum {string}
+             */
+            origin: "usc" | "transfer" | "exam";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "completed" | "in_progress" | "withdrawn" | "no_credit" | "unresolved";
+            /**
+             * Superseded
+             * @description Repeated later; earns no credit here.
+             * @default false
+             */
+            superseded: boolean;
+            /** Term */
+            term?: string | null;
+            /**
+             * Title
+             * @default
+             */
+            title: string;
+        };
         /** ErrorDetail */
         ErrorDetail: {
-            /** Detail */
-            detail: string;
+            detail: components["schemas"]["ErrorMessage"];
+        };
+        /** ErrorMessage */
+        ErrorMessage: {
+            /** Code */
+            code: string;
+            /** Message */
+            message: string;
         };
         /** Health */
         Health: {
@@ -64,6 +131,53 @@ export interface components {
         Meta: {
             /** Catalog Years */
             catalog_years: string[];
+        };
+        /**
+         * ParseIssue
+         * @description A problem to show the student. Messages must never quote raw transcript text.
+         */
+        ParseIssue: {
+            /** Code */
+            code: string;
+            /** Message */
+            message: string;
+            /** Record Id */
+            record_id?: string | null;
+            /**
+             * Severity
+             * @enum {string}
+             */
+            severity: "info" | "warning" | "error";
+        };
+        /** ParsedTranscript */
+        ParsedTranscript: {
+            computed: components["schemas"]["TranscriptTotals"];
+            /**
+             * Issues
+             * @default []
+             */
+            issues: components["schemas"]["ParseIssue"][];
+            printed: components["schemas"]["TranscriptTotals"];
+            /** Records */
+            records: components["schemas"]["CourseRecord"][];
+            /**
+             * Totals Match
+             * @description None when the transcript prints no totals.
+             */
+            totals_match: boolean | null;
+        };
+        /** TranscriptTotals */
+        TranscriptTotals: {
+            /** Attempted */
+            attempted?: number | null;
+            /** Earned */
+            earned?: number | null;
+            /** Gpa */
+            gpa?: number | null;
+            /** Gpa Hours */
+            gpa_hours?: number | null;
+            /** Quality Points */
+            quality_points?: number | null;
         };
     };
     responses: never;
@@ -103,6 +217,69 @@ export interface operations {
             };
         };
     };
+    parseTranscript: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ParsedTranscript"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
     getHealth: {
         parameters: {
             query?: never;
@@ -127,7 +304,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Health"];
+                    "application/json": components["schemas"]["ErrorDetail"];
                 };
             };
         };

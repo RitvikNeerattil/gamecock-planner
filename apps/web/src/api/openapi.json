@@ -1,17 +1,129 @@
 {
   "components": {
     "schemas": {
+      "CourseRecord": {
+        "additionalProperties": false,
+        "description": "One transcript line. ``code`` is free text: transfer credit may have no USC match.",
+        "properties": {
+          "code": {
+            "maxLength": 20,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "excluded_from_gpa": {
+            "default": false,
+            "description": "Grade forgiveness was applied.",
+            "title": "Excluded From Gpa",
+            "type": "boolean"
+          },
+          "grade": {
+            "anyOf": [
+              {
+                "maxLength": 8,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grade"
+          },
+          "hours": {
+            "maximum": 200.0,
+            "minimum": 0.0,
+            "title": "Hours",
+            "type": "number"
+          },
+          "id": {
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "origin": {
+            "default": "usc",
+            "enum": [
+              "usc",
+              "transfer",
+              "exam"
+            ],
+            "title": "Origin",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "in_progress",
+              "withdrawn",
+              "no_credit",
+              "unresolved"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "superseded": {
+            "default": false,
+            "description": "Repeated later; earns no credit here.",
+            "title": "Superseded",
+            "type": "boolean"
+          },
+          "term": {
+            "anyOf": [
+              {
+                "pattern": "^(Spring|Summer|Fall) (19|20)\\d{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Term"
+          },
+          "title": {
+            "default": "",
+            "maxLength": 200,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "hours",
+          "status"
+        ],
+        "title": "CourseRecord",
+        "type": "object"
+      },
       "ErrorDetail": {
         "properties": {
           "detail": {
-            "title": "Detail",
-            "type": "string"
+            "$ref": "#/components/schemas/ErrorMessage"
           }
         },
         "required": [
           "detail"
         ],
         "title": "ErrorDetail",
+        "type": "object"
+      },
+      "ErrorMessage": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorMessage",
         "type": "object"
       },
       "Health": {
@@ -53,6 +165,166 @@
         ],
         "title": "Meta",
         "type": "object"
+      },
+      "ParseIssue": {
+        "additionalProperties": false,
+        "description": "A problem to show the student. Messages must never quote raw transcript text.",
+        "properties": {
+          "code": {
+            "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "maxLength": 300,
+            "title": "Message",
+            "type": "string"
+          },
+          "record_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record Id"
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "warning",
+              "error"
+            ],
+            "title": "Severity",
+            "type": "string"
+          }
+        },
+        "required": [
+          "severity",
+          "code",
+          "message"
+        ],
+        "title": "ParseIssue",
+        "type": "object"
+      },
+      "ParsedTranscript": {
+        "additionalProperties": false,
+        "properties": {
+          "computed": {
+            "$ref": "#/components/schemas/TranscriptTotals"
+          },
+          "issues": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ParseIssue"
+            },
+            "title": "Issues",
+            "type": "array"
+          },
+          "printed": {
+            "$ref": "#/components/schemas/TranscriptTotals"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/CourseRecord"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "totals_match": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "None when the transcript prints no totals.",
+            "title": "Totals Match"
+          }
+        },
+        "required": [
+          "records",
+          "printed",
+          "computed",
+          "totals_match"
+        ],
+        "title": "ParsedTranscript",
+        "type": "object"
+      },
+      "TranscriptTotals": {
+        "additionalProperties": false,
+        "properties": {
+          "attempted": {
+            "anyOf": [
+              {
+                "maximum": 200.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attempted"
+          },
+          "earned": {
+            "anyOf": [
+              {
+                "maximum": 200.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Earned"
+          },
+          "gpa": {
+            "anyOf": [
+              {
+                "maximum": 4.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpa"
+          },
+          "gpa_hours": {
+            "anyOf": [
+              {
+                "maximum": 200.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpa Hours"
+          },
+          "quality_points": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quality Points"
+          }
+        },
+        "title": "TranscriptTotals",
+        "type": "object"
       }
     }
   },
@@ -90,6 +362,83 @@
         "summary": "Meta"
       }
     },
+    "/api/v1/transcripts/parse": {
+      "post": {
+        "operationId": "parseTranscript",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "file": {
+                    "format": "binary",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "file"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParsedTranscript"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "408": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Request Timeout"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Parse Upload"
+      }
+    },
     "/healthz": {
       "get": {
         "operationId": "getHealth",
@@ -108,7 +457,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Health"
+                  "$ref": "#/components/schemas/ErrorDetail"
                 }
               }
             },

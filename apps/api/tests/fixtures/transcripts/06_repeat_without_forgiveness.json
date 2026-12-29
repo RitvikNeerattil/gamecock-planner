@@ -1,0 +1,198 @@
+{
+  "description": "Course repeated without grade forgiveness (CSCE 145 D in Fall 2023 with R=A, repeated as B in Spring 2024 with R=I). Both attempts count in GPA; credit awarded once. Fall 2023: 4*1.0 + 3*3.0 = 13.0 QP / 7.0 gpa_hrs = 1.86 GPA (3.0 earned because CSCE 145 superseded). Spring 2024: 4*3.0 + 4*4.0 = 28.0 QP / 8.0 gpa_hrs = 3.50 GPA (8.0 earned). Overall: attempted 15.0, earned 11.0, gpa_hours 15.0, quality_points 41.0, gpa 41.0/15.0 = 2.73.",
+  "font": "Courier",
+  "spacing": 14,
+  "lines": [
+    "UNIVERSITY OF SOUTH CAROLINA - COLUMBIA",
+    "UNOFFICIAL ACADEMIC TRANSCRIPT",
+    "Not an official University transcript.",
+    "Student Name: Testa Placeholder",
+    "Student ID: X00000005",
+    "Birth Date: 2004-05-10",
+    "Address: 12 Testbed Cir, Columbia, SC 29205",
+    "Major: Computer Science",
+    "INSTITUTION CREDIT",
+    "Term: Fall 2023",
+    {
+      "30": "Subject",
+      "76": "Course",
+      "120": "Campus",
+      "164": "Level",
+      "198": "Title",
+      "388": "Grade",
+      "430": "Cr Hrs",
+      "496": "Qual Pts",
+      "576": "R"
+    },
+    {
+      "30": "CSCE",
+      "76": "145",
+      "120": "COL",
+      "164": "UG",
+      "198": "Algorithmic Design I",
+      "388": "D",
+      "430": "4.000",
+      "496": "4.000",
+      "576": "A"
+    },
+    {
+      "30": "ENGL",
+      "76": "101",
+      "120": "COL",
+      "164": "UG",
+      "198": "Composition and Rhetoric",
+      "388": "B",
+      "430": "3.000",
+      "496": "9.000",
+      "576": ""
+    },
+    {
+      "180": "Attempt Hours",
+      "260": "Earned Hours",
+      "340": "GPA Hours",
+      "420": "Quality Points",
+      "510": "GPA"
+    },
+    {
+      "36": "Term Totals:",
+      "180": "7.000",
+      "260": "3.000",
+      "340": "7.000",
+      "420": "13.000",
+      "510": "1.86"
+    },
+    "Term: Spring 2024",
+    {
+      "30": "Subject",
+      "76": "Course",
+      "120": "Campus",
+      "164": "Level",
+      "198": "Title",
+      "388": "Grade",
+      "430": "Cr Hrs",
+      "496": "Qual Pts",
+      "576": "R"
+    },
+    {
+      "30": "CSCE",
+      "76": "145",
+      "120": "COL",
+      "164": "UG",
+      "198": "Algorithmic Design I",
+      "388": "B",
+      "430": "4.000",
+      "496": "12.000",
+      "576": "I"
+    },
+    {
+      "30": "MATH",
+      "76": "141",
+      "120": "COL",
+      "164": "UG",
+      "198": "Calculus I",
+      "388": "A",
+      "430": "4.000",
+      "496": "16.000",
+      "576": ""
+    },
+    {
+      "180": "Attempt Hours",
+      "260": "Earned Hours",
+      "340": "GPA Hours",
+      "420": "Quality Points",
+      "510": "GPA"
+    },
+    {
+      "36": "Term Totals:",
+      "180": "8.000",
+      "260": "8.000",
+      "340": "8.000",
+      "420": "28.000",
+      "510": "3.50"
+    },
+    "TRANSCRIPT TOTALS",
+    {
+      "180": "Attempt Hours",
+      "260": "Earned Hours",
+      "340": "GPA Hours",
+      "420": "Quality Points",
+      "510": "GPA"
+    },
+    {
+      "36": "Total Institution:",
+      "180": "15.000",
+      "260": "11.000",
+      "340": "15.000",
+      "420": "41.000",
+      "510": "2.73"
+    },
+    {
+      "36": "Overall:",
+      "180": "15.000",
+      "260": "11.000",
+      "340": "15.000",
+      "420": "41.000",
+      "510": "2.73"
+    }
+  ],
+  "expected": {
+    "records": [
+      {
+        "id": "r1",
+        "code": "CSCE 145",
+        "title": "Algorithmic Design I",
+        "hours": 4.0,
+        "grade": "D",
+        "term": "Fall 2023",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": true
+      },
+      {
+        "id": "r2",
+        "code": "ENGL 101",
+        "title": "Composition and Rhetoric",
+        "hours": 3.0,
+        "grade": "B",
+        "term": "Fall 2023",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r3",
+        "code": "CSCE 145",
+        "title": "Algorithmic Design I",
+        "hours": 4.0,
+        "grade": "B",
+        "term": "Spring 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      },
+      {
+        "id": "r4",
+        "code": "MATH 141",
+        "title": "Calculus I",
+        "hours": 4.0,
+        "grade": "A",
+        "term": "Spring 2024",
+        "status": "completed",
+        "origin": "usc",
+        "excluded_from_gpa": false,
+        "superseded": false
+      }
+    ],
+    "computed": {
+      "attempted": 15.0,
+      "earned": 11.0,
+      "gpa_hours": 15.0,
+      "quality_points": 41.0,
+      "gpa": 2.73
+    },
+    "totals_match": true
+  }
+}
