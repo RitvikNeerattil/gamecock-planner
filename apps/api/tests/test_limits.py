@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 from starlette.requests import Request
 
 from gamecock.catalog.files import FileCatalogRepository
+from gamecock.catalog.repository import CachedCatalogRepository
 from gamecock.http import limits
 from gamecock.http.app import create_app
 from gamecock.http.limits import ALLOWANCE, Limits, Refused, client_of
@@ -25,10 +26,14 @@ def clock(monkeypatch):
     return now
 
 
+# Read once, as in the real app.
+CATALOG = CachedCatalogRepository(FileCatalogRepository(DEFAULT_CATALOG_DIR))
+
+
 def make_app(**settings):
     base = Settings.from_env()
     app = create_app(Settings(base.database_url, base.catalog_dir, **settings))
-    app.state.catalog = FileCatalogRepository(DEFAULT_CATALOG_DIR)
+    app.state.catalog = CATALOG
     return app
 
 
