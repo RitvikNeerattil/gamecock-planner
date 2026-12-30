@@ -92,6 +92,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Build */
+        post: operations["buildPlan"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plan/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Check */
+        post: operations["checkPlan"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/programs": {
         parameters: {
             query?: never;
@@ -1260,6 +1294,202 @@ export interface components {
              */
             totals_match: boolean | null;
         };
+        /**
+         * Placement
+         * @description A course, or a choice still to be made for one requirement, in a term.
+         */
+        Placement: {
+            /** Course */
+            course?: string | null;
+            /**
+             * Hours
+             * @description For a placeholder. Defaults to 3.
+             */
+            hours?: number | null;
+            /**
+             * Requirement
+             * @description Placeholder for 'program-id/node-id'.
+             */
+            requirement?: string | null;
+            /** Term */
+            term: string;
+        };
+        /**
+         * PlanCheckRequest
+         * @description A plan the student edited. It is checked as it stands; nothing is moved.
+         */
+        PlanCheckRequest: {
+            audit: components["schemas"]["AuditRequest"];
+            /** Placements */
+            placements: components["schemas"]["Placement"][];
+            preferences: components["schemas"]["PlanPreferences"];
+        };
+        /** PlanPreferences */
+        PlanPreferences: {
+            /**
+             * Include Summers
+             * @default false
+             */
+            include_summers: boolean;
+            /**
+             * Locked Terms
+             * @description Terms that hold only their locked placements. Nothing is added to them.
+             * @default []
+             */
+            locked_terms: string[];
+            /**
+             * Max Hours
+             * @default 16
+             */
+            max_hours: number;
+            /**
+             * Max Summer Hours
+             * @description The student's own limit, not a published rule.
+             * @default 6
+             */
+            max_summer_hours: number;
+            /**
+             * Max Terms
+             * @default 12
+             */
+            max_terms: number;
+            /** Start Term */
+            start_term: string;
+        };
+        /** PlanRequest */
+        PlanRequest: {
+            audit: components["schemas"]["AuditRequest"];
+            /**
+             * Locked
+             * @default []
+             */
+            locked: components["schemas"]["Placement"][];
+            preferences: components["schemas"]["PlanPreferences"];
+        };
+        /** PlanResult */
+        PlanResult: {
+            /**
+             * Blockers
+             * @description Conflicting inputs, when infeasible.
+             * @default []
+             */
+            blockers: string[];
+            /**
+             * Checks Meeting Times
+             * @default false
+             * @constant
+             */
+            checks_meeting_times: false;
+            /**
+             * Data Updated At
+             * Format: date-time
+             */
+            data_updated_at: string;
+            /** Disclaimer */
+            disclaimer: string;
+            /**
+             * Open Items
+             * @description Placeholders, unknown prerequisites and advisor items.
+             * @default []
+             */
+            open_items: string[];
+            /**
+             * Outcome
+             * @description needs_changes is only returned for a plan the student edited.
+             * @enum {string}
+             */
+            outcome: "complete" | "conditional" | "needs_changes" | "infeasible" | "search_limit";
+            /**
+             * Terms
+             * @default []
+             */
+            terms: components["schemas"]["PlannedTerm"][];
+            /**
+             * Unmet
+             * @description Requirements the edited plan leaves unmet.
+             * @default []
+             */
+            unmet: string[];
+            /**
+             * Warnings
+             * @default []
+             */
+            warnings: string[];
+        };
+        /**
+         * PlannedItem
+         * @description One course or placeholder. A lecture and its lab are two items in the plan.
+         */
+        PlannedItem: {
+            /**
+             * Course
+             * @description None for a placeholder choice.
+             */
+            course?: string | null;
+            /** Hours */
+            hours: number;
+            /** Label */
+            label: string;
+            /**
+             * Locked
+             * @default false
+             */
+            locked: boolean;
+            /**
+             * Min Grade
+             * @description Grade needed for the requirements and later courses it serves.
+             */
+            min_grade?: ("A" | "B+" | "B" | "C+" | "C" | "D+" | "D") | null;
+            /**
+             * Offering
+             * @default unknown
+             * @enum {string}
+             */
+            offering: "matches" | "conflict" | "unknown";
+            /**
+             * Options
+             * @description Other courses that would fill the same place.
+             * @default []
+             */
+            options: string[];
+            /** Outcome */
+            outcome?: ("AIU" | "ARP" | "CMS" | "CMW" | "GFL" | "GHS" | "GSS" | "INF" | "SCI" | "VSR") | null;
+            /**
+             * Prerequisites
+             * @default confirmed
+             * @enum {string}
+             */
+            prerequisites: "confirmed" | "conditional" | "unresolved" | "unmet";
+            /**
+             * Problems
+             * @default []
+             */
+            problems: string[];
+            /**
+             * Requirement
+             * @description The node a placeholder stands for. None for a course.
+             */
+            requirement?: string | null;
+            /**
+             * Satisfies
+             * @description Requirement nodes as 'program-id/node-id'.
+             */
+            satisfies: string[];
+        };
+        /** PlannedTerm */
+        PlannedTerm: {
+            /** Hours */
+            hours: number;
+            /** Items */
+            items: components["schemas"]["PlannedItem"][];
+            /**
+             * Problems
+             * @default []
+             */
+            problems: string[];
+            /** Term */
+            term: string;
+        };
         /** PrereqAll */
         PrereqAll: {
             /** Items */
@@ -1899,6 +2129,126 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Meta"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
+    buildPlan: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanResult"];
+                };
+            };
+            /** @description Content Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
+    checkPlan: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanCheckRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanResult"];
+                };
+            };
+            /** @description Content Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
                 };
             };
             /** @description Service Unavailable */

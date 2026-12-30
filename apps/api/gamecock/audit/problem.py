@@ -64,6 +64,8 @@ class Slot:
 @dataclass
 class Problem:
     ledger: Ledger
+    reserved: dict[str, str] = field(default_factory=dict)
+    """Records that stand for a choice still to be made, and the one leaf each may fill."""
     slots: dict[str, Slot] = field(default_factory=dict)
     choices: set[str] = field(default_factory=set)
 
@@ -163,6 +165,10 @@ class Problem:
         ledger = self.ledger
         bundle = not isinstance(node, CourseNode) and node.filter.bundle_companions
         for unit in ledger.bundled if bundle else ledger.singles.values():
+            if held := self.reserved.keys() & set(unit.ids):
+                if len(unit.ids) == 1 and self.reserved[next(iter(held))] == s.key:
+                    s.candidates.append(unit)
+                continue
             if isinstance(node, CourseNode):
                 if node.course not in unit.codes:
                     continue

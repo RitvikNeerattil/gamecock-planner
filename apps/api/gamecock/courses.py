@@ -1,6 +1,7 @@
 """Catalog equivalence and chronological order used by audit and prerequisites."""
 
 from collections.abc import Iterable, Iterator
+from functools import cached_property
 
 from gamecock.domain.base import number_of
 from gamecock.domain.catalog import Course
@@ -24,6 +25,26 @@ class CourseIndex:
             for name in group:
                 groups[name] = group
         self.groups = groups
+
+    @cached_property
+    def companions(self) -> dict[str, frozenset[str]]:
+        """Paired lecture or lab codes, in both directions."""
+        pairs: dict[str, frozenset[str]] = {}
+        for c in self.courses.values():
+            if c.companion:
+                for a, b in ((c.code, c.companion), (c.companion, c.code)):
+                    for code in self.aliases(a):
+                        pairs[code] = pairs.get(code, frozenset()) | self.aliases(b)
+        return pairs
+
+    def exclusions(self, code: str) -> frozenset[str]:
+        """Courses that cannot also earn credit, not counting the course itself."""
+        return frozenset(
+            alias
+            for c in self.equivalents(code)
+            for name in c.mutually_exclusive_with
+            for alias in self.aliases(name)
+        )
 
     def aliases(self, code: str) -> frozenset[str]:
         return self.groups.get(code, frozenset({code}))

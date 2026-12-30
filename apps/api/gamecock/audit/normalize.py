@@ -83,6 +83,24 @@ class Ledger:
         }
 
 
+def make_unit(index: CourseIndex, rid: str, code: str, hours: int, term: str | None) -> Unit:
+    """Credit for one course. Without a term, every published Core outcome is in effect."""
+    core = [
+        credit
+        for c in index.equivalents(code)
+        for credit in c.core
+        if not term or term_key(term) >= term_key(credit.effective_from)
+    ]
+    return Unit(
+        (rid,),
+        index.aliases(code),
+        hours,
+        frozenset(x.outcome for x in core),
+        frozenset((x.outcome, y) for x in core for y in x.overlay_with),
+        index.companions.get(code, frozenset()),
+    )
+
+
 def _priority(r: CourseRecord) -> tuple[int, float, int, int, str]:
     """Best finished attempt first, then attempts in progress."""
     year, season = term_key(r.term) if r.term else (0, 0)
@@ -91,7 +109,7 @@ def _priority(r: CourseRecord) -> tuple[int, float, int, int, str]:
     return rank, -GRADE_POINTS.get(grade, 0), -year, -season, r.id
 
 
-def _bundle(singles: dict[str, Unit]) -> tuple[Unit, ...]:
+def bundle(singles: dict[str, Unit]) -> tuple[Unit, ...]:
     # Standalone courses remain options when they meet the filter by themselves.
     paired: list[Unit] = []
     for a, b in combinations(singles.values(), 2):
@@ -139,12 +157,6 @@ def normalize(request: AuditRequest, catalog: Catalog) -> Ledger:
     singles: dict[str, Unit] = {}
     used: dict[str, int] = {}
     blocked: set[str] = set()
-    companions: dict[str, set[str]] = {}
-    for course in index.courses.values():
-        if course.companion:
-            for a, b in ((course.code, course.companion), (course.companion, course.code)):
-                for code in index.aliases(a):
-                    companions.setdefault(code, set()).update(index.aliases(b))
 
     retakes: dict[str, str] = {}
     finished: dict[str, str] = {}
@@ -152,12 +164,7 @@ def normalize(request: AuditRequest, catalog: Catalog) -> Ledger:
         courses = index.equivalents(r.code)
         names = index.aliases(r.code)
         key = min(names)
-        exclusive = {
-            alias
-            for c in courses
-            for name in c.mutually_exclusive_with
-            for alias in index.aliases(name)
-        }
+        exclusive = index.exclusions(r.code)
         reason = ""
         again = (
             r.status == "in_progress"
@@ -201,24 +208,12 @@ def normalize(request: AuditRequest, catalog: Catalog) -> Ledger:
             if r.status == "completed":
                 finished.setdefault(key, r.id)
         blocked.update(exclusive)
-        core = [
-            credit
-            for c in courses
-            for credit in c.core
-            if not r.term or term_key(r.term) >= term_key(credit.effective_from)
-        ]
-        if core and not r.term:
+        unit = make_unit(index, r.id, r.code, hours, r.term)
+        if unit.outcomes and not r.term:
             warnings.append(
                 f"Record {r.id}: Core credit accepted without a term. Verify eligibility."
             )
-        singles[r.id] = Unit(
-            (r.id,),
-            names,
-            hours,
-            frozenset(x.outcome for x in core),
-            frozenset((x.outcome, y) for x in core for y in x.overlay_with),
-            frozenset(companions.get(r.code, ())),
-        )
+        singles[r.id] = unit
     singles = dict(sorted(singles.items()))
     return Ledger(
         request,
@@ -227,7 +222,7 @@ def normalize(request: AuditRequest, catalog: Catalog) -> Ledger:
         index,
         records,
         singles,
-        _bundle(singles),
+        bundle(singles),
         tuple(warnings),
         dict(sorted(retakes.items())),
     )
