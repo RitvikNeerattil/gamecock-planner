@@ -4,11 +4,14 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from collections.abc import Mapping, Sequence
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urldefrag, urljoin, urlsplit
 
 from gamecock.domain.catalog import (
+    CarolinaCore,
     Course,
     Discrepancy,
     GpaRule,
@@ -30,11 +33,16 @@ from gamecock.domain.requirements import (
 )
 from pydantic import HttpUrl
 
-from pipeline.catalog import Catalog, Evidence, write_catalog
+from pipeline.catalog import Catalog, Evidence, Skipped, write_catalog
 from pipeline.core import CORE_RULES, InferredCompanion, parse_core
-from pipeline.corroborate import Corroboration, corroborate, read_corroborations
+from pipeline.corroborate import (
+    Corroboration,
+    CorroborationSpec,
+    corroborate,
+    read_corroborations,
+)
 from pipeline.courses import parse_courses
-from pipeline.crosscheck import compare_maps
+from pipeline.crosscheck import compare_maps, confirmed_courses, manual_rules
 from pipeline.discover import (
     CORE,
     FOUNDING,
@@ -53,28 +61,19 @@ from pipeline.discover import (
     title_id,
 )
 from pipeline.fetch import REPO_ROOT, Fetcher, Response
-from pipeline.maps import MapEvidence, parse_bulletin_map, parse_pdf_map
+from pipeline.maps import MapEvidence, NamedMap, parse_bulletin_maps, parse_pdf_map
+from pipeline.matching import ProgramMap, match_maps
 from pipeline.overrides import apply_overrides, load_overrides
+from pipeline.phrases import Reference
 from pipeline.policies import apply_major_policies, policy_sources
-from pipeline.programs import parse_program
+from pipeline.programs import named_courses, parse_program
+from pipeline.reference import load_reference
 from pipeline.regulations import parse_regulations
 from pipeline.validate import inspect
 
 DATA_ROOT = REPO_ROOT / "data" / "catalog"
 SOURCES = REPO_ROOT / "pipeline" / "sources.toml"
 OVERRIDES = REPO_ROOT / "data" / "overrides"
-
-
-def _match_map(entries: tuple[MapLink, ...], identifier: str) -> MapLink | None:
-    applicable = [
-        row
-        for row in entries
-        if row.program_id == identifier
-        or (row.degree and title_id(f"{row.title}, {row.degree}") == identifier)
-    ]
-    if len(applicable) > 1:
-        raise ValueError(f"Several maps match {identifier}: {', '.join(e.url for e in applicable)}")
-    return applicable[0] if applicable else None
 
 
 def _map_component(codes: tuple[str, ...]) -> Component:
@@ -140,17 +139,53 @@ def _historical_program(identifier: str, entry: MapLink, evidence: MapEvidence) 
     )
 
 
-def _map_rules(program: Program, evidence: MapEvidence, pdf: Response) -> Program:
+def _read_maps(fetcher: Fetcher, links: Sequence[ProgramMap]) -> dict[str, MapEvidence | str]:
+    """Parse map PDFs side by side. A map that cannot be read gives the reason instead."""
+    pages = [fetcher.fetch(entry.link.url) for entry in links]
+    years = [entry.link.year for entry in links]
+    if len(pages) < 8:
+        evidence = [_read_map(page, year) for page, year in zip(pages, years, strict=True)]
+    else:
+        with ProcessPoolExecutor() as pool:
+            evidence = list(pool.map(_read_map, pages, years, chunksize=4))
+    return dict(zip([page.url for page in pages], evidence, strict=True))
+
+
+def _read_map(response: Response, year: str) -> MapEvidence | str:
+    try:
+        return parse_pdf_map(response, year=year)
+    except ValueError as error:
+        return str(error)
+
+
+def _map_rules(program: Program, maps: tuple[NamedMap, ...]) -> Program:
+    """GPA rules and the semester plan, when the maps print one for the whole major."""
+    sources = {entry.evidence.source.id: entry.evidence.source for entry in maps}
     rules = list(program.gpa_rules)
-    if evidence.summary.institutional_gpa is not None:
+    minimums = {entry.evidence.summary.institutional_gpa for entry in maps} - {None}
+    if minimums:
         rules.append(
             GpaRule(
                 label="Institutional GPA",
-                minimum=evidence.summary.institutional_gpa,
+                minimum=min(value for value in minimums if value is not None),
                 scope="institutional",
                 apply_forgiveness=True,
             )
         )
+    known = {source.id for source in program.sources}
+    program = program.model_copy(
+        update={
+            "gpa_rules": tuple(rules),
+            "sources": (
+                *program.sources,
+                *(source for key, source in sources.items() if key not in known),
+            ),
+        }
+    )
+    # Without a general map every student picks a concentration, and no one plan fits all.
+    if maps[0].title:
+        return program
+    evidence = maps[0].evidence
     # Read the numeric GPA rule from the map appendix, separately from the marked rows.
     minimum = evidence.summary.program_gpa
     if minimum is not None:
@@ -162,12 +197,13 @@ def _map_rules(program: Program, evidence: MapEvidence, pdf: Response) -> Progra
             if (term.index, index) in slots
             for code in item.courses
         }
-        has_elective = any(
-            not item.courses and "major elective" in item.label.casefold()
+        unnamed = [
+            item.label.casefold()
             for term in evidence.terms
             for index, item in enumerate(term.items, 1)
-            if (term.index, index) in slots
-        )
+            if (term.index, index) in slots and not item.courses
+        ]
+        has_elective = any("major elective" in label for label in unnamed)
         nodes = tuple(
             sorted(
                 node.id
@@ -182,7 +218,8 @@ def _map_rules(program: Program, evidence: MapEvidence, pdf: Response) -> Progra
         )
         if "major-electives-or-concentration" in nodes:
             nodes = ("major-electives-or-concentration",)
-        if matched or nodes:
+        # An unknown slot would leave courses out, and the GPA shown would be wrong.
+        if (matched or nodes) and (nodes or not unnamed):
             rules.append(
                 GpaRule(
                     label="Program GPA",
@@ -195,9 +232,33 @@ def _map_rules(program: Program, evidence: MapEvidence, pdf: Response) -> Progra
     update = {
         "gpa_rules": tuple(rules),
         "major_map": evidence.terms,
-        "sources": (*program.sources, pdf.source(kind="major_map")),
     }
     return Program.model_validate(program.model_copy(update=update).model_dump())
+
+
+def _trust_note(
+    program: Program, maps: tuple[NamedMap, ...], corroborated: bool, findings: int
+) -> str:
+    """Say what stands behind an imported program, and why it is not marked verified."""
+    parts: list[str] = []
+    if maps:
+        same, total = confirmed_courses(program, maps)
+        parts.append(
+            f"Major maps name {same} of the {total} courses these requirements name, "
+            "with the same minimum grade."
+            if total
+            else "The major map was compared with the bulletin."
+        )
+    elif not corroborated:
+        parts.append("The bulletin page is the only official source we could read.")
+    if findings:
+        parts.append(
+            f"Official sources differ on {findings} point{'s' if findings > 1 else ''}, still open."
+        )
+    if rules := manual_rules(program):
+        parts.append(f"An advisor has to check {rules} rule{'s' if rules > 1 else ''}.")
+    parts.append("No reviewer has confirmed every rule against two sources.")
+    return " ".join(parts)
 
 
 def _load_courses(
@@ -339,17 +400,108 @@ def _program_index(
     return tuple(sorted(summaries, key=lambda item: item.id))
 
 
+@dataclass(frozen=True)
+class _Context:
+    """What every program of one catalog year is read against."""
+
+    year: str
+    fetcher: Fetcher
+    index: BulletinIndex
+    core: CarolinaCore
+    courses: dict[str, Course]
+    reference: Reference
+    corroborations: tuple[CorroborationSpec, ...]
+
+
+def _reason(error: ValueError) -> str:
+    """The message without its address. The program index already links the page."""
+    return re.sub(r":? https?://\S+", "", str(error).splitlines()[0])[:300]
+
+
+def _named_maps(
+    group: Sequence[ProgramMap], read: Mapping[str, MapEvidence | str]
+) -> tuple[NamedMap, ...]:
+    maps: list[NamedMap] = []
+    for entry in group:
+        evidence = read[entry.link.url]
+        if isinstance(evidence, str):
+            raise ValueError(evidence)
+        maps.append(NamedMap(title=entry.concentration, evidence=evidence))
+    return tuple(maps)
+
+
+def _current_program(
+    url: str, maps: tuple[NamedMap, ...], context: _Context
+) -> tuple[Program, Evidence, tuple[Discrepancy, ...]]:
+    """Read a program from its bulletin page and compare it with the other sources."""
+    core, year = context.core, context.year
+    page = context.fetcher.fetch(url)
+    identifier = slug(page_id(url))
+    display = soup(page).select_one("h1.page-title")
+    names = {identifier, title_id(text(display))} if display else {identifier}
+    integrative = {
+        code for item in core.integrative if item.program_id in names for code in item.courses
+    }
+    program, bulletin = parse_program(
+        page,
+        year=year,
+        founding=core.founding_documents,
+        founding_source=core.sources[1],
+        integrative=tuple(sorted(integrative)),
+        integrative_source=core.sources[0],
+        reference=context.reference,
+    )
+    tabs = parse_bulletin_maps(page)
+    findings: list[Discrepancy] = []
+    if program.kind == "major":
+        if maps:
+            named = named_courses(page)
+            findings.extend(
+                compare_maps(program, bulletin, maps, context.courses, tabs, named=named)
+            )
+            program = _map_rules(program, maps)
+        elif len(tabs) == 1:
+            program = program.model_copy(update={"major_map": tabs[0].evidence.terms})
+        college, departments = policy_sources(url, context.index, context.fetcher)
+        program, different = apply_major_policies(
+            program, page, college, departments, maps[0].evidence if maps else None
+        )
+        findings.extend(different)
+    corroboration: list[Corroboration] = []
+    for spec in context.corroborations:
+        if spec.program == identifier and spec.year == year:
+            program, second, extra = corroborate(program, spec, context.fetcher)
+            corroboration.append(second)
+            findings.extend(extra)
+    note = _trust_note(program, maps, bool(corroboration), len(findings))
+    return (
+        program.model_copy(update={"trust_note": note}),
+        Evidence(
+            program_id=identifier,
+            bulletin=bulletin,
+            bulletin_maps=tabs,
+            advising_maps=maps,
+            corroboration=tuple(corroboration),
+        ),
+        tuple(findings),
+    )
+
+
 def build(
     years: tuple[str, ...],
-    identifiers: tuple[str, ...],
+    identifiers: tuple[str, ...] | None,
     *,
     fetcher: Fetcher,
     data_root: Path = DATA_ROOT,
     overrides_dir: Path = OVERRIDES,
     source_config: Path = SOURCES,
 ) -> tuple[Catalog, ...]:
+    """Write a snapshot of each year. Without ``identifiers`` the snapshot takes every
+    program, and a program that cannot be read is listed with the reason."""
     index = bulletin_index(fetcher)
-    urls = {page_id(url): url for url in index.programs}
+    urls = {slug(page_id(url)): url for url in index.programs}
+    everything = identifiers is None
+    identifiers = tuple(sorted(urls)) if identifiers is None else identifiers
     unknown = set(identifiers) - urls.keys()
     if unknown:
         raise ValueError(f"Unknown bulletin program IDs: {', '.join(sorted(unknown))}")
@@ -394,76 +546,39 @@ def build(
         evidence_by_id: dict[str, Evidence] = {}
         sources = [*course_sources, *core.sources, *regulation.sources, index_page.source()]
         findings: list[Discrepancy] = []
-        for identifier in sorted(set(identifiers)):
-            map_entry = _match_map(map_list.get(year, ()), identifier)
-            if year != index.year:
-                if map_entry is None:
-                    raise ValueError(f"No reachable historical major map for {year}/{identifier}")
-                pdf = fetcher.fetch(map_entry.url)
-                historical_map = parse_pdf_map(pdf, year=year)
-                program = _historical_program(identifier, map_entry, historical_map)
-                programs[identifier] = program
-                evidence_by_id[identifier] = Evidence(
-                    program_id=identifier, advising_map=historical_map
-                )
-                sources.extend(program.sources)
-                continue
-            program_page = fetcher.fetch(urls[identifier])
-            display = soup(program_page).select_one("h1.page-title")
-            matching = tuple(
-                sorted(
-                    {
-                        code
-                        for item in core.integrative
-                        for code in item.courses
-                        if item.program_id == identifier
-                        or (display and item.program_id == title_id(text(display)))
-                    }
-                )
-            )
-            program, program_evidence = parse_program(
-                program_page,
-                year=year,
-                founding=core.founding_documents,
-                founding_source=core.sources[1],
-                integrative=matching,
-                integrative_source=core.sources[0],
-            )
-            bulletin_map = parse_bulletin_map(program_page)
-            map_evidence = None
-            if map_entry is not None and program.kind == "major":
-                pdf = fetcher.fetch(map_entry.url)
-                map_evidence = parse_pdf_map(pdf, year=year)
-                findings.extend(
-                    compare_maps(program, program_evidence, map_evidence, courses, bulletin_map)
-                )
-                program = _map_rules(program, map_evidence, pdf)
-            elif bulletin_map is not None:
-                program = program.model_copy(update={"major_map": bulletin_map.terms})
-            if program.kind == "major":
-                college, department_pages = policy_sources(program_page.url, index, fetcher)
-                program, policy_findings = apply_major_policies(
-                    program,
-                    program_page,
-                    college,
-                    department_pages,
-                    map_evidence,
-                )
-                findings.extend(policy_findings)
-            additional: list[Corroboration] = []
-            for spec in source_entries:
-                if spec.program == identifier and spec.year == year:
-                    program, corroboration, different = corroborate(program, spec, fetcher)
-                    additional.append(corroboration)
+        skipped: list[Skipped] = []
+        links = {
+            identifier: match_maps(map_list.get(year, ()), identifier)
+            for identifier in sorted(set(identifiers))
+        }
+        read = _read_maps(fetcher, [entry for group in links.values() for entry in group])
+        context = _Context(
+            year=year,
+            fetcher=fetcher,
+            index=index,
+            core=core,
+            courses=courses,
+            reference=load_reference(fetcher, index.courses, courses),
+            corroborations=source_entries,
+        )
+        for identifier, group in links.items():
+            try:
+                maps = _named_maps(group, read)
+                if year == index.year:
+                    program, evidence, different = _current_program(urls[identifier], maps, context)
                     findings.extend(different)
+                else:
+                    if not maps:
+                        raise ValueError("No major map of this year can be read.")
+                    program = _historical_program(identifier, group[0].link, maps[0].evidence)
+                    evidence = Evidence(program_id=identifier, advising_maps=maps[:1])
+            except ValueError as error:
+                if not everything:
+                    raise
+                skipped.append(Skipped(program_id=identifier, reason=_reason(error)))
+                continue
             programs[identifier] = program
-            evidence_by_id[identifier] = Evidence(
-                program_id=identifier,
-                bulletin=program_evidence,
-                bulletin_map=bulletin_map,
-                advising_map=map_evidence,
-                corroboration=tuple(additional),
-            )
+            evidence_by_id[identifier] = evidence
             sources.extend(program.sources)
         applied, override_sources = apply_overrides(year, overrides, courses, programs, fetcher)
         sources.extend(override_sources)
@@ -494,6 +609,7 @@ def build(
             discrepancies=tuple(sorted(findings, key=lambda item: item.id)),
             overrides=applied,
             program_index=program_index,
+            skipped=tuple(skipped),
         )
         results.append(catalog.model_copy(update={"findings": inspect(catalog)}))
     for catalog in results:

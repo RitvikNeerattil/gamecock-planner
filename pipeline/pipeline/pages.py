@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable, Iterator
 from copy import copy
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from urllib.parse import urlsplit
 
 from bs4 import Tag
@@ -26,7 +26,7 @@ BACKGROUND = re.compile(
     r"^(?:founding documents?|program of study|restrictions?|course substitutions?|"
     r"restrictions and course substitutions|other course substitutions|major map|"
     r"learning outcomes|special opportunities|guidelines for|advisement tracks|"
-    r"additional courses of interest|admission,? progression)\b",
+    r"additional courses of interest|admission,? progression|recommended or examples of)\b",
     re.I,
 )
 _TOGETHER = re.compile(
@@ -263,6 +263,12 @@ class _Outline:
         self.stack[-1].entries.append(section)
         self.stack.append(section)
 
+    def continues(self, row: Row) -> bool:
+        """``Select one of the following:`` printed as a band right below an empty band."""
+        above = self.stack[-1]
+        same = above.row.level == row.level and not above.entries
+        return same and above.row.hours is not None and _CHOICE.search(row.label) is not None
+
     def table(self, table: Tag) -> None:
         self.close(0)
         owner = self.stack[-1]
@@ -271,6 +277,11 @@ class _Outline:
                 owner.totals.append(row)
             elif row.level is None:
                 self.stack[-1].entries.append(row)
+            elif self.continues(row):
+                # The band's hours are those of the choice, not of everything after it.
+                above = self.stack[-1]
+                above.entries.append(replace(row, level=None, hours=row.hours or above.row.hours))
+                above.row = replace(above.row, hours=None)
             else:
                 self.open(row)
         self.close(0)

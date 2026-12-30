@@ -22,7 +22,7 @@ from gamecock.domain.requirements import (
 )
 
 from pipeline.discover import page_id, slug, soup, text
-from pipeline.facts import hour_range, printed_hours
+from pipeline.facts import hour_range, mentioned_courses, printed_hours
 from pipeline.fetch import Response
 from pipeline.pages import BACKGROUND, Group, Row, footnotes, read_sections
 from pipeline.phrases import Reference
@@ -196,6 +196,12 @@ def _summed_total(tree: Tree, roots: list[RequirementNode]) -> HourRange | None:
     return HourRange(min=hours, max=hours) if 15 <= hours <= 30 else None
 
 
+def named_courses(response: Response) -> frozenset[str]:
+    """Every course the requirements print, also in rules that need an advisor."""
+    container = _requirements(soup(response))
+    return frozenset(mentioned_courses(text(container))) if container else frozenset()
+
+
 def parse_program(
     response: Response,
     *,
@@ -236,12 +242,15 @@ def parse_program(
         ] or [(Group(Row("Requirements", level=-1), list(outline.entries)), None)]
     total = _published_total(headings, paragraphs, kind)
     tree = Tree(marks, kind=component, reference=reference, total=total)
-    everywhere = None
-    if kind == "minor":
-        everywhere = next(
-            (g for p in paragraphs if re.search(r"\bminor\b", p, re.I) and (g := grade_rule(p))),
-            None,
-        )
+    about = r"\bminor\b" if kind == "minor" else r"^all degree requirements\b"
+    everywhere = next(
+        (
+            grade
+            for printed in (*paragraphs, *(marks.values() if kind == "major" else ()))
+            if re.search(about, printed, re.I) and (grade := grade_rule(printed))
+        ),
+        None,
+    )
     required: list[RequirementNode] = []
     roots: list[RequirementNode] = []
     for block, grade in blocks:

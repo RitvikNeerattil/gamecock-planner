@@ -37,6 +37,19 @@ def course_codes(raw: str) -> tuple[str, ...]:
     return tuple(dict.fromkeys(code(match[0]) for match in COURSE.finditer(expanded)))
 
 
+def mentioned_courses(raw: str) -> tuple[str, ...]:
+    """Every course a text names, with short forms such as ``MATH 111, 115 or 122``."""
+    short = re.compile(
+        rf"({COURSE_PATTERN})((?:\s*(?:,|/|&|\band\b|\bor\b)+\s*\d{{3}}[A-Z]{{0,2}}\b)+)"
+    )
+    more = (
+        f"{match[1][:4]} {number}"
+        for match in short.finditer(raw)
+        for number in re.findall(r"\d{3}[A-Z]{0,2}", match[2])
+    )
+    return tuple(dict.fromkeys((*course_codes(raw), *map(code, more))))
+
+
 def hour_range(raw: str) -> HourRange | None:
     match = HOURS.fullmatch(normalize(raw))
     if match is None:

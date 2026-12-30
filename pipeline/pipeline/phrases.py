@@ -191,6 +191,10 @@ def selection(label: str, hours: HourRange | None = None) -> Quantity | None:
         return None
     if match := _LOOSE.search(clean):
         hourly = re.match(r"hour|credit", match[2], re.I)
+        amount = quantity(match[1], "hours")
+        if hourly and hours and amount and not hours.min <= amount.amount <= hours.max:
+            # "Two 3 credit lectures with labs": the printed hours are the amount.
+            return Quantity(int(hours.min), int(hours.max), courses=False)
         return quantity(match[1], "hours" if hourly else "course")
     if _ONE.search(clean):
         return Quantity(1, 1, courses=True)

@@ -86,7 +86,9 @@ def prerequisite_cycles(courses: Iterable[Course]) -> tuple[tuple[str, ...], ...
 
 def _sum(hours: Iterable[HourRange]) -> HourRange:
     pairs = [(value.min, value.max) for value in hours]
-    return HourRange(min=sum(low for low, _ in pairs), max=sum(high for _, high in pairs))
+    # Alternatives can add up to more than any degree. The model stops at 200 hours.
+    low, high = (min(200, sum(side)) for side in zip(*pairs, strict=True)) if pairs else (0, 0)
+    return HourRange(min=low, max=high)
 
 
 def _overlap(a: HourRange, b: HourRange) -> bool:
@@ -287,18 +289,18 @@ def inspect(catalog: Catalog) -> tuple[Finding, ...]:
                             )
                         )
         _sources((item.source for item in record.corroboration), sources)
-        for major_map in (record.bulletin_map, record.advising_map):
-            if not major_map:
-                continue
+        for entry in (*record.bulletin_maps, *record.advising_maps):
+            major_map = entry.evidence
             _sources((major_map.source,), sources)
-            findings.extend(_map_findings(program.id, major_map))
+            target = f"{program.id}: {entry.title}" if entry.title else program.id
+            findings.extend(_map_findings(target, major_map))
             named = {
                 code for term in major_map.terms for item in term.items for code in item.courses
             }
             findings.extend(
                 Finding(
                     kind="dangling-course",
-                    target=program.id,
+                    target=target,
                     detail=f"Map names {code}, absent from the current bulletin.",
                     source_ids=(major_map.source.id,),
                 )

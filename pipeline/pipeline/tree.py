@@ -839,6 +839,10 @@ class Tree:
         extra_paths = False
         while index < len(group.entries):
             entry = group.entries[index]
+            if either := self.either(group, index):
+                nodes.append(either[0])
+                index = either[1]
+                continue
             node, index = self.read(group, index, component, option=option)
             if isinstance(entry, Row):
                 # "Students may choose to complete a concentration": nobody has to.
@@ -853,6 +857,49 @@ class Tree:
             nodes.append(self.language)
         self.language = outer
         return nodes
+
+    def either(self, group: Group, index: int) -> tuple[RequirementNode, int] | None:
+        """Course rows, a row that only says "or", and the course rows to take instead."""
+        entries = group.entries
+        head = entries[index]
+        if not isinstance(head, Row):
+            return None
+        amount = None if head.codes else selection(head.label, head.hours)
+        if not head.codes and amount != Quantity(1, 1, courses=True):
+            return None
+        sides: list[list[Row]] = [[]]
+        end = index + (not head.codes)
+        while end < len(entries):
+            row = entries[end]
+            if not isinstance(row, Row):
+                break
+            if row.label.casefold() == "or":
+                sides.append([])
+            elif row.codes and not row.alternative:
+                sides[-1].append(row)
+            else:
+                break
+            end += 1
+        if len(sides) == 1 or not all(sides):
+            return None
+        hours = head.hours if not head.codes else None
+        printed = [[row.hours for row in side] for side in sides]
+        if hours is None and all(all(side) for side in printed):
+            sums = {sum(h.min for h in side if h) for side in printed}
+            if len(sums) != 1:
+                return None
+            hours = HourRange(min=min(sums), max=min(sums))
+        paths = [
+            AllNode(id=self.node_id(label), label=label, children=tuple(map(self.course_row, side)))
+            for side in sides
+            if (label := " and ".join(code for row in side for code in row.codes))
+        ]
+        return AnyNode(
+            id=self.node_id("Course options"),
+            label="Course options",
+            hours=hours,
+            children=tuple(path.children[0] if len(path.children) == 1 else path for path in paths),
+        ), end
 
     def read(
         self, group: Group, index: int, component: Component, *, option: bool
@@ -1044,7 +1091,7 @@ class Tree:
                 ]
         identifier = self.node_id(label)
         children = self.concentrations(group, self.once(children), hours)
-        children = self.settle(group, children, hours)
+        children = self.settle(group, children, hours, component)
         children.extend(self.footnote(row, identifier))
         inside = self.notes.grade
         children.extend(self.flush(before))
@@ -1078,7 +1125,28 @@ class Tree:
         self, group: Group, children: list[RequirementNode], hours: HourRange | None
     ) -> list[RequirementNode]:
         """Merge paths of which a student takes one, unless the hours show they need all."""
-        options = [n for n in children if isinstance(n, AllNode) and _PATHS.search(n.label)]
+        options = [
+            n
+            for n in children
+            if isinstance(n, AllNode)
+            and _PATHS.search(n.label)
+            and not re.fullmatch(r"\w+s", n.label)  # "Concentrations" holds the paths.
+        ]
+        blocks = [n for n in children if isinstance(n, AllNode) and n.hours and not n.optional]
+        if (
+            hours is not None
+            and hours.min > 0
+            and len(blocks) == len(children) >= 2
+            and all(hours.min <= n.hours.min <= hours.max for n in blocks if n.hours)
+        ):
+            # Each block fills the hours alone, so they are versions of the same major.
+            return [
+                AnyNode(
+                    id=self.node_id("choose-one"),
+                    label="Choose one version",
+                    children=tuple(children),
+                )
+            ]
         electives = [n for n in children if "major elective" in n.label.casefold()]
         swap = len(electives) == 1 and any(
             "in place of" in entry.label.casefold()
@@ -1105,9 +1173,13 @@ class Tree:
         if hours is not None and hours.min <= rest <= hours.max:
             # The other blocks already make up the hours, so the paths are extra.
             return [n.model_copy(update={"optional": True}) if n in needed else n for n in children]
+        least = min(self.demand(n)[0] for n in needed)
+        wanted = (hours.min - rest) / least if hours is not None and least else 1
+        amount = int(wanted) if wanted.is_integer() and 1 < wanted < len(needed) else 1
         choice = AnyNode(
             id=self.node_id("choose-concentration"),
-            label="Choose a concentration",
+            label="Choose a concentration" if amount == 1 else "Choose concentrations",
+            n=amount,
             children=tuple(needed),
         )
         return [choice if n is needed[0] else n for n in children if n not in needed[1:]]
@@ -1147,10 +1219,16 @@ class Tree:
         amounts = sorted(amount for amount, _ in parts)
         if isinstance(node, AnyNode):
             amounts = amounts[: node.n]
+        elif node.hours is not None and not whole:
+            return max(sum(amounts), node.hours.min), True
         return sum(amounts), whole
 
     def settle(
-        self, group: Group, children: list[RequirementNode], hours: HourRange | None
+        self,
+        group: Group,
+        children: list[RequirementNode],
+        hours: HourRange | None,
+        component: Component,
     ) -> list[RequirementNode]:
         """Compare what we read with the published hours, so a misreading cannot pass."""
         if hours is None or (not children and hours.min == 0):
@@ -1199,8 +1277,10 @@ class Tree:
                     hours=hours,
                 )
             ]
-        simple = not any(isinstance(entry, Group) for entry in group.entries)
-        if simple and total < hours.min and all(known for _, known in parts):
+        nested = any(isinstance(entry, Group) for entry in group.entries)
+        # Program blocks fall short on paper, since electives or a minor fill the rest.
+        filled = component not in ("major", "minor") or any(child.optional for child in children)
+        if total < hours.min and all(known for _, known in parts) and not (nested and filled):
             return [
                 *children,
                 self.manual(

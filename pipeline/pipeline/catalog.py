@@ -17,11 +17,11 @@ from gamecock.domain.catalog import (
     ProgramSummary,
     Regulations,
 )
-from pydantic import TypeAdapter
+from pydantic import Field, TypeAdapter
 
 from pipeline.core import CoreDetails
 from pipeline.corroborate import Corroboration
-from pipeline.maps import MapEvidence
+from pipeline.maps import NamedMap
 from pipeline.overrides import Override
 from pipeline.programs import ProgramEvidence
 
@@ -29,9 +29,16 @@ from pipeline.programs import ProgramEvidence
 class Evidence(Model):
     program_id: str
     bulletin: ProgramEvidence | None = None
-    bulletin_map: MapEvidence | None = None
-    advising_map: MapEvidence | None = None
+    bulletin_maps: tuple[NamedMap, ...] = ()
+    advising_maps: tuple[NamedMap, ...] = ()
     corroboration: tuple[Corroboration, ...] = ()
+
+
+class Skipped(Model):
+    """A program of the bulletin that is not in the catalog, and why."""
+
+    program_id: str
+    reason: str = Field(min_length=1, max_length=300)
 
 
 class Finding(Model):
@@ -53,6 +60,7 @@ class Catalog(Model):
     overrides: tuple[Override, ...] = ()
     findings: tuple[Finding, ...] = ()
     program_index: tuple[ProgramSummary, ...] = ()
+    skipped: tuple[Skipped, ...] = ()
 
 
 def _dump(value: Model | tuple[Model, ...]) -> str:
@@ -81,6 +89,7 @@ def write_catalog(root: Path, catalog: Catalog) -> None:
             "validation.json": catalog.findings,
             "applied-overrides.json": catalog.overrides,
             "program-index.json": catalog.program_index,
+            "skipped.json": catalog.skipped,
         }
         for program in catalog.programs:
             records[f"programs/{program.id}.json"] = program
@@ -133,6 +142,13 @@ def read_catalog(directory: Path) -> Catalog:
                 (directory / "program-index.json").read_bytes()
             )
             if (directory / "program-index.json").is_file()
+            else ()
+        ),
+        skipped=(
+            TypeAdapter(tuple[Skipped, ...]).validate_json(
+                (directory / "skipped.json").read_bytes()
+            )
+            if (directory / "skipped.json").is_file()
             else ()
         ),
     )
