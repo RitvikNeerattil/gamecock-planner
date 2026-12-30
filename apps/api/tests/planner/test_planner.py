@@ -61,6 +61,14 @@ def test_a_prerequisite_outside_the_degree_is_added():
     assert r.terms[0].items[0].satisfies == ()
 
 
+def test_a_course_that_ends_too_late_leaves_the_other_prerequisite_open():
+    either = dict(op="any", items=[needs(B), needs(C)])
+    late = record(C, status="in_progress", grade=None, term="Spring 2028")
+    r = build([in_all(A)], [course(A, prerequisites=either), course(B), course(C)], [late],
+              max_terms=2)  # fmt: skip
+    assert layout(r) == {"Fall 2027": [B], "Spring 2028": [A]}
+
+
 def test_paired_courses_share_a_term():
     courses = [
         course(A, prerequisites=needs(B, concurrent=True)),

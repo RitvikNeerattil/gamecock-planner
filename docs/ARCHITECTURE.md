@@ -67,7 +67,7 @@ JSON in git is the source of truth: catalog changes get a readable diff and a re
 
 ### Requirement tree
 
-Every node has `id`, `label`, optional `hours {min,max}`, `min_grade`, `note` and `source_ids`, which it inherits from its parent when omitted. `co_satisfy` marks a rule that may reuse a course applied elsewhere and adds no hours, such as the founding documents and integrative course rules. `core_area` names the Carolina Core area of a block, which lets a course required by name take part in an overlay. `fallback` marks a published substitution, used only when its siblings do not fit and always reported to the student.
+Every node has `id`, `label`, optional `hours {min,max}`, `min_grade`, `note` and `source_ids`, which it inherits from its parent when omitted. `co_satisfy` marks a rule that may reuse a course applied elsewhere and adds no hours, such as the founding documents and integrative course rules. `applied_in`, on a `count` node, accepts only courses that the same program also applies to that component, as when one of a major's courses has to fulfill the Core. `core_area` names the Carolina Core area of a block, which lets a course required by name take part in an overlay. `fallback` marks a published substitution, used only when its siblings do not fit and always reported to the student.
 
 | `type` | Fields | Met when |
 |---|---|---|

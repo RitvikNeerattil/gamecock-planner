@@ -240,9 +240,11 @@ class Builder:
             self.reserved[rid] = slot.key
 
     def _unmet_names(self, expr: PrereqExpr | None, coreq: bool) -> Iterator[str]:
-        """Courses that could still satisfy a condition the student's record does not."""
+        """Courses that could still satisfy a condition the student's record does not. A course
+        that ends after the plan starts leaves the other ways to meet it open."""
+        start = self.request.preferences.start_term
         if expr is None or (
-            evaluate(expr, self.records, index=self.index, corequisite=coreq) != "unmet"
+            evaluate(expr, self.records, start, index=self.index, corequisite=coreq) != "unmet"
         ):
             return
         match expr:

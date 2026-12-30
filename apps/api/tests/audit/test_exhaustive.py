@@ -285,6 +285,11 @@ class Search:
                     limit = s.get("n", 1)
                     if len(got) > limit:
                         return None
+                    if part := s.get("applied_in"):
+                        there = [x for x in own if x is not leaf and x.degree]
+                        there = [ids[x.key] for x in there if x.component == part]
+                        if not got <= set().union(*there):
+                            return None
                     rest = self.demand(leaf) / limit * (limit - len(got))
                     if (
                         leaf.type == "course"
@@ -418,6 +423,8 @@ def leaf(draw, key, outcomes=False):
         selector["exclude_courses"] = [draw(st.sampled_from(CODES))]
     if kind == "credits":
         return credits(key, draw(st.sampled_from([1, 3, 4, 6])), selector, **grade)
+    part = draw(st.sampled_from([None, None, None, "major", "carolina_core"]))
+    grade |= {"applied_in": part} if part else {}
     return node(key, "count", n=draw(st.integers(1, 2)), filter=selector, **grade)
 
 
