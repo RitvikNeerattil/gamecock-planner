@@ -190,14 +190,20 @@ class _Builder:
         return base if self.seen[base] == 1 else f"{base}.{self.seen[base]}"
 
     def nodes(self, slot: _Slot, printed: list[HourRange]) -> list[RequirementNode]:
+        # "0-3" hours is a course only some students need. "0" is a course without credit.
+        extra = [] if slot.elective else [h for h in printed if h.max and not h.min]
+        if extra:
+            sure = [h for h in printed if h.min or not h.max]
+            return [*(self.nodes(slot, sure) if sure else ()), self._if_needed(slot, extra)]
         if slot.courses:
             # Credit for one course usually counts once, so more slots than courses is a rule
             # about repeating it, which the map does not explain. A map may print the same
             # course under two components.
-            new = 0 if self.required.issuperset(slot.courses) else len(slot.courses)
+            options = self._options(slot, printed[0])
+            new = 0 if all(option[0] in self.required for option in options) else len(options)
             once, again = printed[:new], printed[new:]
-            if len(slot.courses) == 1:
-                self.required.update(slot.courses)
+            if len(options) == 1:
+                self.required.update(options[0])
             nodes = [self._course(slot, hours) for hours in once]
             if again:
                 nodes.append(
@@ -242,6 +248,15 @@ class _Builder:
             )
         ]
 
+    def _if_needed(self, slot: _Slot, printed: list[HourRange]) -> ManualNode:
+        return ManualNode(
+            id=self.node_id(f"{slot.label} if needed"),
+            label=f"{slot.label[:80]}, if needed",
+            hours=_sum(printed),
+            min_grade=slot.grade,
+            reason="The major map lists this for students who still need it. Ask your advisor.",
+        )
+
     def not_listed(self, hours: float, sources: tuple[str, ...]) -> tuple[ManualNode, ...]:
         if not hours:
             return ()
@@ -257,23 +272,47 @@ class _Builder:
             ),
         )
 
+    def _options(self, slot: _Slot, hours: HourRange) -> list[tuple[str, ...]]:
+        """The courses of a slot, each with its lab when the hours are for both. "CHEM 111,
+        4 hours" and "CHEM 111 & CHEM 111L" are one choice, and a lab is never one alone."""
+        labs, known = self.reference.labs, self.reference.hours
+        attached = {labs[code] for code in slot.courses if code in labs}
+        options: list[tuple[str, ...]] = []
+        for code in slot.courses:
+            if code in attached:
+                continue
+            lab = labs.get(code)
+            both = lab and code in known and lab in known and known[code].min + known[lab].min
+            options.append((code, lab) if lab and both and hours.min >= both else (code,))
+        return options
+
     def _course(self, slot: _Slot, hours: HourRange) -> RequirementNode:
-        choices = tuple(
-            CourseNode(id=self.node_id(code), course=code, label=code, min_grade=slot.grade)
-            for code in slot.courses
-        )
+        def course(code: str) -> CourseNode:
+            return CourseNode(id=self.node_id(code), course=code, label=code, min_grade=slot.grade)
+
+        options = self._options(slot, hours)
+        choices: list[CourseNode | AllNode] = [
+            course(option[0])
+            if len(option) == 1
+            else AllNode(
+                id=self.node_id(f"{option[0]} with lab"),
+                label=" and ".join(option),
+                children=tuple(course(code) for code in option),
+            )
+            for option in options
+        ]
         if len(choices) == 1:
             return choices[0].model_copy(update={"hours": hours})
         # "EDEL 440, EDEL 450 or EDEL 460, 6 hours" is two of them when each has 3 hours.
-        catalog = self.reference.hours
-        most = max(catalog.get(code, hours).max for code in slot.courses)
+        known = self.reference.hours
+        most = max(sum(known.get(code, hours).max for code in option) for option in options)
         n = min(len(choices), max(1, int(hours.min // most))) if most else 1
         return AnyNode(
             id=self.node_id("choose-a-course"),
             label=f"Choose {n} courses" if n > 1 else "Choose a course",
             n=n,
             hours=hours,
-            children=choices,
+            children=tuple(choices),
         )
 
     def _core(self, outcome: CoreOutcome, hours: HourRange, slots: int) -> RequirementNode:

@@ -1,5 +1,7 @@
 """Programs of an earlier year, read from invented major maps."""
 
+from dataclasses import replace
+
 import pytest
 from gamecock.domain.requirements import CourseFilter
 from helpers import hours, response, shape
@@ -83,6 +85,58 @@ def test_an_idea_for_a_slot_is_not_a_requirement():
 def test_a_course_printed_twice_is_for_an_advisor():
     program = older(one(*[["DANC 177", "1", "C", "MR"]] * 3))
     assert shape(program.requirements[0]) == "all(DANC 177>=C, ask(DANC 177, 2 more)>=C)"
+
+
+LABS = replace(
+    REFERENCE,
+    labs={"CHEM 111": "CHEM 111L", "PHYS 201": "PHYS 201L"},
+    hours={
+        "CHEM 111": hours(3),
+        "CHEM 111L": hours(1),
+        "PHYS 201": hours(3),
+        "PHYS 201L": hours(1),
+    },
+)
+
+
+@pytest.mark.parametrize(
+    ("printed", "credit", "expected"),
+    [
+        ("CHEM 111", "4", "all(CHEM 111>=C, CHEM 111L>=C)"),
+        ("CHEM 111", "3", "CHEM 111>=C"),
+        ("CHEM 111 & CHEM 111L", "4", "all(CHEM 111>=C, CHEM 111L>=C)"),
+        (
+            "CHEM 111 or PHYS 201",
+            "4",
+            "1 of (all(CHEM 111>=C, CHEM 111L>=C) | all(PHYS 201>=C, PHYS 201L>=C))",
+        ),
+        ("CHEM 111 or PHYS 201", "3", "1 of (CHEM 111>=C | PHYS 201>=C)"),
+    ],
+)
+def test_a_lab_comes_with_its_lecture(printed, credit, expected):
+    maps = (one([printed, credit, "C", "MR"]),)
+    program = older_program("demo-studies-ba", link(), maps, LABS)
+    assert shape(program.requirements[0]) == f"all({expected})"
+
+
+def test_a_slot_that_may_need_no_hours_is_kept_apart():
+    program = older(
+        one(
+            ["Carolina Core Requirement", "3", "", "CC"],
+            ["Carolina Core Requirement", "0-3", "", "CC"],
+            ["DEMO 201", "0-3", "", "MR"],
+            ["DEMO 100", "0", "", "MR"],
+        )
+    )
+    core, major = program.requirements[:2]
+    assert shape(core) == (
+        "all(ask(Carolina Core Requirement), ask(Carolina Core Requirement, if needed))"
+    )
+    assert [(x.hours, bool(x.places)) for x in core.children] == [
+        (hours(3), True),
+        (hours(0, 3), False),
+    ]
+    assert shape(major) == "all(ask(DEMO 201, if needed), DEMO 100)"
 
 
 def test_a_course_under_two_components_is_required_once():

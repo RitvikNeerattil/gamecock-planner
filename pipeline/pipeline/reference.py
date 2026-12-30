@@ -127,5 +127,10 @@ def load_reference(
         lists=lists,
         history=_history(page),
         hours={code: course.hours for code, course in courses.items()},
+        labs={
+            code: course.companion
+            for code, course in courses.items()
+            if course.companion and not code.endswith("L")
+        },
         sources=sources,
     )

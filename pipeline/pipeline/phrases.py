@@ -107,6 +107,8 @@ class Reference:
     """The history lists of Arts and Sciences: U.S., and all others."""
     hours: Mapping[str, HourRange] = field(default_factory=dict)
     """Catalog hours by course, for rows that print none."""
+    labs: Mapping[str, str] = field(default_factory=dict)
+    """The lab that belongs to a lecture."""
     sources: Mapping[str, SourceRef] = field(default_factory=dict)
     """The page each list came from, by path."""
 
