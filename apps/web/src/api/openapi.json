@@ -600,6 +600,7 @@
             "items": {
               "description": "'program-id/node-id'",
               "maxLength": 200,
+              "minLength": 1,
               "type": "string"
             },
             "maxItems": 50,
@@ -612,6 +613,7 @@
             "items": {
               "description": "'program-id/node-id'",
               "maxLength": 200,
+              "minLength": 1,
               "type": "string"
             },
             "maxItems": 50,
@@ -1716,7 +1718,7 @@
                 "type": "null"
               }
             ],
-            "description": "None when no graded courses are in scope yet.",
+            "description": "None when no graded courses are in scope yet, or when it depends on courses an advisor must place.",
             "title": "Met"
           },
           "minimum": {
@@ -2064,6 +2066,7 @@
             "items": {
               "description": "'program-id/node-id'",
               "maxLength": 200,
+              "minLength": 1,
               "type": "string"
             },
             "maxItems": 50,
@@ -2076,6 +2079,7 @@
             "items": {
               "description": "'program-id/node-id'",
               "maxLength": 200,
+              "minLength": 1,
               "type": "string"
             },
             "maxItems": 50,

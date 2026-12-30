@@ -886,7 +886,7 @@ export interface components {
             label: string;
             /**
              * Met
-             * @description None when no graded courses are in scope yet.
+             * @description None when no graded courses are in scope yet, or when it depends on courses an advisor must place.
              */
             met: boolean | null;
             /** Minimum */

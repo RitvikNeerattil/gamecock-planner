@@ -52,6 +52,9 @@ class _Report:
         self.slots = {k: s for k, s in problem.slots.items() if s.program == p.id}
         self.ids = {k: {i for u in assignment.selected[k] for i in u.ids} for k in self.slots}
         self.owner: dict[str, str] = {}
+        # Nodes with work left that no advisor decision could settle.
+        self.open: set[str] = set()
+        self.short_hours = False
         self.degree: set[str] = set()
         for k, s in self.slots.items():
             if not s.prerequisite:
@@ -64,15 +67,22 @@ class _Report:
         return sum(self.data.singles[i].hours for i in ids)
 
     def demand(self, s: Slot) -> int:
-        if isinstance(s.node, CreditsNode) and s.node.fill_to_total:
-            others = {
-                i
-                for k, t in self.slots.items()
-                if not t.prerequisite and k != s.key
-                for i in self.ids[k]
-            }
-            return max(s.demand, ticks(self.p.total_hours.min) - self.total(others))
-        return s.demand
+        if not (isinstance(s.node, CreditsNode) and s.node.fill_to_total):
+            return s.demand
+        others = {
+            i
+            for k, t in self.slots.items()
+            if not t.prerequisite and k != s.key
+            for i in self.ids[k]
+        }
+        needs = [s.demand, ticks(self.p.total_hours.min) - self.total(others)]
+        for a in s.ancestors:
+            inside = {i for k in self.inside(a) if k != s.key for i in self.ids[k]}
+            needs.append(self.slots[a].block_minimum - self.total(inside))
+        return max(needs)
+
+    def inside(self, key: str) -> list[str]:
+        return [k for k, t in self.slots.items() if key in t.ancestors and not t.reuse]
 
     def node(self, k: str) -> AuditNode:
         s = self.slots[k]
@@ -88,13 +98,7 @@ class _Report:
         progress = bool(count)
         missing = 0
         if isinstance(n, AllNode | AnyNode):
-            ids = {
-                i
-                for j, t in self.slots.items()
-                if k in t.ancestors and not t.reuse
-                for i in self.ids[j]
-            }
-            hours = self.total(ids)
+            hours = self.total({i for j in self.inside(k) for i in self.ids[j]})
             needed = n.n if isinstance(n, AnyNode) else sum(not c.optional for c in children)
             relevant = [
                 c
@@ -108,12 +112,14 @@ class _Report:
             )
             if isinstance(n, AnyNode):
                 choices = self.problem.choices.intersection(s.children)
-                available = [
-                    c
+                settled = [
+                    key
                     for key, c in zip(s.children, children, strict=True)
-                    if not c.optional and (key in choices or len(choices) < n.n)
+                    if not c.optional
+                    and key not in self.open
+                    and (key in choices or len(choices) < n.n)
                 ]
-                review = 0 < missing <= sum(c.status == "needs_review" for c in available)
+                review = missing > 0 and choices <= set(settled) and len(settled) >= n.n
             else:
                 review = any(c.status == "needs_review" for c in relevant)
         elif isinstance(n, ManualNode):
@@ -140,6 +146,8 @@ class _Report:
             status = "partial"
         else:
             status = "not_started"
+        if status not in _SATISFIED and self._is_open(s, status, missing):
+            self.open.add(k)
         fallback = active and n.fallback and (progress or status in _SATISFIED)
         if fallback:
             parent = self.slots[s.ancestors[-1]] if s.ancestors else s
@@ -191,17 +199,58 @@ class _Report:
             children=children,
         )
 
+    def _is_open(self, s: Slot, status: AuditStatus, missing: int) -> bool:
+        if status != "needs_review":
+            return True
+        n = s.node
+        if s.block_minimum and not self._reachable(s):
+            return True
+        if isinstance(n, AllNode):
+            return any(c in self.open and not self.slots[c].node.optional for c in s.children)
+        # Even with every undecided grade approved, there may not be enough.
+        if isinstance(n, CreditsNode):
+            return self.total({i for u in s.undecided for i in u.ids}) < missing
+        return isinstance(n, CourseNode | CountNode) and self._places(s) < missing
+
+    def _reachable(self, s: Slot) -> bool:
+        """Whether approvals alone could bring a group to its published hours."""
+        inside = [self.slots[k] for k in self.inside(s.key)]
+        if any(isinstance(t.node, ManualNode) and not t.optional for t in inside):
+            return True
+        ids = {i for t in inside for i in self.ids[t.key]}
+        ids |= {i for t in inside for u in t.undecided for i in u.ids}
+        return self.total(ids) >= s.block_minimum
+
+    def _places(self, s: Slot) -> int:
+        """How many places the undecided units could fill. A lecture and its lab fill one."""
+        free = [u for u in s.undecided if len(u.ids) == 1]
+        taken = {i for u in free for i in u.ids}
+        pairs = [u for u in s.undecided if len(u.ids) > 1]
+        rivals = Counter(i for u in pairs for i in u.ids)
+        for u in sorted(pairs, key=lambda u: (sum(rivals[i] for i in u.ids), u.ids)):
+            if not taken.intersection(u.ids):
+                taken.update(u.ids)
+                free.append(u)
+        return len(free)
+
     def summary(self) -> tuple[list[HoursResult], int]:
         results = []
         p = self.p
         regs = self.data.catalog.regulations
         resident = {i for i in self.degree if self.data.records[i].origin == "usc"}
 
+        # Credit that fits nothing until an advisor approves its grade.
+        waiting = {i for s in self.slots.values() for u in s.undecided for i in u.ids} - self.degree
+        waiting_here = {i for i in waiting if self.data.records[i].origin == "usc"}
+
         def add(label: str, goal: float, ids: set[str], *, unknown: bool = False) -> None:
             earned = (
                 self.total({i for i in ids if self.data.records[i].status == "completed"}) / SCALE
             )
             pending = self.total(ids) / SCALE - earned
+            possible = self.total(ids | (waiting_here if "residence" in label else waiting)) / SCALE
+            if not unknown and possible + 1e-9 < goal:
+                self.short_hours = True
             results.append(
                 HoursResult(
                     label=label,
@@ -216,9 +265,16 @@ class _Report:
         core = [
             k for k, s in self.slots.items() if s.contributes and s.component == "carolina_core"
         ]
-        uses = Counter(i for k in core for i in self.ids[k])
         if core:
-            add("Carolina Core hours", self.data.catalog.core.minimum_hours, set(uses))
+            used = {i for k in core for i in self.ids[k]}
+            add("Carolina Core hours", self.data.catalog.core.minimum_hours, used)
+        # A rule that adds no hours, such as INF met by ENGL 102, still makes an overlay.
+        uses = Counter(
+            i
+            for k, s in self.slots.items()
+            if s.component == "carolina_core" and not s.prerequisite
+            for i in self.ids[k]
+        )
         if p.kind == "major":
             minimum = regs.residency_for(p)
             if minimum is None:
@@ -278,32 +334,38 @@ class _Report:
                 sum(reviews(c) for c in n.children if f"{p.id}/{c.id}" in self.assignment.active),
             )
 
-        count = sum(reviews(r) for r in roots) + sum(h.met is None for h in hours)
         required = [n for n in roots if not n.optional]
-        status: AuditStatus
-
-        def open_work(n: AuditNode) -> bool:
-            if n.optional or n.status in _SATISFIED:
-                return False
-            if n.status != "needs_review":
-                return True
-            return n.type == "all" and any(open_work(c) for c in n.children)
-
         gap_known = (
-            any(open_work(n) for n in required)
+            any(f"{p.id}/{n.id}" in self.open for n in required)
             or any(g.met is False for g in grades)
-            or any(h.met is False and h.earned + h.in_progress + 1e-9 < h.required for h in hours)
+            or self.short_hours
         )
+        started = any(self.ids.values())
+        pending = any(n.status == "in_progress" for n in required) or any(
+            h.met is False for h in hours
+        )
+        count = (
+            sum(reviews(r) for r in roots)
+            + sum(h.met is None for h in hours)
+            + sum(g.met is None and g.actual is not None for g in grades)
+        )
+        # Nothing is left to take, so a GPA without graded courses is a question too.
+        ungraded = [g.label for g in grades if g.met is None and g.actual is None]
+        if ungraded and started and not (gap_known or pending):
+            count += len(ungraded)
+            self.warnings.append(
+                f"{p.title}: No graded courses count toward {' or '.join(ungraded)}. "
+                "Ask an advisor to confirm the minimum is met."
+            )
+        status: AuditStatus
         if gap_known:
-            status = "partial" if self.degree or any(c.applied for c in roots) else "not_started"
+            status = "partial" if started else "not_started"
         elif count:
             status = "needs_review"
-        elif any(g.met is None for g in grades) and not self.degree:
+        elif ungraded and not started:
             status = "not_started"
-        elif any(n.status == "in_progress" for n in required) or any(not h.met for h in hours):
+        elif pending:
             status = "in_progress"
-        elif any(g.met is None for g in grades):
-            status = "partial"
         else:
             status = "complete"
         return ProgramAudit(
@@ -335,10 +397,14 @@ def evaluate(problem: Problem, assignment: Assignment) -> AuditResult:
         warnings.extend(repeat_warnings(data, p))
         programs.append(_Report(problem, assignment, p, warnings).build())
     used = {i for units in assignment.selected.values() for unit in units for i in unit.ids}
+    idle = data.idle(used)
+    warnings.extend(
+        f"Record {rid}: {reason}. No degree credit applied." for rid, reason in idle.items()
+    )
     return AuditResult(
         year=data.request.year,
         programs=tuple(programs),
-        unused=tuple(_course(data, i, False) for i in data.singles if i not in used),
+        unused=tuple(_course(data, i, False) for i in data.singles if i not in used | idle.keys()),
         warnings=tuple(dict.fromkeys(warnings)),
         data_updated_at=data.catalog.updated_at,
         disclaimer="This is an unofficial audit. Confirm requirements with your advisor. "

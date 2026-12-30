@@ -55,6 +55,10 @@ def _ledger(data: Ledger) -> None:
             u.hours / SCALE <= r.hours and data.index.aliases(r.code) == u.codes, "credit amount"
         )
         equivalent = min(u.codes)
+        if rid in data.retakes:
+            old = data.singles[data.retakes[rid]]
+            _require(r.status == "in_progress" and u.codes == old.codes, "retake")
+            continue
         _require(equivalent not in credited or any(c.repeatable for c in courses), "repeat")
         credited[equivalent] += u.hours
         for c in courses:
@@ -77,9 +81,11 @@ def _ledger(data: Ledger) -> None:
 
 class _Verifier:
     def __init__(self, problem: Problem, assignment: Assignment, result: AuditResult) -> None:
+        self.problem = problem
         self.data = problem.ledger
         self.slots = problem.slots
         self.a = assignment
+        self.warnings = result.warnings
         self.ids: dict[str, set[str]] = {}
         self.nodes: dict[str, AuditNode] = {}
 
@@ -99,7 +105,16 @@ class _Verifier:
         )
         _require(problem.choices <= assignment.active <= self.nodes.keys(), "student choices")
         unused = set(self.data.singles).difference(*self.ids.values())
+        idle = set()
+        for new, old in self.data.retakes.items():
+            _require(bool({new, old} & unused), "credit for two attempts")
+            idle.add(new if new in unused else old)
+        unused -= idle
         _require([x.record_id for x in result.unused] == sorted(unused), "unused records")
+        for rid in self.data.records.keys() - self.data.singles.keys() | idle:
+            _require(
+                any(w.startswith(f"Record {rid}: ") for w in result.warnings), "silent exclusion"
+            )
         for x in result.unused:
             r = self.data.records[x.record_id]
             _require(
@@ -184,6 +199,10 @@ class _Verifier:
                     "any limit",
                 )
                 required = n.n
+                free = {c for c in s.children if not self.nodes[c].optional}
+                free -= self.problem.choices
+                known = {c for c in free if not self.problem.undecidable(c)}
+                _require(on & free <= known or known <= on, "undecidable alternative")
             complete = (
                 sum(self.nodes[k].status in ("complete", "in_progress") for k in on) >= required
             )
@@ -207,6 +226,15 @@ class _Verifier:
                     for i in self.ids[k]
                 }
                 demand = max(n.required_hours, round(p.total_hours.min - self.hours(others), 3))
+                for a in s.ancestors:
+                    if (group := self.slots[a].node.hours) and not s.reuse:
+                        inside = {
+                            i
+                            for k, t in self.slots.items()
+                            if a in t.ancestors and k != key and not t.reuse
+                            for i in self.ids[k]
+                        }
+                        demand = max(demand, round(group.min - self.hours(inside), 3))
             complete = hours >= demand
             _require(
                 all(round(hours - u.hours / SCALE, 3) < demand for u in units), "surplus credit"
@@ -312,7 +340,10 @@ class _Verifier:
                 counts[x.record_id] += int(x.counts_for_hours)
         _require(all(n == 1 for n in prereq.values()), "prerequisite reuse")
         core = set[str]()
-        overlays = 0
+        overlaid: Counter[str] = Counter()
+        for s in own:
+            if s.component == "carolina_core" and s.reuse and not s.prerequisite:
+                overlaid.update(self.ids[s.key])
         for rid, uses in sections.items():
             _require(counts[rid] == 1, "credit counted twice or lost")
             parts = [s.component for s in uses]
@@ -326,7 +357,9 @@ class _Verifier:
                 if n > 1:
                     _require(component == "carolina_core", "duplicate component credit")
                     self.overlay(rid, [s for s in uses if s.component == component])
-                    overlays += 1
+            overlaid[rid] += parts.count("carolina_core")
+        _require(max(overlaid.values(), default=0) <= 2, "overlay size")
+        overlays = sum(n == 2 for n in overlaid.values())
         _require(
             overlays == result.overlays_used <= self.data.catalog.core.max_overlays, "overlay cap"
         )
@@ -382,16 +415,74 @@ class _Verifier:
             share = regs.major_residency_share if p.kind == "major" else regs.minor_residency_share
             verify_hours(f"{p.kind.title()} hours in residence", sub & resident, share * base)
         self.gpa(p, result)
-        if result.status == "complete":
-            _require(
-                not result.review_count
-                and all(h.met for h in result.hours)
-                and all(g.met for g in result.gpa)
-                and all(r.optional or r.status == "complete" for r in result.requirements),
-                "program status",
+        self.status(p, result)
+
+    def status(self, p: Program, result: ProgramAudit) -> None:
+        roots = [r for r in result.requirements if not r.optional]
+        satisfied = all(r.status in ("complete", "in_progress") for r in roots)
+        own = [s for s in self.slots.values() if s.program == p.id]
+        waiting = {i for s in own for u in s.undecided for i in u.ids}
+        waiting = waiting.difference(*(self.ids[s.key] for s in own if not s.prerequisite))
+        spare = self.hours(waiting)
+        spare_here = self.hours({i for i in waiting if self.data.records[i].origin == "usc"})
+        # Work that nobody has to decide about.
+        short = (
+            any(r.status in ("partial", "not_started") for r in roots)
+            or any(g.met is False for g in result.gpa)
+            or any(
+                h.met is False
+                and round(
+                    h.earned
+                    + h.in_progress
+                    + (spare_here if h.label.endswith("in residence") else spare),
+                    3,
+                )
+                < h.required
+                for h in result.hours
             )
+        )
+        applied = any(self.ids[s.key] for s in own)
+
+        def reviews(n: AuditNode) -> int:
+            if n.optional or n.status in ("complete", "in_progress"):
+                return 0
+            below = sum(reviews(c) for c in n.children if f"{p.id}/{c.id}" in self.a.active)
+            return max(below, int(n.status == "needs_review"))
+
+        doubts = (
+            sum(reviews(r) for r in roots)
+            + sum(h.met is None for h in result.hours)
+            + sum(g.met is None and g.actual is not None for g in result.gpa)
+        )
+        nothing_left = (
+            applied
+            and not short
+            and all(r.status != "in_progress" for r in roots)
+            and all(h.met is not False for h in result.hours)
+        )
+        if nothing_left:
+            doubts += sum(g.met is None and g.actual is None for g in result.gpa)
+        finished = nothing_left and not doubts and all(r.status == "complete" for r in roots)
+        _require(
+            (result.status == "complete") == (finished and all(g.met for g in result.gpa)),
+            "complete program",
+        )
+        _require(result.review_count == doubts, "review count")
+        if short:
+            _require(result.status == ("partial" if applied else "not_started"), "open program")
+        elif result.status == "needs_review":
+            _require(bool(result.review_count), "needless review")
+        elif result.status == "in_progress":
+            _require(satisfied and not doubts, "program in progress")
+        elif result.status == "not_started":
+            _require(not applied, "program not started")
+        else:
+            # A gap can also hide in a rule that waits for an advisor.
+            waits = any(r.status == "needs_review" for r in roots)
+            _require(result.status == "complete" or waits, "partial program")
 
     def gpa(self, p: Program, result: ProgramAudit) -> None:
+        warnings = self.warnings
         _require(len(p.gpa_rules) == len(result.gpa), "missing GPA rule")
         for rule, out in zip(p.gpa_rules, result.gpa, strict=True):
             codes = set(rule.extra_courses)
@@ -418,11 +509,17 @@ class _Verifier:
                 )
                 and (rule.scope == "institutional" or codes & self.data.index.aliases(r.code))
             ]
+            left_out = any(
+                w.startswith(f"{p.title}: {rule.label} does not include ") for w in warnings
+            )
             total = sum(r.hours for r in rows)
             points = sum(r.hours * GRADE_POINTS[normalize_grade(r.grade or "")] for r in rows)
             _require(
                 out.minimum == rule.minimum
-                and out.met == (points >= total * rule.minimum if total else None)
+                and (
+                    (out.met is None and left_out)
+                    or out.met == (round(points - total * rule.minimum, 9) >= 0 if total else None)
+                )
                 and (
                     isclose(out.actual, points / total)
                     if total and out.actual is not None
