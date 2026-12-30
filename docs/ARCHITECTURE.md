@@ -102,15 +102,15 @@ Matching courses to requirements is an assignment problem. CSCE 146 may fit thre
 
 **Objective**, solved one level at a time, fixing each optimum before the next:
 
-1. Most named courses in place: always-required leaves that name one course and hold it. Only that course can fill such a leaf, and it usually cannot be retaken, so using it elsewhere would make the program impossible to finish. This holds for a minor too: if a major has a choice and the minor names one course, the minor gets it, because the major still has another way to finish.
+1. Most named courses of the majors in place: always-required leaves that name one course and hold it. Only that course can fill such a leaf, and it usually cannot be retaken, so using it elsewhere would make the degree impossible to finish. Without a major, the minors' named courses count here.
 2. Least structured work left, in hours:
    - A credit-hours leaf leaves its demand minus its applied hours. A named course or count leaf leaves the hours of each course still missing, so a filled place leaves nothing even when the course is short. An `all` group leaves the sum of its required children.
    - An active `any` group leaves the sum over its `n` active children. Undecidable children are active only when there are too few others.
    - A group with published minimum hours adds its shortfall minus the work still left inside it, free electives included. Two short courses can fill a "take two" rule and still miss the block's six hours.
    - A threshold policy adds its shortfall minus the structured work still left in its own scope, and never less than zero. The scope is the Core for the Core minimum, and the major or minor for its residency share.
    - For a residency share `s`, the USC hours needed are the larger of `s × demand` and `s / (1 - s) × transfer hours applied`. The second term matters because each added USC hour also raises the total. With a share of one half, 6 transfer hours need 6 USC hours, not 3.
-   - `fill_to_total` leaves are not counted here.
-3. Least structured work left in majors, when the student also has a minor. If one course could finish either, it finishes the degree.
+   - `fill_to_total` leaves are not counted here. Such a leaf takes what is still needed for the degree total, or for the published hours of a group around it.
+3. Least structured work left in majors, when the student also has a minor. If one course could finish either, it finishes the degree, so a minor never undoes a finished major.
 4. Least hours short of the degree total.
 5. Least hours short of the degree's residency minimum. When both finished USC and transfer credit could fill the electives, enough USC credit is applied to show the residency the student really has. This is a level of its own, because one hour of each is not a fair trade: a short USC course would push out the transfer course that finishes the degree total.
 6. Fewest published substitutions.
@@ -122,7 +122,7 @@ Counting completed obligations first looks natural but is wrong. It moves a cour
 
 **Determinism.** Inputs are sorted first. One worker, a fixed seed and a deterministic work limit, not a wall-clock limit. One limit covers levels 1 to 8 together. If it is reached without proof of optimality, the audit returns an error and not a possibly wrong answer.
 
-**Retakes.** The best finished attempt counts. If a requirement could use the course and that grade is too low for it, an attempt in progress is counted instead, so the requirement shows as in progress. A D that is good enough keeps its credit while the course is retaken.
+**Retakes.** Credit is given once per course. When a passed course is being retaken, both attempts are in the model and at most one is used. The finished attempt wins unless the new one leaves less work, for example when a requirement needs a C and the old grade is a D. A D that is good enough keeps its credit.
 
 **Speed.** The search starts from an easy solution (each named course in its place, nothing else applied), and each level starts from the answer before it. The LP relaxation is set to its strongest level. Without these, some real programs reached the limit.
 

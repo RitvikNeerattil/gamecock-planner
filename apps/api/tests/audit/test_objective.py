@@ -190,10 +190,13 @@ def test_open_elective_hours_in_a_group_are_not_structured_work():
     assert filled(r) == {"own": [B]}
 
 
-def test_a_course_only_a_minor_names_goes_to_the_minor():
-    # The major still has another way to finish. The minor would never have one, because a
-    # passed course cannot be taken again.
-    major = program(node("pick", "any", children=[named("a", A), named("b", B)]))
+def test_a_minor_does_not_undo_a_finished_major():
+    # Only A can meet the minor, but the student has already finished the major with it.
+    children = [
+        node("one", "all", children=[named("a", A), named("b", B)]),
+        node("two", "all", children=[named("c", C), named("d", D)]),
+    ]
+    major = program(node("pick", "any", children=children), total=6)
     rule = dict(
         a={"component": "minor"},
         b={"component": "major", "where": "others"},
@@ -202,7 +205,8 @@ def test_a_course_only_a_minor_names_goes_to_the_minor():
         source_id="pub",
     )
     minor = program(named("only", A), pid="minor", kind="minor", sharing=[rule])
-    assert filled(audit(*setup([major, minor], [record(A)]))) == {"only": [A]}
+    r = audit(*setup([major, minor], [record(A), record(B)]))
+    assert [p.status for p in r.programs] == ["complete", "not_started"]
 
 
 def test_finished_work_fills_the_requirement_and_pending_work_the_electives():
@@ -294,3 +298,68 @@ def test_core_rule_without_hours_of_its_own_uses_an_overlay():
     assert (r.overlays_used, r.status) == (1, "complete")
     r = audit(*setup([p], [record(A)], core={"max_overlays": 0})).programs[0]
     assert (r.overlays_used, r.status) == (0, "partial")
+
+
+def test_a_retake_never_takes_away_finished_credit():
+    # Neither requirement below can use the new attempt, so the D keeps its elective hours.
+    free = credits("free", 0, fill_to_total=True, component="elective")
+    records = [
+        record(B),
+        record(A, "old", grade="D", term="Fall 2025"),
+        record(A, "again", grade=None, status="in_progress", term="Spring 2026"),
+    ]
+    late = [dict(outcome="AIU", effective_from="Fall 2027")]
+    early = [dict(outcome="AIU", effective_from="Fall 2020")]
+    core = credits("aiu", 3, {"outcomes": ["AIU"]}, min_grade="C", component="carolina_core")
+    p = program(core, free, total=6)
+    courses = [course(A, core=late), course(B, core=early)]
+    assert _status(p, records, courses=courses)[0] == "complete"
+
+    pick = node("pick", "any", children=[named("done", B), named("other", A, min_grade="C")])
+    p = program(pick, free, total=6)
+    assert _status(p, records, choices=["main/done"])[0] == "complete"
+    assert _status(p, records)[0] == "complete"
+
+
+def test_free_electives_fill_the_group_around_them():
+    free = credits("free", 0, fill_to_total=True, component="elective")
+    block = node("block", "all", children=[named("a", A), free], hours={"min": 6, "max": 6})
+    status, r = _status(program(block | {"component": "program"}), [record(A), record(B)])
+    assert status == "complete"
+    assert filled(r) == {"a": [A], "free": [B]}
+
+
+def test_an_undecided_lecture_and_lab_fill_one_place():
+    courses = [
+        course(A, 3, companion=B, core=[dict(outcome="SCI", effective_from="Fall 2020")]),
+        course(B, 1, companion=A, core=[dict(outcome="SCI", effective_from="Fall 2020")]),
+        course(C, 8),
+    ]
+    selector = {
+        "outcomes": ["SCI"],
+        "bundle_companions": True,
+        "course_hours": {"min": 4, "max": 4},
+    }
+    records = [record(A, grade="S"), record(B, credits=1), record(C, credits=8)]
+    for n, status in ((1, "needs_review"), (2, "partial")):
+        labs = node("labs", "count", n=n, filter=selector, min_grade="C")
+        p = program(labs, credits("rest", 8, {"courses": [C]}), total=8)
+        assert _status(p, records, courses=courses)[0] == status
+
+
+def test_an_approval_that_leaves_a_group_short_is_not_enough():
+    children = [named("a", A, min_grade="C"), named("b", B)]
+    records = [record(A, grade="S"), record(C, credits=6)]
+    for goal, status in ((3, "needs_review"), (6, "partial")):
+        pick = node("pick", "any", children=children, hours={"min": goal, "max": 6})
+        p = program(pick, credits("rest", 6, {"courses": [C]}), total=6)
+        courses = [course(A), course(B), course(C, 6)]
+        assert _status(p, records, courses=courses)[0] == status
+
+
+def test_every_open_question_is_counted():
+    rule = dict(label="Program GPA", minimum=2, scope="nodes", node_ids=["a"])
+    p = program(named("a", A), gpa_rules=[rule])
+    status, r = _status(p, [record(A, grade="TA", origin="transfer")])
+    assert (status, r.programs[0].review_count) == ("needs_review", 2)
+    assert any("No graded courses count toward Program GPA" in w for w in r.warnings)

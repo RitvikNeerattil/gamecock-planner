@@ -73,6 +73,12 @@ class Search:
                 self.walk(p["id"], root, None)
             if "prerequisites" in p:
                 self.walk(p["id"], p["prerequisites"], None, prereq=True)
+        # Two attempts at one course. Only one of them earns credit.
+        by_code = {}
+        for r in records:
+            by_code.setdefault(r.code, []).append(r.id)
+        self.repeats = [ids for ids in by_code.values() if len(ids) > 1]
+        self.first = "major" if any(p["kind"] == "major" for p in self.programs) else "minor"
         self.leaves = [e for e in self.entries.values() if "filter" in e.spec or e.type == "course"]
         self.choices = {
             k
@@ -217,6 +223,8 @@ class Search:
                 ids[k].add(rid)
         if any(ids[k] and k not in active for k in ids):
             return None
+        if any(sum(bool(chosen[i]) for i in pair) > 1 for pair in self.repeats):
+            return None
         filled = work = major_work = short = away_short = pending = specific = 0
         fallbacks = sum(self.entries[k].spec["fallback"] for k in active)
         for p in self.programs:
@@ -235,6 +243,12 @@ class Search:
                             *(ids[x.key] for x in own if x is not leaf and not x.prereq), set()
                         )
                         need = max(need, total - self.hours(others))
+                        for a in leaf.above:
+                            if "hours" in self.entries[a].spec:
+                                near = [x for x in own if a in x.above and x is not leaf]
+                                inside = set().union(*(ids[x.key] for x in near if not x.reuse))
+                                minimum = self.entries[a].spec["hours"]["min"]
+                                need = max(need, minimum - self.hours(inside))
                     if any(self.hours(got) - self.hours({i}) >= need for i in got):
                         return None
                     rest = max(ZERO, need - self.hours(got))
@@ -243,7 +257,12 @@ class Search:
                     if len(got) > limit:
                         return None
                     rest = self.demand(leaf) / limit * (limit - len(got))
-                    if leaf.type == "course" and leaf.always and not leaf.optional:
+                    if (
+                        leaf.type == "course"
+                        and leaf.always
+                        and not leaf.optional
+                        and p["kind"] == self.first
+                    ):
                         filled += len(got)
                 if leaf.key in active and not leaf.optional:
                     if s.get("fill_to_total"):
@@ -461,6 +480,12 @@ def catalogs(draw):
         for c in courses
         if draw(st.integers(0, 4))
     ]
+    if records and draw(st.integers(0, 3)) == 0:
+        old = draw(st.sampled_from(records))
+        if old.status == "completed":
+            again = {"origin": draw(st.sampled_from(["usc", "transfer"])), "grade": None}
+            hours = draw(st.sampled_from([old.hours, 3]))
+            records.append(record(old.code, "again", credits=hours, status="in_progress", **again))
     roots = [draw(root(f"r{i}")) for i in range(draw(st.integers(1, 3)))]
     if draw(st.booleans()):
         fill = credits("fill", draw(st.sampled_from([0, 0, 3])), fill_to_total=True)

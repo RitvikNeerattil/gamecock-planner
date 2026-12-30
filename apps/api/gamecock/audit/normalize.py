@@ -1,7 +1,7 @@
 """Build the credit ledger independently of GPA attempts and requirement assignments."""
 
-from collections.abc import Iterable, Iterator
-from dataclasses import dataclass
+from collections.abc import Iterable
+from dataclasses import dataclass, field
 from datetime import datetime
 from itertools import combinations
 from math import isclose
@@ -10,21 +10,7 @@ from gamecock.catalog.repository import Catalog as Snapshot
 from gamecock.courses import CourseIndex, term_key
 from gamecock.domain.base import number_of
 from gamecock.domain.catalog import CarolinaCore, Course, Program, Regulations
-from gamecock.domain.grades import (
-    GRADE_POINTS,
-    MinGrade,
-    earns_credit,
-    meets_minimum,
-    normalize_grade,
-)
-from gamecock.domain.requirements import (
-    AllNode,
-    AnyNode,
-    CountNode,
-    CourseNode,
-    CreditsNode,
-    RequirementNode,
-)
+from gamecock.domain.grades import GRADE_POINTS, earns_credit, normalize_grade
 from gamecock.domain.student import AuditRequest, CourseRecord
 
 SCALE = 1000
@@ -83,76 +69,26 @@ class Ledger:
     singles: dict[str, Unit]
     bundled: tuple[Unit, ...]
     warnings: tuple[str, ...]
+    # Attempts in progress at a course already passed, with that finished attempt. Credit is
+    # given once, so an assignment may use one of the two.
+    retakes: dict[str, str] = field(default_factory=dict)
+
+    def idle(self, used: set[str]) -> dict[str, str]:
+        """The attempts that earn nothing because the other one counts, with the reason."""
+        return {
+            old if new in used else new: "Being retaken. The attempt in progress is counted instead"
+            if new in used
+            else "Repeated course already credited"
+            for new, old in self.retakes.items()
+        }
 
 
-def _priority(r: CourseRecord, retaking: set[str]) -> tuple[int, float, int, int, str]:
-    """Best finished attempt first, unless the student is retaking it for a better grade."""
+def _priority(r: CourseRecord) -> tuple[int, float, int, int, str]:
+    """Best finished attempt first, then attempts in progress."""
     year, season = term_key(r.term) if r.term else (0, 0)
     grade = normalize_grade(r.grade or "").removeprefix("T")
     rank = 1 if r.status == "in_progress" else 0
-    if not rank and r.id in retaking:
-        rank = 2
     return rank, -GRADE_POINTS.get(grade, 0), -year, -season, r.id
-
-
-def _leaves(
-    node: RequirementNode, minimum: MinGrade | None = None
-) -> Iterator[tuple[RequirementNode, MinGrade | None]]:
-    minimum = node.min_grade or minimum
-    if isinstance(node, AllNode | AnyNode):
-        for child in node.children:
-            yield from _leaves(child, minimum)
-    else:
-        yield node, minimum
-
-
-def _retaking(
-    records: list[CourseRecord], programs: tuple[Program, ...], index: CourseIndex
-) -> set[str]:
-    """Finished attempts that an attempt in progress stands in for.
-
-    Only when some requirement could use the course and the best grade so far is too low for it.
-    Otherwise the finished attempt already does everything the new one could.
-    """
-    leaves = [
-        leaf
-        for p in programs
-        for root in (*((p.prerequisites,) if p.prerequisites else ()), *p.requirements)
-        for leaf in _leaves(root)
-    ]
-
-    def falls_short(r: CourseRecord) -> bool:
-        names = index.aliases(r.code)
-        outcomes = frozenset(c.outcome for x in index.equivalents(r.code) for c in x.core)
-        return any(
-            meets_minimum(r.grade or "", minimum, r.origin, r.term) is False
-            and (
-                (isinstance(n, CourseNode) and n.course in names)
-                or (
-                    isinstance(n, CountNode | CreditsNode)
-                    and n.filter.matches(names, hours=r.hours, outcomes=outcomes)
-                )
-            )
-            for n, minimum in leaves
-        )
-
-    current = {a for r in records if r.status == "in_progress" for a in index.aliases(r.code)}
-    attempts: dict[str, list[CourseRecord]] = {}
-    for r in records:
-        names = index.aliases(r.code)
-        if (
-            r.status == "completed"
-            and not r.superseded
-            and names & current
-            and not any(c.repeatable for c in index.equivalents(r.code))
-        ):
-            attempts.setdefault(min(names), []).append(r)
-    return {
-        r.id
-        for rows in attempts.values()
-        if falls_short(min(rows, key=lambda r: _priority(r, set())))
-        for r in rows
-    }
 
 
 def _bundle(singles: dict[str, Unit]) -> tuple[Unit, ...]:
@@ -210,8 +146,9 @@ def normalize(request: AuditRequest, catalog: Catalog) -> Ledger:
                 for code in index.aliases(a):
                     companions.setdefault(code, set()).update(index.aliases(b))
 
-    retaking = _retaking(list(records.values()), programs, index)
-    for r in sorted(records.values(), key=lambda r: _priority(r, retaking)):
+    retakes: dict[str, str] = {}
+    finished: dict[str, str] = {}
+    for r in sorted(records.values(), key=_priority):
         courses = index.equivalents(r.code)
         names = index.aliases(r.code)
         key = min(names)
@@ -222,6 +159,12 @@ def normalize(request: AuditRequest, catalog: Catalog) -> Ledger:
             for alias in index.aliases(name)
         }
         reason = ""
+        again = (
+            r.status == "in_progress"
+            and key in finished
+            and finished[key] not in retakes.values()
+            and not any(c.repeatable for c in courses)
+        )
         if r.superseded:
             reason = "Superseded attempt"
         elif r.status not in ("completed", "in_progress"):
@@ -234,12 +177,8 @@ def normalize(request: AuditRequest, catalog: Catalog) -> Ledger:
             reason = "Grade earns no degree credit or needs confirmation"
         elif names & blocked or exclusive.intersection(used):
             reason = "Mutually exclusive course already credited"
-        elif key in used and not any(c.repeatable for c in courses):
-            reason = (
-                "Being retaken. The attempt in progress is counted instead"
-                if r.id in retaking
-                else "Repeated course already credited"
-            )
+        elif key in used and not again and not any(c.repeatable for c in courses):
+            reason = "Repeated course already credited"
         if reason:
             warnings.append(f"Record {r.id}: {reason}. No degree credit applied.")
             continue
@@ -247,7 +186,7 @@ def normalize(request: AuditRequest, catalog: Catalog) -> Ledger:
         hours = ticks(r.hours)
         caps = [ticks(c.max_degree_hours) for c in courses if c.max_degree_hours is not None]
         if caps:
-            available = min(caps) - used.get(key, 0)
+            available = min(caps) - (0 if again else used.get(key, 0))
             if hours > available:
                 warnings.append(
                     f"Record {r.id}: Degree credit capped at {min(caps) / SCALE:g} hours."
@@ -255,7 +194,12 @@ def normalize(request: AuditRequest, catalog: Catalog) -> Ledger:
                 if available <= 0:
                     continue
                 hours = available
-        used[key] = used.get(key, 0) + hours
+        if again:
+            retakes[r.id] = finished[key]
+        else:
+            used[key] = used.get(key, 0) + hours
+            if r.status == "completed":
+                finished.setdefault(key, r.id)
         blocked.update(exclusive)
         core = [
             credit
@@ -277,5 +221,13 @@ def normalize(request: AuditRequest, catalog: Catalog) -> Ledger:
         )
     singles = dict(sorted(singles.items()))
     return Ledger(
-        request, catalog, programs, index, records, singles, _bundle(singles), tuple(warnings)
+        request,
+        catalog,
+        programs,
+        index,
+        records,
+        singles,
+        _bundle(singles),
+        tuple(warnings),
+        dict(sorted(retakes.items())),
     )

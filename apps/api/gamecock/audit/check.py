@@ -55,6 +55,10 @@ def _ledger(data: Ledger) -> None:
             u.hours / SCALE <= r.hours and data.index.aliases(r.code) == u.codes, "credit amount"
         )
         equivalent = min(u.codes)
+        if rid in data.retakes:
+            old = data.singles[data.retakes[rid]]
+            _require(r.status == "in_progress" and u.codes == old.codes, "retake")
+            continue
         _require(equivalent not in credited or any(c.repeatable for c in courses), "repeat")
         credited[equivalent] += u.hours
         for c in courses:
@@ -101,8 +105,13 @@ class _Verifier:
         )
         _require(problem.choices <= assignment.active <= self.nodes.keys(), "student choices")
         unused = set(self.data.singles).difference(*self.ids.values())
+        idle = set()
+        for new, old in self.data.retakes.items():
+            _require(bool({new, old} & unused), "credit for two attempts")
+            idle.add(new if new in unused else old)
+        unused -= idle
         _require([x.record_id for x in result.unused] == sorted(unused), "unused records")
-        for rid in self.data.records.keys() - self.data.singles.keys():
+        for rid in self.data.records.keys() - self.data.singles.keys() | idle:
             _require(
                 any(w.startswith(f"Record {rid}: ") for w in result.warnings), "silent exclusion"
             )
@@ -217,6 +226,15 @@ class _Verifier:
                     for i in self.ids[k]
                 }
                 demand = max(n.required_hours, round(p.total_hours.min - self.hours(others), 3))
+                for a in s.ancestors:
+                    if (group := self.slots[a].node.hours) and not s.reuse:
+                        inside = {
+                            i
+                            for k, t in self.slots.items()
+                            if a in t.ancestors and k != key and not t.reuse
+                            for i in self.ids[k]
+                        }
+                        demand = max(demand, round(group.min - self.hours(inside), 3))
             complete = hours >= demand
             _require(
                 all(round(hours - u.hours / SCALE, 3) < demand for u in units), "surplus credit"
@@ -436,18 +454,20 @@ class _Verifier:
             + sum(h.met is None for h in result.hours)
             + sum(g.met is None and g.actual is not None for g in result.gpa)
         )
-        finished = (
-            satisfied
-            and not doubts
-            and all(r.status == "complete" for r in roots)
-            and all(h.met for h in result.hours)
+        nothing_left = (
+            applied
+            and not short
+            and all(r.status != "in_progress" for r in roots)
+            and all(h.met is not False for h in result.hours)
         )
-        ungraded = sum(g.met is None for g in result.gpa) if finished else 0
+        if nothing_left:
+            doubts += sum(g.met is None and g.actual is None for g in result.gpa)
+        finished = nothing_left and not doubts and all(r.status == "complete" for r in roots)
         _require(
             (result.status == "complete") == (finished and all(g.met for g in result.gpa)),
             "complete program",
         )
-        _require(result.review_count == doubts + ungraded, "review count")
+        _require(result.review_count == doubts, "review count")
         if short:
             _require(result.status == ("partial" if applied else "not_started"), "open program")
         elif result.status == "needs_review":
@@ -456,6 +476,10 @@ class _Verifier:
             _require(satisfied and not doubts, "program in progress")
         elif result.status == "not_started":
             _require(not applied, "program not started")
+        else:
+            # A gap can also hide in a rule that waits for an advisor.
+            waits = any(r.status == "needs_review" for r in roots)
+            _require(result.status == "complete" or waits, "partial program")
 
     def gpa(self, p: Program, result: ProgramAudit) -> None:
         warnings = self.warnings
@@ -494,7 +518,7 @@ class _Verifier:
                 out.minimum == rule.minimum
                 and (
                     (out.met is None and left_out)
-                    or out.met == (points >= total * rule.minimum if total else None)
+                    or out.met == (round(points - total * rule.minimum, 9) >= 0 if total else None)
                 )
                 and (
                     isclose(out.actual, points / total)
