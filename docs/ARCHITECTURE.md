@@ -94,7 +94,7 @@ Matching courses to requirements is an assignment problem. CSCE 146 may fit thre
 
 **Overlays and totals.** Outcome matches and earned hours are separate. An overlay course satisfies two outcomes but adds its hours once to the Carolina Core total and once to the degree total. A Core rule that adds no hours of its own, such as information literacy met by ENGL 102, still uses one of the two overlays.
 
-**`any` groups.** An active group has exactly `n` active children, an inactive one has none. An `optional` child can never be one of the `n`. Only active children contribute progress, and the group is complete when `n` active children are complete. A finished 3-hour branch therefore beats an unfinished 9-hour branch. If the group could be settled by an undecidable child (a `manual` node, or a grade such as S against a C minimum), the group is `needs_review`.
+**`any` groups.** An active group has exactly `n` active children, an inactive one has none. An `optional` child can never be one of the `n`. Only active children contribute progress, and the group is complete when `n` active children are complete. A finished 3-hour branch therefore beats an unfinished 9-hour branch. A child that only an advisor can settle (a `manual` node, or a grade such as S against a C minimum) is active only when there are too few others.
 
 **Sharing rules** are scoped to a program instance, so two majors are never confused with two components of one degree.
 
@@ -111,7 +111,7 @@ Matching courses to requirements is an assignment problem. CSCE 146 may fit thre
    - For a residency share `s`, the USC hours needed are the larger of `s × demand` and `s / (1 - s) × transfer hours applied`. The second term matters because each added USC hour also raises the total. With a share of one half, 6 transfer hours need 6 USC hours, not 3.
    - `fill_to_total` leaves are not counted here. Such a leaf takes what is still needed for the degree total, or for the published hours of a group around it.
 3. Least structured work left in majors, when the student also has a minor. If one course could finish either, it finishes the degree, so a minor never undoes a finished major.
-4. Least hours short of the degree total.
+4. Least hours short: of the degree total, plus the free electives still to take. The second part matters when a group's published hours ask for more free electives than the degree total does.
 5. Least hours short of the degree's residency minimum. When both finished USC and transfer credit could fill the electives, enough USC credit is applied to show the residency the student really has. This is a level of its own, because one hour of each is not a fair trade: a short USC course would push out the transfer course that finishes the degree total.
 6. Fewest published substitutions.
 7. Least use of in-progress courses, counted double outside free electives. Finished work fills the requirements and pending work the electives.
@@ -126,13 +126,13 @@ Counting completed obligations first looks natural but is wrong. It moves a cour
 
 **Speed.** The search starts from an easy solution (each named course in its place, nothing else applied), and each level starts from the answer before it. The LP relaxation is set to its strongest level. Without these, some real programs reached the limit.
 
-**Checks.** On small random catalogs, levels 1 to 8 are compared with an exhaustive search that shares no code with the engine.
+**Checks.** On small random catalogs, levels 1 to 8 are compared with an exhaustive search that shares no code with the engine. The same search confirms that "only advisor decisions are left" is claimed exactly when it is true.
 
 **Program GPA** covers the courses named by the alternatives in use, plus the courses applied to them. The audit lists other attempts the published scope might cover and tells the student to ask. If those attempts could change whether the minimum is met, the result is left open for an advisor.
 
 The solver only decides which course goes where. A separate evaluator walks the tree with that assignment and writes statuses and explanations. An independent checker then re-tests every policy, in tests and at runtime.
 
-Statuses: `complete`, `in_progress`, `partial`, `not_started`, `needs_review`. A program is `needs_review` only when advisor decisions are all that is left. If work would remain even with every open question approved, it is `partial`.
+Statuses: `complete`, `in_progress`, `partial`, `not_started`, `needs_review`. A rule or program is `needs_review` only when advisor decisions are all that is left. If work would remain even with every open question approved, it is `partial` or `not_started`. This is proved, not estimated: when a question is open, the audit is solved a second time with every such grade accepted and every `manual` rule met, and a rule needs review when that best case settles it. Rules cannot be judged one by one, because one course may be wanted in two places. A group's published hours are not enforced in the best case when a `manual` rule inside it was accepted, because nobody knows its hours.
 
 **Residency** has two parts: the overall share taken at the University, which we compute, and the rule that the *last* 25% is taken there, which depends on future terms and is always shown as an advisor item when transfer credit exists.
 
