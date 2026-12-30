@@ -313,8 +313,9 @@ export function PlanStep() {
   const run = async () => {
     if (build.current) return;
     const allowed = termRange(preferences);
-    const held = preferences.locked_terms.filter((term) => allowed.includes(term));
-    const locks = (plan ?? []).filter((item) => item.locked || held.includes(item.term));
+    const locks = (plan ?? []).filter(
+      (item) => item.locked || preferences.locked_terms.includes(item.term),
+    );
     if (locks.length > MAX_LOCKS) {
       setFailure({
         title: "Too many locks", text: `You can lock at most ${MAX_LOCKS} items. Unlock some.`,
@@ -340,7 +341,11 @@ export function PlanStep() {
     try {
       const built = await buildPlan(
         {
-          audit, preferences: { ...preferences, locked_terms: held },
+          audit,
+          preferences: {
+            ...preferences,
+            locked_terms: preferences.locked_terms.filter((term) => allowed.includes(term)),
+          },
           locked: locks.map(toPlacement),
         },
         controller.signal,
@@ -359,11 +364,10 @@ export function PlanStep() {
         return;
       }
       // Items held only by their term go free again when the term is unlocked.
-      const own = new Set(
-        locks.filter((item) => item.locked).map((item) => item.course ?? item.requirement),
-      );
+      const place = (item: PlanItem) => `${item.course ?? item.requirement} ${item.term}`;
+      const own = new Set(locks.filter((item) => item.locked).map(place));
       const items = itemsOf(built).map((item) => ({
-        ...item, locked: item.locked && own.has(item.course ?? item.requirement),
+        ...item, locked: item.locked && own.has(place(item)),
       }));
       if (plan) setHistory((past) => [...past.slice(1 - UNDO_STEPS), plan]);
       dispatch({

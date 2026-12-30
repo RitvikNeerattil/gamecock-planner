@@ -257,6 +257,32 @@ test("a lock outside the terms is named before anything is sent", async () => {
   expect(sent(app, "/api/v1/plan")).toHaveLength(1);
 });
 
+test("a locked term outside the terms is named too", async () => {
+  const app = await openBuilt();
+  await app.user.click(button("Lock term Spring 2028"));
+  await app.user.selectOptions(screen.getByLabelText("Most terms"), "1");
+  await app.user.click(button("Rebuild around my lock"));
+  const alert = await screen.findByRole("alert");
+  expect(within(alert).getByText("CSCE 240, Spring 2028")).toBeVisible();
+  expect(sent(app, "/api/v1/plan")).toHaveLength(1);
+});
+
+test("an item's own lock does not spread to the same choice in a locked term", async () => {
+  const twice = (locked: boolean) => planResult({ ...built, terms: ["Fall 2027", "Spring 2028"].map(
+    (name) => plannedTerm(name, [planned("Core AIU", { ...aiu, locked })]),
+  ) });
+  let calls = 0;
+  const app = await openBuilt({ plan: () => twice(++calls > 1) });
+  await app.user.click(button("Lock Core AIU, Fall 2027"));
+  await app.user.click(button("Lock term Spring 2028"));
+  await app.user.click(button("Rebuild around my 2 locks"));
+  await waitFor(() => expect(sent<PlanRequest>(app, "/api/v1/plan")).toHaveLength(2));
+  await waitFor(() => expect(button("Lock term Spring 2028")).toBeEnabled());
+  await app.user.click(button("Lock term Spring 2028"));
+  expect(button("Lock Core AIU, Fall 2027")).toHaveAttribute("aria-pressed", "true");
+  expect(button("Lock Core AIU, Spring 2028")).toHaveAttribute("aria-pressed", "false");
+});
+
 test.each([
   ["the work limit", planResult({ outcome: "search_limit" }), "We ran out of time"],
   ["a refusal", failure(422, "invalid-plan", "A locked course is outside the terms."), "outside the terms"],
