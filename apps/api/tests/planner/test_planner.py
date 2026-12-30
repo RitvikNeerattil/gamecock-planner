@@ -678,3 +678,15 @@ def test_residence_hours_inside_an_advisor_rule_are_an_open_question():
     r = plan(PlanRequest(audit=request, preferences=prefs), catalog)
     assert (r.outcome, r.unmet) == ("conditional", ())
     assert any("cover the last 3 hours of major hours in residence" in x for x in r.open_items)
+
+
+def test_a_rule_about_an_unconfirmed_course_waits_with_it():
+    core = named("core", A, component="carolina_core", min_grade="C")
+    rule = node("rule", "count", n=1, filter={"courses": [A]}, applied_in="carolina_core",
+                co_satisfy=True)  # fmt: skip
+    request, catalog = ask([program(core, rule)], [course(A)], [record(A, grade="S")])
+    built = plan(request, catalog)
+    assert built.outcome == "conditional"
+    assert any(line.startswith(f"Confirm that your grade in {A}") for line in built.open_items)
+    sent = PlanCheckRequest(audit=request.audit, preferences=request.preferences, placements=[])
+    assert check_plan(sent, catalog).open_items == built.open_items
