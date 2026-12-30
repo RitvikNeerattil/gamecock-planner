@@ -73,27 +73,29 @@ class Limits:
             )
 
 
-def client_of(request: Request, hops: int) -> str:
-    """The address of the client, or its network for IPv6, where one client has a whole /64.
-
-    A client can send any X-Forwarded-For, so only the entries our own proxies added count. A
-    header with fewer entries did not pass through all of them, and the socket address counts.
-    """
-    peer = request.client.host if request.client else ""
-    sent = ",".join(request.headers.getlist("x-forwarded-for")).split(",")
-    address = sent[-hops].strip() if 0 < hops <= len(sent) else peer
+def _network(address: str) -> str | None:
+    """One client's address, or its network for IPv6, where one client has a whole /64."""
     # Some proxies add the port: 203.0.113.5:443 or [2001:db8::1]:443.
     if match := re.fullmatch(r"\[([^\]]+)\](?::\d+)?|([\d.]+):\d+", address):
         address = match[1] or match[2]
     try:
         parsed = ip_address(address)
     except ValueError:
-        return peer
+        return None
     if isinstance(parsed, IPv6Address):
         if parsed.ipv4_mapped:
             return str(parsed.ipv4_mapped)
         return str(ip_network((int(parsed), 64), strict=False))
     return str(parsed)
+
+
+def client_of(request: Request, hops: int) -> str:
+    """A client can send any X-Forwarded-For, so only the entries our own proxies added count. A
+    header with fewer entries did not pass through all of them, and the socket address counts."""
+    peer = request.client.host if request.client else ""
+    sent = ",".join(request.headers.getlist("x-forwarded-for")).split(",")
+    address = sent[-hops].strip() if 0 < hops <= len(sent) else peer
+    return _network(address) or _network(peer) or peer
 
 
 def _limits(request: Request) -> Limits:
@@ -126,13 +128,13 @@ async def _place(request: Request, limits: Limits) -> None:
         await asyncio.wait(
             {place, left}, timeout=SOLVER_WAIT_SECONDS, return_when=asyncio.FIRST_COMPLETED
         )
-        taken = place.done() and not left.done()
+        taken = place.done() and not place.exception() and not left.done()
         if not taken:
             raise busy
     finally:
         limits.waiting -= 1
         left.cancel()
-        if not taken and not place.cancel():
+        if not taken and not place.cancel() and not place.exception():
             limits.solvers.release()
 
 
@@ -146,7 +148,8 @@ async def in_turn[T](request: Request, work: Callable[[], T]) -> T:
     def done(job: asyncio.Future[T]) -> None:
         limits.solvers.release()
         if not job.cancelled():
-            job.exception()  # Seen here, so asyncio does not log it when nobody waits for it.
+            job.exception()  # Marked as seen. Otherwise asyncio logs it, with student data.
 
     job.add_done_callback(done)
-    return await asyncio.shield(job)
+    await asyncio.wait({job})  # Unlike awaiting the job, this leaves it running if cancelled.
+    return job.result()

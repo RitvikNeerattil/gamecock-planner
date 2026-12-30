@@ -1,4 +1,5 @@
 import asyncio
+import gc
 import json
 import threading
 
@@ -83,6 +84,7 @@ def test_addresses_are_forgotten_and_never_pile_up(clock, monkeypatch):
         (2, "10.0.0.1", ["1.1.1.1, 203.0.113.5, 10.0.0.9"], "203.0.113.5"),
         (1, "10.0.0.1", [], "10.0.0.1"),
         (2, "10.0.0.1", ["203.0.113.5"], "10.0.0.1"),
+        (1, "2001:db8:1:2::9", [""], "2001:db8:1:2::/64"),
         (1, "10.0.0.1", ["1.1.1.1, "], "10.0.0.1"),
         (1, "10.0.0.1", ["203.0.113.5:443"], "203.0.113.5"),
         (1, "10.0.0.1", ["[2001:db8:1:2::9]:443"], "2001:db8:1:2::/64"),
@@ -136,6 +138,7 @@ class Solver:
     def __init__(self, monkeypatch):
         self.stop, self.lock = threading.Event(), threading.Lock()
         self.active = self.most = self.runs = 0
+        self.error = None
         for name in ("audit.audit", "plan.plan", "plan.check_plan"):
             monkeypatch.setattr(f"gamecock.http.{name}", self)
         self.app = make_app(solvers=1)
@@ -149,6 +152,8 @@ class Solver:
         self.stop.wait(20)
         with self.lock:
             self.active -= 1
+        if self.error:
+            raise self.error
         raise Refused(418, "done", "Done.", 1)
 
     async def post(self, path="/api/v1/audit", body=None, left=None, may_send=None):
@@ -279,6 +284,22 @@ def test_a_place_is_held_until_the_work_ends_and_no_longer(solver):
         await slow
 
     asyncio.run(run())
+
+
+def test_a_late_error_of_a_cancelled_request_is_not_logged(solver, caplog):
+    solver.error = RuntimeError("private-record")
+
+    async def run():
+        first = await solver.hold()
+        first.cancel()
+        await asyncio.wait({first})
+        solver.stop.set()
+        await solver.until(lambda: not solver.limits.solvers.locked())
+        assert await solver.post() == (500, "internal-error")
+
+    asyncio.run(run())
+    gc.collect()
+    assert "private-record" not in caplog.text
 
 
 def test_settings_are_checked(monkeypatch):
