@@ -297,7 +297,7 @@ describe("audit", () => {
     expect(screen.getByText("Verify with your advisor")).toBeVisible();
     expect(screen.getByText("December 29, 2026", { selector: "main > .notice time" })).toBeVisible();
     expect(screen.getByText("Automatically imported, check with your advisor")).toBeVisible();
-    expect(screen.getByRole("row", { name: /Degree hours 60 \+ 10 in progress 120 Not met yet/ }))
+    expect(screen.getByRole("row", { name: /Degree hours 60 ?\+ 10 in progress 120 Not met yet/ }))
       .toBeVisible();
     expect(screen.getByRole("row", { name: /Institutional GPA 3.50 2.00 Met/ })).toBeVisible();
     expect(screen.getByText(/CSCE 145, Fall 2025: Superseded attempt/)).toBeVisible();

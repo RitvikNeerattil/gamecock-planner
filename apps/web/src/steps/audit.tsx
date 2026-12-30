@@ -257,7 +257,7 @@ function Rules({ program }: { program: ProgramAudit }) {
               <td className="number">
                 {formatHours(rule.earned)}
                 {rule.in_progress > 0 && (
-                  {" "}<span className="muted">+ {formatHours(rule.in_progress)} in progress</span>
+                  <span className="muted">{" "}+ {formatHours(rule.in_progress)} in progress</span>
                 )}
               </td>
               <td className="number">{formatHours(rule.required)}</td>
