@@ -731,3 +731,15 @@ def test_a_rule_that_is_not_a_slot_cannot_be_planned():
     lock = Placement(requirement="main/rule", term="Fall 2027")
     with pytest.raises(PlanInputError):
         build([program(named("a", A), rule)], [course(A)], locked=[lock])
+
+
+def test_a_rule_about_an_unconfirmed_course_waits_with_it():
+    core = named("core", A, component="carolina_core", min_grade="C")
+    rule = node("rule", "count", n=1, filter={"courses": [A]}, applied_in="carolina_core",
+                co_satisfy=True)  # fmt: skip
+    request, catalog = ask([program(core, rule)], [course(A)], [record(A, grade="S")])
+    built = plan(request, catalog)
+    assert built.outcome == "conditional"
+    assert any(line.startswith(f"Confirm that your grade in {A}") for line in built.open_items)
+    sent = PlanCheckRequest(audit=request.audit, preferences=request.preferences, placements=[])
+    assert check_plan(sent, catalog).open_items == built.open_items

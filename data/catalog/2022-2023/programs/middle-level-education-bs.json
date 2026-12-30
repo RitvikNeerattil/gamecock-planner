@@ -146,8 +146,8 @@
           "course": "ENGL 102"
         },
         {
-          "id": "carolina-core-gss-requirement",
-          "label": "Carolina Core GSS Requirement",
+          "id": "core-gss",
+          "label": "Core GSS",
           "hours": {
             "min": 3.0,
             "max": 3.0
@@ -156,21 +156,19 @@
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
-          "places": {
-            "n": 1,
-            "filter": {
-              "courses": [],
-              "ranges": [],
-              "outcomes": [
-                "GSS"
-              ],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
-            }
+          "type": "credits",
+          "required_hours": 3.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [],
+            "outcomes": [
+              "GSS"
+            ],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
           }
         },
         {

@@ -71,10 +71,10 @@ class _Slot:
 _Slots = dict[_Slot, list[HourRange]]
 
 
-# The marks of the notes under the map: "Requirement 3", "Req.4", "Ensemble3 & 9".
+# The marks of the notes under the map: "Requirement 3", "Req.4 or Elective", "Ensemble3 & 9".
 _NOTES = re.compile(
     r"(?:(?<=[a-z.])|(?<=requirement) |(?<=req\.) |(?<=course) |(?<=elective) )"
-    r"\d{1,2}(?:\s*[&,]\s*\d{1,2})*$",
+    r"\d{1,2}(?:\s*[&,]\s*\d{1,2})*(?=$|[\s/])",
     re.I,
 )
 
@@ -108,8 +108,10 @@ def _slot(item: MapItem, component: Component, suggested: bool) -> _Slot:
     if item.courses:
         # The course is one idea for the slot, so only the kind of slot is certain.
         label = "Carolina Core course" if component == "carolina_core" else "Course of your choice"
-    if item.outcome and _AREA.fullmatch(label):
-        return _Slot("carolina_core", f"Core {item.outcome}", outcome=item.outcome)
+    if _AREA.fullmatch(label):
+        areas = [a for a in get_args(CoreOutcome) if re.search(rf"\b{a}\b", label)]
+        if outcome := item.outcome or next(iter(areas), None):
+            return _Slot("carolina_core", f"Core {outcome}", outcome=outcome)
     if component == "program" and _ELECTIVE.fullmatch(label):
         return _Slot(component, "Electives", elective=True)
     return _Slot(component, label[:80], grade=item.min_grade)

@@ -269,12 +269,10 @@ Source data retrieved through 2026-12-29.
 
 Source data retrieved through 2026-12-29.
 
-- 5,093 undergraduate course records.
-- 1,529 fully structured prerequisites, 547 with unresolved clauses, and 3,017 courses with no printed prerequisite.
-- 155 fully structured corequisites and 17 with unresolved clauses.
-- 289 foundational Carolina Core courses, 97 integrative program entries, and 10 Founding Documents courses.
-- 96 of 216 bulletin programs ingested (120 not yet ingested).
-- 0 cross-source differences and 254 catalog validation findings.
+- 96 of the 99 majors of the current bulletin, read from their maps.
+- Not read: 2 (No major map for 2025-2026).
+- Not read: 1 (Term 7 is printed twice).
+- 254 catalog validation findings.
 
 ### Majors
 
@@ -342,8 +340,8 @@ Source data retrieved through 2026-12-29.
 | Mathematics, B.S. | ingested | 12 | 1 | 14 of 14 | 0 |
 | Mechanical Engineering, B.S.E. | ingested | 4 | 1 | 41 of 41 | 0 |
 | Media Arts, B.A. | ingested | 13 | 2 | 8 of 8 | 0 |
-| Middle Level Education, B.A. | ingested | 15 | 5 | 18 of 18 | 0 |
-| Middle Level Education, B.S. | ingested | 15 | 5 | 22 of 22 | 0 |
+| Middle Level Education, B.A. | ingested | 14 | 5 | 18 of 18 | 0 |
+| Middle Level Education, B.S. | ingested | 14 | 5 | 22 of 22 | 0 |
 | Music, B.A. | ingested | 19 | 2 | 30 of 30 | 0 |
 | Music, B.M. | ingested | 132 | 12 | 106 of 106 | 0 |
 | Music Industry Studies, B.S. | ingested | 15 | 4 | 35 of 35 | 0 |
@@ -377,27 +375,13 @@ Source data retrieved through 2026-12-29.
 | Visual Communications, B.A.J.M.C. | ingested | 11 | 1 | 21 of 21 | 0 |
 | Women's and Gender Studies, B.A. | ingested | 13 | 1 | 8 of 8 | 0 |
 
-### Minors
-
-| Program | Trust | Rules for an advisor |
-| --- | --- | ---: |
-
-Not ingested: 119 programs (No major map for 2025-2026), 1 programs (Term 7 is printed twice).
-
-- 113 credit total findings.
-- 139 dangling course findings.
-- 2 prerequisite cycle findings.
-
 ## 2024-2025
 
 Source data retrieved through 2026-12-29.
 
-- 5,093 undergraduate course records.
-- 1,529 fully structured prerequisites, 547 with unresolved clauses, and 3,017 courses with no printed prerequisite.
-- 155 fully structured corequisites and 17 with unresolved clauses.
-- 289 foundational Carolina Core courses, 97 integrative program entries, and 10 Founding Documents courses.
-- 96 of 216 bulletin programs ingested (120 not yet ingested).
-- 0 cross-source differences and 335 catalog validation findings.
+- 96 of the 99 majors of the current bulletin, read from their maps.
+- Not read: 3 (No major map for 2024-2025).
+- 335 catalog validation findings.
 
 ### Majors
 
@@ -465,8 +449,8 @@ Source data retrieved through 2026-12-29.
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
 | Mechanical Engineering, B.S.E. | ingested | 4 | 1 | 41 of 41 | 0 |
 | Media Arts, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
-| Middle Level Education, B.A. | ingested | 15 | 5 | 18 of 18 | 0 |
-| Middle Level Education, B.S. | ingested | 15 | 5 | 22 of 22 | 0 |
+| Middle Level Education, B.A. | ingested | 14 | 5 | 18 of 18 | 0 |
+| Middle Level Education, B.S. | ingested | 14 | 5 | 22 of 22 | 0 |
 | Music, B.A. | ingested | 18 | 2 | 29 of 29 | 0 |
 | Music, B.M. | ingested | 122 | 11 | 103 of 103 | 0 |
 | Music Industry Studies, B.S. | ingested | 11 | 1 | 32 of 32 | 0 |
@@ -500,27 +484,13 @@ Source data retrieved through 2026-12-29.
 | Visual Communications, B.A.J.M.C. | ingested | 14 | 2 | 22 of 22 | 0 |
 | Women's and Gender Studies, B.A. | ingested | 13 | 1 | 8 of 8 | 0 |
 
-### Minors
-
-| Program | Trust | Rules for an advisor |
-| --- | --- | ---: |
-
-Not ingested: 120 programs (No major map for 2024-2025).
-
-- 181 credit total findings.
-- 152 dangling course findings.
-- 2 prerequisite cycle findings.
-
 ## 2023-2024
 
 Source data retrieved through 2026-12-29.
 
-- 5,093 undergraduate course records.
-- 1,529 fully structured prerequisites, 547 with unresolved clauses, and 3,017 courses with no printed prerequisite.
-- 155 fully structured corequisites and 17 with unresolved clauses.
-- 289 foundational Carolina Core courses, 97 integrative program entries, and 10 Founding Documents courses.
-- 90 of 216 bulletin programs ingested (126 not yet ingested).
-- 0 cross-source differences and 372 catalog validation findings.
+- 90 of the 99 majors of the current bulletin, read from their maps.
+- Not read: 9 (No major map for 2023-2024).
+- 372 catalog validation findings.
 
 ### Majors
 
@@ -583,8 +553,8 @@ Source data retrieved through 2026-12-29.
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
 | Mechanical Engineering, B.S.E. | ingested | 4 | 1 | 43 of 43 | 0 |
 | Media Arts, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
-| Middle Level Education, B.A. | ingested | 15 | 5 | 18 of 18 | 0 |
-| Middle Level Education, B.S. | ingested | 15 | 5 | 22 of 22 | 0 |
+| Middle Level Education, B.A. | ingested | 14 | 5 | 18 of 18 | 0 |
+| Middle Level Education, B.S. | ingested | 14 | 5 | 22 of 22 | 0 |
 | Music, B.A. | ingested | 18 | 2 | 29 of 29 | 0 |
 | Music, B.M. | ingested | 110 | 11 | 96 of 96 | 0 |
 | Music Industry Studies, B.S. | ingested | 10 | 1 | 30 of 30 | 0 |
@@ -617,27 +587,13 @@ Source data retrieved through 2026-12-29.
 | Visual Communications, B.A.J.M.C. | ingested | 14 | 2 | 18 of 18 | 0 |
 | Women's and Gender Studies, B.A. | ingested | 13 | 1 | 8 of 8 | 0 |
 
-### Minors
-
-| Program | Trust | Rules for an advisor |
-| --- | --- | ---: |
-
-Not ingested: 126 programs (No major map for 2023-2024).
-
-- 171 credit total findings.
-- 199 dangling course findings.
-- 2 prerequisite cycle findings.
-
 ## 2022-2023
 
 Source data retrieved through 2026-12-29.
 
-- 5,093 undergraduate course records.
-- 1,529 fully structured prerequisites, 547 with unresolved clauses, and 3,017 courses with no printed prerequisite.
-- 155 fully structured corequisites and 17 with unresolved clauses.
-- 289 foundational Carolina Core courses, 97 integrative program entries, and 10 Founding Documents courses.
-- 89 of 216 bulletin programs ingested (127 not yet ingested).
-- 0 cross-source differences and 390 catalog validation findings.
+- 89 of the 99 majors of the current bulletin, read from their maps.
+- Not read: 10 (No major map for 2022-2023).
+- 390 catalog validation findings.
 
 ### Majors
 
@@ -700,8 +656,8 @@ Source data retrieved through 2026-12-29.
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
 | Mechanical Engineering, B.S.E. | ingested | 3 | 1 | 43 of 43 | 0 |
 | Media Arts, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
-| Middle Level Education, B.A. | ingested | 9 | 3 | 18 of 18 | 0 |
-| Middle Level Education, B.S. | ingested | 19 | 5 | 21 of 21 | 0 |
+| Middle Level Education, B.A. | ingested | 8 | 3 | 18 of 18 | 0 |
+| Middle Level Education, B.S. | ingested | 18 | 5 | 21 of 21 | 0 |
 | Music, B.A. | ingested | 18 | 2 | 29 of 29 | 0 |
 | Music, B.M. | ingested | 110 | 11 | 96 of 96 | 0 |
 | Music Industry Studies, B.S. | ingested | 10 | 1 | 30 of 30 | 0 |
@@ -733,27 +689,13 @@ Source data retrieved through 2026-12-29.
 | Visual Communications, B.A.J.M.C. | ingested | 14 | 2 | 18 of 18 | 0 |
 | Women's and Gender Studies, B.A. | ingested | 13 | 1 | 8 of 8 | 0 |
 
-### Minors
-
-| Program | Trust | Rules for an advisor |
-| --- | --- | ---: |
-
-Not ingested: 127 programs (No major map for 2022-2023).
-
-- 167 credit total findings.
-- 221 dangling course findings.
-- 2 prerequisite cycle findings.
-
 ## 2021-2022
 
 Source data retrieved through 2026-12-29.
 
-- 5,093 undergraduate course records.
-- 1,529 fully structured prerequisites, 547 with unresolved clauses, and 3,017 courses with no printed prerequisite.
-- 155 fully structured corequisites and 17 with unresolved clauses.
-- 289 foundational Carolina Core courses, 97 integrative program entries, and 10 Founding Documents courses.
-- 88 of 216 bulletin programs ingested (128 not yet ingested).
-- 0 cross-source differences and 423 catalog validation findings.
+- 88 of the 99 majors of the current bulletin, read from their maps.
+- Not read: 11 (No major map for 2021-2022).
+- 423 catalog validation findings.
 
 ### Majors
 
@@ -817,8 +759,8 @@ Source data retrieved through 2026-12-29.
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
 | Mechanical Engineering, B.S.E. | ingested | 3 | 1 | 35 of 35 | 0 |
 | Media Arts, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
-| Middle Level Education, B.A. | ingested | 15 | 5 | 18 of 18 | 0 |
-| Middle Level Education, B.S. | ingested | 15 | 5 | 21 of 21 | 0 |
+| Middle Level Education, B.A. | ingested | 14 | 5 | 18 of 18 | 0 |
+| Middle Level Education, B.S. | ingested | 14 | 5 | 21 of 21 | 0 |
 | Music, B.A. | ingested | 17 | 2 | 30 of 30 | 0 |
 | Music, B.M. | ingested | 99 | 11 | 94 of 94 | 0 |
 | Music Industry Studies, B.S. | ingested | 10 | 1 | 29 of 29 | 0 |
@@ -848,27 +790,13 @@ Source data retrieved through 2026-12-29.
 | Visual Communications, B.A.J.M.C. | ingested | 14 | 2 | 17 of 17 | 0 |
 | Women's and Gender Studies, B.A. | ingested | 13 | 1 | 8 of 8 | 0 |
 
-### Minors
-
-| Program | Trust | Rules for an advisor |
-| --- | --- | ---: |
-
-Not ingested: 128 programs (No major map for 2021-2022).
-
-- 170 credit total findings.
-- 251 dangling course findings.
-- 2 prerequisite cycle findings.
-
 ## 2020-2021
 
 Source data retrieved through 2026-12-29.
 
-- 5,093 undergraduate course records.
-- 1,529 fully structured prerequisites, 547 with unresolved clauses, and 3,017 courses with no printed prerequisite.
-- 155 fully structured corequisites and 17 with unresolved clauses.
-- 289 foundational Carolina Core courses, 97 integrative program entries, and 10 Founding Documents courses.
-- 85 of 216 bulletin programs ingested (131 not yet ingested).
-- 0 cross-source differences and 441 catalog validation findings.
+- 85 of the 99 majors of the current bulletin, read from their maps.
+- Not read: 14 (No major map for 2020-2021).
+- 441 catalog validation findings.
 
 ### Majors
 
@@ -930,8 +858,8 @@ Source data retrieved through 2026-12-29.
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
 | Mechanical Engineering, B.S.E. | ingested | 3 | 1 | 35 of 35 | 0 |
 | Media Arts, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
-| Middle Level Education, B.A. | ingested | 15 | 5 | 18 of 18 | 0 |
-| Middle Level Education, B.S. | ingested | 15 | 5 | 21 of 21 | 0 |
+| Middle Level Education, B.A. | ingested | 14 | 5 | 18 of 18 | 0 |
+| Middle Level Education, B.S. | ingested | 14 | 5 | 21 of 21 | 0 |
 | Music, B.A. | ingested | 16 | 1 | 20 of 20 | 0 |
 | Music, B.M. | ingested | 99 | 11 | 94 of 94 | 0 |
 | Nursing-Generic, B.S.N. | ingested | 4 | 1 | 31 of 31 | 0 |
@@ -960,27 +888,13 @@ Source data retrieved through 2026-12-29.
 | Visual Communications, B.A.J.M.C. | ingested | 15 | 2 | 17 of 17 | 0 |
 | Women's and Gender Studies, B.A. | ingested | 13 | 1 | 8 of 8 | 0 |
 
-### Minors
-
-| Program | Trust | Rules for an advisor |
-| --- | --- | ---: |
-
-Not ingested: 131 programs (No major map for 2020-2021).
-
-- 178 credit total findings.
-- 261 dangling course findings.
-- 2 prerequisite cycle findings.
-
 ## 2019-2020
 
 Source data retrieved through 2026-12-29.
 
-- 5,093 undergraduate course records.
-- 1,529 fully structured prerequisites, 547 with unresolved clauses, and 3,017 courses with no printed prerequisite.
-- 155 fully structured corequisites and 17 with unresolved clauses.
-- 289 foundational Carolina Core courses, 97 integrative program entries, and 10 Founding Documents courses.
-- 85 of 216 bulletin programs ingested (131 not yet ingested).
-- 0 cross-source differences and 482 catalog validation findings.
+- 85 of the 99 majors of the current bulletin, read from their maps.
+- Not read: 14 (No major map for 2019-2020).
+- 482 catalog validation findings.
 
 ### Majors
 
@@ -1042,8 +956,8 @@ Source data retrieved through 2026-12-29.
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
 | Mechanical Engineering, B.S.E. | ingested | 3 | 1 | 35 of 35 | 0 |
 | Media Arts, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
-| Middle Level Education, B.A. | ingested | 15 | 5 | 18 of 18 | 0 |
-| Middle Level Education, B.S. | ingested | 15 | 5 | 21 of 21 | 0 |
+| Middle Level Education, B.A. | ingested | 14 | 5 | 18 of 18 | 0 |
+| Middle Level Education, B.S. | ingested | 14 | 5 | 21 of 21 | 0 |
 | Music, B.A. | ingested | 16 | 1 | 20 of 20 | 0 |
 | Music, B.M. | ingested | 99 | 11 | 94 of 94 | 0 |
 | Nursing-Generic, B.S.N. | ingested | 4 | 1 | 31 of 31 | 0 |
@@ -1071,14 +985,3 @@ Source data retrieved through 2026-12-29.
 | Tourism Management, B.S. | ingested | 6 | 1 | 28 of 28 | 0 |
 | Visual Communications, B.A.J.M.C. | ingested | 13 | 1 | 17 of 17 | 0 |
 | Women's and Gender Studies, B.A. | ingested | 13 | 1 | 8 of 8 | 0 |
-
-### Minors
-
-| Program | Trust | Rules for an advisor |
-| --- | --- | ---: |
-
-Not ingested: 131 programs (No major map for 2019-2020).
-
-- 223 credit total findings.
-- 257 dangling course findings.
-- 2 prerequisite cycle findings.

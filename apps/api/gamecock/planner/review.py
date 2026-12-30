@@ -160,13 +160,25 @@ class _Review:
 
         # The audit's independent checker accepts only real credit, so it checks the plan
         # without its placeholders and unconfirmed grades.
-        real = Assignment(
-            self.assignment.active,
-            {
-                k: tuple(u for u in units if (k, u) not in unsure and not reserved.keys() & u.ids)
-                for k, units in self.assignment.selected.items()
-            },
-        )
+        kept = {
+            k: tuple(u for u in units if (k, u) not in unsure and not reserved.keys() & u.ids)
+            for k, units in self.assignment.selected.items()
+        }
+        for k, s in problem.slots.items():
+            if isinstance(s.node, CountNode) and s.node.applied_in:
+                # A rule about another choice goes when the course there does.
+                there = {
+                    i
+                    for j, t in problem.slots.items()
+                    if t.contributes
+                    and t.program == s.program
+                    and t.component == s.node.applied_in
+                    and j != k
+                    for u in kept[j]
+                    for i in u.ids
+                }
+                kept[k] = tuple(u for u in kept[k] if there.issuperset(u.ids))
+        real = Assignment(self.assignment.active, kept)
         bare = Problem(plain)
         # The plan has settled every alternative, some of them on a grade still to be confirmed.
         for s in bare.slots.values():

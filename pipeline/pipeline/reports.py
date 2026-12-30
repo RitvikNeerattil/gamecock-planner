@@ -105,6 +105,24 @@ def coverage_text(catalogs: tuple[Catalog, ...]) -> str:
             "",
             f"Source data retrieved through {manifest.updated_at.date()}.",
             "",
+        ]
+        if _maps_only(catalog):
+            majors = [entry for entry in catalog.program_index if entry.kind == "major"]
+            reasons = Counter(
+                item.reason.rstrip(".")
+                for item in catalog.skipped
+                if item.program_id in {entry.id for entry in majors}
+            )
+            lines += [
+                f"- {len(catalog.programs):,} of the {len(majors):,} majors of the current "
+                "bulletin, read from their maps.",
+                *(f"- Not read: {count} ({why})." for why, count in reasons.most_common()),
+                f"- {len(catalog.findings):,} catalog validation findings.",
+                "",
+                *_coverage_rows(catalog, "major"),
+            ]
+            continue
+        lines += [
             f"- {len(catalog.courses):,} undergraduate course records.",
             f"- {len(with_prereqs) - partial:,} fully structured prerequisites, "
             f"{partial:,} with unresolved clauses, and "
@@ -130,14 +148,7 @@ def coverage_text(catalogs: tuple[Catalog, ...]) -> str:
             *_coverage_rows(catalog, "major"),
             *_coverage_rows(catalog, "minor"),
         ]
-        if _maps_only(catalog):
-            reasons = Counter(item.reason for item in catalog.skipped)
-            lines += [
-                "Not ingested: "
-                + ", ".join(f"{n} programs ({why.rstrip('.')})" for why, n in reasons.most_common())
-                + ".",
-            ]
-        elif catalog.skipped:
+        if catalog.skipped:
             titles = {entry.id: entry.title for entry in catalog.program_index}
             lines += ["### Not ingested", "", "| Program | Reason |", "| --- | --- |"]
             lines += [

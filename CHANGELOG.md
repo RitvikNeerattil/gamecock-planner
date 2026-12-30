@@ -8,6 +8,7 @@ Changes that have been merged to `main`, by milestone. Nothing has been released
 
 - M7: 209 of the 216 programs of the 2026-2027 bulletin, each major compared with its major maps.
 - Plans for every program: a new student in any of the 209 programs gets a plan, and the slowest plans take about half as long.
+- Seven earlier catalog years, 2019-2020 to 2025-2026, from their major maps. They have one source and no minors, and the app says so.
 
 ### Request limits (2026-12-30)
 

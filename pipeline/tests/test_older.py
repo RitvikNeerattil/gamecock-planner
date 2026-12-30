@@ -125,3 +125,38 @@ def test_a_list_of_options_after_the_last_term_is_not_part_of_it():
     assert [item.courses for item in found.terms[0].items] == [("MATH 141",)]
     # "C8" is a grade with the number of a footnote.
     assert found.terms[0].items[0].min_grade == "C"
+
+
+def test_a_slot_says_how_many_courses_it_holds_and_what_could_fill_them():
+    program = older(
+        one(
+            ["Carolina Core Req.4", "3", "", "CC"],
+            ["Carolina Core Requirement 3", "4", "", "CC"],
+            ["Carolina Core CMS/VSR Requirement", "3", "", "CC"],
+            ["Carolina Core Requirement6 or Approved Elective", "3", "", "CC"],
+            ["Carolina Core GSS Req.4", "3", "", "CC"],
+            ["DEMO Major Elective8", "3", "C", "MR"],
+            ["Cognate or Minor Course", "3", "", "MR"],
+            *[["DANC 177", "1", "C", "MR"]] * 3,
+        )
+    )
+    core, major = (block.children for block in program.requirements[:2])
+    assert [n.label for n in core] == [
+        "Carolina Core Requirement (2 courses)",
+        "Carolina Core CMS/VSR Requirement",
+        "Carolina Core Requirement or Approved Elective",
+        "Core GSS",
+    ]
+    assert (core[0].places.n, core[0].hours) == (2, hours(7))
+    assert len(core[0].places.filter.outcomes) > 8
+    assert core[1].places.filter.outcomes == ("CMS", "VSR")
+    # An elective can be any course.
+    assert core[2].places.filter.ranges[0].subject is None
+    found = {n.label: n.places for n in major if n.type == "manual"}
+    assert found["DEMO Major Elective"].filter.ranges[0].subject == "DEMO"
+    assert found["Cognate or Minor Course"].filter.ranges[0].subject is None
+    assert (found["DANC 177, 2 more"].n, found["DANC 177, 2 more"].filter.courses) == (
+        2,
+        ("DANC 177",),
+    )
+    assert program.requirements[-1].places is None
