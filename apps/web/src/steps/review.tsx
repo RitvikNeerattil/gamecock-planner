@@ -322,7 +322,7 @@ export function ReviewStep() {
                         <td className="row-actions">
                           <button type="button" className="button quiet" id={`edit-${row.id}`}
                             onClick={() => setEditing(row.id)}>
-                            Edit<span className="sr-only"> {describeRecord(row)}</span>
+                            Edit{" "}<span className="sr-only">{describeRecord(row)}</span>
                           </button>
                         </td>
                       </tr>

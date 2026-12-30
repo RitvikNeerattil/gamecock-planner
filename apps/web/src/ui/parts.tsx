@@ -35,7 +35,7 @@ export function Notice({ tone, icon, title, alert = false, children }: {
 export function External({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a href={href} target="_blank" rel="noopener noreferrer">
-      {children}<Icon name="external" /><span className="sr-only"> (opens in a new tab)</span>
+      {children}<Icon name="external" />{" "}<span className="sr-only">(opens in a new tab)</span>
     </a>
   );
 }

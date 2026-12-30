@@ -61,7 +61,7 @@ function Unavailable({ programs }: { programs: readonly ProgramSummary[] }) {
           <span className="program-name">{program.title}</span>
           <TrustBadge trust={program.trust} />
           <External href={program.bulletin_url}>
-            Bulletin page<span className="sr-only"> for {program.title}</span>
+            Bulletin page{" "}<span className="sr-only">for {program.title}</span>
           </External>
         </li>
       ))}
@@ -199,7 +199,7 @@ export function ProgramsStep() {
                       dispatch({ type: "program-toggled", id, year: catalog.year! });
                       document.getElementById("chosen-title")?.focus();
                     }}>
-                    Remove<span className="sr-only"> {title ?? id}</span>
+                    Remove{" "}<span className="sr-only">{title ?? id}</span>
                   </button>
                 </li>
               ))}
