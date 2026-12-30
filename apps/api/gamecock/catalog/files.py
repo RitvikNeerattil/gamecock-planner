@@ -32,6 +32,10 @@ class FileCatalogRepository:
             if path.is_dir() and not path.name.startswith(".")
         )
 
+    def get_manifest(self, year: str) -> Manifest | None:
+        path = self.root / _year.validate_python(year) / "manifest.json"
+        return Manifest.model_validate_json(path.read_bytes()) if path.is_file() else None
+
     def get_catalog(self, year: str) -> Catalog | None:
         directory = self.root / _year.validate_python(year)
         if not directory.exists():

@@ -1,6 +1,289 @@
 {
   "components": {
     "schemas": {
+      "AppliedCourse": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "counts_for_hours": {
+            "default": true,
+            "description": "False when this use adds no hours to this program's total, as with the second half of an overlay. Decided separately for each program.",
+            "title": "Counts For Hours",
+            "type": "boolean"
+          },
+          "hours": {
+            "maximum": 200.0,
+            "minimum": 0.0,
+            "title": "Hours",
+            "type": "number"
+          },
+          "in_progress": {
+            "default": false,
+            "title": "In Progress",
+            "type": "boolean"
+          },
+          "record_id": {
+            "title": "Record Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "record_id",
+          "code",
+          "hours"
+        ],
+        "title": "AppliedCourse",
+        "type": "object"
+      },
+      "AuditNode": {
+        "additionalProperties": false,
+        "properties": {
+          "applied": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/AppliedCourse"
+            },
+            "title": "Applied",
+            "type": "array"
+          },
+          "children": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/AuditNode"
+            },
+            "title": "Children",
+            "type": "array"
+          },
+          "component": {
+            "anyOf": [
+              {
+                "enum": [
+                  "carolina_core",
+                  "college",
+                  "program",
+                  "major",
+                  "minor",
+                  "elective"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "None for program prerequisites.",
+            "title": "Component"
+          },
+          "hours_applied": {
+            "default": 0,
+            "maximum": 200.0,
+            "minimum": 0.0,
+            "title": "Hours Applied",
+            "type": "number"
+          },
+          "hours_required": {
+            "anyOf": [
+              {
+                "maximum": 200.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hours Required"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "optional": {
+            "default": false,
+            "title": "Optional",
+            "type": "boolean"
+          },
+          "remaining": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Plain-language gap.",
+            "title": "Remaining"
+          },
+          "status": {
+            "enum": [
+              "complete",
+              "in_progress",
+              "partial",
+              "not_started",
+              "needs_review",
+              "placeholder"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "suggestions": {
+            "default": [],
+            "description": "Course codes that would help.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Suggestions",
+            "type": "array"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "used_fallback": {
+            "default": false,
+            "title": "Used Fallback",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "type",
+          "component",
+          "status"
+        ],
+        "title": "AuditNode",
+        "type": "object"
+      },
+      "AuditRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "attested": {
+            "default": [],
+            "description": "Attest nodes as 'program-id/node-id'.",
+            "items": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Attested",
+            "type": "array"
+          },
+          "choices": {
+            "default": [],
+            "description": "Children of `any` nodes the student picked, as 'program-id/node-id', for example a concentration in place of major electives.",
+            "items": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Choices",
+            "type": "array"
+          },
+          "program_ids": {
+            "items": {
+              "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "maxItems": 6,
+            "minItems": 1,
+            "title": "Program Ids",
+            "type": "array"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/CourseRecord"
+            },
+            "maxItems": 200,
+            "title": "Records",
+            "type": "array"
+          },
+          "year": {
+            "pattern": "^20\\d{2}-20\\d{2}$",
+            "title": "Year",
+            "type": "string"
+          }
+        },
+        "required": [
+          "year",
+          "program_ids",
+          "records"
+        ],
+        "title": "AuditRequest",
+        "type": "object"
+      },
+      "AuditResult": {
+        "additionalProperties": false,
+        "properties": {
+          "data_updated_at": {
+            "format": "date-time",
+            "title": "Data Updated At",
+            "type": "string"
+          },
+          "disclaimer": {
+            "title": "Disclaimer",
+            "type": "string"
+          },
+          "programs": {
+            "items": {
+              "$ref": "#/components/schemas/ProgramAudit"
+            },
+            "title": "Programs",
+            "type": "array"
+          },
+          "unused": {
+            "description": "Credit not applied to anything.",
+            "items": {
+              "$ref": "#/components/schemas/AppliedCourse"
+            },
+            "title": "Unused",
+            "type": "array"
+          },
+          "warnings": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "year": {
+            "pattern": "^20\\d{2}-20\\d{2}$",
+            "title": "Year",
+            "type": "string"
+          }
+        },
+        "required": [
+          "year",
+          "programs",
+          "unused",
+          "data_updated_at",
+          "disclaimer"
+        ],
+        "title": "AuditResult",
+        "type": "object"
+      },
       "CourseRecord": {
         "additionalProperties": false,
         "description": "One transcript line. ``code`` is free text: transfer credit may have no USC match.",
@@ -126,6 +409,50 @@
         "title": "ErrorMessage",
         "type": "object"
       },
+      "GpaResult": {
+        "additionalProperties": false,
+        "properties": {
+          "actual": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "met": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "None when no graded courses are in scope yet, or when it depends on courses an advisor must place.",
+            "title": "Met"
+          },
+          "minimum": {
+            "title": "Minimum",
+            "type": "number"
+          }
+        },
+        "required": [
+          "label",
+          "minimum",
+          "actual",
+          "met"
+        ],
+        "title": "GpaResult",
+        "type": "object"
+      },
       "Health": {
         "properties": {
           "database": {
@@ -147,6 +474,54 @@
           "database"
         ],
         "title": "Health",
+        "type": "object"
+      },
+      "HoursResult": {
+        "additionalProperties": false,
+        "properties": {
+          "earned": {
+            "maximum": 200.0,
+            "minimum": 0.0,
+            "title": "Earned",
+            "type": "number"
+          },
+          "in_progress": {
+            "maximum": 200.0,
+            "minimum": 0.0,
+            "title": "In Progress",
+            "type": "number"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "met": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "None when only an advisor can decide.",
+            "title": "Met"
+          },
+          "required": {
+            "maximum": 200.0,
+            "minimum": 0.0,
+            "title": "Required",
+            "type": "number"
+          }
+        },
+        "required": [
+          "label",
+          "required",
+          "earned",
+          "in_progress",
+          "met"
+        ],
+        "title": "HoursResult",
         "type": "object"
       },
       "Meta": {
@@ -255,6 +630,159 @@
         "title": "ParsedTranscript",
         "type": "object"
       },
+      "ProgramAudit": {
+        "additionalProperties": false,
+        "properties": {
+          "gpa": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/GpaResult"
+            },
+            "title": "Gpa",
+            "type": "array"
+          },
+          "hours": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/HoursResult"
+            },
+            "title": "Hours",
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "major",
+              "minor"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "overlays_used": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Overlays Used",
+            "type": "integer"
+          },
+          "program_id": {
+            "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+            "title": "Program Id",
+            "type": "string"
+          },
+          "requirements": {
+            "items": {
+              "$ref": "#/components/schemas/AuditNode"
+            },
+            "title": "Requirements",
+            "type": "array"
+          },
+          "review_count": {
+            "description": "Rules that need an advisor to decide.",
+            "minimum": 0.0,
+            "title": "Review Count",
+            "type": "integer"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceRef"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "complete",
+              "in_progress",
+              "partial",
+              "not_started",
+              "needs_review",
+              "placeholder"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "trust": {
+            "enum": [
+              "verified",
+              "ingested"
+            ],
+            "title": "Trust",
+            "type": "string"
+          },
+          "trust_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trust Note"
+          }
+        },
+        "required": [
+          "program_id",
+          "title",
+          "kind",
+          "status",
+          "trust",
+          "requirements",
+          "review_count",
+          "sources"
+        ],
+        "title": "ProgramAudit",
+        "type": "object"
+      },
+      "SourceRef": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "bulletin",
+              "major_map",
+              "department_page",
+              "regulation"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "retrieved_at": {
+            "format": "date-time",
+            "title": "Retrieved At",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "url": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "url",
+          "retrieved_at",
+          "sha256"
+        ],
+        "title": "SourceRef",
+        "type": "object"
+      },
       "TranscriptTotals": {
         "additionalProperties": false,
         "properties": {
@@ -334,6 +862,64 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/audit": {
+      "post": {
+        "operationId": "auditDegree",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuditRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": " Post"
+      }
+    },
     "/api/v1/meta": {
       "get": {
         "operationId": "getMeta",

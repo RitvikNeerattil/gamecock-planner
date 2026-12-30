@@ -34,6 +34,11 @@ class PostgresCatalogRepository:
         with Session(self.engine) as session:
             return list(session.scalars(select(CatalogYearRow.year).order_by(CatalogYearRow.year)))
 
+    def get_manifest(self, year: str) -> Manifest | None:
+        with Session(self.engine) as session:
+            row = session.get(CatalogYearRow, year)
+            return Manifest.model_validate(row.manifest) if row else None
+
     def get_catalog(self, year: str) -> Catalog | None:
         # One snapshot prevents a concurrent seed from mixing catalog editions.
         engine = self.engine.execution_options(isolation_level="REPEATABLE READ")

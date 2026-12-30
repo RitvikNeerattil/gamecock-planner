@@ -13,11 +13,12 @@ from starlette.responses import JSONResponse
 
 from gamecock.catalog.database import make_engine
 from gamecock.catalog.postgres import PostgresCatalogRepository
-from gamecock.catalog.repository import CatalogRepository
+from gamecock.catalog.repository import CachedCatalogRepository, CatalogRepository
 from gamecock.domain.base import CatalogYear
+from gamecock.http.audit import router as audit_router
 from gamecock.http.errors import ErrorDetail, error_response
 from gamecock.http.middleware import HTTPPolicy
-from gamecock.http.transcripts import router
+from gamecock.http.transcripts import router as transcript_router
 from gamecock.settings import Settings
 
 
@@ -33,7 +34,7 @@ class Meta(BaseModel):
 def create_app(settings: Settings | None = None) -> FastAPI:
     config = settings if settings is not None else Settings.from_env()
     engine = make_engine(config)
-    repository: CatalogRepository = PostgresCatalogRepository(engine)
+    repository: CatalogRepository = CachedCatalogRepository(PostgresCatalogRepository(engine))
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
@@ -58,7 +59,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     # Register HTTP policy outside CORS so it also covers preflights.
     app.add_middleware(HTTPPolicy)
-    app.include_router(router)
+    app.state.catalog = repository
+    app.include_router(transcript_router)
+    app.include_router(audit_router)
 
     @app.exception_handler(HTTPException)
     async def http_error(_request: Request, error: Exception) -> JSONResponse:
