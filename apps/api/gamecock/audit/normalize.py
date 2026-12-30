@@ -11,6 +11,7 @@ from gamecock.courses import CourseIndex, term_key
 from gamecock.domain.base import number_of
 from gamecock.domain.catalog import CarolinaCore, Course, Program, Regulations
 from gamecock.domain.grades import GRADE_POINTS, earns_credit, normalize_grade
+from gamecock.domain.requirements import CountNode, CourseNode, CreditsNode, iter_nodes
 from gamecock.domain.student import AuditRequest, CourseRecord
 
 SCALE = 1000
@@ -146,6 +147,26 @@ def select_programs(request: AuditRequest, available: Iterable[Program]) -> tupl
     return programs
 
 
+def named_low(programs: Iterable[Program], index: CourseIndex, highest: int) -> frozenset[str]:
+    """Courses at the remedial level that a program requires by name, such as MUSC 100L. The
+    published program is more specific than the general rule, so they do count."""
+    return frozenset(
+        alias
+        for p in programs
+        for root in p.requirements
+        for n in iter_nodes(root)
+        for code in (
+            (n.course,)
+            if isinstance(n, CourseNode)
+            else n.filter.courses
+            if isinstance(n, CountNode | CreditsNode)
+            else ()
+        )
+        if (number_of(code) or 0) <= highest
+        for alias in index.aliases(code)
+    )
+
+
 def normalize(request: AuditRequest, catalog: Catalog, *, planned: Collection[str] = ()) -> Ledger:
     """``planned`` names the records that are only a plan. They never displace a real one."""
     programs = select_programs(request, catalog.programs)
@@ -154,6 +175,8 @@ def normalize(request: AuditRequest, catalog: Catalog, *, planned: Collection[st
     records = {r.id: r for r in sorted(request.records, key=lambda r: r.id)}
 
     index = CourseIndex(catalog.courses)
+    lowest = catalog.regulations.max_remedial_number
+    low = named_low(programs, index, lowest)
     warnings: list[str] = []
     singles: dict[str, Unit] = {}
     used: dict[str, int] = {}
@@ -177,7 +200,7 @@ def normalize(request: AuditRequest, catalog: Catalog, *, planned: Collection[st
             reason = "Superseded attempt"
         elif r.status not in ("completed", "in_progress"):
             reason = r.status.replace("_", " ").capitalize()
-        elif (number_of(r.code) or 999) <= catalog.regulations.max_remedial_number:
+        elif (number_of(r.code) or 999) <= lowest and r.code not in low:
             reason = "Below the degree credit level"
         elif not courses:
             reason = "Unknown catalog course. Check the course mapping"

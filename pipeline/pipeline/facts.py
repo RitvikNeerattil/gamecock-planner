@@ -72,7 +72,7 @@ def outcomes_in(raw: str) -> tuple[CoreOutcome, ...]:
 
 def restricted_seasons(raw: str) -> tuple[Season, ...]:
     season = r"(?:fall|spring|summer)"
-    group = rf"{season}(?:\s*(?:,\s*(?:and\s+)?|(?:and|or)\s+|/)\s*{season})*"
+    group = rf"{season}(?:\s*(?:,\s*(?:and\s+)?|(?:and|or)\s+|[/&])\s*{season})*"
     restriction = re.compile(
         rf"\b(?:only\s+(?:in\s+)?({group})|({group})(?:\s+semesters?)?\s+onl?y)\b", re.I
     )

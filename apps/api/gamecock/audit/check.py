@@ -26,6 +26,7 @@ from gamecock.domain.requirements import (
     CourseNode,
     CreditsNode,
     ManualNode,
+    iter_nodes,
 )
 from gamecock.domain.results import AuditNode, AuditResult, ProgramAudit
 
@@ -66,7 +67,19 @@ def _ledger(data: Ledger) -> None:
             ),
             "unearned credit",
         )
-        _require((number_of(r.code) or 0) > data.catalog.regulations.max_remedial_number, "level")
+        _require(
+            (number_of(r.code) or 0) > data.catalog.regulations.max_remedial_number
+            or any(
+                u.codes.intersection((n.course,))
+                if isinstance(n, CourseNode)
+                else isinstance(n, CountNode | CreditsNode)
+                and u.codes.intersection(n.filter.courses)
+                for p in data.programs
+                for root in p.requirements
+                for n in iter_nodes(root)
+            ),
+            "level",
+        )
         _require(
             u.hours / SCALE <= r.hours and data.index.aliases(r.code) == u.codes, "credit amount"
         )

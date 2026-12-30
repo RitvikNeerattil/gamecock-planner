@@ -256,7 +256,8 @@ def test_missing_courses_do_not_fail():
     assert (gone.status, gone.hours, gone.title) == ("needs_review", None, "GONE 101")
     assert "not in this year's catalog" in gone.notes[0]
     assert (old.status, old.title) == ("complete", "Old course")
-    assert find(result, A).status == "locked"
+    # Nobody can take GONE 101 any more, so its rule asks for an advisor instead of blocking.
+    assert find(result, A).status == "needs_review"
     assert find(graph([program(named("x", "GONE 101"))], [], []), "GONE 101").required
 
 

@@ -13,7 +13,7 @@ from itertools import pairwise
 from ortools.sat.python import cp_model as cp
 
 from gamecock.audit.normalize import SCALE, ticks
-from gamecock.audit.problem import Problem
+from gamecock.audit.problem import Assignment, Problem
 from gamecock.audit.solve import Model, add_up
 from gamecock.domain.prerequisites import (
     PrereqAll,
@@ -27,12 +27,14 @@ from gamecock.domain.requirements import AllNode, AnyNode, AttestNode, ManualNod
 from gamecock.domain.student import CourseRecord, PlanPreferences, TermLabel
 from gamecock.planner.pool import Item, Pool, unsettled
 from gamecock.planner.terms import limit_for, season_of
-from gamecock.prereq.evaluate import evaluate
+from gamecock.prereq.evaluate import current, evaluate
 
 MENTION = re.compile(r"\b[A-Z]{4} \d{3}[A-Z]{0,2}\b")
+SUMMER_ONLY = "is offered only in summer, and this plan has no summer terms"
 SOLVED = (cp.OPTIMAL, cp.FEASIBLE)
 SEARCH_LIMIT = 4.0
 POLISH_LIMIT = 2.0
+AUDIT_LIMIT = 5.0
 # Weights that keep the parts of `effort` strictly in order.
 HOUR_TICK = 10**6
 SUBSTITUTION = 10**13
@@ -187,12 +189,13 @@ class _Plan(Model):
                 self.m.add_implication(both, p)
             return both
         if isinstance(expr, PrereqAny):
-            readable = [e for e in expr.items if not isinstance(e, PrereqOther)]
+            items = current(expr.items, self.records, self.pool.index)
+            readable = [e for e in items if not isinstance(e, PrereqOther)]
             parts = [self._ready(e, t, coreq, rid, escapes) for e in readable]
             if True in [p for p in parts if isinstance(p, bool)]:
                 return True
             options = [p for p in parts if not isinstance(p, bool)]
-            if len(readable) < len(expr.items):
+            if len(readable) < len(items):
                 # "MATH 142 or equivalent": the student may have the equivalent, but if the
                 # plan holds MATH 142 anyway, it has to come first.
                 if not options and not self.terms:
@@ -220,7 +223,8 @@ class _Plan(Model):
         if isinstance(expr, PrereqAll | PrereqAny):
             items = expr.items
             if isinstance(expr, PrereqAny):
-                items = tuple(e for e in items if not isinstance(e, PrereqOther))
+                known = current(items, self.records, self.pool.index)
+                items = tuple(e for e in known if not isinstance(e, PrereqOther))
             parts = [self._held(e, rid) for e in items]
         elif evaluate(expr, self.records, index=self.pool.index) != "unmet":
             return 1
@@ -272,6 +276,7 @@ class _Plan(Model):
             return
         load: list[list[cp.LinearExpr]] = [[] for _ in self.terms]
         held = set(self.prefs.locked_terms)
+        seasons = {season_of(t) for t in self.terms}
         for rid, item in items.items():
             row = self.by[rid]
             for t, term in enumerate(self.terms):
@@ -284,7 +289,11 @@ class _Plan(Model):
                 elif term in held:
                     self.m.add(here == 0).only_enforce_if(self._when(f"{term} is locked"))
                 if item.seasons and season_of(term) not in item.seasons:
-                    self.m.add(here == 0)
+                    self.m.add(here == 0).only_enforce_if(
+                        self._when(f"{item.label} {SUMMER_ONLY}")
+                        if item.seasons == {"summer"} and "summer" not in seasons
+                        else []
+                    )
         for t, term in enumerate(self.terms):
             limit = limit_for(term, self.prefs)
             room = max(0, limit * SCALE - current_load(self.records, term))
@@ -489,6 +498,22 @@ def short_of(problem: Problem) -> int | None:
     return round(answer.objective) if answer.found else None
 
 
+def finished(problem: Problem) -> Assignment | None:
+    """The assignment in which a plan completes every rule, or None when it does not.
+
+    An audit counts the hours that are left, so between two alternatives it can prefer one with
+    a course to take over one that waits only for an advisor. A plan has made that choice.
+    """
+    model = Model(problem)
+    gaps = add_up(shortfalls(model))
+    model.m.minimize(gaps)
+    answer = _solve(model.m, SEARCH_LIMIT)
+    if not answer.found:
+        return None
+    model.m.add(gaps <= round(answer.objective))
+    return model.optimize(AUDIT_LIMIT, work_only=True)
+
+
 def search(
     pool: Pool, prefs: PlanPreferences, terms: tuple[TermLabel, ...], *, explain: bool = True
 ) -> Outcome:
@@ -579,6 +604,9 @@ def search(
     reasons: tuple[str, ...] = (
         f"Finish in {len(terms)} term{'s' * (len(terms) > 1)}, from {terms[0]} to {terms[-1]}",
     )
-    if strict and explain:
-        reasons += blockers(pool, prefs, terms)
+    if explain:
+        named = blockers(pool, prefs, terms, short=short)
+        # More terms are no help to a course that needs a summer.
+        summer = bool(named) and all(SUMMER_ONLY in x for x in named)
+        reasons = named if summer else reasons + named
     return Outcome("infeasible", blockers=reasons)

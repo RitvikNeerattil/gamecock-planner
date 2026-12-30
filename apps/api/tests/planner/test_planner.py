@@ -563,3 +563,55 @@ def test_hours_no_plan_can_reach_are_excused_when_building_and_when_checking():
     free = credits("free", 0, fill_to_total=True, component="elective")
     request, catalog = ask([program(named("a", A), free, total=6)], [course(A), course(B)])
     assert check(A).outcome == "needs_changes"
+
+
+def test_a_prerequisite_that_left_the_catalog_is_for_an_advisor():
+    r = build([in_all(A)], [course(A, prerequisites=needs("GONE 101"))])
+    assert (layout(r), r.outcome) == ({"Fall 2027": [A]}, "conditional")
+    assert r.open_items == (f"{A}: confirm the prerequisite (GONE 101).",)
+    # Next to a course that still exists, it is no way around that course.
+    rule = dict(op="any", items=[needs(B), needs("GONE 101")])
+    courses = [course(A, prerequisites=rule), course(B)]
+    assert layout(build([in_all(A)], courses)) == {"Fall 2027": [B], "Spring 2028": [A]}
+    had = record("GONE 101", term="Fall 2020")
+    assert layout(build([in_all(A)], courses, [had])) == {"Fall 2027": [A]}
+
+
+def test_a_low_numbered_course_counts_where_a_program_names_it():
+    recital, other = "MUSC 100L", "DEMO 100"
+    courses = [course(recital, 1), course(other), course(A)]
+    p = program(named("recital", recital), credits("free", 3), total=4)
+    r = build([p], courses, [record(other), record(A)])
+    assert (layout(r), r.outcome) == ({"Fall 2027": [recital]}, "complete")
+    r = build([p], courses, [record(other), record(recital, credits=1)])
+    assert r.outcome == "conditional"  # Three elective hours are still a choice.
+
+
+def test_a_summer_course_in_a_plan_without_summers_is_named():
+    courses = [course(A, seasons=["summer"])]
+    r = build([in_all(A)], courses)
+    assert r.blockers == (f"{A} is offered only in summer, and this plan has no summer terms",)
+    assert layout(build([in_all(A)], courses, include_summers=True))["Summer 2028"] == [A]
+
+
+def test_a_plan_keeps_the_option_it_finishes():
+    # Both options need an advisor. An audit alone would count the hours nobody knows in option
+    # one as more work than the course that is missing in option two.
+    review = node("m", "manual", reason="Chosen with an advisor")
+    one = node("one", "all", children=[named("a", A), review], hours={"min": 12, "max": 12})
+    known = [named("b", B), node("n", "manual", reason="Chosen with an advisor")]
+    two = node("two", "all", children=known, hours={"min": 3, "max": 3})
+    programs = [program(node("pick", "any", children=[one, two]))]
+    r = checked(programs, None, Placement(course=A, term=FALL))
+    assert (r.outcome, r.unmet) == ("conditional", ())
+
+
+def test_residence_hours_inside_an_advisor_rule_are_an_open_question():
+    review = node("m", "manual", reason="Chosen with an advisor")
+    block = node("block", "all", children=[named("a", A), review], hours={"min": 12, "max": 12})
+    regs = dict(major_residency_share=0.5)
+    request, catalog = setup([program(block)], [], None, regs=regs)
+    prefs = PlanPreferences(start_term=FALL)
+    r = plan(PlanRequest(audit=request, preferences=prefs), catalog)
+    assert (r.outcome, r.unmet) == ("conditional", ())
+    assert any("cover the last 3 hours of major hours in residence" in x for x in r.open_items)

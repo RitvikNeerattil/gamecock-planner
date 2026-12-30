@@ -45,6 +45,7 @@ from gamecock.planner.pool import (
     placeholder_unit,
     unsettled,
 )
+from gamecock.planner.schedule import finished
 from gamecock.planner.terms import in_order, limit_for, season_of, term_range
 from gamecock.prereq.evaluate import evaluate
 
@@ -53,6 +54,11 @@ DISCLAIMER = (
     "checked."
 )
 _SATISFIED = ("complete", "in_progress")
+SECTIONS = {
+    "Carolina Core hours": "carolina_core",
+    "Major hours in residence": "major",
+    "Minor hours in residence": "minor",
+}
 
 
 def open_conditions(
@@ -149,7 +155,7 @@ class _Review:
         unsure = {(k, u) for k, s in problem.slots.items() for u in s.undecided}
         assumed(problem)
         self.problem = problem
-        self.assignment = solve(problem, work_only=True)
+        self.assignment = finished(problem) or solve(problem, work_only=True)
         self.result = report(problem, self.assignment)
 
         # The audit's independent checker accepts only real credit, so it checks the plan
@@ -342,6 +348,28 @@ class _Review:
 
     # The whole degree
 
+    def advised_hours(self, program: str, component: str) -> int:
+        """Published hours of a section that its courses leave to rules only an advisor or the
+        student can settle. Those rules are listed by themselves."""
+        slots, used = self.problem.slots, self.assignment
+        section = [k for k, s in slots.items() if s.program == program and s.component == component]
+        waiting: dict[str, int] = {}
+        for k in sorted(section, key=lambda k: -len(slots[k].ancestors)):
+            s = slots[k]
+            if s.optional or not s.block_minimum or k not in used.active:
+                continue
+            if used.active.isdisjoint(unsettled(self.problem, k)):
+                continue
+            inside = [j for j, t in slots.items() if k in t.ancestors and not t.reuse]
+            taken = {i for j in inside for u in used.selected[j] for i in u.ids}
+            waiting[k] = max(
+                0,
+                s.block_minimum
+                - sum(self.problem.ledger.singles[i].hours for i in taken)
+                - sum(waiting.get(j, 0) for j in inside),
+            )
+        return sum(waiting.values())
+
     def gaps(self, result: AuditResult) -> None:
         for p in result.programs:
 
@@ -367,6 +395,13 @@ class _Review:
                 short = round(h.required - h.earned - h.in_progress, 3)
                 if h.met is None:
                     self.open.append(f"{p.title}: ask your advisor to confirm {h.label.lower()}.")
+                elif short > 0 and ticks(short) <= self.advised_hours(
+                    p.program_id, SECTIONS.get(h.label, "")
+                ):
+                    self.open.append(
+                        f"{p.title}: ask your advisor which courses cover the last {short:g} "
+                        f"hours of {h.label.lower()}. This plan has no courses for them yet."
+                    )
                 elif short > 0:
                     self.unmet.append(
                         f"{p.title}: {short:g} more hours needed for {h.label.lower()}."

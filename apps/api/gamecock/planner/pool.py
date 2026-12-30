@@ -11,6 +11,7 @@ from gamecock.audit.normalize import (
     Unit,
     bundle,
     make_unit,
+    named_low,
     ticks,
 )
 from gamecock.audit.problem import Problem, Slot
@@ -177,6 +178,8 @@ class Builder:
         self.records = tuple(base.records.values())
         self.map_items = [i for p in base.programs for t in p.major_map for i in t.items]
         self.conflicts = all_conflicts(base)
+        self.lowest = base.catalog.regulations.max_remedial_number
+        self.low = named_low(base.programs, base.index, self.lowest)
         self.items: dict[str, Item] = {}
         self.units: dict[str, Unit] = {}
         self.reserved: dict[str, str] = {}
@@ -192,10 +195,7 @@ class Builder:
             return self.seen[key]
         self.seen[key] = None
         courses = index.equivalents(code)
-        if (
-            not courses
-            or (number_of(code) or 0) <= self.base.catalog.regulations.max_remedial_number
-        ):
+        if not courses or ((number_of(code) or 0) <= self.lowest and code not in self.low):
             return None
         code = code if code in index.courses else courses[0].code
         earlier = [i for i, u in self.base.singles.items() if u.codes & names]

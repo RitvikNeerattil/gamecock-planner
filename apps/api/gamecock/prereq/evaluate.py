@@ -19,6 +19,21 @@ from gamecock.domain.student import CourseRecord, TermLabel
 _ORDER: tuple[PrereqStatus, ...] = ("confirmed", "conditional", "unresolved", "unmet")
 
 
+def current(
+    items: Sequence[PrereqExpr], records: Sequence[CourseRecord], index: CourseIndex
+) -> tuple[PrereqExpr, ...]:
+    """The alternatives a student can still use. A course that has left the catalog is one only
+    for a student who has it, or when the bulletin names nothing else."""
+    left = tuple(i for i in items if not (isinstance(i, PrereqCourse) and _gone(i, index)))
+    had = {c for r in records for c in index.aliases(r.code)}
+    kept = tuple(i for i in items if i in left or (isinstance(i, PrereqCourse) and i.course in had))
+    return kept if left else tuple(items)
+
+
+def _gone(node: PrereqCourse, index: CourseIndex) -> bool:
+    return bool(index.courses) and not index.equivalents(node.course)
+
+
 def evaluate(
     expr: PrereqExpr | None,
     records: Sequence[CourseRecord],
@@ -34,10 +49,13 @@ def evaluate(
         if isinstance(node, PrereqOther):
             return "unresolved"
         if isinstance(node, PrereqAll | PrereqAny):
-            combine = max if isinstance(node, PrereqAll) else min
-            return combine((visit(i) for i in node.items), key=_ORDER.index)
+            if isinstance(node, PrereqAll):
+                return max((visit(i) for i in node.items), key=_ORDER.index)
+            return min((visit(i) for i in current(node.items, records, catalog)), key=_ORDER.index)
 
-        results: list[PrereqStatus] = ["unmet"]
+        # Nobody can take a course that has left the catalog, so its rule is for an advisor.
+        gone = isinstance(node, PrereqCourse) and _gone(node, catalog)
+        results: list[PrereqStatus] = ["unresolved" if gone else "unmet"]
         for record in records:
             if record.superseded or record.status in ("withdrawn", "no_credit"):
                 continue
