@@ -5,18 +5,16 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { getCourse } from "../api/client";
 import type { CourseDetail, PrereqExpr } from "../api/types";
 import { useRequest } from "../api/use-request";
-import { formatHours } from "../domain/courses";
+import { formatHours, isCatalogCode } from "../domain/courses";
 import { describeLeaf, isGroup } from "../domain/prerequisites";
 import { usePlanner } from "../planner-context";
 import { External, Notice } from "./parts";
 import { CatalogDate } from "./provenance";
 
-const CATALOG_CODE = /^[A-Z]{4} [A-Z]?\d{3}[A-Z]{0,2}$/;
-
 /** A course code that opens its details. Codes no catalog can hold stay plain text. */
 export function CourseCode({ code }: { code: string }) {
   const { showCourse } = usePlanner();
-  if (!CATALOG_CODE.test(code)) return <span className="code">{code}</span>;
+  if (!isCatalogCode(code)) return <span className="code">{code}</span>;
   return (
     <button type="button" className="link code" onClick={() => showCourse(code)}>{code}</button>
   );

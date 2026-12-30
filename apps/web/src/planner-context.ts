@@ -6,8 +6,8 @@ import type { ApiError } from "./api/client";
 import type { Meta, ProgramSummary } from "./api/types";
 import type { Session, SessionAction } from "./session/state";
 
-/** In order. M6 adds `planner` here, a label in STEP_LABELS, and its case in planner-app.tsx. */
-export const STEPS = ["upload", "review", "programs", "audit", "graph"] as const;
+/** In order. */
+export const STEPS = ["upload", "review", "programs", "audit", "graph", "plan"] as const;
 export type Step = (typeof STEPS)[number];
 
 export const STEP_LABELS: Record<Step, string> = {
@@ -16,6 +16,7 @@ export const STEP_LABELS: Record<Step, string> = {
   programs: "Programs",
   audit: "Audit",
   graph: "Graph",
+  plan: "Plan",
 };
 
 /** What the header and several steps need to know about the catalog. */

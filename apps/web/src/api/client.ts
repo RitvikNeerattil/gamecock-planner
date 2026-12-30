@@ -1,6 +1,6 @@
 import type {
-  AuditRequest, AuditResult, CourseDetail, GraphRequest, Meta, ParsedTranscript, PrereqGraph,
-  ProgramList,
+  AuditRequest, AuditResult, CourseDetail, GraphRequest, Meta, ParsedTranscript,
+  PlanCheckRequest, PlanRequest, PlanResult, PrereqGraph, ProgramList,
 } from "./types";
 
 /** A failed request. `code` is the API's stable error code, or `network` if nothing answered. */
@@ -69,6 +69,14 @@ export function auditDegree(request: AuditRequest, signal?: AbortSignal): Promis
 
 export function buildGraph(request: GraphRequest, signal?: AbortSignal): Promise<PrereqGraph> {
   return postJson("/api/v1/graph", request, signal);
+}
+
+export function buildPlan(request: PlanRequest, signal?: AbortSignal): Promise<PlanResult> {
+  return postJson("/api/v1/plan", request, signal);
+}
+
+export function checkPlan(request: PlanCheckRequest, signal?: AbortSignal): Promise<PlanResult> {
+  return postJson("/api/v1/plan/check", request, signal);
 }
 
 export function getMeta(signal?: AbortSignal): Promise<Meta> {

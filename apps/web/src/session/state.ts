@@ -2,8 +2,11 @@
  * Everything the student gave us. It lives in React state and nowhere else: not in storage,
  * cookies, the URL or logs. The only way out is a file the student saves (file.ts).
  */
-import type { CourseRecord, ParsedTranscript, ParseIssue, TranscriptTotals } from "../api/types";
+import type {
+  CourseRecord, ParsedTranscript, ParseIssue, PlanPreferences, PlanResult, TranscriptTotals,
+} from "../api/types";
 import { reviewKey } from "../domain/issues";
+import type { PlanItem } from "../domain/plan";
 
 export interface Session {
   records: CourseRecord[];
@@ -16,6 +19,11 @@ export interface Session {
   /** Both as `program-id/node-id`, the form the audit takes. */
   attested: string[];
   choices: string[];
+  /** Null until the student changes one. The planner then suggests them. */
+  preferences: PlanPreferences | null;
+  plan: PlanItem[] | null;
+  /** The API's last answer about the plan, and the request it answers. Never saved. */
+  checked: { key: string; result: PlanResult } | null;
   /** Counts changes, so we know whether the last saved file is out of date. */
   revision: number;
   savedRevision: number;
@@ -23,7 +31,7 @@ export interface Session {
 
 export type SavedSession = Pick<
   Session,
-  "records" | "reviewed" | "year" | "programIds" | "attested" | "choices"
+  "records" | "reviewed" | "year" | "programIds" | "attested" | "choices" | "preferences" | "plan"
 >;
 
 export type SessionAction =
@@ -38,6 +46,13 @@ export type SessionAction =
   | { type: "attested"; key: string; value: boolean }
   | { type: "choice-made"; siblings: string[]; key: string | null }
   | { type: "answers-cleared" }
+  | { type: "preferences-set"; preferences: PlanPreferences }
+  | {
+    type: "plan-built"; preferences: PlanPreferences; plan: PlanItem[]; key: string;
+    result: PlanResult;
+  }
+  | { type: "plan-edited"; plan: PlanItem[] | null }
+  | { type: "plan-checked"; key: string; result: PlanResult }
   | { type: "file-opened"; saved: SavedSession }
   | { type: "file-saved" }
   | { type: "reset" };
@@ -47,7 +62,7 @@ export const MAX_PROGRAMS = 6;
 
 export const emptySession: Session = {
   records: [], printed: null, issues: [], reviewed: [], year: null, programIds: [],
-  attested: [], choices: [], revision: 0, savedRevision: 0,
+  attested: [], choices: [], preferences: null, plan: null, checked: null, revision: 0, savedRevision: 0,
 };
 
 function toggled(list: readonly string[], item: string): string[] {
@@ -88,7 +103,10 @@ function change(session: Session, action: SessionAction): Session {
     case "year-chosen":
       if (action.year === session.year) return session;
       // Programs, confirmations and choices name things in one year's catalog.
-      return { ...session, year: action.year, programIds: [], attested: [], choices: [] };
+      return {
+        ...session, year: action.year, programIds: [], attested: [], choices: [], plan: null,
+        checked: null,
+      };
     case "program-toggled": {
       const programIds = toggled(session.programIds, action.id);
       const kept = (key: string) => programIds.includes(key.split("/", 1)[0]!);
@@ -98,6 +116,8 @@ function change(session: Session, action: SessionAction): Session {
         programIds,
         attested: session.attested.filter(kept),
         choices: session.choices.filter(kept),
+        // An open choice belongs to a requirement of its program. Planned courses can stay.
+        plan: session.plan?.filter((item) => !item.requirement || kept(item.requirement)) ?? null,
       };
     }
     case "attested": {
@@ -110,9 +130,21 @@ function change(session: Session, action: SessionAction): Session {
     }
     case "answers-cleared":
       return { ...session, attested: [], choices: [] };
+    case "preferences-set":
+      return { ...session, preferences: action.preferences };
+    case "plan-built":
+      return {
+        ...session,
+        preferences: action.preferences,
+        plan: action.plan,
+        checked: { key: action.key, result: action.result },
+      };
+    case "plan-edited":
+      return { ...session, plan: action.plan };
     case "file-opened":
       return { ...emptySession, ...action.saved };
     case "file-saved":
+    case "plan-checked":
     case "reset":
       return session;
   }
@@ -121,6 +153,9 @@ function change(session: Session, action: SessionAction): Session {
 export function sessionReducer(session: Session, action: SessionAction): Session {
   if (action.type === "reset") return emptySession;
   if (action.type === "file-saved") return { ...session, savedRevision: session.revision };
+  if (action.type === "plan-checked") {
+    return { ...session, checked: { key: action.key, result: action.result } };
+  }
   const next = change(session, action);
   if (next === session) return session;
   const revision = session.revision + 1;
