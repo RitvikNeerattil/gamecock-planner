@@ -1,14 +1,16 @@
 """Compare the solver with exhaustive search on small random catalogs.
 
 The scoring here follows docs/ARCHITECTURE.md and works from the published program only. It must
-not use ``Problem``, ``Slot`` or the solver, or it would repeat their mistakes.
+not use ``Problem``, ``Slot`` or the solver, or it would repeat their mistakes. Lecture and lab
+bundles are not generated here; test_nodes.py covers them.
 """
 
 from collections import Counter
 from fractions import Fraction
 from itertools import combinations, product
+from math import prod
 
-from hypothesis import HealthCheck, given, settings
+from hypothesis import HealthCheck, assume, given, settings
 from hypothesis import strategies as st
 
 from gamecock.audit.check import check
@@ -22,54 +24,116 @@ from .fixtures import A, B, C, D, course, credits, named, node, program, record,
 CODES = (A, B, C, D)
 EXCLUSIVE = {"major", "carolina_core", "college", "program"}
 OVERLAY_ALLOWED = {"AIU", "GHS"}
+ZERO = Fraction(0)
 
 
-class Leaf:
-    def __init__(self, pid, spec, component, path):
-        self.pid, self.spec, self.component, self.path = pid, spec, component, path
-        self.key = f"{pid}/{spec['id']}"
-        self.reuse = spec.get("co_satisfy", False)
-        self.optional = spec.get("optional", False)
+class Entry:
+    """One published node with what it inherits."""
+
+    def __init__(self, pid, spec, parent, *, prereq=False):
+        self.pid, self.spec, self.key = pid, spec, f"{pid}/{spec['id']}"
+        self.type = spec["type"]
+        self.group = self.type in ("any", "all")
+        self.above = (*parent.above, parent.key) if parent else ()
+        self.prereq = prereq
+        self.component = spec.get("component") or (parent.component if parent else None)
+        self.minimum = spec.get("min_grade") or (parent.minimum if parent else None)
+        self.reuse = spec.get("co_satisfy", False) or bool(parent and parent.reuse)
+        self.optional = spec.get("optional", False) or bool(parent and parent.optional)
+        # Always required: nothing above it offers a choice.
+        self.always = parent is None or (parent.always and parent.type != "any")
+        self.children = []
+
+    @property
+    def degree(self):
+        return not (self.prereq or self.reuse)
+
+    @property
+    def specificity(self):
+        if self.type == "course":
+            return 3
+        f = self.spec["filter"]
+        if f["courses"]:
+            return 2
+        return int(bool(f["outcomes"]) or any(r.get("subject") for r in f["ranges"]))
 
 
 class Search:
-    """Every feasible assignment, scored on the first seven objective levels."""
+    """Every feasible assignment, scored on every objective level except the tie-break."""
 
-    def __init__(self, programs, records, courses, core, regs):
+    def __init__(self, programs, records, courses, core, regs, attested=(), choices=()):
         self.programs = [p.model_dump(mode="json", exclude_none=True) for p in programs]
         self.records = {r.id: r for r in records}
         self.courses = {c.code: c for c in courses}
         self.core, self.regs = core, regs
-        self.leaves = []
-        self.groups = []
+        self.attested = set(attested)
+        self.entries = {}
         for p in self.programs:
             for root in p["requirements"]:
-                self.walk(p["id"], root, root["component"], ())
-        self.by_key = {leaf.key: leaf for leaf in self.leaves}
+                self.walk(p["id"], root, None)
+            if "prerequisites" in p:
+                self.walk(p["id"], p["prerequisites"], None, prereq=True)
+        self.leaves = [e for e in self.entries.values() if "filter" in e.spec or e.type == "course"]
+        self.choices = {
+            k
+            for choice in choices
+            for k in (choice, *self.entries[choice].above)
+            if self.entries[k].above and self.entries[self.entries[k].above[-1]].type == "any"
+        }
 
-    def walk(self, pid, spec, component, path):
-        if spec["type"] in ("any", "all"):
-            if spec["type"] == "any":
-                self.groups.append((f"{pid}/{spec['id']}", spec))
-            for child in spec["children"]:
-                self.walk(pid, child, component, (*path, f"{pid}/{child['id']}"))
-        else:
-            self.leaves.append(Leaf(pid, spec, component, path))
+    def walk(self, pid, spec, parent, *, prereq=False):
+        e = Entry(pid, spec, parent, prereq=prereq)
+        self.entries[e.key] = e
+        for child in spec.get("children", ()):
+            e.children.append(self.walk(pid, child, e, prereq=prereq))
+        return e
+
+    def selects(self, leaf, r):
+        s = leaf.spec
+        if leaf.type == "course":
+            return s["course"] == r.code
+        f = s["filter"]
+        subject, number = r.code.split()
+        return r.code not in f["exclude_courses"] and (
+            r.code in f["courses"]
+            or bool(self.outcomes(r) & set(f["outcomes"]))
+            or any(
+                x.get("subject", subject) == subject and int(number) >= x["min_number"]
+                for x in f["ranges"]
+            )
+        )
+
+    def grade_ok(self, leaf, r):
+        """None for a pass that does not say whether it reaches a C."""
+        if r.status == "in_progress" or leaf.minimum is None:
+            return True
+        return {"A": True, "TA": True, "D": False, "S": None}[r.grade]
 
     def accepts(self, leaf, r):
-        s = leaf.spec
-        if s["type"] == "course":
-            return s["course"] == r.code
-        if s["type"] == "manual":
+        return self.selects(leaf, r) and self.grade_ok(leaf, r) is True
+
+    def undecidable(self, e):
+        if e.type == "manual":
+            return True
+        if e.type == "attest":
+            return e.key not in self.attested
+        if e.group:
+            required = [c for c in e.children if not c.spec.get("optional")]
+            need = e.spec["n"] if e.type == "any" else len(required)
+            return sum(not self.undecidable(c) for c in required) < need
+        rows = [r for r in self.records.values() if self.selects(e, r)]
+        good = [r for r in rows if self.grade_ok(e, r)]
+        if not any(self.grade_ok(e, r) is None for r in rows):
             return False
-        f = s["filter"]
-        return r.code in f["courses"] or bool(self.outcomes(r) & set(f["outcomes"]))
+        if e.type == "credits":
+            return self.hours({r.id for r in good}) < Fraction(e.spec["required_hours"])
+        return len(good) < e.spec.get("n", 1)
 
     def outcomes(self, r):
         return {c.outcome for c in self.courses[r.code].core}
 
     def overlay(self, r, a, b):
-        if "course" in (a.spec["type"], b.spec["type"]):
+        if "course" in (a.type, b.type):
             return False
         pairs = {(c.outcome, o) for c in self.courses[r.code].core for o in c.overlay_with}
         return any(
@@ -81,6 +145,8 @@ class Search:
     def together(self, r, a, b):
         if a.pid != b.pid or a.reuse or b.reuse:
             return True
+        if a.prereq or b.prereq:
+            return not (a.prereq and b.prereq)
         parts = {a.component, b.component}
         if parts == {"carolina_core"}:
             return self.overlay(r, a, b)
@@ -94,49 +160,56 @@ class Search:
                     yield frozenset(leaf.key for leaf in chosen)
 
     def activations(self):
+        """Every allowed way to pick alternatives, as the set of nodes in use."""
         options = []
-        for key, spec in self.groups:
-            pid = key.split("/")[0]
-            children = [c for c in spec["children"] if not c.get("optional")]
-            picks = list(combinations(children, spec["n"]))
-            fewest = min(sum(c["type"] == "manual" for c in pick) for pick in picks)
-            options.append(
-                [
-                    (key, {f"{pid}/{c['id']}" for c in pick}, sum(c["fallback"] for c in pick))
-                    for pick in picks
-                    if sum(c["type"] == "manual" for c in pick) == fewest
-                ]
-            )
+        for e in self.entries.values():
+            if e.type != "any":
+                continue
+            children = [c for c in e.children if not c.spec.get("optional")]
+            picks = [
+                pick
+                for pick in combinations(children, e.spec["n"])
+                if self.choices.intersection(c.key for c in e.children) <= {c.key for c in pick}
+            ]
+            doubts = [
+                sum(self.undecidable(c) for c in pick if c.key not in self.choices)
+                for pick in picks
+            ]
+            dropped = [
+                {c.key for c in e.children} - {c.key for c in pick}
+                for pick, n in zip(picks, doubts, strict=True)
+                if n == min(doubts)
+            ]
+            options.append(dropped)
+        found = set()
         for picks in product(*options):
-            on = set().union(*(p[1] for p in picks)) if picks else set()
-            children = {
-                f"{key.split('/')[0]}/{c['id']}"
-                for key, spec in self.groups
-                for c in spec["children"]
-            }
-            off = children - on
-            active = {leaf.key for leaf in self.leaves if not off.intersection(leaf.path)}
-            yield active, sum(p[2] for p in picks)
+            off = set().union(*picks)
+            found.add(
+                frozenset(k for k, e in self.entries.items() if not off.intersection((*e.above, k)))
+            )
+        return found
 
     def hours(self, ids):
-        return sum((Fraction(self.records[i].hours) for i in ids), Fraction(0))
+        return sum((Fraction(self.records[i].hours) for i in ids), ZERO)
 
-    def demand(self, pid, spec):
-        kind = spec["type"]
-        if kind == "course":
-            return Fraction(self.courses[spec["course"]].hours.min)
-        if kind == "count":
-            return Fraction(3 * spec["n"])
-        if kind == "credits":
-            return Fraction(spec["required_hours"])
+    def demand(self, e):
+        s = e.spec
+        if e.type == "credits":
+            return Fraction(s["required_hours"])
+        if "hours" in s:
+            return Fraction(s["hours"]["min"])
+        if e.type == "course":
+            return Fraction(self.courses[s["course"]].hours.min)
+        if e.type == "count":
+            return Fraction(3 * s["n"])
         parts = sorted(
-            self.demand(pid, c)
-            for c in spec["children"]
-            if c["type"] != "manual" and not c.get("optional")
+            self.demand(c)
+            for c in e.children
+            if c.type != "manual" and not c.spec.get("optional") and not c.reuse
         )
-        return sum(parts[: spec["n"]] if kind == "any" else parts, Fraction(0))
+        return sum(parts[: s["n"]] if e.type == "any" else parts, ZERO)
 
-    def score(self, active, fallbacks, chosen):
+    def score(self, active, chosen):
         """None when infeasible. ``chosen`` maps a record to the leaves it fills."""
         ids = {leaf.key: set() for leaf in self.leaves}
         for rid, keys in chosen.items():
@@ -144,75 +217,89 @@ class Search:
                 ids[k].add(rid)
         if any(ids[k] and k not in active for k in ids):
             return None
-        filled = work = major_work = short = pending = specific = 0
+        filled = work = major_work = short = away_short = pending = specific = 0
+        fallbacks = sum(self.entries[k].spec["fallback"] for k in active)
         for p in self.programs:
             before = work
+            everything = [e for e in self.entries.values() if e.pid == p["id"]]
             own = [leaf for leaf in self.leaves if leaf.pid == p["id"]]
             total = Fraction(p["total_hours"]["min"])
             left = {}
+            free = {}
             for leaf in own:
                 s, got = leaf.spec, ids[leaf.key]
-                left[leaf.key] = Fraction(0)
-                if s["type"] == "manual":
-                    continue
-                if s["type"] == "credits":
+                if leaf.type == "credits":
                     need = Fraction(s["required_hours"])
                     if s.get("fill_to_total"):
-                        others = set().union(*(ids[x.key] for x in own if x is not leaf), set())
+                        others = set().union(
+                            *(ids[x.key] for x in own if x is not leaf and not x.prereq), set()
+                        )
                         need = max(need, total - self.hours(others))
                     if any(self.hours(got) - self.hours({i}) >= need for i in got):
                         return None
-                    rest = max(Fraction(0), need - self.hours(got))
-                    if s.get("fill_to_total"):
-                        rest = Fraction(0)
+                    rest = max(ZERO, need - self.hours(got))
                 else:
                     limit = s.get("n", 1)
                     if len(got) > limit:
                         return None
-                    rest = self.demand(p["id"], s) / limit * (limit - len(got))
-                    if s["type"] == "course" and not leaf.path and not leaf.optional:
+                    rest = self.demand(leaf) / limit * (limit - len(got))
+                    if leaf.type == "course" and leaf.always and not leaf.optional:
                         filled += len(got)
                 if leaf.key in active and not leaf.optional:
-                    left[leaf.key] = rest
-                    work += rest
-                if not leaf.optional:
-                    pending += sum(self.records[i].status == "in_progress" for i in got)
-                    if s["type"] == "course":
-                        specific += 3 * len(got)
+                    if s.get("fill_to_total"):
+                        free[leaf.key] = rest
                     else:
-                        specific += len(got) * (2 if s["filter"]["courses"] else 1)
-            degree = [leaf for leaf in own if not leaf.reuse]
+                        left[leaf.key] = rest
+                if not leaf.optional:
+                    waiting = sum(self.records[i].status == "in_progress" for i in got)
+                    pending += waiting * (2 if leaf.specificity else 1)
+                    specific += leaf.specificity * len(got)
 
-            def scope(component, degree=degree, left=left):
-                keys = [x.key for x in degree if x.component == component]
-                used = set().union(*(ids[k] for k in keys), set())
-                return used, sum((left[k] for k in keys), Fraction(0))
+            # A group's own published hours, innermost group first.
+            for e in sorted(everything, key=lambda e: -len(e.above)):
+                if not e.group or "hours" not in e.spec or e.optional or e.reuse:
+                    continue
+                if e.key not in active:
+                    continue
+                inside = {x.key for x in everything if e.key in x.above and not x.reuse}
+                got = set().union(*(ids[k] for k in inside & ids.keys()), set())
+                rest = sum((v for k, v in (left | free).items() if k in inside), ZERO)
+                left[e.key] = max(ZERO, e.spec["hours"]["min"] - self.hours(got) - rest)
+            work += sum(left.values(), ZERO)
 
-            uses = Counter(i for x in degree if x.component == "carolina_core" for i in ids[x.key])
+            def scope(component, everything=everything, left=left):
+                keys = [x.key for x in everything if x.degree and x.component == component]
+                used = set().union(*(ids[k] for k in keys if k in ids), set())
+                return used, sum((left.get(k, ZERO) for k in keys), ZERO)
+
+            uses = Counter(
+                i
+                for x in own
+                if x.component == "carolina_core" and not x.prereq
+                for i in ids[x.key]
+            )
             if uses and (
                 max(uses.values()) > 2
                 or sum(n == 2 for n in uses.values()) > self.core["max_overlays"]
             ):
                 return None
-            if any(x.component == "carolina_core" for x in degree):
+            if any(x.degree and x.component == "carolina_core" for x in everything):
                 used, rest = scope("carolina_core")
-                work += max(Fraction(0), self.core["minimum_hours"] - self.hours(used) - rest)
+                work += max(ZERO, self.core["minimum_hours"] - self.hours(used) - rest)
             share = Fraction(self.regs[f"{p['kind']}_residency_share"])
-            if share and any(x.component == p["kind"] for x in degree):
+            if share and any(x.degree and x.component == p["kind"] for x in everything):
                 used, rest = scope(p["kind"])
                 need = sum(
-                    self.demand(p["id"], r)
-                    for r in p["requirements"]
-                    if r["component"] == p["kind"]
-                    and not r.get("co_satisfy")
-                    and not r.get("optional")
+                    self.demand(e)
+                    for e in everything
+                    if not e.above and e.degree and e.component == p["kind"] and not e.optional
                 )
                 if p["kind"] == "minor":
                     need = max(need, total)
                 usc = self.hours({i for i in used if self.records[i].origin == "usc"})
                 away = self.hours(used) - usc
                 goal = max(share * need, share / (1 - share) * away)
-                work += max(Fraction(0), goal - usc - rest)
+                work += max(ZERO, goal - usc - rest)
             if p["kind"] == "major":
                 major_work += work - before
             for rule in p["sharing"]:
@@ -222,30 +309,44 @@ class Search:
                 }
                 if len(mine & theirs) > rule["max_courses"]:
                     return None
-            applied = set().union(*(ids[x.key] for x in own), set())
-            short += max(Fraction(0), total - self.hours(applied))
+            applied = set().union(*(ids[x.key] for x in own if not x.prereq), set())
+            short += max(ZERO, total - self.hours(applied))
             if p["kind"] == "major":
                 usc = self.hours({i for i in applied if self.records[i].origin == "usc"})
                 minimum = self.regs["residency"][0]["minimum_hours"]
-                short += max(Fraction(0), Fraction(minimum) - usc)
-        return filled, -work, -major_work, -short, -fallbacks, -pending, specific
+                away_short += max(ZERO, Fraction(minimum) - usc)
+        return (
+            filled,
+            -work,
+            -major_work,
+            -short,
+            -away_short,
+            -fallbacks,
+            -pending,
+            specific,
+        )
 
     @staticmethod
     def scoped(p, ref, leaf):
         same = leaf.pid == p["id"]
         return (
-            not leaf.reuse
+            leaf.degree
             and leaf.component == ref["component"]
             and (ref["where"] == "anywhere" or same == (ref["where"] == "this"))
+        )
+
+    def size(self):
+        return len(self.activations()) * prod(
+            len(list(self.uses(r))) for r in self.records.values()
         )
 
     def best(self):
         options = [list(self.uses(r)) for r in self.records.values()]
         return max(
             score
-            for active, fallbacks in self.activations()
+            for active in self.activations()
             for picks in product(*options)
-            if (score := self.score(active, fallbacks, dict(zip(self.records, picks, strict=True))))
+            if (score := self.score(active, dict(zip(self.records, picks, strict=True))))
             is not None
         )
 
@@ -253,24 +354,43 @@ class Search:
 @st.composite
 def leaf(draw, key, outcomes=False):
     kind = draw(st.sampled_from(["course", "course", "credits", "count"]))
+    grade = draw(st.sampled_from([{}, {}, {}, {"min_grade": "C"}]))
     if kind == "course":
-        return named(key, draw(st.sampled_from(CODES)))
+        return named(key, draw(st.sampled_from(CODES)), **grade)
     if outcomes and draw(st.booleans()):
         selector = {"outcomes": [draw(st.sampled_from(["AIU", "SCI"]))]}
+    elif draw(st.integers(0, 3)) == 0:
+        selector = {"ranges": [{"subject": "DEMO", "min_number": draw(st.integers(201, 203))}]}
     else:
         selector = {"courses": draw(st.lists(st.sampled_from(CODES), min_size=1, unique=True))}
+    if "courses" not in selector and draw(st.booleans()):
+        selector["exclude_courses"] = [draw(st.sampled_from(CODES))]
     if kind == "credits":
-        return credits(key, draw(st.sampled_from([1, 3, 4, 6])), selector)
-    return node(key, "count", n=draw(st.integers(1, 2)), filter=selector)
+        return credits(key, draw(st.sampled_from([1, 3, 4, 6])), selector, **grade)
+    return node(key, "count", n=draw(st.integers(1, 2)), filter=selector, **grade)
+
+
+def published_hours(draw):
+    if draw(st.integers(0, 2)):
+        return {}
+    n = draw(st.sampled_from([3, 4, 6, 7]))
+    return {"hours": {"min": n, "max": n + draw(st.integers(0, 2))}}
 
 
 @st.composite
-def branch(draw, key):
-    kind = draw(st.sampled_from(["leaf", "leaf", "all", "manual"]))
+def branch(draw, key, deep=True):
+    kind = draw(st.sampled_from(["leaf", "leaf", "leaf", "group", "manual", "attest"]))
     if kind == "manual":
         return node(key, "manual", reason="Approval")
-    if kind == "all":
-        return node(key, "all", children=[draw(leaf(f"{key}-{i}")) for i in range(2)])
+    if kind == "attest":
+        return node(key, "attest", prompt="Placed out?")
+    if kind == "group" and deep:
+        children = [draw(branch(f"{key}-{i}", deep=False)) for i in range(2)]
+        required = sum(not c.get("optional") for c in children)
+        extra = published_hours(draw)
+        if required and draw(st.booleans()):
+            return node(key, "any", n=1, children=children, **extra)
+        return node(key, "all", children=children, **extra)
     return draw(leaf(key)) | {
         "fallback": draw(st.sampled_from([False, False, True])),
         "optional": draw(st.sampled_from([False, False, False, True])),
@@ -283,11 +403,20 @@ def root(draw, key):
     if component != "carolina_core" and draw(st.integers(0, 2)) == 0:
         children = [draw(branch(f"{key}-{i}")) for i in range(draw(st.integers(2, 3)))]
         choices = sum(not c.get("optional") for c in children)
+        extra = {"component": component} | published_hours(draw)
+        if draw(st.booleans()):
+            return node(key, "all", children=children, **extra)
         if choices:
             n = draw(st.integers(1, min(2, choices)))
-            return node(key, "any", n=n, children=children, component=component)
+            return node(key, "any", n=n, children=children, **extra)
     flags = draw(st.sampled_from([{}, {}, {}, {"optional": True}, {"co_satisfy": True}]))
     return draw(leaf(key, component == "carolina_core")) | {"component": component} | flags
+
+
+def nodes(spec):
+    yield spec
+    for child in spec.get("children", ()):
+        yield from nodes(child)
 
 
 @st.composite
@@ -312,14 +441,17 @@ def catalogs(draw):
             )
         )
     records = [
+        # Transfer credit may be worth fewer or more hours than the course here.
         record(
             c.code,
-            credits=c.hours.min,
+            credits=draw(st.sampled_from([c.hours.min, c.hours.min, 3])),
             **draw(
                 st.sampled_from(
                     [
                         {},
                         {},
+                        {"grade": "D"},
+                        {"grade": "S"},
                         {"origin": "transfer", "grade": "TA"},
                         {"status": "in_progress", "grade": None},
                     ]
@@ -331,19 +463,25 @@ def catalogs(draw):
     ]
     roots = [draw(root(f"r{i}")) for i in range(draw(st.integers(1, 3)))]
     if draw(st.booleans()):
-        fill = credits("fill", 0, {"courses": list(CODES)}, fill_to_total=True)
+        fill = credits("fill", draw(st.sampled_from([0, 0, 3])), fill_to_total=True)
         roots.append(fill | {"component": "elective"})
-    programs = [program(*roots, total=draw(st.sampled_from([3, 6, 9])))]
-    if draw(st.integers(0, 2)) == 0:
+        if draw(st.integers(0, 2)) == 0:
+            # Free electives inside a block with its own published hours, as in real programs.
+            wrapped = node("wrap", "all", children=roots[-2:], component="program")
+            roots[-2:] = [wrapped | published_hours(draw)]
+    before = {"prerequisites": draw(leaf("before"))} if draw(st.integers(0, 4)) == 0 else {}
+    programs = [program(*roots, total=draw(st.sampled_from([3, 6, 9])), **before)]
+    second = draw(st.sampled_from([None, None, None, "minor", "minor", "major"]))
+    if second:
         rule = dict(
-            a={"component": "minor"},
+            a={"component": second},
             b={"component": "major", "where": "others"},
             max_courses=draw(st.integers(0, 1)),
             note="Limit",
             source_id="pub",
         )
-        minor = [draw(leaf(f"m{i}")) for i in range(draw(st.integers(1, 2)))]
-        programs.append(program(*minor, pid="minor", kind="minor", sharing=[rule]))
+        extra = [draw(leaf(f"m{i}")) for i in range(draw(st.integers(1, 2)))]
+        programs.append(program(*extra, pid="second", kind=second, sharing=[rule]))
     core = {"minimum_hours": draw(st.sampled_from([0, 6])), "max_overlays": draw(st.integers(0, 1))}
     regs = {
         "residency": [
@@ -352,7 +490,17 @@ def catalogs(draw):
         "major_residency_share": draw(st.sampled_from([0, 0.5, 0.75])),
         "minor_residency_share": draw(st.sampled_from([0, 0.5])),
     }
-    return programs, records, courses, core, regs
+    every = [n for r in roots for n in nodes(r)]
+    attested = [f"main/{n['id']}" for n in every if n["type"] == "attest" and draw(st.booleans())]
+    options = [
+        f"main/{c['id']}"
+        for n in every
+        if n["type"] == "any"
+        for c in n["children"]
+        if not c.get("optional")
+    ]
+    choices = [draw(st.sampled_from(options))] if options and draw(st.integers(0, 3)) == 0 else []
+    return programs, records, courses, core, regs, attested, choices
 
 
 @settings(
@@ -360,12 +508,14 @@ def catalogs(draw):
 )
 @given(catalogs())
 def test_solver_matches_exhaustive_search(case):
-    programs, records, courses, core, regs = case
-    problem = Problem(normalize(*setup(programs, records, courses, core=core, regs=regs)))
+    programs, records, courses, core, regs, attested, choices = case
+    search = Search(programs, records, courses, core, regs, attested, choices)
+    assume(search.size() <= 20_000)
+    picked = {"attested": attested, "choices": choices}
+    problem = Problem(normalize(*setup(programs, records, courses, core=core, regs=regs, **picked)))
     solution = solve(problem)
     check(problem, solution, evaluate(problem, solution))
 
-    search = Search(programs, records, courses, core, regs)
     chosen = {r.id: set() for r in records}
     for k, units in solution.selected.items():
         for unit in units:
@@ -373,9 +523,5 @@ def test_solver_matches_exhaustive_search(case):
                 chosen[i].add(k)
     options = {r.id: set(search.uses(r)) for r in records}
     assert all(frozenset(keys) in options[i] for i, keys in chosen.items())
-    active = solution.active & search.by_key.keys()
-    settings_ = [s for s in search.activations() if s[0] == active]
-    scores = [search.score(*s, chosen) for s in settings_]
-    assert None not in scores
-    assert scores
-    assert max(scores) == search.best()
+    assert solution.active in search.activations()
+    assert search.score(solution.active, chosen) == search.best()

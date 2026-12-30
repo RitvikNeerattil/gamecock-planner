@@ -286,3 +286,40 @@ def test_checker_rejects_tampering():
     )
     with pytest.raises(AuditViolation, match="named course"):
         check(problem, bad_assignment, evaluate(problem, bad_assignment))
+
+
+@pytest.mark.parametrize(
+    ("grades", "changes", "rule"),
+    [
+        ("AA", {"status": "partial"}, "complete program"),
+        ("AA", {"review_count": 1}, "review count"),
+        ("A-", {"status": "in_progress"}, "open program"),
+        ("A-", {"status": "needs_review"}, "open program"),
+        ("AP", {"status": "complete"}, "complete program"),
+        ("AP", {"status": "not_started"}, "program not started"),
+        ("AP", {"status": "needs_review"}, "needless review"),
+        ("AS", {"status": "in_progress"}, "program in progress"),
+    ],
+)
+def test_checker_rejects_a_wrong_program_status(grades, changes, rule):
+    p = program(named("a", A), named("b", B, min_grade="C"), total=6)
+    records = [
+        record(c, grade=None, status="in_progress") if g == "P" else record(c, grade=g)
+        for c, g in zip((A, B), grades, strict=True)
+        if g != "-"
+    ]
+    problem = Problem(normalize(*setup([p], records)))
+    solution = solve(problem)
+    result = evaluate(problem, solution)
+    check(problem, solution, result)
+    bad = result.programs[0].model_copy(update=changes)
+    with pytest.raises(AuditViolation, match=rule):
+        check(problem, solution, result.model_copy(update={"programs": (bad,)}))
+
+
+def test_checker_wants_a_reason_for_every_excluded_record():
+    problem = Problem(normalize(*setup([program(named("a", A))], [record("NOPE 101")])))
+    solution = solve(problem)
+    result = evaluate(problem, solution)
+    with pytest.raises(AuditViolation, match="silent exclusion"):
+        check(problem, solution, result.model_copy(update={"warnings": ()}))

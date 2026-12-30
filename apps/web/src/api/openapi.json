@@ -181,6 +181,8 @@
             "default": [],
             "description": "Attest nodes as 'program-id/node-id'.",
             "items": {
+              "maxLength": 200,
+              "minLength": 1,
               "type": "string"
             },
             "maxItems": 50,
@@ -191,6 +193,8 @@
             "default": [],
             "description": "Children of `any` nodes the student picked, as 'program-id/node-id', for example a concentration in place of major electives.",
             "items": {
+              "maxLength": 200,
+              "minLength": 1,
               "type": "string"
             },
             "maxItems": 50,
@@ -432,7 +436,7 @@
                 "type": "null"
               }
             ],
-            "description": "None when no graded courses are in scope yet.",
+            "description": "None when no graded courses are in scope yet, or when it depends on courses an advisor must place.",
             "title": "Met"
           },
           "minimum": {
