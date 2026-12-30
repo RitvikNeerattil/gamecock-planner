@@ -7,6 +7,7 @@ read again from the catalog and the student's record.
 from collections import Counter, defaultdict
 from collections.abc import Iterator, Sequence
 from dataclasses import replace
+from typing import NamedTuple
 
 from gamecock.audit.check import check
 from gamecock.audit.evaluate import evaluate as report
@@ -63,6 +64,23 @@ def open_conditions(
         yield describe_prerequisite(expr)
 
 
+class Review(NamedTuple):
+    result: PlanResult
+    hours_only: bool
+    """Nothing is wrong except published hours that the plan does not reach."""
+
+    def excused(self) -> PlanResult:
+        """For programs whose published hours cannot add up. That is the advisor's question."""
+        r = self.result
+        return r.model_copy(
+            update={
+                "outcome": "conditional",
+                "open_items": (*r.open_items, *r.unmet),
+                "unmet": (),
+            }
+        )
+
+
 class _Review:
     def __init__(
         self,
@@ -83,6 +101,7 @@ class _Review:
         self.problems: dict[int, list[str]] = defaultdict(list)
         self.open: list[str] = []
         self.unmet: list[str] = []
+        self.hours_only = True  # Every unmet line is a published hours total, not a course.
         self.warnings: list[str] = []
         self.planned = {
             i: CourseRecord(
@@ -316,6 +335,9 @@ class _Review:
                 line = f"{title}, {n.label}: {n.remaining or 'Not met.'}"
                 undecided = n.type in ("manual", "attest") or (bool(n.children) and unclear)
                 (self.open if undecided else self.unmet).append(line)
+                rule = self.problem.slots[f"{p_id}/{n.id}"].node
+                if not n.children and not (isinstance(rule, CreditsNode) and rule.fill_to_total):
+                    self.hours_only = undecided and self.hours_only
                 return True
 
             for root in p.requirements:
@@ -365,7 +387,7 @@ class _Review:
             )
         return tuple(out)
 
-    def build(self) -> PlanResult:
+    def build(self) -> Review:
         terms = self.terms()
         self.gaps(self.result)
         courses = [x for t in terms for x in t.items if x.course]
@@ -382,7 +404,7 @@ class _Review:
         repeated = Counter(self.open)
         open_items = tuple(f"{t} ({n} times)" if n > 1 else t for t, n in repeated.items())
         broken = any(t.problems or any(x.problems for x in t.items) for t in terms)
-        return PlanResult(
+        result = PlanResult(
             outcome="needs_changes"
             if broken or self.unmet
             else "conditional"
@@ -395,6 +417,7 @@ class _Review:
             data_updated_at=self.base.catalog.updated_at,
             disclaimer=DISCLAIMER,
         )
+        return Review(result, bool(self.unmet) and self.hours_only and not broken)
 
 
 def review(
@@ -403,5 +426,5 @@ def review(
     prefs: PlanPreferences,
     placements: Sequence[Placement],
     locked: frozenset[int] = frozenset(),
-) -> PlanResult:
+) -> Review:
     return _Review(request, catalog, prefs, placements, locked).build()

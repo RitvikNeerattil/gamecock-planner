@@ -289,20 +289,10 @@ def test_checker_rejects_tampering():
 
 
 @pytest.mark.parametrize(
-    ("grades", "changes", "rule"),
-    [
-        ("AA", {"status": "partial"}, "complete program"),
-        ("AA", {"review_count": 1}, "review count"),
-        ("A-", {"status": "in_progress"}, "open program"),
-        ("A-", {"status": "needs_review"}, "open program"),
-        ("AP", {"status": "complete"}, "complete program"),
-        ("AP", {"status": "not_started"}, "program not started"),
-        ("AP", {"status": "needs_review"}, "needless review"),
-        ("AP", {"status": "partial"}, "partial program"),
-        ("AS", {"status": "in_progress"}, "program in progress"),
-    ],
+    ("grades", "expected"),
+    [("AA", "complete"), ("A-", "partial"), ("AP", "in_progress"), ("AS", "needs_review")],
 )
-def test_checker_rejects_a_wrong_program_status(grades, changes, rule):
+def test_checker_rejects_a_wrong_program_status(grades, expected):
     p = program(named("a", A), named("b", B, min_grade="C"), total=6)
     records = [
         record(c, grade=None, status="in_progress") if g == "P" else record(c, grade=g)
@@ -313,9 +303,15 @@ def test_checker_rejects_a_wrong_program_status(grades, changes, rule):
     solution = solve(problem)
     result = evaluate(problem, solution)
     check(problem, solution, result)
-    bad = result.programs[0].model_copy(update=changes)
-    with pytest.raises(AuditViolation, match=rule):
-        check(problem, solution, result.model_copy(update={"programs": (bad,)}))
+    right = result.programs[0]
+    assert right.status == expected
+    bad = [right.model_copy(update={"review_count": right.review_count + 1})]
+    for status in ("complete", "in_progress", "partial", "not_started", "needs_review"):
+        if status != expected:
+            bad.append(right.model_copy(update={"status": status}))
+    for p in bad:
+        with pytest.raises(AuditViolation, match=r"review count|program status"):
+            check(problem, solution, result.model_copy(update={"programs": (p,)}))
 
 
 def test_checker_wants_a_reason_for_every_excluded_record():
