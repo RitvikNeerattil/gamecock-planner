@@ -13,7 +13,9 @@ Each milestone ends with a reviewed merge to `main`, a push, and a CHANGELOG ent
 | M6 | Planner | Plans satisfy every hard constraint and pass a re-audit with no supported requirement left unmet; impossible, conditional and search-limit cases are each tested | GPT | Claude |
 | M7 | Coverage expansion | All bulletin undergraduate majors and minors, and all archived major maps, attempted; COVERAGE.md is generated from data | GPT | Gemini, Claude |
 | M8 | Quality: end-to-end tests, accessibility pass, docs, deployment guide | E2E, automated accessibility checks and keyboard-only tests of the graph table and planner pass in CI; a written manual pass covers the accessibility tree and a 320 px viewport; README screenshots use synthetic data | Gemini (docs, critique), GPT | Claude |
-| M9 | Pre-public audit | PUBLIC_RELEASE_CHECKLIST.md complete. Stop. Repo stays private. | Claude | GPT |
+| M9 | Public release audit | PUBLIC_RELEASE_CHECKLIST.md complete. Stop. The owner made the repo public early, after a secrets scan, so this audit now checks what is already public. | Claude | Gemini |
+
+GPT reached its spend cap during M2 to M4. Gemini or Claude now do the work listed for GPT, and the other of the two reviews it. ORCHESTRATION.md records who did what.
 
 M3, M4 and the M2 pipeline can run in parallel once the domain models are merged.
 
