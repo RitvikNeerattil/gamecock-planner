@@ -12,7 +12,11 @@ Done in PR 16, after one review by Gemini and five by GPT:
 - A Carolina Core course that a program requires by name can take part in an overlay.
 - A new student in each of the 209 programs gets an audit and a plan. Geological Sciences needs summer terms, and the plan says so. Most plans take a few seconds. The slowest, English, takes about 17 on a desktop computer.
 
-Seven earlier years, 2019-2020 to 2025-2026, are read from their major maps on `feat/older-years`: 85 to 96 of the 106 majors a year. They have one source, so they can never be `verified`. The rest have no map for that year or one that cannot be read, listed in each year's `skipped.json`. Minors have no maps.
+Seven earlier years, 2019-2020 to 2025-2026, are read from their major maps: 85 to 96 of the 99 majors a year. They have one source, so they can never be `verified`. The rest have no map for that year or one that cannot be read, listed in each year's `skipped.json`. Minors have no maps. Known limits of these years:
+
+- Course details come from the 2026-2027 bulletin. A course that was renumbered since can be planned under both numbers: EDML 598 and 599, now 498 and 499, make the older Middle Level Education plans too long.
+- Some maps do not add up to the total they print. COVERAGE.md counts these findings for each year.
+- The R.N. to B.S.N. and Cardiovascular Technology maps leave out part of the degree. The app says how many hours are missing.
 
 Left to do:
 
