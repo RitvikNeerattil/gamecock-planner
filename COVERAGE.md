@@ -306,7 +306,7 @@ Source data retrieved through 2026-12-29.
 | Computer Science, B.S.C.S. | ingested | 5 | 1 | 27 of 27 | 0 |
 | Criminology and Criminal Justice, B.A. | ingested | 13 | 1 | 14 of 14 | 0 |
 | Cyber Policy and Ethics, B.S. | ingested | 13 | 1 | 19 of 19 | 0 |
-| Dance, B.A. | ingested | 21 | 2 | 24 of 24 | 0 |
+| Dance, B.A. | ingested | 20 | 2 | 24 of 24 | 0 |
 | Data Analytics, B.S. | ingested | 11 | 1 | 21 of 21 | 0 |
 | Data Science, B.S. | ingested | 11 | 1 | 29 of 29 | 0 |
 | Early Childhood Education, B.A. | ingested | 5 | 1 | 39 of 39 | 0 |
@@ -336,13 +336,13 @@ Source data retrieved through 2026-12-29.
 | Languages, Literatures & Cultures, B.A. | ingested | 113 | 15 | 103 of 103 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 18 | 3 | 32 of 32 | 0 |
-| Marine Science, B.S. | ingested | 46 | 6 | 39 of 39 | 0 |
+| Marine Science, B.S. | ingested | 44 | 6 | 39 of 39 | 0 |
 | Marketing, B.S.B.A. | ingested | 15 | 3 | 24 of 24 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 13 | 1 | 19 of 19 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 14 of 14 | 0 |
 | Mechanical Engineering, B.S.E. | ingested | 4 | 1 | 41 of 41 | 0 |
 | Media Arts, B.A. | ingested | 13 | 2 | 8 of 8 | 0 |
-| Middle Level Education, B.A. | ingested | 16 | 5 | 18 of 18 | 0 |
+| Middle Level Education, B.A. | ingested | 15 | 5 | 18 of 18 | 0 |
 | Middle Level Education, B.S. | ingested | 15 | 5 | 22 of 22 | 0 |
 | Music, B.A. | ingested | 19 | 2 | 30 of 30 | 0 |
 | Music, B.M. | ingested | 132 | 12 | 106 of 106 | 0 |
@@ -355,14 +355,14 @@ Source data retrieved through 2026-12-29.
 | Pharmaceutical Sciences, B.S. | ingested | 4 | 1 | 51 of 51 | 0 |
 | Philosophy, B.A. | ingested | 13 | 2 | 5 of 5 | 0 |
 | Physical Education, B.S.P.E. | ingested | 4 | 1 | 39 of 39 | 0 |
-| Physics, B.S. | ingested | 17 | 3 | 41 of 41 | 0 |
+| Physics, B.S. | ingested | 15 | 3 | 41 of 41 | 0 |
 | Political Science, B.A. | ingested | 12 | 1 | 6 of 6 | 0 |
 | Public Health, B.A. | ingested | 6 | 1 | 22 of 22 | 0 |
 | Public Health, B.S. | ingested | 7 | 1 | 28 of 28 | 0 |
 | Public Relations, B.A.J.M.C. | ingested | 11 | 1 | 21 of 21 | 0 |
 | Real Estate, B.S.B.A. | ingested | 9 | 1 | 23 of 23 | 0 |
 | Religious Studies, B.A. | ingested | 12 | 1 | 6 of 6 | 0 |
-| Retailing, B.S. | ingested | 9 | 2 | 30 of 30 | 0 |
+| Retailing, B.S. | ingested | 8 | 2 | 30 of 30 | 0 |
 | Risk Management and Insurance, B.S.B.A. | ingested | 9 | 1 | 22 of 22 | 0 |
 | Services Management, B.A.I.S. (HRSM) | ingested | 7 | 1 | 3 of 3 | 0 |
 | Social Work, B.S.W. | ingested | 10 | 1 | 21 of 21 | 0 |
@@ -371,8 +371,8 @@ Source data retrieved through 2026-12-29.
 | Special Education, B.A. | ingested | 4 | 1 | 22 of 22 | 0 |
 | Sport and Entertainment Management, B.S. | ingested | 11 | 4 | 41 of 41 | 0 |
 | Sports Media, B.A. | ingested | 11 | 1 | 15 of 15 | 0 |
-| Statistics, B.S. | ingested | 10 | 2 | 29 of 29 | 0 |
-| Theatre, B.A. | ingested | 19 | 3 | 35 of 35 | 0 |
+| Statistics, B.S. | ingested | 9 | 2 | 29 of 29 | 0 |
+| Theatre, B.A. | ingested | 17 | 3 | 35 of 35 | 0 |
 | Tourism Management, B.S. | ingested | 6 | 1 | 29 of 29 | 0 |
 | Visual Communications, B.A.J.M.C. | ingested | 11 | 1 | 21 of 21 | 0 |
 | Women's and Gender Studies, B.A. | ingested | 13 | 1 | 8 of 8 | 0 |
@@ -446,7 +446,7 @@ Source data retrieved through 2026-12-29.
 | Finance, B.S.B.A. | ingested | 9 | 1 | 22 of 22 | 0 |
 | Geography, B.A. | ingested | 13 | 1 | 7 of 7 | 0 |
 | Geography, B.S. | ingested | 22 | 3 | 15 of 15 | 0 |
-| Geological Sciences, B.S. | ingested | 15 | 4 | 51 of 51 | 0 |
+| Geological Sciences, B.S. | ingested | 12 | 4 | 51 of 51 | 0 |
 | Global Studies, B.A. | ingested | 13 | 1 | 8 of 8 | 0 |
 | History, B.A. | ingested | 12 | 1 | 6 of 6 | 0 |
 | Hospitality Management, B.S. | ingested | 8 | 2 | 23 of 23 | 0 |
@@ -459,16 +459,16 @@ Source data retrieved through 2026-12-29.
 | Languages, Literatures & Cultures, B.A. | ingested | 113 | 15 | 103 of 103 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 15 | 2 | 30 of 30 | 0 |
-| Marine Science, B.S. | ingested | 35 | 6 | 39 of 39 | 0 |
-| Marketing, B.S.B.A. | ingested | 16 | 3 | 23 of 23 | 0 |
+| Marine Science, B.S. | ingested | 40 | 6 | 39 of 39 | 0 |
+| Marketing, B.S.B.A. | ingested | 15 | 3 | 23 of 23 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 14 | 1 | 19 of 19 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
 | Mechanical Engineering, B.S.E. | ingested | 4 | 1 | 41 of 41 | 0 |
 | Media Arts, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
-| Middle Level Education, B.A. | ingested | 16 | 5 | 18 of 18 | 0 |
+| Middle Level Education, B.A. | ingested | 15 | 5 | 18 of 18 | 0 |
 | Middle Level Education, B.S. | ingested | 15 | 5 | 22 of 22 | 0 |
-| Music, B.A. | ingested | 19 | 2 | 29 of 29 | 0 |
-| Music, B.M. | ingested | 121 | 11 | 103 of 103 | 0 |
+| Music, B.A. | ingested | 18 | 2 | 29 of 29 | 0 |
+| Music, B.M. | ingested | 122 | 11 | 103 of 103 | 0 |
 | Music Industry Studies, B.S. | ingested | 11 | 1 | 32 of 32 | 0 |
 | Neuroscience, B.S. | ingested | 11 | 1 | 22 of 22 | 0 |
 | Nursing-Generic, B.S.N. | ingested | 4 | 1 | 34 of 34 | 0 |
@@ -478,7 +478,7 @@ Source data retrieved through 2026-12-29.
 | Pharmaceutical Sciences, B.S. | ingested | 4 | 1 | 48 of 48 | 0 |
 | Philosophy, B.A. | ingested | 13 | 2 | 5 of 5 | 0 |
 | Physical Education, B.S.P.E. | ingested | 4 | 1 | 39 of 39 | 0 |
-| Physics, B.S. | ingested | 17 | 3 | 41 of 41 | 0 |
+| Physics, B.S. | ingested | 15 | 3 | 41 of 41 | 0 |
 | Political Science, B.A. | ingested | 12 | 1 | 6 of 6 | 0 |
 | Public Health, B.A. | ingested | 6 | 1 | 22 of 22 | 0 |
 | Public Health, B.S. | ingested | 7 | 1 | 28 of 28 | 0 |
@@ -492,8 +492,8 @@ Source data retrieved through 2026-12-29.
 | Sociology, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
 | Sociology, B.S. | ingested | 12 | 1 | 14 of 14 | 0 |
 | Special Education, B.A. | ingested | 4 | 1 | 22 of 22 | 0 |
-| Sport and Entertainment Management, B.S. | ingested | 11 | 4 | 40 of 40 | 0 |
-| Sports Media, B.A. | ingested | 12 | 1 | 15 of 15 | 0 |
+| Sport and Entertainment Management, B.S. | ingested | 7 | 4 | 40 of 40 | 0 |
+| Sports Media, B.A. | ingested | 11 | 1 | 15 of 15 | 0 |
 | Statistics, B.S. | ingested | 12 | 2 | 28 of 28 | 0 |
 | Theatre, B.A. | ingested | 17 | 3 | 35 of 35 | 0 |
 | Tourism Management, B.S. | ingested | 6 | 1 | 27 of 27 | 0 |
@@ -577,16 +577,16 @@ Source data retrieved through 2026-12-29.
 | Languages, Literatures & Cultures, B.A. | ingested | 113 | 15 | 99 of 99 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 15 | 2 | 30 of 30 | 0 |
-| Marine Science, B.S. | ingested | 36 | 6 | 39 of 39 | 0 |
-| Marketing, B.S.B.A. | ingested | 16 | 3 | 23 of 23 | 0 |
+| Marine Science, B.S. | ingested | 40 | 6 | 39 of 39 | 0 |
+| Marketing, B.S.B.A. | ingested | 15 | 3 | 23 of 23 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 14 | 1 | 11 of 11 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
 | Mechanical Engineering, B.S.E. | ingested | 4 | 1 | 43 of 43 | 0 |
 | Media Arts, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
-| Middle Level Education, B.A. | ingested | 16 | 5 | 18 of 18 | 0 |
+| Middle Level Education, B.A. | ingested | 15 | 5 | 18 of 18 | 0 |
 | Middle Level Education, B.S. | ingested | 15 | 5 | 22 of 22 | 0 |
-| Music, B.A. | ingested | 19 | 2 | 29 of 29 | 0 |
-| Music, B.M. | ingested | 120 | 11 | 96 of 96 | 0 |
+| Music, B.A. | ingested | 18 | 2 | 29 of 29 | 0 |
+| Music, B.M. | ingested | 110 | 11 | 96 of 96 | 0 |
 | Music Industry Studies, B.S. | ingested | 10 | 1 | 30 of 30 | 0 |
 | Neuroscience, B.S. | ingested | 11 | 1 | 22 of 22 | 0 |
 | Nursing-Generic, B.S.N. | ingested | 4 | 1 | 33 of 33 | 0 |
@@ -596,7 +596,7 @@ Source data retrieved through 2026-12-29.
 | Pharmaceutical Sciences, B.S. | ingested | 4 | 1 | 44 of 44 | 0 |
 | Philosophy, B.A. | ingested | 13 | 2 | 5 of 5 | 0 |
 | Physical Education, B.S.P.E. | ingested | 4 | 1 | 41 of 41 | 0 |
-| Physics, B.S. | ingested | 17 | 3 | 41 of 41 | 0 |
+| Physics, B.S. | ingested | 15 | 3 | 41 of 41 | 0 |
 | Political Science, B.A. | ingested | 12 | 1 | 6 of 6 | 0 |
 | Public Health, B.A. | ingested | 6 | 1 | 22 of 22 | 0 |
 | Public Health, B.S. | ingested | 7 | 1 | 28 of 28 | 0 |
@@ -610,7 +610,7 @@ Source data retrieved through 2026-12-29.
 | Sociology, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
 | Sociology, B.S. | ingested | 12 | 1 | 14 of 14 | 0 |
 | Special Education, B.A. | ingested | 4 | 1 | 22 of 22 | 0 |
-| Sport and Entertainment Management, B.S. | ingested | 11 | 4 | 40 of 40 | 0 |
+| Sport and Entertainment Management, B.S. | ingested | 7 | 4 | 40 of 40 | 0 |
 | Statistics, B.S. | ingested | 12 | 2 | 30 of 30 | 0 |
 | Theatre, B.A. | ingested | 17 | 3 | 35 of 35 | 0 |
 | Tourism Management, B.S. | ingested | 6 | 1 | 27 of 27 | 0 |
@@ -694,16 +694,16 @@ Source data retrieved through 2026-12-29.
 | Languages, Literatures & Cultures, B.A. | ingested | 95 | 13 | 86 of 86 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 15 | 2 | 30 of 30 | 0 |
-| Marine Science, B.S. | ingested | 36 | 6 | 39 of 39 | 0 |
+| Marine Science, B.S. | ingested | 40 | 6 | 39 of 39 | 0 |
 | Marketing, B.S.B.A. | ingested | 9 | 1 | 22 of 22 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 14 | 1 | 11 of 11 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
 | Mechanical Engineering, B.S.E. | ingested | 3 | 1 | 43 of 43 | 0 |
 | Media Arts, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
-| Middle Level Education, B.A. | ingested | 10 | 3 | 18 of 18 | 0 |
-| Middle Level Education, B.S. | ingested | 25 | 5 | 21 of 21 | 0 |
-| Music, B.A. | ingested | 19 | 2 | 29 of 29 | 0 |
-| Music, B.M. | ingested | 120 | 11 | 96 of 96 | 0 |
+| Middle Level Education, B.A. | ingested | 9 | 3 | 18 of 18 | 0 |
+| Middle Level Education, B.S. | ingested | 19 | 5 | 21 of 21 | 0 |
+| Music, B.A. | ingested | 18 | 2 | 29 of 29 | 0 |
+| Music, B.M. | ingested | 110 | 11 | 96 of 96 | 0 |
 | Music Industry Studies, B.S. | ingested | 10 | 1 | 30 of 30 | 0 |
 | Neuroscience, B.S. | ingested | 11 | 1 | 22 of 22 | 0 |
 | Nursing-Generic, B.S.N. | ingested | 4 | 1 | 33 of 33 | 0 |
@@ -811,15 +811,15 @@ Source data retrieved through 2026-12-29.
 | Languages, Literatures & Cultures, B.A. | ingested | 95 | 13 | 87 of 87 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 12 | 2 | 30 of 30 | 0 |
-| Marine Science, B.S. | ingested | 41 | 6 | 37 of 37 | 0 |
+| Marine Science, B.S. | ingested | 40 | 6 | 37 of 37 | 0 |
 | Marketing, B.S.B.A. | ingested | 8 | 1 | 22 of 22 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 14 | 1 | 10 of 10 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
 | Mechanical Engineering, B.S.E. | ingested | 3 | 1 | 35 of 35 | 0 |
 | Media Arts, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
-| Middle Level Education, B.A. | ingested | 16 | 5 | 18 of 18 | 0 |
+| Middle Level Education, B.A. | ingested | 15 | 5 | 18 of 18 | 0 |
 | Middle Level Education, B.S. | ingested | 15 | 5 | 21 of 21 | 0 |
-| Music, B.A. | ingested | 18 | 2 | 30 of 30 | 0 |
+| Music, B.A. | ingested | 17 | 2 | 30 of 30 | 0 |
 | Music, B.M. | ingested | 99 | 11 | 94 of 94 | 0 |
 | Music Industry Studies, B.S. | ingested | 10 | 1 | 29 of 29 | 0 |
 | Nursing-Generic, B.S.N. | ingested | 4 | 1 | 33 of 33 | 0 |
@@ -924,13 +924,13 @@ Source data retrieved through 2026-12-29.
 | Journalism, B.A.J.M.C. | ingested | 16 | 2 | 16 of 16 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 12 | 2 | 30 of 30 | 0 |
-| Marine Science, B.S. | ingested | 35 | 6 | 38 of 38 | 0 |
+| Marine Science, B.S. | ingested | 34 | 6 | 38 of 38 | 0 |
 | Marketing, B.S.B.A. | ingested | 8 | 1 | 22 of 22 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 15 | 1 | 10 of 10 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
 | Mechanical Engineering, B.S.E. | ingested | 3 | 1 | 35 of 35 | 0 |
 | Media Arts, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
-| Middle Level Education, B.A. | ingested | 16 | 5 | 18 of 18 | 0 |
+| Middle Level Education, B.A. | ingested | 15 | 5 | 18 of 18 | 0 |
 | Middle Level Education, B.S. | ingested | 15 | 5 | 21 of 21 | 0 |
 | Music, B.A. | ingested | 16 | 1 | 20 of 20 | 0 |
 | Music, B.M. | ingested | 99 | 11 | 94 of 94 | 0 |
@@ -1036,13 +1036,13 @@ Source data retrieved through 2026-12-29.
 | Journalism, B.A.J.M.C. | ingested | 14 | 1 | 16 of 16 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 12 | 2 | 30 of 30 | 0 |
-| Marine Science, B.S. | ingested | 34 | 6 | 41 of 41 | 0 |
+| Marine Science, B.S. | ingested | 33 | 6 | 41 of 41 | 0 |
 | Marketing, B.S.B.A. | ingested | 8 | 1 | 22 of 22 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 15 | 1 | 10 of 10 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
 | Mechanical Engineering, B.S.E. | ingested | 3 | 1 | 35 of 35 | 0 |
 | Media Arts, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
-| Middle Level Education, B.A. | ingested | 16 | 5 | 18 of 18 | 0 |
+| Middle Level Education, B.A. | ingested | 15 | 5 | 18 of 18 | 0 |
 | Middle Level Education, B.S. | ingested | 15 | 5 | 21 of 21 | 0 |
 | Music, B.A. | ingested | 16 | 1 | 20 of 20 | 0 |
 | Music, B.M. | ingested | 99 | 11 | 94 of 94 | 0 |

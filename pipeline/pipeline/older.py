@@ -11,6 +11,7 @@ import re
 from collections import defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import get_args
 
 from gamecock.domain.base import HourRange
 from gamecock.domain.catalog import MapItem, Program
@@ -25,6 +26,7 @@ from gamecock.domain.requirements import (
     CourseNode,
     CreditsNode,
     ManualNode,
+    Places,
     RequirementNode,
     SubjectRange,
 )
@@ -69,8 +71,37 @@ class _Slot:
 _Slots = dict[_Slot, list[HourRange]]
 
 
+# The marks of the notes under the map: "Requirement 3", "Req.4", "Ensemble3 & 9".
+_NOTES = re.compile(
+    r"(?:(?<=[a-z.])|(?<=requirement) |(?<=req\.) |(?<=course) |(?<=elective) )"
+    r"\d{1,2}(?:\s*[&,]\s*\d{1,2})*$",
+    re.I,
+)
+
+
+def _label(printed: str) -> str:
+    text = re.sub(r"\s*\([^)]*\)?|\s*\ufffd.*", "", printed).strip(" :-")
+    text = re.sub(r"\breq\.", "Requirement", _NOTES.sub("", text), flags=re.I)
+    return text.strip(" :-") or printed
+
+
+def _fillers(slot: _Slot) -> CourseFilter:
+    """The courses that could fill a slot, as far as its name tells."""
+    if slot.courses:
+        return CourseFilter(courses=slot.courses)
+    if found := re.fullmatch(
+        r"([A-Z]{4})(?: [Mm]ajor)?(?: (?:[Cc]ourse|[Ee]lective))+", slot.label
+    ):
+        return CourseFilter(ranges=(SubjectRange(subject=found[1]),))
+    if slot.component == "carolina_core" and not re.search(r"elective", slot.label, re.I):
+        areas = get_args(CoreOutcome)
+        named = tuple(area for area in areas if re.search(rf"\b{area}\b", slot.label))
+        return CourseFilter(outcomes=named or areas)
+    return CourseFilter(ranges=(SubjectRange(),))
+
+
 def _slot(item: MapItem, component: Component, suggested: bool) -> _Slot:
-    label = re.sub(r"\s*\([^)]*\)?|(?<=\w)\d$", "", item.label).strip(" :-") or item.label
+    label = _label(item.label)
     if item.courses and not suggested:
         courses = tuple(sorted(set(item.courses)))
         return _Slot(component, " or ".join(courses), courses, grade=item.min_grade)
@@ -134,6 +165,7 @@ class _Builder:
                         label=f"{slot.label[:80]}, {len(again)} more",
                         hours=_sum(again),
                         min_grade=slot.grade,
+                        places=Places(n=len(again), filter=_fillers(slot)),
                         reason="The major map lists this course more than once. Ask your advisor "
                         "how repeated semesters count.",
                     )
@@ -162,6 +194,7 @@ class _Builder:
                 label=slot.label + many,
                 hours=hours,
                 min_grade=slot.grade,
+                places=Places(n=len(printed), filter=_fillers(slot)) if hours.min else None,
                 reason="The major map names this slot but not the courses that fill it.",
             )
         ]

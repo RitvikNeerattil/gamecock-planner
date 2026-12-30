@@ -39,6 +39,43 @@
           "course": "ENGL 101"
         },
         {
+          "id": "foreign-language-or-other-carolina-core-requirement",
+          "label": "Foreign language or other Carolina Core Requirement (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
           "id": "engl-102",
           "label": "ENGL 102",
           "hours": {
@@ -65,7 +102,30 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 6,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         },
         {
           "id": "foreign-language-or-carolina-core-requirement",
@@ -79,7 +139,30 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         },
         {
           "id": "carolina-core-requirement-or-elective",
@@ -93,7 +176,24 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         }
       ]
     },
@@ -122,7 +222,24 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         },
         {
           "id": "social-science",
@@ -136,7 +253,24 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         }
       ]
     },
@@ -172,20 +306,6 @@
               ],
               "type": "all",
               "children": [
-                {
-                  "id": "foreign-language-or-other-carolina-core-req-6",
-                  "label": "Foreign language or other Carolina Core Req.6 (2 courses)",
-                  "hours": {
-                    "min": 6.0,
-                    "max": 6.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
-                },
                 {
                   "id": "danc-360",
                   "label": "DANC 360",
@@ -361,7 +481,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [
+                        "DANC 177"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "ballet-technique-course",
@@ -376,7 +510,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 4,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "contemporary-technique-course",
@@ -391,7 +542,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 4,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "danc-160a",
@@ -421,7 +589,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 4,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "danc-380",
@@ -569,20 +754,6 @@
               "type": "all",
               "children": [
                 {
-                  "id": "foreign-language-or-other-carolina-core-requirement",
-                  "label": "Foreign language or other Carolina Core Requirement (2 courses)",
-                  "hours": {
-                    "min": 6.0,
-                    "max": 6.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
-                },
-                {
                   "id": "danc-360.2",
                   "label": "DANC 360",
                   "hours": {
@@ -609,7 +780,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "danc-490",
@@ -743,7 +931,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 4,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "minor-course-or-elective",
@@ -757,7 +962,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             },
@@ -786,7 +1008,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 6,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "contemporary-technique-course.2",
@@ -801,7 +1040,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 4,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "danc-160a.2",
@@ -978,7 +1234,23 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [
+                        "DANC 177",
+                        "DANC 277",
+                        "DANC 376"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "danc-103.2",
@@ -1008,7 +1280,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "technique-course",
@@ -1023,7 +1312,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "danc-480",

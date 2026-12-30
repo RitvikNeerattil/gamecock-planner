@@ -678,3 +678,56 @@ def test_residence_hours_inside_an_advisor_rule_are_an_open_question():
     r = plan(PlanRequest(audit=request, preferences=prefs), catalog)
     assert (r.outcome, r.unmet) == ("conditional", ())
     assert any("cover the last 3 hours of major hours in residence" in x for x in r.open_items)
+
+
+def slot(key, n, **more):
+    """A slot of a major map: a number of courses, and no word on which ones count."""
+    places = {"n": n, "filter": more.pop("filter", {"ranges": [{}]})}
+    hours = more.pop("hours", {"min": 3 * n, "max": 3 * n})
+    made = node(key, "manual", reason="Ask.", places=places, hours=hours, **more)
+    return made | {"label": "Cognate Course"}
+
+
+def test_a_slot_for_unnamed_courses_gets_room_in_the_plan():
+    free = credits("free", 3, fill_to_total=True, component="elective")
+    seven = {"min": 7, "max": 8}
+    r = build(
+        [program(named("a", A), slot("cognate", 2, hours=seven), free, total=16)], [course(A)]
+    )
+    items = [i for t in r.terms for i in t.items]
+    assert sorted(i.hours for i in items if i.requirement == "main/cognate") == [3, 4]
+    assert sum(i.hours for i in items) == 16
+    assert r.outcome == "conditional"
+    assert any("Cognate Course" in line for line in r.open_items)
+
+
+def test_a_course_the_student_has_is_assumed_to_fill_a_slot():
+    demo = {"ranges": [{"subject": "DEMO", "min_number": 202}]}
+    p = program(named("a", A), slot("cognate", 2, filter=demo, min_grade="C"), total=9)
+    done = [record(B), record(C, grade="D")]
+    request, catalog = ask([p], [course(x) for x in (A, B, C, D)], done)
+    r = plan(request, catalog)
+    choices = [i for t in r.terms for i in t.items if i.requirement]
+    assert len(choices) == 1
+    assumed = f"This plan assumes that {B} counts for Cognate Course. Ask your advisor."
+    assert assumed in r.open_items
+    # The student swaps the choice for a course. It fills the same slot.
+    sent = PlanCheckRequest(
+        audit=request.audit,
+        preferences=request.preferences,
+        placements=[Placement(course=i.course or D, term=t.term) for t in r.terms for i in t.items],
+    )
+    checked = check_plan(sent, catalog)
+    assert checked.outcome == "conditional"
+    assert not checked.unmet
+    assert assumed.replace(B, D) in checked.open_items
+    # An audit assumes nothing.
+    audited = run_audit(request.audit, catalog)
+    assert {x.code for x in audited.unused} == {B, C}
+
+
+def test_a_rule_that_is_not_a_slot_cannot_be_planned():
+    rule = node("rule", "manual", reason="Ask.", hours={"min": 3, "max": 3})
+    lock = Placement(requirement="main/rule", term="Fall 2027")
+    with pytest.raises(PlanInputError):
+        build([program(named("a", A), rule)], [course(A)], locked=[lock])

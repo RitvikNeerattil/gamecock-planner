@@ -69,7 +69,30 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         },
         {
           "id": "engl-101",
@@ -128,7 +151,30 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         },
         {
           "id": "engl-102",
@@ -172,7 +218,30 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         },
         {
           "id": "msci-313",
@@ -216,7 +285,30 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         },
         {
           "id": "carolina-core-requirement-or-approved-elective",
@@ -230,7 +322,24 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         }
       ]
     },
@@ -263,7 +372,24 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         },
         {
           "id": "csce-102",
@@ -292,7 +418,24 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         },
         {
           "id": "stat-515",
@@ -378,6 +521,39 @@
       "type": "all",
       "children": [
         {
+          "id": "msci-elective",
+          "label": "MSCI Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "MSCI",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
           "id": "msci-505",
           "label": "MSCI 505",
           "hours": {
@@ -438,7 +614,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             },
@@ -466,7 +665,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             },
@@ -604,8 +820,8 @@
               "type": "all",
               "children": [
                 {
-                  "id": "preapproved-field-experience-or-msci-460",
-                  "label": "Preapproved Field Experience or MSCI 460",
+                  "id": "preapproved-field-experience-or-msci-4605",
+                  "label": "Preapproved Field Experience or MSCI 4605",
                   "hours": {
                     "min": 0.0,
                     "max": 2.0
@@ -618,11 +834,11 @@
                   "reason": "The major map names this slot but not the courses that fill it."
                 },
                 {
-                  "id": "msci-elective8",
-                  "label": "MSCI Elective8 (7 courses)",
+                  "id": "msci-elective.2",
+                  "label": "MSCI Elective (6 courses)",
                   "hours": {
-                    "min": 21.0,
-                    "max": 28.0
+                    "min": 18.0,
+                    "max": 24.0
                   },
                   "min_grade": "C",
                   "optional": false,
@@ -630,7 +846,25 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 6,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "MSCI",
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             }
@@ -669,7 +903,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "choose-a-course.3",
@@ -773,7 +1030,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             },
@@ -911,8 +1185,8 @@
               "type": "all",
               "children": [
                 {
-                  "id": "preapproved-filed-experience-or-msci-460",
-                  "label": "Preapproved Filed Experience or MSCI 460",
+                  "id": "preapproved-filed-experience-or-msci-4606",
+                  "label": "Preapproved Filed Experience or MSCI 4606",
                   "hours": {
                     "min": 0.0,
                     "max": 2.0
@@ -952,22 +1226,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
-                },
-                {
-                  "id": "msci-elective1",
-                  "label": "MSCI Elective1",
-                  "hours": {
-                    "min": 3.0,
-                    "max": 4.0
-                  },
-                  "min_grade": "C",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "advising-option",
@@ -982,7 +1258,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             }
@@ -1021,7 +1314,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             },
@@ -1049,7 +1365,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             },
@@ -1187,8 +1520,8 @@
               "type": "all",
               "children": [
                 {
-                  "id": "preapproved-field-experience-or-msci-460.2",
-                  "label": "Preapproved Field Experience or MSCI 460",
+                  "id": "preapproved-field-experience-or-msci-4606",
+                  "label": "Preapproved Field Experience or MSCI 4606",
                   "hours": {
                     "min": 0.0,
                     "max": 2.0
@@ -1216,11 +1549,11 @@
                   "course": "CHEM 333"
                 },
                 {
-                  "id": "msci-elective7",
-                  "label": "MSCI Elective7 (3 courses)",
+                  "id": "msci-elective.3",
+                  "label": "MSCI Elective (2 courses)",
                   "hours": {
-                    "min": 9.0,
-                    "max": 12.0
+                    "min": 6.0,
+                    "max": 8.0
                   },
                   "min_grade": "C",
                   "optional": false,
@@ -1228,7 +1561,25 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "MSCI",
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "chem-334",
@@ -1258,7 +1609,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "chem-321",
@@ -1288,7 +1656,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             }
@@ -1327,7 +1712,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             },
@@ -1493,8 +1901,8 @@
               "type": "all",
               "children": [
                 {
-                  "id": "preapproved-field-experience-or-msci-460.3",
-                  "label": "Preapproved Field Experience or MSCI 460",
+                  "id": "preapproved-field-experience-or-msci-4606.2",
+                  "label": "Preapproved Field Experience or MSCI 4606",
                   "hours": {
                     "min": 0.0,
                     "max": 2.0
@@ -1534,7 +1942,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "envr-548",
@@ -1567,11 +1992,11 @@
                   "course": "GEOG 516"
                 },
                 {
-                  "id": "msci-elective9",
-                  "label": "MSCI Elective9 (3 courses)",
+                  "id": "msci-elective.4",
+                  "label": "MSCI Elective (2 courses)",
                   "hours": {
-                    "min": 9.0,
-                    "max": 12.0
+                    "min": 6.0,
+                    "max": 8.0
                   },
                   "min_grade": "C",
                   "optional": false,
@@ -1579,7 +2004,25 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "MSCI",
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             }
@@ -1618,7 +2061,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             },
@@ -1646,7 +2112,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             },
@@ -1833,8 +2316,8 @@
               "type": "all",
               "children": [
                 {
-                  "id": "preapproved-field-experience-or-msci-460.4",
-                  "label": "Preapproved Field Experience or MSCI 460",
+                  "id": "preapproved-field-experience-or-msci-4606.3",
+                  "label": "Preapproved Field Experience or MSCI 4606",
                   "hours": {
                     "min": 0.0,
                     "max": 2.0
@@ -1900,21 +2383,6 @@
                   "course": "GEOL 302"
                 },
                 {
-                  "id": "msci-elective8.2",
-                  "label": "MSCI Elective8",
-                  "hours": {
-                    "min": 3.0,
-                    "max": 4.0
-                  },
-                  "min_grade": "C",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
-                },
-                {
                   "id": "course-of-your-choice",
                   "label": "Course of your choice (2 courses)",
                   "hours": {
@@ -1927,7 +2395,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "geological-oceanography-elective",
@@ -1942,7 +2427,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "advising-option.3",
@@ -1957,7 +2459,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             }
@@ -1996,7 +2515,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             },
@@ -2024,7 +2566,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             },
@@ -2116,8 +2675,8 @@
               "type": "all",
               "children": [
                 {
-                  "id": "preapproved-field-experience-or-msci-460.5",
-                  "label": "Preapproved Field Experience or MSCI 460",
+                  "id": "preapproved-field-experience-or-msci-4606.4",
+                  "label": "Preapproved Field Experience or MSCI 4606",
                   "hours": {
                     "min": 0.0,
                     "max": 2.0
@@ -2160,11 +2719,11 @@
                   "course": "MATH 242"
                 },
                 {
-                  "id": "msci-elective7.2",
-                  "label": "MSCI Elective7 (2 courses)",
+                  "id": "msci-elective.5",
+                  "label": "MSCI Elective",
                   "hours": {
-                    "min": 6.0,
-                    "max": 8.0
+                    "min": 3.0,
+                    "max": 4.0
                   },
                   "min_grade": "C",
                   "optional": false,
@@ -2172,7 +2731,25 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "MSCI",
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "physical-oceanography-elective",
@@ -2187,7 +2764,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "msci-elective7-only-if-needed-to-meet-msci-major-requirement.2",
@@ -2202,7 +2796,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             }

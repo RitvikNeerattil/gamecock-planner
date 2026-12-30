@@ -81,7 +81,30 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         },
         {
           "id": "engl-102",
@@ -125,7 +148,30 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         },
         {
           "id": "carolina-core-requirement",
@@ -139,7 +185,30 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         },
         {
           "id": "carolina-core-requirement-or-elective",
@@ -153,7 +222,24 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         },
         {
           "id": "advising-option",
@@ -167,7 +253,30 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         }
       ]
     },
@@ -201,7 +310,24 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         },
         {
           "id": "choose-a-course",
@@ -320,7 +446,25 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "ARTH",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         },
         {
           "id": "history",
@@ -334,7 +478,24 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         }
       ]
     },
@@ -370,6 +531,38 @@
           "source_ids": [],
           "type": "course",
           "course": "ARTS 102"
+        },
+        {
+          "id": "concentration-elective",
+          "label": "Concentration Elective (3 courses)",
+          "hours": {
+            "min": 12.0,
+            "max": 12.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 3,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         }
       ]
     },
@@ -417,7 +610,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "carolina-core-requirement-or-elective.2",
@@ -431,7 +647,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "arts-490",
@@ -505,7 +738,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "arts-320",
@@ -538,11 +788,11 @@
                   "course": "ARTS 321"
                 },
                 {
-                  "id": "concentration-elective",
-                  "label": "Concentration Elective (5 courses)",
+                  "id": "concentration-elective.2",
+                  "label": "Concentration Elective (2 courses)",
                   "hours": {
-                    "min": 20.0,
-                    "max": 20.0
+                    "min": 8.0,
+                    "max": 8.0
                   },
                   "min_grade": "C",
                   "optional": false,
@@ -550,7 +800,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "arts-420",
@@ -604,7 +871,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "carolina-core-requirement-or-elective.3",
@@ -618,7 +908,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "arts-490.2",
@@ -692,7 +999,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "arts-330",
@@ -725,11 +1049,11 @@
                   "course": "ARTS 331"
                 },
                 {
-                  "id": "concentration-elective.2",
-                  "label": "Concentration Elective (5 courses)",
+                  "id": "concentration-elective.3",
+                  "label": "Concentration Elective (2 courses)",
                   "hours": {
-                    "min": 20.0,
-                    "max": 20.0
+                    "min": 8.0,
+                    "max": 8.0
                   },
                   "min_grade": "C",
                   "optional": false,
@@ -737,7 +1061,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "arts-430",
@@ -791,7 +1132,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "carolina-core-requirement-or-elective.4",
@@ -805,7 +1169,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "arts-448",
@@ -1046,21 +1427,6 @@
                   "source_ids": [],
                   "type": "course",
                   "course": "SVAD 499"
-                },
-                {
-                  "id": "concentration-elective.3",
-                  "label": "Concentration Elective (3 courses)",
-                  "hours": {
-                    "min": 12.0,
-                    "max": 12.0
-                  },
-                  "min_grade": "C",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
                 }
               ]
             }
@@ -1099,7 +1465,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "arts-311",
@@ -1128,7 +1517,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             },
@@ -1187,7 +1599,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "arts-310",
@@ -1206,10 +1635,10 @@
                 },
                 {
                   "id": "concentration-elective.4",
-                  "label": "Concentration Elective (5 courses)",
+                  "label": "Concentration Elective (2 courses)",
                   "hours": {
-                    "min": 20.0,
-                    "max": 20.0
+                    "min": 8.0,
+                    "max": 8.0
                   },
                   "min_grade": "C",
                   "optional": false,
@@ -1217,7 +1646,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "arts-410",
@@ -1286,7 +1732,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "arts-360",
@@ -1330,7 +1799,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "arts-490.4",
@@ -1404,14 +1890,31 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
-                  "id": "concentration-elective6",
-                  "label": "Concentration Elective6 (5 courses)",
+                  "id": "concentration-elective.5",
+                  "label": "Concentration Elective (2 courses)",
                   "hours": {
-                    "min": 20.0,
-                    "max": 20.0
+                    "min": 8.0,
+                    "max": 8.0
                   },
                   "min_grade": "C",
                   "optional": false,
@@ -1419,7 +1922,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "arts-460",
@@ -1473,7 +1993,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "carolina-core-requirement-or-elective.6",
@@ -1487,7 +2030,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "arts-490.5",
@@ -1561,7 +2121,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "arts-315",
@@ -1594,11 +2171,11 @@
                   "course": "ARTS 316"
                 },
                 {
-                  "id": "concentration-elective.5",
-                  "label": "Concentration Elective (5 courses)",
+                  "id": "concentration-elective.6",
+                  "label": "Concentration Elective (2 courses)",
                   "hours": {
-                    "min": 20.0,
-                    "max": 20.0
+                    "min": 8.0,
+                    "max": 8.0
                   },
                   "min_grade": "C",
                   "optional": false,
@@ -1606,7 +2183,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "arts-415",
@@ -1660,7 +2254,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "carolina-core-requirement-or-elective.7",
@@ -1674,7 +2291,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "arts-490.6",
@@ -1748,7 +2382,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "arts-325",
@@ -1781,11 +2432,11 @@
                   "course": "ARTS 326"
                 },
                 {
-                  "id": "concentration-elective.6",
-                  "label": "Concentration Elective (5 courses)",
+                  "id": "concentration-elective.7",
+                  "label": "Concentration Elective (2 courses)",
                   "hours": {
-                    "min": 20.0,
-                    "max": 20.0
+                    "min": 8.0,
+                    "max": 8.0
                   },
                   "min_grade": "C",
                   "optional": false,
@@ -1793,7 +2444,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "arts-425",

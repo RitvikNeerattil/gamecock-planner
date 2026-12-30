@@ -361,6 +361,9 @@ class Model:
         else:
             approved = isinstance(n, ManualNode) and self.problem.approved
             self.m.add(done == (active if approved else 0))
+            if s.places:
+                self.m.add(count <= s.places)
+                self.gaps[k] = s.demand // s.places * (s.places * active - count)
         if n.fallback:
             self.substitutions.append(-active)
 

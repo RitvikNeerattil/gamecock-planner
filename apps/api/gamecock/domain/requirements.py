@@ -171,11 +171,23 @@ class AttestNode(NodeBase):
     prompt: str = Field(min_length=1, max_length=400)
 
 
+class Places(Model):
+    """Room for courses that a source counts but does not name."""
+
+    n: int = Field(ge=1)
+    filter: CourseFilter = Field(description="Courses that could fill a place.")
+
+
 class ManualNode(NodeBase):
     """A published rule we could not structure. Never counted as met or unmet."""
 
     type: Literal["manual"] = "manual"
     reason: str = Field(min_length=1, max_length=400)
+    places: Places | None = Field(
+        default=None,
+        description="Set when the rule is a slot for courses. An audit leaves it to an advisor. "
+        "A plan keeps room for it, or assumes that a course the student has fills it, and says so.",
+    )
 
 
 type RequirementNode = Annotated[

@@ -33,6 +33,7 @@ from gamecock.domain.requirements import (
     CourseNode,
     CreditsNode,
     ManualNode,
+    RequirementNode,
     SubjectRange,
 )
 from gamecock.domain.student import CourseRecord, Placement, PlanRequest
@@ -80,11 +81,37 @@ class Pool:
         return self.base.index
 
 
-def assumed(problem: Problem) -> None:
-    """Let a grade that cannot be decided fill its place. The student is asked to confirm it."""
+def assumed(problem: Problem, new: Collection[str] = ()) -> None:
+    """Let a grade that cannot be decided fill its place, and credit fill a slot that a source
+    counts but does not explain. The student is asked to confirm both. The ``new`` courses of a
+    plan were each added for a reason, so they do not fill such a slot."""
+    ledger = problem.ledger
     for slot in problem.slots.values():
         slot.candidates.extend(slot.undecided)
         slot.undecided = []
+        n = slot.node
+        if not isinstance(n, ManualNode) or not n.places or slot.optional or slot.reuse:
+            continue
+        slot.places = n.places.n
+        for rid, unit in ledger.singles.items():
+            if rid in problem.reserved:
+                fits = problem.reserved[rid] == slot.key
+            else:
+                r = ledger.records[rid]
+                fits = (
+                    rid not in new
+                    and unit.hours > 0
+                    and n.places.filter.matches(
+                        unit.codes, hours=unit.hours / SCALE, outcomes=unit.outcomes
+                    )
+                    and ledger.fits_level(unit, n)
+                    and (
+                        r.status == "in_progress"
+                        or meets_minimum(r.grade or "", slot.minimum, r.origin, r.term) is not False
+                    )
+                )
+            if fits:
+                slot.candidates.append(unit)
 
 
 def unsettled(problem: Problem, key: str) -> list[str]:
@@ -126,11 +153,20 @@ def placeholder_unit(rid: str, hours: int) -> Unit:
     return Unit((rid,), frozenset({rid}), hours, none, frozenset(), none)
 
 
+def may_choose(node: RequirementNode) -> bool:
+    """Whether a choice still to be made can stand for this rule in a plan."""
+    if isinstance(node, ManualNode):
+        return node.places is not None
+    return isinstance(node, CourseNode | CountNode | CreditsNode)
+
+
 def is_open(slot: Slot, index: CourseIndex) -> bool:
     """True when the student has a real choice, or the catalog cannot name a course."""
     n = slot.node
     if isinstance(n, CourseNode):
         return not index.equivalents(n.course)
+    if isinstance(n, ManualNode):
+        return n.places is not None
     if not isinstance(n, CountNode | CreditsNode):
         return False
     # With "all", the named courses are the whole choice and the rest only narrows it.
@@ -335,12 +371,16 @@ class Builder:
             elif isinstance(n, CountNode):
                 hours = n.filter.course_hours.min if n.filter.course_hours else PLACEHOLDER_HOURS
                 self.add_placeholders(slot, [ticks(hours)] * n.n)
+            elif isinstance(n, ManualNode) and n.places:
+                whole, over = divmod(slot.demand // SCALE, n.places.n)
+                sizes = [whole + (i < over) for i in range(n.places.n)]
+                self.add_placeholders(slot, [size * SCALE or SCALE for size in sizes])
             else:
                 self.add_placeholders(slot, [slot.demand])
         self._lock()
 
         problem = Problem(extend(self.base, self.items.values(), self.units), self.reserved)
-        assumed(problem)
+        assumed(problem, self.items)
         substitutes = "none" if not published else "added" if self.substitutes else "left out"
         pool = Pool(self.base, self.items, problem, self.conflicts, substitutes)
         _aim(pool)
@@ -355,9 +395,7 @@ class Builder:
                     raise PlanInputError(f"{lock.course} is locked in more than one term.")
             else:
                 slot = self.problem.slots.get(lock.requirement or "")
-                if slot is None or not isinstance(
-                    slot.node, CourseNode | CountNode | CreditsNode
-                ):  # fmt: skip
+                if slot is None or not may_choose(slot.node):
                     raise PlanInputError("A locked choice does not belong to these programs.")
                 if isinstance(slot.node, CourseNode) and not is_open(slot, self.index):
                     raise PlanInputError(
@@ -420,6 +458,9 @@ def _aim(pool: Pool) -> None:
 
 def _describes(entry: MapItem, slot: Slot) -> bool:
     n = slot.node
+    if isinstance(n, ManualNode):
+        # "Cognate Course (4 courses)" stands for four entries of the map.
+        return entry.label.startswith(n.label.partition(" (")[0])
     if not isinstance(n, CountNode | CreditsNode):
         return False
     if entry.outcome:

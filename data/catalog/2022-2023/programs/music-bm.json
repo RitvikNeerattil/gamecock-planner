@@ -48,6 +48,43 @@
           "course": "ENGL 101"
         },
         {
+          "id": "foreign-language-or-other-carolina-core-requirement",
+          "label": "Foreign language or other Carolina Core Requirement (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 7.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
           "id": "engl-102",
           "label": "ENGL 102",
           "hours": {
@@ -89,7 +126,30 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 4,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         },
         {
           "id": "musc-354",
@@ -171,7 +231,21 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+          "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+          "places": {
+            "n": 4,
+            "filter": {
+              "courses": [
+                "MUSC 100"
+              ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         },
         {
           "id": "musc-100a",
@@ -350,20 +424,6 @@
               "type": "all",
               "children": [
                 {
-                  "id": "foreign-language-or-other-carolina-core-requirement",
-                  "label": "Foreign language or other Carolina Core Requirement (2 courses)",
-                  "hours": {
-                    "min": 6.0,
-                    "max": 7.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
-                },
-                {
                   "id": "foreign-language-or-carolina-core-requirement",
                   "label": "Foreign language or Carolina Core Requirement",
                   "hours": {
@@ -375,7 +435,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "carolina-core-requirement.2",
@@ -389,7 +472,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "advising-option",
@@ -417,7 +523,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             },
@@ -446,7 +569,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 6,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-155",
@@ -491,7 +631,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [
+                        "MUSC 111"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-156",
@@ -611,7 +765,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [
+                        "MUSC 516"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "theory-elective",
@@ -626,7 +794,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-311",
@@ -656,7 +841,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [
+                        "MUSC 311"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "fine-arts-elective",
@@ -670,7 +869,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-515",
@@ -700,7 +916,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-130a",
@@ -760,11 +993,28 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
-                  "id": "ensemble3-1",
-                  "label": "Ensemble3 & 1",
+                  "id": "ensemble",
+                  "label": "Ensemble",
                   "hours": {
                     "min": 1.0,
                     "max": 1.0
@@ -775,7 +1025,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             }
@@ -814,21 +1081,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
-                },
-                {
-                  "id": "foreign-language-or-other-carolina-core-requirement.2",
-                  "label": "Foreign language or other Carolina Core Requirement (2 courses)",
-                  "hours": {
-                    "min": 6.0,
-                    "max": 7.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "foreign-language-or-carolina-core-requirement.2",
@@ -842,7 +1118,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "carolina-core-requirement-or-approved-elective.2",
@@ -856,7 +1155,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "advising-option.2",
@@ -887,7 +1203,7 @@
               "type": "all",
               "children": [
                 {
-                  "id": "ensemble",
+                  "id": "ensemble.2",
                   "label": "Ensemble (8 courses)",
                   "hours": {
                     "min": 8.0,
@@ -899,7 +1215,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 8,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-155.2",
@@ -944,7 +1277,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [
+                        "MUSC 211"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-156.2",
@@ -989,7 +1336,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-219",
@@ -1079,7 +1443,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [
+                        "MUSC 411"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-400",
@@ -1180,20 +1558,6 @@
               "type": "all",
               "children": [
                 {
-                  "id": "foreign-language-or-other-carolina-core-requirement.3",
-                  "label": "Foreign language or other Carolina Core Requirement (2 courses)",
-                  "hours": {
-                    "min": 6.0,
-                    "max": 7.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
-                },
-                {
                   "id": "carolina-core-requirement.4",
                   "label": "Carolina Core Requirement",
                   "hours": {
@@ -1205,7 +1569,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             },
@@ -1310,7 +1697,22 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 5,
+                    "filter": {
+                      "courses": [
+                        "MUSC 125",
+                        "MUSC 129"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-111.2",
@@ -1340,7 +1742,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [
+                        "MUSC 111"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "choose-a-course.4",
@@ -1566,7 +1982,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-130",
@@ -1611,7 +2044,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [
+                        "MUSC 311"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-577",
@@ -1853,21 +2300,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
-                },
-                {
-                  "id": "foreign-language-or-other-carolina-core-requirement.4",
-                  "label": "Foreign language or other Carolina Core Requirement (2 courses)",
-                  "hours": {
-                    "min": 6.0,
-                    "max": 7.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "carolina-core-requirement-or-approved-elective.3",
@@ -1881,7 +2337,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "advising-option.3",
@@ -1895,7 +2368,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             },
@@ -1939,7 +2435,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [
+                        "MUSC 123"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-111.3",
@@ -1969,7 +2479,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [
+                        "MUSC 111"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-155.4",
@@ -2029,7 +2553,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [
+                        "MUSC 124"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-156.4",
@@ -2135,7 +2673,22 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [
+                        "MUED 105",
+                        "MUED 106"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-200.2",
@@ -2194,7 +2747,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "edpy-401.2",
@@ -2239,7 +2809,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [
+                        "MUSC 311"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-551",
@@ -2474,20 +3058,6 @@
               "type": "all",
               "children": [
                 {
-                  "id": "foreign-language-or-other-carolina-core-requirement.5",
-                  "label": "Foreign language or other Carolina Core Requirement (2 courses)",
-                  "hours": {
-                    "min": 6.0,
-                    "max": 7.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
-                },
-                {
                   "id": "carolina-core-requirement.6",
                   "label": "Carolina Core Requirement",
                   "hours": {
@@ -2499,7 +3069,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "advising-option.4",
@@ -2513,7 +3106,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "carolina-core-requirement-or-approved-elective.4",
@@ -2527,7 +3143,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             },
@@ -2571,7 +3204,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 4,
+                    "filter": {
+                      "courses": [
+                        "MUSC 126"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-111.4",
@@ -2601,7 +3248,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [
+                        "MUSC 111"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-104",
@@ -2631,7 +3292,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [
+                        "MUED 104"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-155.5",
@@ -2735,7 +3410,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "edpy-401.3",
@@ -2856,7 +3548,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [
+                        "MUSC 311"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-165.3",
@@ -3117,21 +3823,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
-                },
-                {
-                  "id": "foreign-language-or-other-carolina-core-requirement.6",
-                  "label": "Foreign language or other Carolina Core Requirement (2 courses)",
-                  "hours": {
-                    "min": 6.0,
-                    "max": 7.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "advising-option.5",
@@ -3145,7 +3860,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "carolina-core-requirement-or-approved-elective.5",
@@ -3159,7 +3897,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             },
@@ -3203,7 +3958,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [
+                        "MUSC 123"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-111.5",
@@ -3233,7 +4002,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [
+                        "MUSC 111"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-155.6",
@@ -3354,7 +4137,22 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [
+                        "MUSC 124",
+                        "MUSC 133"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-156.6",
@@ -3460,7 +4258,22 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [
+                        "MUED 105",
+                        "MUED 106"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-200.4",
@@ -3519,7 +4332,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "edpy-401.4",
@@ -3564,7 +4394,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [
+                        "MUSC 311"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-551.3",
@@ -3810,21 +4654,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
-                },
-                {
-                  "id": "foreign-language-or-other-carolina-core-req-7",
-                  "label": "Foreign language or other Carolina Core Req.7 (2 courses)",
-                  "hours": {
-                    "min": 6.0,
-                    "max": 7.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "foreign-language-or-carolina-core-requirement.3",
@@ -3838,7 +4691,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "advising-option.6",
@@ -3866,7 +4742,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             },
@@ -3883,7 +4776,7 @@
               "type": "all",
               "children": [
                 {
-                  "id": "ensemble.2",
+                  "id": "ensemble.3",
                   "label": "Ensemble (8 courses)",
                   "hours": {
                     "min": 8.0,
@@ -3895,7 +4788,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 8,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-155.7",
@@ -3940,7 +4850,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [
+                        "MUSC 211"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-156.7",
@@ -3985,7 +4909,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-411.2",
@@ -4015,7 +4956,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [
+                        "MUSC 411"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-400.2",
@@ -4044,7 +4999,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "fine-arts-elective.2",
@@ -4058,7 +5030,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-401.2",
@@ -4087,7 +5076,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 4,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             }
@@ -4115,20 +5121,6 @@
               "type": "all",
               "children": [
                 {
-                  "id": "foreign-language-or-other-carolina-core-req-7.2",
-                  "label": "Foreign language or other Carolina Core Req.7 (2 courses)",
-                  "hours": {
-                    "min": 6.0,
-                    "max": 7.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
-                },
-                {
                   "id": "foreign-language-or-carolina-core-requirement.4",
                   "label": "Foreign language or Carolina Core Requirement",
                   "hours": {
@@ -4140,7 +5132,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "carolina-core-requirement.9",
@@ -4154,7 +5169,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "carolina-core-requirement-or-approved-elective.7",
@@ -4168,7 +5206,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "advising-option.7",
@@ -4199,7 +5254,7 @@
               "type": "all",
               "children": [
                 {
-                  "id": "ensemble.3",
+                  "id": "ensemble.4",
                   "label": "Ensemble (8 courses)",
                   "hours": {
                     "min": 8.0,
@@ -4211,7 +5266,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 8,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-155.8",
@@ -4256,7 +5328,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [
+                        "MUSC 211"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-156.8",
@@ -4301,7 +5387,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-411.3",
@@ -4331,7 +5434,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [
+                        "MUSC 411"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-400.3",
@@ -4404,7 +5521,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "chamber-music-elective",
@@ -4419,7 +5553,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-402",
@@ -4461,20 +5612,6 @@
               "type": "all",
               "children": [
                 {
-                  "id": "foreign-language-or-other-carolina-core-requirement.7",
-                  "label": "Foreign language or other Carolina Core Requirement (2 courses)",
-                  "hours": {
-                    "min": 6.0,
-                    "max": 7.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
-                },
-                {
                   "id": "foreign-language-or-carolina-core-requirement.5",
                   "label": "Foreign language or Carolina Core Requirement",
                   "hours": {
@@ -4486,7 +5623,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "carolina-core-requirement.10",
@@ -4500,7 +5660,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "carolina-core-requirement-or-approved-elective.8",
@@ -4514,7 +5697,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "advising-option.8",
@@ -4545,7 +5745,7 @@
               "type": "all",
               "children": [
                 {
-                  "id": "ensemble.4",
+                  "id": "ensemble.5",
                   "label": "Ensemble (8 courses)",
                   "hours": {
                     "min": 8.0,
@@ -4557,7 +5757,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 8,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-155.9",
@@ -4602,7 +5819,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [
+                        "MUSC 211"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-156.9",
@@ -4647,7 +5878,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-580",
@@ -4692,7 +5940,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [
+                        "MUSC 411"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-582",
@@ -4765,7 +6027,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-402.2",
@@ -4856,22 +6135,8 @@
               "type": "all",
               "children": [
                 {
-                  "id": "foreign-language-or-other-carolina-core-req-7.3",
-                  "label": "Foreign language or other Carolina Core Req.7 (2 courses)",
-                  "hours": {
-                    "min": 6.0,
-                    "max": 7.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
-                },
-                {
-                  "id": "foreign-language-or-carolina-core-req-7",
-                  "label": "Foreign language or Carolina Core Req.7",
+                  "id": "foreign-language-or-carolina-core-requirement.6",
+                  "label": "Foreign language or Carolina Core Requirement",
                   "hours": {
                     "min": 3.0,
                     "max": 3.0
@@ -4881,7 +6146,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "carolina-core-requirement.11",
@@ -4895,7 +6183,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "carolina-core-requirement-or-approved-elective.9",
@@ -4909,7 +6220,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "advising-option.9",
@@ -4940,7 +6268,7 @@
               "type": "all",
               "children": [
                 {
-                  "id": "ensemble.5",
+                  "id": "ensemble.6",
                   "label": "Ensemble (8 courses)",
                   "hours": {
                     "min": 8.0,
@@ -4952,7 +6280,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 8,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-155.10",
@@ -4997,7 +6342,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [
+                        "MUSC 211"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-156.10",
@@ -5042,7 +6401,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-336.2",
@@ -5087,7 +6463,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [
+                        "MUSC 411"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-400.5",
@@ -5116,7 +6506,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-401.5",
@@ -5145,7 +6552,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-402.3",
@@ -5187,20 +6611,6 @@
               "type": "all",
               "children": [
                 {
-                  "id": "foreign-language-or-other-carolina-core-req-7.4",
-                  "label": "Foreign language or other Carolina Core Req.7 (2 courses)",
-                  "hours": {
-                    "min": 6.0,
-                    "max": 7.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
-                },
-                {
                   "id": "carolina-core-requirement.12",
                   "label": "Carolina Core Requirement",
                   "hours": {
@@ -5212,10 +6622,33 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
-                  "id": "foreign-language-or-carolina-core-requirement.6",
+                  "id": "foreign-language-or-carolina-core-requirement.7",
                   "label": "Foreign language or Carolina Core Requirement",
                   "hours": {
                     "min": 3.0,
@@ -5226,7 +6659,30 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "carolina-core-requirement-or-approved-elective.10",
@@ -5240,7 +6696,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "advising-option.10",
@@ -5283,7 +6756,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 6,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-155.11",
@@ -5328,7 +6818,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [
+                        "MUSC 111"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "mued-156.11",
@@ -5388,7 +6892,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-312.2",
@@ -5418,7 +6939,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "music-history-literature-elective.2",
@@ -5433,7 +6971,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-311.6",
@@ -5463,7 +7018,21 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [
+                        "MUSC 311"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "concentration-elective.7",
@@ -5478,7 +7047,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "fine-arts-elective.3",
@@ -5492,7 +7078,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-518",
@@ -5522,7 +7125,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-130a.3",
@@ -5578,8 +7198,8 @@
                   ]
                 },
                 {
-                  "id": "ensemble3-1.2",
-                  "label": "Ensemble3 & 1",
+                  "id": "ensemble.7",
+                  "label": "Ensemble",
                   "hours": {
                     "min": 1.0,
                     "max": 1.0
@@ -5590,7 +7210,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             }

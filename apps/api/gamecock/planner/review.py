@@ -24,7 +24,7 @@ from gamecock.domain.prerequisites import (
     PrereqRange,
     iter_prereq_nodes,
 )
-from gamecock.domain.requirements import AnyNode, CountNode, CourseNode, CreditsNode
+from gamecock.domain.requirements import AnyNode, CountNode, CourseNode, CreditsNode, ManualNode
 from gamecock.domain.results import (
     AuditNode,
     AuditResult,
@@ -40,6 +40,7 @@ from gamecock.planner.pool import (
     PlanInputError,
     all_conflicts,
     assumed,
+    may_choose,
     may_retake,
     offered,
     placeholder_unit,
@@ -148,12 +149,11 @@ class _Review:
         }
         problem = Problem(self._with_choices(plain), reserved)
         for key in reserved.values():
-            if key not in problem.slots or not isinstance(
-                problem.slots[key].node, CourseNode | CountNode | CreditsNode
-            ):
+            if key not in problem.slots or not may_choose(problem.slots[key].node):
                 raise PlanInputError("A planned choice does not belong to these programs.")
-        unsure = {(k, u) for k, s in problem.slots.items() for u in s.undecided}
+        certain = {(k, u) for k, s in problem.slots.items() for u in s.candidates}
         assumed(problem)
+        unsure = {(k, u) for k, s in problem.slots.items() for u in s.candidates} - certain
         self.problem = problem
         self.assignment = finished(problem) or solve(problem, work_only=True)
         self.result = report(problem, self.assignment)
@@ -179,6 +179,13 @@ class _Review:
                 if (k, u) in unsure:
                     slot = problem.slots[k]
                     codes = " and ".join(problem.ledger.records[i].code for i in u.ids)
+                    if isinstance(slot.node, ManualNode):
+                        if not reserved.keys() & u.ids:
+                            self.open.append(
+                                f"This plan assumes that {codes} counts for {slot.node.label}. "
+                                "Ask your advisor."
+                            )
+                        continue
                     self.open.append(
                         f"Confirm that your grade in {codes} meets the {slot.minimum} minimum "
                         f"for {slot.node.label}."

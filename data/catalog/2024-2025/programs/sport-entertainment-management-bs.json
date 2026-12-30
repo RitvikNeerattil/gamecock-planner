@@ -52,7 +52,30 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         },
         {
           "id": "engl-102",
@@ -145,21 +168,67 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 3,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         },
         {
-          "id": "foreign-language-or-other-carolina-core-req-4",
-          "label": "Foreign Language or other Carolina Core Req.4",
+          "id": "foreign-language-or-other-carolina-core-requirement",
+          "label": "Foreign Language or other Carolina Core Requirement (2 courses)",
           "hours": {
-            "min": 3.0,
-            "max": 3.0
+            "min": 6.0,
+            "max": 7.0
           },
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         },
         {
           "id": "carolina-core-requirement-or-approved-elective",
@@ -173,7 +242,24 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it."
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
         },
         {
           "id": "advising-option",
@@ -736,34 +822,6 @@
           "type": "all",
           "children": [
             {
-              "id": "carolina-core.2",
-              "label": "Carolina Core",
-              "component": "carolina_core",
-              "optional": false,
-              "co_satisfy": false,
-              "fallback": false,
-              "source_ids": [
-                "source-083b0419379567f5cffea2c34fcdbdc43b66ea086b19734eb6f8cf24b46b503e"
-              ],
-              "type": "all",
-              "children": [
-                {
-                  "id": "foreign-language-or-other-carolina-core-requirement",
-                  "label": "Foreign Language or other Carolina Core Requirement",
-                  "hours": {
-                    "min": 3.0,
-                    "max": 4.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
-                }
-              ]
-            },
-            {
               "id": "major.2",
               "label": "Major Requirements",
               "component": "major",
@@ -788,7 +846,24 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 4,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             }
@@ -803,34 +878,6 @@
           "source_ids": [],
           "type": "all",
           "children": [
-            {
-              "id": "carolina-core.3",
-              "label": "Carolina Core",
-              "component": "carolina_core",
-              "optional": false,
-              "co_satisfy": false,
-              "fallback": false,
-              "source_ids": [
-                "source-ac305f1a0a90fb05aff108d53059450ef4a27d95139a008aaccc8a18cbf0f3ed"
-              ],
-              "type": "all",
-              "children": [
-                {
-                  "id": "foreign-language-or-other-carolina-core-req-4.2",
-                  "label": "Foreign Language or other Carolina Core Req.4",
-                  "hours": {
-                    "min": 3.0,
-                    "max": 4.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
-                }
-              ]
-            },
             {
               "id": "major.3",
               "label": "Major Requirements",
@@ -917,34 +964,6 @@
           "type": "all",
           "children": [
             {
-              "id": "carolina-core.4",
-              "label": "Carolina Core",
-              "component": "carolina_core",
-              "optional": false,
-              "co_satisfy": false,
-              "fallback": false,
-              "source_ids": [
-                "source-25524f681420078675d319eb033c6d5904c97ba24fa8d6446a91d27e59c02f84"
-              ],
-              "type": "all",
-              "children": [
-                {
-                  "id": "foreign-language-or-other-carolina-core-req-4.3",
-                  "label": "Foreign Language or other Carolina Core Req.4",
-                  "hours": {
-                    "min": 3.0,
-                    "max": 4.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
-                }
-              ]
-            },
-            {
               "id": "major.4",
               "label": "Major Requirements",
               "component": "major",
@@ -1029,34 +1048,6 @@
           "source_ids": [],
           "type": "all",
           "children": [
-            {
-              "id": "carolina-core.5",
-              "label": "Carolina Core",
-              "component": "carolina_core",
-              "optional": false,
-              "co_satisfy": false,
-              "fallback": false,
-              "source_ids": [
-                "source-40ff09eb9f068ae1cb7ee91abd5d53e7c7f0c142acadf7260accaf172a0bdcf2"
-              ],
-              "type": "all",
-              "children": [
-                {
-                  "id": "foreign-language-or-other-carolina-core-req-4.4",
-                  "label": "Foreign Language or other Carolina Core Req.4",
-                  "hours": {
-                    "min": 3.0,
-                    "max": 4.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
-                }
-              ]
-            },
             {
               "id": "major.5",
               "label": "Major Requirements",

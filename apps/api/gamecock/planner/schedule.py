@@ -62,6 +62,9 @@ def shortfalls(model: Model) -> list[cp.IntVar]:
     found: list[cp.IntVar] = []
     for k, s in model.slots.items():
         if s.optional or isinstance(s.node, ManualNode | AttestNode):
+            if s.places:
+                filled = add_up(v for _, v in model.vars[k])
+                model.m.add(filled == s.places * model.active[k])
             continue
         if not isinstance(s.node, AllNode | AnyNode):
             model.m.add(model.complete[k] >= model.active[k])
