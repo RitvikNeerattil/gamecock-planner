@@ -315,7 +315,7 @@ def test_a_minor_total_without_its_prerequisites():
     assert [row.hours for row in evidence.published_hours if row.label == HEADING] == [hours(22)]
 
 
-LAB_CHOICE = "all(7h of [CC-SCI], 1 of [CC-SCI])"
+LAB_CHOICE = "all(1 of [CC-SCI], 1 of [CC-SCI])"
 
 
 @pytest.mark.parametrize(
@@ -329,7 +329,7 @@ LAB_CHOICE = "all(7h of [CC-SCI], 1 of [CC-SCI])"
             "all(all(3h of [CC-ARP]))",
         ),
         (
-            # Seen in Journalism: the hours alone would let two lectures pass.
+            # Seen in Journalism: hours alone would let four small entries pass for two courses.
             "# SCI - Scientific Literacy (7 hours)\n"
             "Select two of the following, including one laboratory course: | 7\n"
             "> CC-SCI course(s)",
@@ -355,7 +355,9 @@ def test_a_choice_for_the_core_does_not_fill_the_area_it_is_printed_under():
     ).requirements[0]
     values, choice = area.children[0].children[:2]
     assert (shape(values), values.co_satisfy) == ("1 of [CC-VSR]", False)
-    assert shape(choice) == "1 of (ANTH 101 | ANTH 161)"
+    assert choice.filter.courses == ("ANTH 101", "ANTH 161")
+    assert (choice.type, choice.n, choice.filter.match) == ("count", 1, "all")
+    assert "GSS" in choice.filter.outcomes
     assert (choice.co_satisfy, choice.hours, choice.component) == (True, None, "major")
 
 
@@ -368,6 +370,14 @@ def test_a_course_transfer_students_may_skip():
     assert root.children[0].children[1].type == "attest"
 
 
+def test_the_two_science_courses_are_a_laboratory_and_another():
+    row = "any two CC-SCI courses (one must include a lab) | 7"
+    root = parse(f"## 1. Carolina Core (31 hours)\n# SCI - Scientific Literacy (7 hours)\n{row}")
+    lab, other = root.requirements[0].children[0].children[0].children
+    assert (lab.n, lab.filter.course_hours, lab.filter.bundle_companions) == (1, hours(4), True)
+    assert (other.n, other.filter.course_hours, other.co_satisfy) == (1, hours(3, 4), False)
+
+
 def test_hours_from_a_subject_or_more_semesters_of_one_course():
     # Seen in the Musical Theatre concentration of Music.
     rows = """
@@ -377,7 +387,9 @@ def test_hours_from_a_subject_or_more_semesters_of_one_course():
         > Any STAT or MATH course(s) |
         > Additional semesters of MUSC 130M |
     """
-    assert shapes(rows) == ["all(MATH 141, 3h of [MUSC 130M, STAT 101-999, MATH 101-999])"]
+    pool = "3h of [STAT 101-999, MATH 101-999]"
+    again = "ask(Additional semesters of MUSC 130M)"
+    assert shapes(rows) == [f"all(MATH 141, 1 of ({pool} | {again}))"]
 
 
 class TestGrades:
@@ -426,7 +438,16 @@ class TestGrades:
         choice = next(n for n in program.requirements[0].children if n.type == "any")
         assert program.requirements[0].min_grade == "C"
         assert [path.min_grade for path in choice.children] == [None, "C+"]
-        assert evidence.part_grades == (("MATH 241", "C+"),)
+        assert evidence.part_grades == (("teaching certification", "MATH 241", "C+"),)
+
+    def test_a_condition_with_a_grade_is_not_a_grade_for_the_block(self):
+        # Seen in Art History.
+        rule = (
+            "If only 1 of these courses was taken for the Core, then a second course must be "
+            "taken here: (must be passed with a grade of C or higher)"
+        )
+        found = shapes(f"## Major Requirements\n{rule} |\nMATH 141 | 3")
+        assert found == ["all(MATH 141, ask(Limit on the selection))"]
 
 
 class TestPathsOfUnequalHours:
@@ -442,7 +463,12 @@ class TestPathsOfUnequalHours:
 
     @pytest.mark.parametrize(
         ("block", "sizes", "needed"),
-        [("10-14", (5, 6, 7), 2), ("12", (12, 4, 4), None), ("9-10", (9, 10, 9), 1)],
+        [
+            ("10-14", (5, 6, 7), 2),
+            ("12", (12, 4, 4), None),
+            ("18", (8, 11, 15), None),
+            ("9-10", (9, 10, 9), 1),
+        ],
     )
     def test_how_many_are_needed(self, block, sizes, needed):
         root = parse(self.body(block, *sizes)).requirements[0]

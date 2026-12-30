@@ -49,8 +49,8 @@ class ProgramEvidence(Model):
     """Printed sentences read as advice or background, which add no requirement."""
     integrative: tuple[str, ...] = ()
     """Courses the page itself lists for the Carolina Core integrative requirement."""
-    part_grades: tuple[tuple[str, MinGrade], ...] = ()
-    """Courses in a part of the program for which a footnote asks for a higher grade."""
+    part_grades: tuple[tuple[str, str, MinGrade], ...] = ()
+    """A part of the program with a higher grade in a footnote, its courses and that grade."""
 
 
 def _excluded_with(paragraphs: list[str]) -> tuple[str, ...]:
@@ -166,6 +166,52 @@ def _blocks(
             yield from _blocks(entry, kind, next((g for g in printed if g), grade))
         else:
             yield entry, grade
+
+
+def _integrative(
+    tree: Tree, listed: tuple[str, ...], other: tuple[str, ...], source: SourceRef
+) -> RequirementNode:
+    """The integrative course. One that only the program page lists is for an advisor."""
+    course = CountNode(
+        id=tree.node_id("integrative-course"),
+        label="Integrative course",
+        component="major",
+        n=1,
+        co_satisfy=True,
+        source_ids=(source.id,),
+        filter=CourseFilter(courses=listed),
+    )
+    if not other:
+        return course
+    names = ", ".join(other)
+    return AnyNode(
+        id=tree.node_id("integrative-choice"),
+        label="Integrative course",
+        component="major",
+        co_satisfy=True,
+        children=(
+            course,
+            AllNode(
+                id=tree.node_id("integrative-program-page"),
+                label=f"{names}, which only the program page lists",
+                co_satisfy=True,
+                children=(
+                    CountNode(
+                        id=tree.node_id("integrative-other"),
+                        label=names,
+                        n=1,
+                        co_satisfy=True,
+                        filter=CourseFilter(courses=other),
+                    ),
+                    tree.manual(
+                        "Integrative list",
+                        "The program page and the Carolina Core page list different courses. "
+                        "Ask your advisor whether yours counts.",
+                    ),
+                ),
+            ),
+        ),
+    )
 
 
 def _loose_notes(group: Group, kind: str) -> Iterator[str]:
@@ -365,20 +411,8 @@ def parse_program(
         )
     if integrative and integrative_source and kind == "major":
         sources.append(integrative_source)
-        roots.append(
-            CountNode(
-                id=tree.node_id("integrative-course"),
-                label="Integrative course",
-                component="major",
-                n=1,
-                co_satisfy=True,
-                source_ids=(integrative_source.id,),
-                filter=CourseFilter(courses=integrative),
-                note=f"The program page also lists {', '.join(other)}. Ask your advisor."
-                if (other := sorted(tree.integrative - set(integrative)))
-                else None,
-            )
-        )
+        other = tuple(sorted(tree.integrative - set(integrative)))
+        roots.append(_integrative(tree, integrative, other, integrative_source))
     if not roots:
         roots.append(
             tree.manual("Program rules", "This program has no structured course table.").model_copy(

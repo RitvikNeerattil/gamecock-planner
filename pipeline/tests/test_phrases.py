@@ -114,6 +114,12 @@ def test_sharing_sentences():
     )
 
 
+def test_a_limit_beside_a_recommendation_is_still_a_limit():
+    # Seen in Psychology.
+    assert prose("A maximum of 6 hours of research may apply and is recommended.") == "rule"
+    assert prose("Two semesters of research are recommended.") == "nothing"
+
+
 def test_small_phrases():
     listed = "Students must include at least one of the following courses: ARTS 310, ARTS 311."
     assert must_include(listed) == (1, ("ARTS 310", "ARTS 311"))

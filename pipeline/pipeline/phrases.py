@@ -382,6 +382,8 @@ def prose(raw: str, total: float | None = None) -> Prose:
     """
     found: Prose = "nothing"
     for sentence in sentences(raw):
+        # The grade is read elsewhere, and what stands around it may still be a rule.
+        sentence = re.sub(r"\([^()]*\bgrade of\b[^()]*\)", " ", sentence).strip()
         if re.search(
             r"\bgrade of\b.*\b(?:or|and) (?:higher|better|above)", sentence, re.I
         ) and not (course_codes(sentence) or re.search(r"\bgpa\b|\beither\b", sentence, re.I)):
@@ -394,7 +396,8 @@ def prose(raw: str, total: float | None = None) -> Prose:
             continue
         if total is not None and hours and hours.min == total and len(others) <= 1:
             continue
-        if re.search(r"recommend|encourage", sentence, re.I):
+        capped = re.search(r"\bmaximum of\b|\bno more than\b|\bat most\b", sentence, re.I)
+        if re.search(r"recommend|encourage", sentence, re.I) and not capped:
             continue
         if _LIMIT.search(sentence) or _AMOUNT.match(sentence):
             return "rule"
