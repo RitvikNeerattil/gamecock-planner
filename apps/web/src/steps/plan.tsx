@@ -176,38 +176,49 @@ function Summary({ result, items, details }: {
     return detail?.current && detail.item.problems.length > 0;
   });
   const terms = result.terms.filter((term) => term.problems.length > 0);
-  return (
-    <Notice tone={tone} icon={icon} title={title}>
-      <p>{text}</p>
-      {broken.length + terms.length > 0 && (
-        <div>
-          <h3>Does not fit</h3>
-          <ul className="jump-list">
-            {terms.map(({ term }) => (
-              <li key={term}>
-                <button type="button" className="link" onClick={() => {
-                  document.getElementById(`term-${term.replace(" ", "-")}`)?.focus();
-                }}>
-                  {term}
-                </button>
-              </li>
-            ))}
-            {broken.map((item) => (
-              <li key={item.id}>
-                <button type="button" className="link" onClick={() => {
-                  document.getElementById(`change-${item.id}`)?.focus();
-                }}>
-                  {item.label}, {item.term}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      <List title="Has no place in the plan yet" items={result.unmet} />
+  const rest = (
+    <>
       <List title="Still to settle" items={result.open_items} />
       <List title="Good to know" items={result.warnings} />
-    </Notice>
+    </>
+  );
+  // What is wrong stands apart from the points every plan leaves open.
+  const apart = result.outcome !== "conditional" &&
+    result.open_items.length + result.warnings.length > 0;
+  return (
+    <>
+      <Notice tone={tone} icon={icon} title={title}>
+        <p>{text}</p>
+        {broken.length + terms.length > 0 && (
+          <div>
+            <h3>Does not fit</h3>
+            <ul className="jump-list">
+              {terms.map(({ term }) => (
+                <li key={term}>
+                  <button type="button" className="link" onClick={() => {
+                    document.getElementById(`term-${term.replace(" ", "-")}`)?.focus();
+                  }}>
+                    {term}
+                  </button>
+                </li>
+              ))}
+              {broken.map((item) => (
+                <li key={item.id}>
+                  <button type="button" className="link" onClick={() => {
+                    document.getElementById(`change-${item.id}`)?.focus();
+                  }}>
+                    {item.label}, {item.term}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <List title="Has no place in the plan yet" items={result.unmet} />
+        {!apart && rest}
+      </Notice>
+      {apart && <Notice tone="plain" icon="info">{rest}</Notice>}
+    </>
   );
 }
 

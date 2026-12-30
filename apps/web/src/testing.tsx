@@ -5,7 +5,7 @@ import { vi } from "vitest";
 
 import type {
   AuditNode, AuditResult, CourseDetail, CourseRecord, GraphNode, Meta, ParsedTranscript,
-  PrereqGraph, ProgramAudit, ProgramList, ProgramSummary,
+  PlannedItem, PlannedTerm, PlanResult, PrereqGraph, ProgramAudit, ProgramList, ProgramSummary,
 } from "./api/types";
 import { PlannerApp } from "./planner-app";
 
@@ -55,6 +55,24 @@ export const graphNode = (code: string, change: Partial<GraphNode> = {}): GraphN
   notes: [], ...change,
 });
 
+export const planned = (label: string, change: Partial<PlannedItem> = {}): PlannedItem => ({
+  label, course: change.requirement ? null : label, outcome: null, requirement: null, hours: 3,
+  satisfies: [], options: [], min_grade: null, offering: "unknown", prerequisites: "confirmed",
+  locked: false, problems: [], ...change,
+});
+
+export const plannedTerm = (
+  term: string, items: PlannedItem[], problems: string[] = [],
+): PlannedTerm => ({
+  term, items, problems, hours: items.reduce((sum, item) => sum + item.hours, 0),
+});
+
+export const planResult = (change: Partial<PlanResult> = {}): PlanResult => ({
+  outcome: "complete", terms: [], blockers: [], open_items: [], unmet: [], warnings: [],
+  checks_meeting_times: false, data_updated_at: UPDATED,
+  disclaimer: "This is an unofficial plan. Meeting times and seats are not checked.", ...change,
+});
+
 export const meta: Meta = {
   catalog_years: [YEAR],
   years: [{
@@ -77,6 +95,8 @@ export interface Routes {
   programs?: ProgramSummary[];
   audit?: Reply;
   graph?: Reply;
+  plan?: Reply;
+  check?: Reply;
   course?: Reply;
 }
 
@@ -95,6 +115,8 @@ export function mockApi(routes: Routes = {}) {
     [/^\/api\/v1\/audit$/, routes.audit ?? auditResult()],
     [/^\/api\/v1\/graph$/, routes.graph ??
       ({ nodes: [graphNode("CSCE 145")], edges: [], lists: [] } satisfies PrereqGraph)],
+    [/^\/api\/v1\/plan$/, routes.plan ?? planResult()],
+    [/^\/api\/v1\/plan\/check$/, routes.check ?? planResult()],
     [/^\/api\/v1\/courses\//, routes.course ?? course("CSCE 146")],
   ];
   return vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init = {}) => {
