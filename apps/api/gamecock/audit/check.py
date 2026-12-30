@@ -1,6 +1,7 @@
 """Independent postconditions on a reported audit. No CP-SAT/model helpers."""
 
 from collections import Counter, defaultdict
+from collections.abc import Iterable, Iterator
 from math import isclose
 
 from gamecock.audit.evaluate import evaluate
@@ -35,6 +36,12 @@ class AuditViolation(RuntimeError):
 def _require(condition: bool, rule: str) -> None:
     if not condition:
         raise AuditViolation(rule)
+
+
+def _flat(nodes: Iterable[AuditNode]) -> Iterator[AuditNode]:
+    for n in nodes:
+        yield n
+        yield from _flat(n.children)
 
 
 def _short(p: ProgramAudit) -> bool:
@@ -487,7 +494,7 @@ class _Verifier:
             doubts = max(doubts, 1)
         done = best if advised and best else result
         waiting = current(done)
-        taken = applied or done.hours[0].earned + done.hours[0].in_progress > 0
+        taken = applied or any(n.applied for n in _flat(done.requirements))
         ungraded = sum(g.met is None and g.actual is None for g in result.gpa)
         if taken and not work_left and not waiting:
             doubts += ungraded

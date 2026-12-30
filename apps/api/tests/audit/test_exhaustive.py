@@ -238,18 +238,16 @@ class Search:
             e = self.entries[k]
             if e.type == "attest" and not e.optional and k not in self.attested:
                 return False
-        for p in self.programs:
-            used = {i for i, keys in chosen.items() if any(self.counts(p, k) for k in keys)}
-            counted = {i for i, keys in chosen.items() if keys}
-            idle = {i for pair in self.repeats if counted & set(pair) for i in pair} - counted
-            away = any(r.origin == "transfer" for i, r in self.records.items() if i not in idle)
-            here = self.hours({i for i in used if self.records[i].origin == "usc"})
-            if p["kind"] == "major" and not away and here < Fraction(p["total_hours"]["min"]) / 4:
-                return False
         return True
 
-    def counts(self, p, key):
-        return self.entries[key].pid == p["id"] and not self.entries[key].prereq
+    def transferred(self, chosen):
+        """Whether transfer credit counts. Of two attempts, the unused or the later one does not."""
+        idle = set()
+        for pair in self.repeats:
+            unused = [i for i in pair if not chosen[i]]
+            later = [i for i in unused if self.records[i].status == "in_progress"]
+            idle.update(unused if len(unused) < len(pair) else later)
+        return any(r.origin == "transfer" for i, r in self.records.items() if i not in idle)
 
     def score(self, active, chosen):
         """None when infeasible. ``chosen`` maps a record to the leaves it fills."""
@@ -279,7 +277,7 @@ class Search:
                             *(ids[x.key] for x in own if x is not leaf and not x.prereq), set()
                         )
                         need = max(need, total - self.hours(others))
-                        for a in leaf.above:
+                        for a in () if leaf.reuse else leaf.above:
                             if "hours" in self.entries[a].spec:
                                 near = [x for x in own if a in x.above and x is not leaf]
                                 inside = set().union(*(ids[x.key] for x in near if not x.reuse))
@@ -370,7 +368,8 @@ class Search:
             if p["kind"] == "major":
                 usc = self.hours({i for i in applied if self.records[i].origin == "usc"})
                 minimum = self.regs["residency"][0]["minimum_hours"]
-                away_short += max(ZERO, Fraction(minimum) - usc)
+                quarter = ZERO if self.transferred(chosen) else total / 4
+                away_short += max(ZERO, Fraction(minimum) - usc, quarter - usc)
         return (
             filled,
             -work,
@@ -534,7 +533,7 @@ def catalogs(draw):
             wrapped = node("wrap", "all", children=roots[-2:], component="program")
             roots[-2:] = [wrapped | published_hours(draw)]
     before = {"prerequisites": draw(leaf("before"))} if draw(st.integers(0, 4)) == 0 else {}
-    programs = [program(*roots, total=draw(st.sampled_from([3, 6, 9])), **before)]
+    programs = [program(*roots, total=draw(st.sampled_from([3, 6, 9, 14])), **before)]
     second = draw(st.sampled_from([None, None, None, "minor", "minor", "major"]))
     if second:
         rule = dict(
