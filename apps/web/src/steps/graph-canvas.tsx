@@ -3,9 +3,9 @@
 import "@xyflow/react/dist/base.css";
 
 import {
-  Controls, Handle, MarkerType, Position, ReactFlow, type Edge, type Node, type NodeProps,
+  Controls, Handle, MarkerType, Position, ReactFlow, useReactFlow, type Edge, type Node, type NodeProps,
 } from "@xyflow/react";
-import { useMemo, type KeyboardEvent } from "react";
+import { useEffect, useMemo, type KeyboardEvent } from "react";
 
 import type { GraphNode, PrereqGraph } from "../api/types";
 import { chainOf, GRAPH_STATUS, layout, NODE_HEIGHT, NODE_WIDTH } from "../domain/graph";
@@ -15,18 +15,39 @@ type CourseNode = Node<{ course: GraphNode }, "course">;
 
 function CourseBox({ data: { course } }: NodeProps<CourseNode>) {
   const { icon, label } = GRAPH_STATUS[course.status];
+  // A rule with a course outside this graph, or with text only, has no line. Say that it exists.
+  const hidden = course.groups.filter((group) => !group.drawn).length;
   return (
     <>
       <Handle type="target" position={Position.Left} isConnectable={false} />
       <span className="node-code"><Icon name={icon} />{course.code}</span>
       <span className="node-title">{course.title}</span>
-      <span className="node-status">{label}{course.required && " · Required"}</span>
+      <span className="node-status">
+        {course.required && "Required · "}
+        {hidden > 0 && `+${hidden} ${hidden === 1 ? "rule" : "rules"} · `}{label}
+      </span>
       <Handle type="source" position={Position.Right} isConnectable={false} />
     </>
   );
 }
 
 const nodeTypes = { course: CourseBox };
+
+/** Large enough to read. The whole degree does not fit at this size, so "fit view" is one click. */
+const READABLE = { x: 16, y: 16, zoom: 0.85 };
+
+/** Bring the selected course into the middle, also when it was picked from the details. */
+function FollowSelection({ at }: { at: { x: number; y: number } | undefined }) {
+  const { setCenter } = useReactFlow();
+  useEffect(() => {
+    if (!at) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    void setCenter(at.x + NODE_WIDTH / 2, at.y + NODE_HEIGHT / 2, {
+      zoom: READABLE.zoom, duration: still ? 0 : 250,
+    });
+  }, [at, setCenter]);
+  return null;
+}
 
 export default function GraphCanvas({ graph, courses, selected, onSelect }: {
   graph: PrereqGraph;
@@ -99,7 +120,7 @@ export default function GraphCanvas({ graph, courses, selected, onSelect }: {
     <div className="graph-canvas" onKeyDown={press}>
       <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes}
         aria-label="Prerequisite graph"
-        fitView fitViewOptions={{ padding: 0.05, minZoom: 0.45, duration: 0 }} minZoom={0.1} maxZoom={1.5}
+        defaultViewport={READABLE} minZoom={0.1} maxZoom={1.5}
         nodesDraggable={false} nodesConnectable={false} edgesFocusable={false}
         deleteKeyCode={null} selectionKeyCode={null} multiSelectionKeyCode={null}
         zoomOnScroll={false} preventScrolling={false}
@@ -111,6 +132,7 @@ export default function GraphCanvas({ graph, courses, selected, onSelect }: {
             "Press Enter to see this course and highlight its chain.",
           "controls.ariaLabel": "Zoom",
         }}>
+        <FollowSelection at={selected ? positions.get(selected) : undefined} />
         <Controls showInteractive={false} fitViewOptions={{ padding: 0.05, duration: 0 }} />
       </ReactFlow>
     </div>

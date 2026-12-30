@@ -24,7 +24,7 @@ function Choice({ program, all }: { program: ProgramSummary; all: readonly Progr
   const clash = conflicts(program, all.filter((other) => session.programIds.includes(other.id)));
   const full = session.programIds.length >= MAX_PROGRAMS;
   const blocked = chosen ? null
-    : clash.length ? `You cannot combine this with ${names(clash)}. Remove that program first.`
+    : clash.length ? `Remove a program first. This one cannot be combined with: ${names(clash)}`
       : full ? `You can choose up to ${MAX_PROGRAMS} programs.` : null;
   const never = conflicts(program, all);
   return (
@@ -46,7 +46,7 @@ function Choice({ program, all }: { program: ProgramSummary; all: readonly Progr
         {blocked
           ? <p className="field-error">{blocked}</p>
           : never.length > 0 && (
-            <p className="muted">Cannot be combined with {names(never)}.</p>
+            <p className="muted">Cannot be combined with: {names(never)}</p>
           )}
       </div>
     </li>
@@ -160,7 +160,7 @@ export function ProgramsStep() {
             )}
             {missing.length > 0 && (
               <Disclosure key={query ? "open" : "closed"} open={query !== ""}
-                summary={`${missing.length} programs we cannot check yet`}>
+                summary={`${missing.length} ${missing.length === 1 ? "program" : "programs"} we cannot check yet`}>
                 <p>
                   We have not turned the rules of these programs into data yet. Their bulletin
                   pages list the requirements.

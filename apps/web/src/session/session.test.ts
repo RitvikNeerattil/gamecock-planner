@@ -1,19 +1,13 @@
 import { expect, test } from "vitest";
 
-import type { CourseRecord } from "../api/types";
 import { rowIssues } from "../domain/issues";
+import { record as row } from "../testing";
 import { fromFile, SavedFileError, toFile } from "./file";
 import {
   emptySession, hasUnsavedWork, newRecordId, sessionReducer, type SessionAction,
 } from "./state";
 
 const run = (...actions: SessionAction[]) => actions.reduce(sessionReducer, emptySession);
-
-export const row = (change: Partial<CourseRecord> = {}): CourseRecord => ({
-  id: "r1", code: "CSCE 145", title: "Algorithmic Design I", hours: 4, grade: "A",
-  term: "Fall 2025", status: "completed", origin: "usc", excluded_from_gpa: false,
-  superseded: false, ...change,
-});
 
 test("changing the year clears what belongs to the old catalog", () => {
   const session = run(

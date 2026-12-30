@@ -2,9 +2,11 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 
+import { ApiError, getCourse } from "../api/client";
 import type { CourseRecord, Origin } from "../api/types";
 import { normalizeCode, SEASONS } from "../domain/courses";
 import { classify, gradeChoices } from "../domain/grades";
+import { usePlanner } from "../planner-context";
 
 const IN_PROGRESS = "in-progress";
 
@@ -92,6 +94,8 @@ export function CourseForm({ record, id, onSave, onCancel, onRemove }: {
 }) {
   const [fields, setFields] = useState(() => fieldsOf(record));
   const [errors, setErrors] = useState<Errors>({});
+  const [found, setFound] = useState("");
+  const { year } = usePlanner().catalog;
   const form = useRef<HTMLFormElement>(null);
   const title = useId();
 
@@ -101,6 +105,28 @@ export function CourseForm({ record, id, onSave, onCancel, onRemove }: {
 
   const set = <K extends keyof Fields>(key: K, value: Fields[K]) =>
     setFields((current) => ({ ...current, [key]: value }));
+
+  /** Only when asked. Looking up every code while typing would send the list course by course. */
+  const lookUp = async () => {
+    const code = normalizeCode(fields.code);
+    if (!code || !year) {
+      setErrors({ code: check({ ...fields, code: fields.code }).code });
+      return;
+    }
+    setFound("Looking it up…");
+    try {
+      const course = await getCourse(code, year);
+      setFields((current) => ({
+        ...current, code, title: course.title, hours: String(course.hours.min),
+      }));
+      setFound(`Filled in ${course.title}. Check the hours.`);
+    } catch (error) {
+      const unknown = error instanceof ApiError && ["unknown-course", "invalid-request"].includes(error.code);
+      setFound(unknown
+        ? `${code} is not in the ${year} catalog. You can still add it, but it may not count.`
+        : "The catalog did not answer. Enter the title and hours yourself.");
+    }
+  };
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -202,6 +228,12 @@ export function CourseForm({ record, id, onSave, onCancel, onRemove }: {
               autoComplete="off" onChange={(event) => set("year", event.target.value)} />
           )}
         </Field>
+      </div>
+      <div className="actions">
+        <button type="button" className="button" onClick={lookUp} disabled={!year}>
+          Fill in title and hours
+        </button>
+        <p role="status" className="muted">{found}</p>
       </div>
       {fields.grade !== IN_PROGRESS && (
         <div className="checks">

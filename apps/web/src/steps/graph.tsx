@@ -98,7 +98,7 @@ function CourseTable({ graph, courses, selected, onSelect }: {
               </th>
               <td role="cell" data-label="Hours">{hours(node)}</td>
               <td role="cell" data-label="Status"><Status status={node.status} /></td>
-              <td role="cell" data-label="Requirement">{node.required ? "Required" : "Optional"}</td>
+              <td role="cell" data-label="Requirement">{node.required ? "Required" : "Not required by name"}</td>
               <td role="cell" data-label="Needs first">
                 <Conditions node={node} />
                 {node.notes.map((note) => <p key={note} className="muted">{note}</p>)}
@@ -121,7 +121,7 @@ function Details({ graph, node, onSelect, onClose }: {
       <h2 id="details-title" tabIndex={-1}><span className="code">{node.code}</span></h2>
       <div className="badges">
         <Status status={node.status} />
-        <Badge tone="plain" icon="choice">{node.required ? "Required" : "Optional"}</Badge>
+        <Badge tone="plain" icon="choice">{node.required ? "Required" : "Not required by name"}</Badge>
       </div>
       {node.notes.length > 0 && (
         <Notice tone="review" icon="advisor">
@@ -298,7 +298,7 @@ export function GraphStep() {
               <p>The drawing did not work in this browser, so here is the table instead.</p>
             </Notice>
           )}
-          <div className={node ? "graph-area with-details" : "graph-area"} aria-busy={loading}>
+          <div className={node || view === "graph" ? "graph-area with-details" : "graph-area"} aria-busy={loading}>
             <div>
               {courses.length === 0 ? (
                 <p>
@@ -320,6 +320,7 @@ export function GraphStep() {
                     <li><i className="line" aria-hidden="true" />Needed first</li>
                     <li><i className="line line-either" aria-hidden="true" />One of several is enough</li>
                     <li><i className="line line-coreq" aria-hidden="true" />Corequisite, same term is fine</li>
+                    <li>“+1 rule” marks a rule without a line, shown in the course details</li>
                   </ul>
                 </>
               ) : (
@@ -327,8 +328,13 @@ export function GraphStep() {
                   onSelect={select} />
               )}
             </div>
-            {node && (
+            {node ? (
               <Details graph={graph} node={node} onSelect={select} onClose={close} />
+            ) : view === "graph" && (
+              // Holds the column open, so the drawing does not jump when a course is selected.
+              <p className="details-empty muted">
+                Select a course to see what it needs, what it opens up and its printed rules.
+              </p>
             )}
           </div>
           {graph.lists.length > 0 && (
