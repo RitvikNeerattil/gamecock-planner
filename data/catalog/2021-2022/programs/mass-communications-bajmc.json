@@ -168,10 +168,10 @@
         },
         {
           "id": "carolina-core-requirement",
-          "label": "Carolina Core Requirement (5 courses)",
+          "label": "Carolina Core Requirement (3 courses)",
           "hours": {
             "min": 9.0,
-            "max": 17.0
+            "max": 11.0
           },
           "optional": false,
           "co_satisfy": false,
@@ -180,7 +180,7 @@
           "type": "manual",
           "reason": "The major map names this slot but not the courses that fill it.",
           "places": {
-            "n": 5,
+            "n": 3,
             "filter": {
               "courses": [],
               "ranges": [],
@@ -202,6 +202,20 @@
               "exclude_ranges": []
             }
           }
+        },
+        {
+          "id": "carolina-core-requirement-if-needed",
+          "label": "Carolina Core Requirement, if needed",
+          "hours": {
+            "min": 0.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map lists this for students who still need it. Ask your advisor."
         },
         {
           "id": "foreign-language-or-carolina-core-requirement",

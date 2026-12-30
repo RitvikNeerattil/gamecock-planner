@@ -52,14 +52,35 @@
           "n": 1,
           "children": [
             {
-              "id": "biol-101",
-              "label": "BIOL 101",
+              "id": "biol-101-with-lab",
+              "label": "BIOL 101 and BIOL 101L",
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "course",
-              "course": "BIOL 101"
+              "type": "all",
+              "children": [
+                {
+                  "id": "biol-101",
+                  "label": "BIOL 101",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 101"
+                },
+                {
+                  "id": "biol-101l",
+                  "label": "BIOL 101L",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 101L"
+                }
+              ]
             },
             {
               "id": "msci-101",
@@ -176,14 +197,35 @@
           "n": 1,
           "children": [
             {
-              "id": "biol-102",
-              "label": "BIOL 102",
+              "id": "biol-102-with-lab",
+              "label": "BIOL 102 and BIOL 102L",
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "course",
-              "course": "BIOL 102"
+              "type": "all",
+              "children": [
+                {
+                  "id": "biol-102",
+                  "label": "BIOL 102",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 102"
+                },
+                {
+                  "id": "biol-102l",
+                  "label": "BIOL 102L",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 102L"
+                }
+              ]
             },
             {
               "id": "msci-102",
@@ -960,19 +1002,41 @@
           ]
         },
         {
-          "id": "chem-111",
-          "label": "CHEM 111",
+          "id": "chem-111-with-lab",
+          "label": "CHEM 111 and CHEM 111L",
           "hours": {
             "min": 4.0,
             "max": 4.0
           },
-          "min_grade": "C",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "CHEM 111"
+          "type": "all",
+          "children": [
+            {
+              "id": "chem-111",
+              "label": "CHEM 111",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 111"
+            },
+            {
+              "id": "chem-111l",
+              "label": "CHEM 111L",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 111L"
+            }
+          ]
         },
         {
           "id": "free-electives",
@@ -1020,19 +1084,41 @@
       "type": "all",
       "children": [
         {
-          "id": "biol-301",
-          "label": "BIOL 301",
+          "id": "biol-301-with-lab",
+          "label": "BIOL 301 and BIOL 301L",
           "hours": {
             "min": 4.0,
             "max": 4.0
           },
-          "min_grade": "C",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "BIOL 301"
+          "type": "all",
+          "children": [
+            {
+              "id": "biol-301",
+              "label": "BIOL 301",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "BIOL 301"
+            },
+            {
+              "id": "biol-301l",
+              "label": "BIOL 301L",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "BIOL 301L"
+            }
+          ]
         },
         {
           "id": "environmental-studies-major-course",

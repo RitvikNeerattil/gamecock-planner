@@ -253,10 +253,10 @@
         },
         {
           "id": "carolina-core-requirement",
-          "label": "Carolina Core Requirement (4 courses)",
+          "label": "Carolina Core Requirement (2 courses)",
           "hours": {
             "min": 6.0,
-            "max": 12.0
+            "max": 6.0
           },
           "optional": false,
           "co_satisfy": false,
@@ -265,7 +265,7 @@
           "type": "manual",
           "reason": "The major map names this slot but not the courses that fill it.",
           "places": {
-            "n": 4,
+            "n": 2,
             "filter": {
               "courses": [],
               "ranges": [],
@@ -287,6 +287,20 @@
               "exclude_ranges": []
             }
           }
+        },
+        {
+          "id": "carolina-core-requirement-if-needed",
+          "label": "Carolina Core Requirement, if needed",
+          "hours": {
+            "min": 0.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map lists this for students who still need it. Ask your advisor."
         },
         {
           "id": "choose-a-course",
@@ -411,8 +425,8 @@
           }
         },
         {
-          "id": "choose-a-course.3",
-          "label": "Choose a course",
+          "id": "stat-509-or-stat-515-if-needed",
+          "label": "STAT 509 or STAT 515, if needed",
           "hours": {
             "min": 0.0,
             "max": 3.0
@@ -421,30 +435,8 @@
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "any",
-          "n": 1,
-          "children": [
-            {
-              "id": "stat-509",
-              "label": "STAT 509",
-              "optional": false,
-              "co_satisfy": false,
-              "fallback": false,
-              "source_ids": [],
-              "type": "course",
-              "course": "STAT 509"
-            },
-            {
-              "id": "stat-515",
-              "label": "STAT 515",
-              "optional": false,
-              "co_satisfy": false,
-              "fallback": false,
-              "source_ids": [],
-              "type": "course",
-              "course": "STAT 515"
-            }
-          ]
+          "type": "manual",
+          "reason": "The major map lists this for students who still need it. Ask your advisor."
         },
         {
           "id": "humanities-or-fine-arts",
@@ -977,7 +969,7 @@
           }
         },
         {
-          "id": "choose-a-course.4",
+          "id": "choose-a-course.3",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -1027,8 +1019,8 @@
       "type": "all",
       "children": [
         {
-          "id": "chem-141",
-          "label": "CHEM 141",
+          "id": "chem-141-with-lab",
+          "label": "CHEM 141 and CHEM 141L",
           "hours": {
             "min": 4.0,
             "max": 4.0
@@ -1037,12 +1029,33 @@
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "CHEM 141"
+          "type": "all",
+          "children": [
+            {
+              "id": "chem-141",
+              "label": "CHEM 141",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 141"
+            },
+            {
+              "id": "chem-141l",
+              "label": "CHEM 141L",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 141L"
+            }
+          ]
         },
         {
-          "id": "chem-142",
-          "label": "CHEM 142",
+          "id": "chem-142-with-lab",
+          "label": "CHEM 142 and CHEM 142L",
           "hours": {
             "min": 4.0,
             "max": 4.0
@@ -1051,8 +1064,29 @@
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "CHEM 142"
+          "type": "all",
+          "children": [
+            {
+              "id": "chem-142",
+              "label": "CHEM 142",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 142"
+            },
+            {
+              "id": "chem-142l",
+              "label": "CHEM 142L",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 142L"
+            }
+          ]
         },
         {
           "id": "math-241",
@@ -1267,7 +1301,7 @@
           "course": "CHEM 334L"
         },
         {
-          "id": "choose-a-course.5",
+          "id": "choose-a-course.4",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -1327,7 +1361,7 @@
           ]
         },
         {
-          "id": "choose-a-course.6",
+          "id": "choose-a-course.5",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -1365,7 +1399,7 @@
           ]
         },
         {
-          "id": "choose-a-course.7",
+          "id": "choose-a-course.6",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,

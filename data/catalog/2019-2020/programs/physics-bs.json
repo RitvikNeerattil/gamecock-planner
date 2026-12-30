@@ -55,8 +55,8 @@
           "course": "MATH 141"
         },
         {
-          "id": "choose-a-course",
-          "label": "Choose a course",
+          "id": "chem-111-with-lab",
+          "label": "CHEM 111 and CHEM 111L",
           "hours": {
             "min": 4.0,
             "max": 4.0
@@ -65,8 +65,7 @@
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "any",
-          "n": 1,
+          "type": "all",
           "children": [
             {
               "id": "chem-111",
@@ -501,7 +500,7 @@
           }
         },
         {
-          "id": "choose-a-course.2",
+          "id": "choose-a-course",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -948,8 +947,8 @@
           "course": "PHYS 199"
         },
         {
-          "id": "choose-a-course.3",
-          "label": "Choose a course",
+          "id": "chem-112-with-lab",
+          "label": "CHEM 112 and CHEM 112L",
           "hours": {
             "min": 4.0,
             "max": 4.0
@@ -958,8 +957,7 @@
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "any",
-          "n": 1,
+          "type": "all",
           "children": [
             {
               "id": "chem-112",
@@ -1016,7 +1014,7 @@
           "course": "PHYS 212"
         },
         {
-          "id": "choose-a-course.4",
+          "id": "choose-a-course.2",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -1054,7 +1052,7 @@
           ]
         },
         {
-          "id": "choose-a-course.5",
+          "id": "choose-a-course.3",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -1458,8 +1456,8 @@
               "type": "all",
               "children": [
                 {
-                  "id": "carolina-core-requirement.2",
-                  "label": "Carolina Core Requirement",
+                  "id": "carolina-core-requirement-if-needed",
+                  "label": "Carolina Core Requirement, if needed",
                   "hours": {
                     "min": 0.0,
                     "max": 3.0
@@ -1469,7 +1467,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 }
               ]
             },
@@ -1501,7 +1499,7 @@
                   "course": "ELCT 102"
                 },
                 {
-                  "id": "choose-a-course.6",
+                  "id": "choose-a-course.4",
                   "label": "Choose a course",
                   "hours": {
                     "min": 3.0,
@@ -1713,7 +1711,7 @@
               "type": "all",
               "children": [
                 {
-                  "id": "choose-a-course.7",
+                  "id": "choose-a-course.5",
                   "label": "Choose a course",
                   "hours": {
                     "min": 3.0,

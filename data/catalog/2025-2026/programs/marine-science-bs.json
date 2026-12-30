@@ -779,34 +779,78 @@
       "type": "all",
       "children": [
         {
-          "id": "chem-111",
-          "label": "CHEM 111",
+          "id": "chem-111-with-lab",
+          "label": "CHEM 111 and CHEM 111L",
           "hours": {
             "min": 4.0,
             "max": 4.0
           },
-          "min_grade": "C",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "CHEM 111"
+          "type": "all",
+          "children": [
+            {
+              "id": "chem-111",
+              "label": "CHEM 111",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 111"
+            },
+            {
+              "id": "chem-111l",
+              "label": "CHEM 111L",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 111L"
+            }
+          ]
         },
         {
-          "id": "chem-112",
-          "label": "CHEM 112",
+          "id": "chem-112-with-lab",
+          "label": "CHEM 112 and CHEM 112L",
           "hours": {
             "min": 4.0,
             "max": 4.0
           },
-          "min_grade": "C",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "CHEM 112"
+          "type": "all",
+          "children": [
+            {
+              "id": "chem-112",
+              "label": "CHEM 112",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 112"
+            },
+            {
+              "id": "chem-112l",
+              "label": "CHEM 112L",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 112L"
+            }
+          ]
         }
       ]
     },
@@ -1178,26 +1222,70 @@
                   "n": 1,
                   "children": [
                     {
-                      "id": "phys-201",
-                      "label": "PHYS 201",
-                      "min_grade": "C",
+                      "id": "phys-201-with-lab",
+                      "label": "PHYS 201 and PHYS 201L",
                       "optional": false,
                       "co_satisfy": false,
                       "fallback": false,
                       "source_ids": [],
-                      "type": "course",
-                      "course": "PHYS 201"
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "phys-201",
+                          "label": "PHYS 201",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 201"
+                        },
+                        {
+                          "id": "phys-201l",
+                          "label": "PHYS 201L",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 201L"
+                        }
+                      ]
                     },
                     {
-                      "id": "phys-211",
-                      "label": "PHYS 211",
-                      "min_grade": "C",
+                      "id": "phys-211-with-lab",
+                      "label": "PHYS 211 and PHYS 211L",
                       "optional": false,
                       "co_satisfy": false,
                       "fallback": false,
                       "source_ids": [],
-                      "type": "course",
-                      "course": "PHYS 211"
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "phys-211",
+                          "label": "PHYS 211",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 211"
+                        },
+                        {
+                          "id": "phys-211l",
+                          "label": "PHYS 211L",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 211L"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -1216,26 +1304,70 @@
                   "n": 1,
                   "children": [
                     {
-                      "id": "phys-202",
-                      "label": "PHYS 202",
-                      "min_grade": "C",
+                      "id": "phys-202-with-lab",
+                      "label": "PHYS 202 and PHYS 202L",
                       "optional": false,
                       "co_satisfy": false,
                       "fallback": false,
                       "source_ids": [],
-                      "type": "course",
-                      "course": "PHYS 202"
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "phys-202",
+                          "label": "PHYS 202",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 202"
+                        },
+                        {
+                          "id": "phys-202l",
+                          "label": "PHYS 202L",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 202L"
+                        }
+                      ]
                     },
                     {
-                      "id": "phys-212",
-                      "label": "PHYS 212",
-                      "min_grade": "C",
+                      "id": "phys-212-with-lab",
+                      "label": "PHYS 212 and PHYS 212L",
                       "optional": false,
                       "co_satisfy": false,
                       "fallback": false,
                       "source_ids": [],
-                      "type": "course",
-                      "course": "PHYS 212"
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "phys-212",
+                          "label": "PHYS 212",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 212"
+                        },
+                        {
+                          "id": "phys-212l",
+                          "label": "PHYS 212L",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 212L"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -1285,8 +1417,8 @@
               "type": "all",
               "children": [
                 {
-                  "id": "preapproved-field-experience-or-msci-4605",
-                  "label": "Preapproved Field Experience or MSCI 4605",
+                  "id": "preapproved-field-experience-or-msci-4605-if-needed",
+                  "label": "Preapproved Field Experience or MSCI 4605, if needed",
                   "hours": {
                     "min": 0.0,
                     "max": 2.0
@@ -1296,7 +1428,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 },
                 {
                   "id": "msci-elective.2",
@@ -1394,42 +1526,19 @@
                   }
                 },
                 {
-                  "id": "choose-a-course.4",
-                  "label": "Choose a course",
+                  "id": "biol-301",
+                  "label": "BIOL 301",
                   "hours": {
                     "min": 3.0,
                     "max": 3.0
                   },
+                  "min_grade": "C",
                   "optional": false,
                   "co_satisfy": false,
                   "fallback": false,
                   "source_ids": [],
-                  "type": "any",
-                  "n": 1,
-                  "children": [
-                    {
-                      "id": "biol-301",
-                      "label": "BIOL 301",
-                      "min_grade": "C",
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "course",
-                      "course": "BIOL 301"
-                    },
-                    {
-                      "id": "biol-301l",
-                      "label": "BIOL 301L",
-                      "min_grade": "C",
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "course",
-                      "course": "BIOL 301L"
-                    }
-                  ]
+                  "type": "course",
+                  "course": "BIOL 301"
                 },
                 {
                   "id": "msci-314-again",
@@ -1498,7 +1607,7 @@
                   }
                 },
                 {
-                  "id": "choose-a-course.5",
+                  "id": "choose-a-course.4",
                   "label": "Choose a course",
                   "hours": {
                     "min": 3.0,
@@ -1716,6 +1825,88 @@
               "type": "all",
               "children": [
                 {
+                  "id": "choose-a-course.5",
+                  "label": "Choose a course",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "phys-201-with-lab.2",
+                      "label": "PHYS 201 and PHYS 201L",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "phys-201.2",
+                          "label": "PHYS 201",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 201"
+                        },
+                        {
+                          "id": "phys-201l.2",
+                          "label": "PHYS 201L",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 201L"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "phys-211-with-lab.2",
+                      "label": "PHYS 211 and PHYS 211L",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "phys-211.2",
+                          "label": "PHYS 211",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 211"
+                        },
+                        {
+                          "id": "phys-211l.2",
+                          "label": "PHYS 211L",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 211L"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
                   "id": "choose-a-course.6",
                   "label": "Choose a course",
                   "hours": {
@@ -1730,64 +1921,70 @@
                   "n": 1,
                   "children": [
                     {
-                      "id": "phys-201.2",
-                      "label": "PHYS 201",
-                      "min_grade": "C",
+                      "id": "phys-202-with-lab.2",
+                      "label": "PHYS 202 and PHYS 202L",
                       "optional": false,
                       "co_satisfy": false,
                       "fallback": false,
                       "source_ids": [],
-                      "type": "course",
-                      "course": "PHYS 201"
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "phys-202.2",
+                          "label": "PHYS 202",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 202"
+                        },
+                        {
+                          "id": "phys-202l.2",
+                          "label": "PHYS 202L",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 202L"
+                        }
+                      ]
                     },
                     {
-                      "id": "phys-211.2",
-                      "label": "PHYS 211",
-                      "min_grade": "C",
+                      "id": "phys-212-with-lab.2",
+                      "label": "PHYS 212 and PHYS 212L",
                       "optional": false,
                       "co_satisfy": false,
                       "fallback": false,
                       "source_ids": [],
-                      "type": "course",
-                      "course": "PHYS 211"
-                    }
-                  ]
-                },
-                {
-                  "id": "choose-a-course.7",
-                  "label": "Choose a course",
-                  "hours": {
-                    "min": 4.0,
-                    "max": 4.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "any",
-                  "n": 1,
-                  "children": [
-                    {
-                      "id": "phys-202.2",
-                      "label": "PHYS 202",
-                      "min_grade": "C",
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "course",
-                      "course": "PHYS 202"
-                    },
-                    {
-                      "id": "phys-212.2",
-                      "label": "PHYS 212",
-                      "min_grade": "C",
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "course",
-                      "course": "PHYS 212"
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "phys-212.2",
+                          "label": "PHYS 212",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 212"
+                        },
+                        {
+                          "id": "phys-212l.2",
+                          "label": "PHYS 212L",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 212L"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -1837,8 +2034,8 @@
               "type": "all",
               "children": [
                 {
-                  "id": "preapproved-field-experience-or-msci-4606",
-                  "label": "Preapproved Field Experience or MSCI 4606",
+                  "id": "preapproved-field-experience-or-msci-4606-if-needed",
+                  "label": "Preapproved Field Experience or MSCI 4606, if needed",
                   "hours": {
                     "min": 0.0,
                     "max": 2.0
@@ -1849,7 +2046,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 },
                 {
                   "id": "msci-bio-oceanography-elective",
@@ -2196,6 +2393,88 @@
               "type": "all",
               "children": [
                 {
+                  "id": "choose-a-course.7",
+                  "label": "Choose a course",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "phys-201-with-lab.3",
+                      "label": "PHYS 201 and PHYS 201L",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "phys-201.3",
+                          "label": "PHYS 201",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 201"
+                        },
+                        {
+                          "id": "phys-201l.3",
+                          "label": "PHYS 201L",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 201L"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "phys-211-with-lab.3",
+                      "label": "PHYS 211 and PHYS 211L",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "phys-211.3",
+                          "label": "PHYS 211",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 211"
+                        },
+                        {
+                          "id": "phys-211l.3",
+                          "label": "PHYS 211L",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 211L"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
                   "id": "choose-a-course.8",
                   "label": "Choose a course",
                   "hours": {
@@ -2210,64 +2489,70 @@
                   "n": 1,
                   "children": [
                     {
-                      "id": "phys-201.3",
-                      "label": "PHYS 201",
-                      "min_grade": "C",
+                      "id": "phys-202-with-lab.3",
+                      "label": "PHYS 202 and PHYS 202L",
                       "optional": false,
                       "co_satisfy": false,
                       "fallback": false,
                       "source_ids": [],
-                      "type": "course",
-                      "course": "PHYS 201"
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "phys-202.3",
+                          "label": "PHYS 202",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 202"
+                        },
+                        {
+                          "id": "phys-202l.3",
+                          "label": "PHYS 202L",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 202L"
+                        }
+                      ]
                     },
                     {
-                      "id": "phys-211.3",
-                      "label": "PHYS 211",
-                      "min_grade": "C",
+                      "id": "phys-212-with-lab.3",
+                      "label": "PHYS 212 and PHYS 212L",
                       "optional": false,
                       "co_satisfy": false,
                       "fallback": false,
                       "source_ids": [],
-                      "type": "course",
-                      "course": "PHYS 211"
-                    }
-                  ]
-                },
-                {
-                  "id": "choose-a-course.9",
-                  "label": "Choose a course",
-                  "hours": {
-                    "min": 4.0,
-                    "max": 4.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "any",
-                  "n": 1,
-                  "children": [
-                    {
-                      "id": "phys-202.3",
-                      "label": "PHYS 202",
-                      "min_grade": "C",
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "course",
-                      "course": "PHYS 202"
-                    },
-                    {
-                      "id": "phys-212.3",
-                      "label": "PHYS 212",
-                      "min_grade": "C",
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "course",
-                      "course": "PHYS 212"
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "phys-212.3",
+                          "label": "PHYS 212",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 212"
+                        },
+                        {
+                          "id": "phys-212l.3",
+                          "label": "PHYS 212L",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 212L"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -2317,8 +2602,8 @@
               "type": "all",
               "children": [
                 {
-                  "id": "preapproved-field-experience-or-msci-4606.2",
-                  "label": "Preapproved Field Experience or MSCI 4606",
+                  "id": "preapproved-field-experience-or-msci-4606-if-needed.2",
+                  "label": "Preapproved Field Experience or MSCI 4606, if needed",
                   "hours": {
                     "min": 0.0,
                     "max": 2.0
@@ -2328,7 +2613,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 },
                 {
                   "id": "chem-333",
@@ -2412,19 +2697,41 @@
                   }
                 },
                 {
-                  "id": "chem-321",
-                  "label": "CHEM 321",
+                  "id": "chem-321-with-lab",
+                  "label": "CHEM 321 and CHEM 321L",
                   "hours": {
                     "min": 4.0,
                     "max": 4.0
                   },
-                  "min_grade": "C",
                   "optional": false,
                   "co_satisfy": false,
                   "fallback": false,
                   "source_ids": [],
-                  "type": "course",
-                  "course": "CHEM 321"
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "chem-321",
+                      "label": "CHEM 321",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CHEM 321"
+                    },
+                    {
+                      "id": "chem-321l",
+                      "label": "CHEM 321L",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CHEM 321L"
+                    }
+                  ]
                 },
                 {
                   "id": "msci-elective-only-if-needed-to-meet-msci-major-requirements",
@@ -2602,6 +2909,88 @@
               "type": "all",
               "children": [
                 {
+                  "id": "choose-a-course.9",
+                  "label": "Choose a course",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "phys-201-with-lab.4",
+                      "label": "PHYS 201 and PHYS 201L",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "phys-201.4",
+                          "label": "PHYS 201",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 201"
+                        },
+                        {
+                          "id": "phys-201l.4",
+                          "label": "PHYS 201L",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 201L"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "phys-211-with-lab.4",
+                      "label": "PHYS 211 and PHYS 211L",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "phys-211.4",
+                          "label": "PHYS 211",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 211"
+                        },
+                        {
+                          "id": "phys-211l.4",
+                          "label": "PHYS 211L",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 211L"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
                   "id": "choose-a-course.10",
                   "label": "Choose a course",
                   "hours": {
@@ -2616,64 +3005,70 @@
                   "n": 1,
                   "children": [
                     {
-                      "id": "phys-201.4",
-                      "label": "PHYS 201",
-                      "min_grade": "C",
+                      "id": "phys-202-with-lab.4",
+                      "label": "PHYS 202 and PHYS 202L",
                       "optional": false,
                       "co_satisfy": false,
                       "fallback": false,
                       "source_ids": [],
-                      "type": "course",
-                      "course": "PHYS 201"
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "phys-202.4",
+                          "label": "PHYS 202",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 202"
+                        },
+                        {
+                          "id": "phys-202l.4",
+                          "label": "PHYS 202L",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 202L"
+                        }
+                      ]
                     },
                     {
-                      "id": "phys-211.4",
-                      "label": "PHYS 211",
-                      "min_grade": "C",
+                      "id": "phys-212-with-lab.4",
+                      "label": "PHYS 212 and PHYS 212L",
                       "optional": false,
                       "co_satisfy": false,
                       "fallback": false,
                       "source_ids": [],
-                      "type": "course",
-                      "course": "PHYS 211"
-                    }
-                  ]
-                },
-                {
-                  "id": "choose-a-course.11",
-                  "label": "Choose a course",
-                  "hours": {
-                    "min": 4.0,
-                    "max": 4.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "any",
-                  "n": 1,
-                  "children": [
-                    {
-                      "id": "phys-202.4",
-                      "label": "PHYS 202",
-                      "min_grade": "C",
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "course",
-                      "course": "PHYS 202"
-                    },
-                    {
-                      "id": "phys-212.4",
-                      "label": "PHYS 212",
-                      "min_grade": "C",
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "course",
-                      "course": "PHYS 212"
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "phys-212.4",
+                          "label": "PHYS 212",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 212"
+                        },
+                        {
+                          "id": "phys-212l.4",
+                          "label": "PHYS 212L",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 212L"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -2723,8 +3118,8 @@
               "type": "all",
               "children": [
                 {
-                  "id": "preapproved-field-experience-or-msci-4606.3",
-                  "label": "Preapproved Field Experience or MSCI 4606",
+                  "id": "preapproved-field-experience-or-msci-4606-if-needed.3",
+                  "label": "Preapproved Field Experience or MSCI 4606, if needed",
                   "hours": {
                     "min": 0.0,
                     "max": 2.0
@@ -2735,7 +3130,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 },
                 {
                   "id": "msci-390",
@@ -3160,7 +3555,7 @@
               "type": "all",
               "children": [
                 {
-                  "id": "choose-a-course.12",
+                  "id": "choose-a-course.11",
                   "label": "Choose a course",
                   "hours": {
                     "min": 4.0,
@@ -3174,31 +3569,75 @@
                   "n": 1,
                   "children": [
                     {
-                      "id": "phys-201.5",
-                      "label": "PHYS 201",
-                      "min_grade": "C",
+                      "id": "phys-201-with-lab.5",
+                      "label": "PHYS 201 and PHYS 201L",
                       "optional": false,
                       "co_satisfy": false,
                       "fallback": false,
                       "source_ids": [],
-                      "type": "course",
-                      "course": "PHYS 201"
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "phys-201.5",
+                          "label": "PHYS 201",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 201"
+                        },
+                        {
+                          "id": "phys-201l.5",
+                          "label": "PHYS 201L",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 201L"
+                        }
+                      ]
                     },
                     {
-                      "id": "phys-211.5",
-                      "label": "PHYS 211",
-                      "min_grade": "C",
+                      "id": "phys-211-with-lab.5",
+                      "label": "PHYS 211 and PHYS 211L",
                       "optional": false,
                       "co_satisfy": false,
                       "fallback": false,
                       "source_ids": [],
-                      "type": "course",
-                      "course": "PHYS 211"
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "phys-211.5",
+                          "label": "PHYS 211",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 211"
+                        },
+                        {
+                          "id": "phys-211l.5",
+                          "label": "PHYS 211L",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 211L"
+                        }
+                      ]
                     }
                   ]
                 },
                 {
-                  "id": "choose-a-course.13",
+                  "id": "choose-a-course.12",
                   "label": "Choose a course",
                   "hours": {
                     "min": 4.0,
@@ -3247,7 +3686,7 @@
                   ]
                 },
                 {
-                  "id": "choose-a-course.14",
+                  "id": "choose-a-course.13",
                   "label": "Choose a course",
                   "hours": {
                     "min": 4.0,
@@ -3261,26 +3700,70 @@
                   "n": 1,
                   "children": [
                     {
-                      "id": "phys-202.5",
-                      "label": "PHYS 202",
-                      "min_grade": "C",
+                      "id": "phys-202-with-lab.5",
+                      "label": "PHYS 202 and PHYS 202L",
                       "optional": false,
                       "co_satisfy": false,
                       "fallback": false,
                       "source_ids": [],
-                      "type": "course",
-                      "course": "PHYS 202"
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "phys-202.5",
+                          "label": "PHYS 202",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 202"
+                        },
+                        {
+                          "id": "phys-202l.5",
+                          "label": "PHYS 202L",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 202L"
+                        }
+                      ]
                     },
                     {
-                      "id": "phys-212.5",
-                      "label": "PHYS 212",
-                      "min_grade": "C",
+                      "id": "phys-212-with-lab.5",
+                      "label": "PHYS 212 and PHYS 212L",
                       "optional": false,
                       "co_satisfy": false,
                       "fallback": false,
                       "source_ids": [],
-                      "type": "course",
-                      "course": "PHYS 212"
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "phys-212.5",
+                          "label": "PHYS 212",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 212"
+                        },
+                        {
+                          "id": "phys-212l.5",
+                          "label": "PHYS 212L",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "PHYS 212L"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -3330,8 +3813,8 @@
               "type": "all",
               "children": [
                 {
-                  "id": "preapproved-field-experience-or-msci-4606.4",
-                  "label": "Preapproved Field Experience or MSCI 4606",
+                  "id": "preapproved-field-experience-or-msci-4606-if-needed.4",
+                  "label": "Preapproved Field Experience or MSCI 4606, if needed",
                   "hours": {
                     "min": 0.0,
                     "max": 2.0
@@ -3342,10 +3825,10 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 },
                 {
-                  "id": "choose-a-course.15",
+                  "id": "choose-a-course.14",
                   "label": "Choose a course",
                   "hours": {
                     "min": 4.0,
@@ -3741,34 +4224,78 @@
               "type": "all",
               "children": [
                 {
-                  "id": "phys-211.6",
-                  "label": "PHYS 211",
+                  "id": "phys-211-with-lab.6",
+                  "label": "PHYS 211 and PHYS 211L",
                   "hours": {
                     "min": 4.0,
                     "max": 4.0
                   },
-                  "min_grade": "C",
                   "optional": false,
                   "co_satisfy": false,
                   "fallback": false,
                   "source_ids": [],
-                  "type": "course",
-                  "course": "PHYS 211"
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "phys-211.6",
+                      "label": "PHYS 211",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "PHYS 211"
+                    },
+                    {
+                      "id": "phys-211l.6",
+                      "label": "PHYS 211L",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "PHYS 211L"
+                    }
+                  ]
                 },
                 {
-                  "id": "phys-212.6",
-                  "label": "PHYS 212",
+                  "id": "phys-212-with-lab.6",
+                  "label": "PHYS 212 and PHYS 212L",
                   "hours": {
                     "min": 4.0,
                     "max": 4.0
                   },
-                  "min_grade": "C",
                   "optional": false,
                   "co_satisfy": false,
                   "fallback": false,
                   "source_ids": [],
-                  "type": "course",
-                  "course": "PHYS 212"
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "phys-212.6",
+                      "label": "PHYS 212",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "PHYS 212"
+                    },
+                    {
+                      "id": "phys-212l.6",
+                      "label": "PHYS 212L",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "PHYS 212L"
+                    }
+                  ]
                 },
                 {
                   "id": "free-electives.6",
@@ -3816,8 +4343,8 @@
               "type": "all",
               "children": [
                 {
-                  "id": "preapproved-field-experience-or-msci-4606.5",
-                  "label": "Preapproved Field Experience or MSCI 4606",
+                  "id": "preapproved-field-experience-or-msci-4606-if-needed.5",
+                  "label": "Preapproved Field Experience or MSCI 4606, if needed",
                   "hours": {
                     "min": 0.0,
                     "max": 2.0
@@ -3828,7 +4355,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 },
                 {
                   "id": "math-241",

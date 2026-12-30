@@ -1549,10 +1549,10 @@
                 },
                 {
                   "id": "course-in-second-major.3",
-                  "label": "Course in Second Major (5 courses)",
+                  "label": "Course in Second Major (4 courses)",
                   "hours": {
                     "min": 12.0,
-                    "max": 15.0
+                    "max": 12.0
                   },
                   "min_grade": "C",
                   "optional": false,
@@ -1562,7 +1562,7 @@
                   "type": "manual",
                   "reason": "The major map names this slot but not the courses that fill it.",
                   "places": {
-                    "n": 5,
+                    "n": 4,
                     "filter": {
                       "courses": [],
                       "ranges": [
@@ -1578,6 +1578,21 @@
                       "exclude_ranges": []
                     }
                   }
+                },
+                {
+                  "id": "course-in-second-major-if-needed",
+                  "label": "Course in Second Major, if needed",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 },
                 {
                   "id": "ib-functional-course.2",

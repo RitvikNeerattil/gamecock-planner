@@ -316,10 +316,10 @@
       "children": [
         {
           "id": "barsc-appropriate-elective",
-          "label": "BarSC Appropriate Elective (8 courses)",
+          "label": "BarSC Appropriate Elective (7 courses)",
           "hours": {
             "min": 21.0,
-            "max": 24.0
+            "max": 21.0
           },
           "min_grade": "C",
           "optional": false,
@@ -329,8 +329,23 @@
           "type": "manual",
           "reason": "The major map names this slot but not the courses that fill it.",
           "places": {
-            "n": 8
+            "n": 7
           }
+        },
+        {
+          "id": "barsc-appropriate-elective-if-needed",
+          "label": "BarSC Appropriate Elective, if needed",
+          "hours": {
+            "min": 0.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map lists this for students who still need it. Ask your advisor."
         },
         {
           "id": "schc-390",

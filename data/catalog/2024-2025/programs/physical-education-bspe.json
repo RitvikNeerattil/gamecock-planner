@@ -78,15 +78,37 @@
           "n": 1,
           "children": [
             {
-              "id": "biol-101",
-              "label": "BIOL 101",
-              "min_grade": "C",
+              "id": "biol-101-with-lab",
+              "label": "BIOL 101 and BIOL 101L",
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "course",
-              "course": "BIOL 101"
+              "type": "all",
+              "children": [
+                {
+                  "id": "biol-101",
+                  "label": "BIOL 101",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 101"
+                },
+                {
+                  "id": "biol-101l",
+                  "label": "BIOL 101L",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 101L"
+                }
+              ]
             },
             {
               "id": "biol-110",
@@ -100,15 +122,37 @@
               "course": "BIOL 110"
             },
             {
-              "id": "biol-120",
-              "label": "BIOL 120",
-              "min_grade": "C",
+              "id": "biol-120-with-lab",
+              "label": "BIOL 120 and BIOL 120L",
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "course",
-              "course": "BIOL 120"
+              "type": "all",
+              "children": [
+                {
+                  "id": "biol-120",
+                  "label": "BIOL 120",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 120"
+                },
+                {
+                  "id": "biol-120l",
+                  "label": "BIOL 120L",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 120L"
+                }
+              ]
             }
           ]
         },
@@ -179,37 +223,103 @@
               "course": "CHEM 102"
             },
             {
-              "id": "chem-111",
-              "label": "CHEM 111",
-              "min_grade": "C",
+              "id": "chem-111-with-lab",
+              "label": "CHEM 111 and CHEM 111L",
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "course",
-              "course": "CHEM 111"
+              "type": "all",
+              "children": [
+                {
+                  "id": "chem-111",
+                  "label": "CHEM 111",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 111"
+                },
+                {
+                  "id": "chem-111l",
+                  "label": "CHEM 111L",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 111L"
+                }
+              ]
             },
             {
-              "id": "phys-101",
-              "label": "PHYS 101",
-              "min_grade": "C",
+              "id": "phys-101-with-lab",
+              "label": "PHYS 101 and PHYS 101L",
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "course",
-              "course": "PHYS 101"
+              "type": "all",
+              "children": [
+                {
+                  "id": "phys-101",
+                  "label": "PHYS 101",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 101"
+                },
+                {
+                  "id": "phys-101l",
+                  "label": "PHYS 101L",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 101L"
+                }
+              ]
             },
             {
-              "id": "phys-201",
-              "label": "PHYS 201",
-              "min_grade": "C",
+              "id": "phys-201-with-lab",
+              "label": "PHYS 201 and PHYS 201L",
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "course",
-              "course": "PHYS 201"
+              "type": "all",
+              "children": [
+                {
+                  "id": "phys-201",
+                  "label": "PHYS 201",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 201"
+                },
+                {
+                  "id": "phys-201l",
+                  "label": "PHYS 201L",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 201L"
+                }
+              ]
             }
           ]
         },
@@ -338,26 +448,70 @@
           "n": 1,
           "children": [
             {
-              "id": "biol-243",
-              "label": "BIOL 243",
-              "min_grade": "C",
+              "id": "biol-243-with-lab",
+              "label": "BIOL 243 and BIOL 243L",
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "course",
-              "course": "BIOL 243"
+              "type": "all",
+              "children": [
+                {
+                  "id": "biol-243",
+                  "label": "BIOL 243",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 243"
+                },
+                {
+                  "id": "biol-243l",
+                  "label": "BIOL 243L",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 243L"
+                }
+              ]
             },
             {
-              "id": "exsc-223",
-              "label": "EXSC 223",
-              "min_grade": "C",
+              "id": "exsc-223-with-lab",
+              "label": "EXSC 223 and EXSC 223L",
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "course",
-              "course": "EXSC 223"
+              "type": "all",
+              "children": [
+                {
+                  "id": "exsc-223",
+                  "label": "EXSC 223",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EXSC 223"
+                },
+                {
+                  "id": "exsc-223l",
+                  "label": "EXSC 223L",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EXSC 223L"
+                }
+              ]
             }
           ]
         },

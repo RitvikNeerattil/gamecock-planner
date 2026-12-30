@@ -784,10 +784,10 @@
                 },
                 {
                   "id": "foreign-language-or-elective",
-                  "label": "Foreign language or Elective (4 courses)",
+                  "label": "Foreign language or Elective (2 courses)",
                   "hours": {
                     "min": 6.0,
-                    "max": 12.0
+                    "max": 6.0
                   },
                   "optional": false,
                   "co_satisfy": false,
@@ -796,7 +796,7 @@
                   "type": "manual",
                   "reason": "The major map names this slot but not the courses that fill it.",
                   "places": {
-                    "n": 4,
+                    "n": 2,
                     "filter": {
                       "courses": [],
                       "ranges": [
@@ -812,6 +812,20 @@
                       "exclude_ranges": []
                     }
                   }
+                },
+                {
+                  "id": "foreign-language-or-elective-if-needed",
+                  "label": "Foreign language or Elective, if needed",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 6.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 }
               ]
             },
@@ -882,8 +896,8 @@
                   }
                 },
                 {
-                  "id": "course-in-second-major.2",
-                  "label": "Course in Second Major",
+                  "id": "course-in-second-major-if-needed",
+                  "label": "Course in Second Major, if needed",
                   "hours": {
                     "min": 0.0,
                     "max": 3.0
@@ -894,7 +908,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 },
                 {
                   "id": "ib-functional-course",
@@ -1046,8 +1060,8 @@
                   }
                 },
                 {
-                  "id": "carolina-core-requirement.3",
-                  "label": "Carolina Core Requirement (2 courses)",
+                  "id": "carolina-core-requirement-if-needed",
+                  "label": "Carolina Core Requirement, if needed",
                   "hours": {
                     "min": 0.0,
                     "max": 6.0
@@ -1057,7 +1071,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 }
               ]
             },
@@ -1197,10 +1211,10 @@
                 },
                 {
                   "id": "chinese-language.2",
-                  "label": "Chinese language (2 courses)",
+                  "label": "Chinese language",
                   "hours": {
                     "min": 3.0,
-                    "max": 6.0
+                    "max": 3.0
                   },
                   "optional": false,
                   "co_satisfy": false,
@@ -1209,7 +1223,7 @@
                   "type": "manual",
                   "reason": "The major map names this slot but not the courses that fill it.",
                   "places": {
-                    "n": 2,
+                    "n": 1,
                     "filter": {
                       "courses": [],
                       "ranges": [
@@ -1226,6 +1240,20 @@
                       "exclude_ranges": []
                     }
                   }
+                },
+                {
+                  "id": "chinese-language-if-needed",
+                  "label": "Chinese language, if needed",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 }
               ]
             },
@@ -1260,8 +1288,8 @@
                   }
                 },
                 {
-                  "id": "course-in-second-major.3",
-                  "label": "Course in Second Major",
+                  "id": "course-in-second-major-if-needed.2",
+                  "label": "Course in Second Major, if needed",
                   "hours": {
                     "min": 0.0,
                     "max": 3.0
@@ -1272,7 +1300,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 },
                 {
                   "id": "ib-functional",
@@ -1354,7 +1382,7 @@
               "type": "all",
               "children": [
                 {
-                  "id": "carolina-core-requirement.4",
+                  "id": "carolina-core-requirement.3",
                   "label": "Carolina Core Requirement (3 courses)",
                   "hours": {
                     "min": 9.0,
@@ -1633,8 +1661,8 @@
                   }
                 },
                 {
-                  "id": "course-in-second-major-or-elective",
-                  "label": "Course in Second Major or Elective",
+                  "id": "course-in-second-major-or-elective-if-needed",
+                  "label": "Course in Second Major or Elective, if needed",
                   "hours": {
                     "min": 0.0,
                     "max": 3.0
@@ -1645,7 +1673,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 },
                 {
                   "id": "ib-functional-course.2",
@@ -1756,7 +1784,7 @@
                   }
                 },
                 {
-                  "id": "carolina-core-requirement.5",
+                  "id": "carolina-core-requirement.4",
                   "label": "Carolina Core Requirement (2 courses)",
                   "hours": {
                     "min": 6.0,
@@ -1944,10 +1972,10 @@
               "children": [
                 {
                   "id": "foreign-language.4",
-                  "label": "Foreign language (4 courses)",
+                  "label": "Foreign language (2 courses)",
                   "hours": {
                     "min": 6.0,
-                    "max": 12.0
+                    "max": 6.0
                   },
                   "optional": false,
                   "co_satisfy": false,
@@ -1956,7 +1984,7 @@
                   "type": "manual",
                   "reason": "The major map names this slot but not the courses that fill it.",
                   "places": {
-                    "n": 4,
+                    "n": 2,
                     "filter": {
                       "courses": [],
                       "ranges": [],
@@ -1969,6 +1997,20 @@
                       "exclude_ranges": []
                     }
                   }
+                },
+                {
+                  "id": "foreign-language-if-needed",
+                  "label": "Foreign language, if needed",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 6.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 },
                 {
                   "id": "foreign-language-or-elective.2",
@@ -2016,8 +2058,8 @@
               "type": "all",
               "children": [
                 {
-                  "id": "course-in-second-major.4",
-                  "label": "Course in Second Major",
+                  "id": "course-in-second-major-if-needed.3",
+                  "label": "Course in Second Major, if needed",
                   "hours": {
                     "min": 0.0,
                     "max": 3.0
@@ -2028,7 +2070,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 },
                 {
                   "id": "ib-functional.2",
@@ -2175,7 +2217,7 @@
                   }
                 },
                 {
-                  "id": "carolina-core-requirement.6",
+                  "id": "carolina-core-requirement.5",
                   "label": "Carolina Core Requirement (2 courses)",
                   "hours": {
                     "min": 6.0,
@@ -2363,10 +2405,10 @@
               "children": [
                 {
                   "id": "foreign-language.6",
-                  "label": "Foreign Language (4 courses)",
+                  "label": "Foreign Language (2 courses)",
                   "hours": {
                     "min": 6.0,
-                    "max": 12.0
+                    "max": 6.0
                   },
                   "optional": false,
                   "co_satisfy": false,
@@ -2375,7 +2417,7 @@
                   "type": "manual",
                   "reason": "The major map names this slot but not the courses that fill it.",
                   "places": {
-                    "n": 4,
+                    "n": 2,
                     "filter": {
                       "courses": [],
                       "ranges": [],
@@ -2388,6 +2430,20 @@
                       "exclude_ranges": []
                     }
                   }
+                },
+                {
+                  "id": "foreign-language-if-needed.2",
+                  "label": "Foreign Language, if needed",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 6.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 },
                 {
                   "id": "foreign-language-or-elective.3",
@@ -2453,8 +2509,8 @@
                   }
                 },
                 {
-                  "id": "course-in-second-major.5",
-                  "label": "Course in Second Major",
+                  "id": "course-in-second-major-if-needed.4",
+                  "label": "Course in Second Major, if needed",
                   "hours": {
                     "min": 0.0,
                     "max": 3.0
@@ -2465,7 +2521,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it."
+                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 },
                 {
                   "id": "ib-regional-course.4",
@@ -2598,7 +2654,7 @@
                   }
                 },
                 {
-                  "id": "carolina-core-requirement.7",
+                  "id": "carolina-core-requirement.6",
                   "label": "Carolina Core Requirement (2 courses)",
                   "hours": {
                     "min": 6.0,
@@ -2777,10 +2833,10 @@
               "children": [
                 {
                   "id": "arabic-language.2",
-                  "label": "Arabic language (4 courses)",
+                  "label": "Arabic language (2 courses)",
                   "hours": {
                     "min": 6.0,
-                    "max": 12.0
+                    "max": 6.0
                   },
                   "optional": false,
                   "co_satisfy": false,
@@ -2789,7 +2845,7 @@
                   "type": "manual",
                   "reason": "The major map names this slot but not the courses that fill it.",
                   "places": {
-                    "n": 4,
+                    "n": 2,
                     "filter": {
                       "courses": [],
                       "ranges": [
@@ -2806,6 +2862,20 @@
                       "exclude_ranges": []
                     }
                   }
+                },
+                {
+                  "id": "arabic-language-if-needed",
+                  "label": "Arabic language, if needed",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 6.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 },
                 {
                   "id": "arabic-language.3",
@@ -2872,7 +2942,7 @@
                   }
                 },
                 {
-                  "id": "course-in-second-major.6",
+                  "id": "course-in-second-major.2",
                   "label": "Course in Second Major",
                   "hours": {
                     "min": 3.0,
@@ -3058,7 +3128,7 @@
                   }
                 },
                 {
-                  "id": "carolina-core-requirement.8",
+                  "id": "carolina-core-requirement.7",
                   "label": "Carolina Core Requirement",
                   "hours": {
                     "min": 3.0,
@@ -3260,10 +3330,10 @@
               "children": [
                 {
                   "id": "portuguese-or-spanish-language.2",
-                  "label": "Portuguese or Spanish language (3 courses)",
+                  "label": "Portuguese or Spanish language (2 courses)",
                   "hours": {
                     "min": 6.0,
-                    "max": 9.0
+                    "max": 6.0
                   },
                   "optional": false,
                   "co_satisfy": false,
@@ -3272,7 +3342,7 @@
                   "type": "manual",
                   "reason": "The major map names this slot but not the courses that fill it.",
                   "places": {
-                    "n": 3,
+                    "n": 2,
                     "filter": {
                       "courses": [],
                       "ranges": [
@@ -3294,6 +3364,20 @@
                       "exclude_ranges": []
                     }
                   }
+                },
+                {
+                  "id": "portuguese-or-spanish-language-if-needed",
+                  "label": "Portuguese or Spanish language, if needed",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 },
                 {
                   "id": "portuguese-or-spanish-language-or-elective",
@@ -3359,7 +3443,7 @@
                   }
                 },
                 {
-                  "id": "course-in-second-major.7",
+                  "id": "course-in-second-major.3",
                   "label": "Course in Second Major",
                   "hours": {
                     "min": 3.0,

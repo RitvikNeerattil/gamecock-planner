@@ -679,19 +679,41 @@
       "type": "all",
       "children": [
         {
-          "id": "math-344",
-          "label": "MATH 344",
+          "id": "math-344-with-lab",
+          "label": "MATH 344 and MATH 344L",
           "hours": {
             "min": 4.0,
             "max": 4.0
           },
-          "min_grade": "C",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "MATH 344"
+          "type": "all",
+          "children": [
+            {
+              "id": "math-344",
+              "label": "MATH 344",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 344"
+            },
+            {
+              "id": "math-344l",
+              "label": "MATH 344L",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 344L"
+            }
+          ]
         },
         {
           "id": "math-374",

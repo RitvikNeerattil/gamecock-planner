@@ -53,8 +53,8 @@
           "course": "MATH 141"
         },
         {
-          "id": "choose-a-course",
-          "label": "Choose a course",
+          "id": "chem-111-with-lab",
+          "label": "CHEM 111 and CHEM 111L",
           "hours": {
             "min": 4.0,
             "max": 4.0
@@ -63,8 +63,7 @@
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "any",
-          "n": 1,
+          "type": "all",
           "children": [
             {
               "id": "chem-111",
@@ -146,8 +145,8 @@
           "course": "MATH 142"
         },
         {
-          "id": "choose-a-course.2",
-          "label": "Choose a course",
+          "id": "phys-211-with-lab",
+          "label": "PHYS 211 and PHYS 211L",
           "hours": {
             "min": 4.0,
             "max": 4.0
@@ -156,8 +155,7 @@
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "any",
-          "n": 1,
+          "type": "all",
           "children": [
             {
               "id": "phys-211",
@@ -274,8 +272,8 @@
           "course": "EMCH 427"
         },
         {
-          "id": "core-cms",
-          "label": "Core CMS",
+          "id": "core-cms-if-needed",
+          "label": "Core CMS, if needed",
           "hours": {
             "min": 0.0,
             "max": 3.0
@@ -284,24 +282,12 @@
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "credits",
-          "required_hours": 0.0,
-          "fill_to_total": false,
-          "filter": {
-            "courses": [],
-            "ranges": [],
-            "outcomes": [
-              "CMS"
-            ],
-            "match": "any",
-            "bundle_companions": false,
-            "exclude_courses": [],
-            "exclude_ranges": []
-          }
+          "type": "manual",
+          "reason": "The major map lists this for students who still need it. Ask your advisor."
         },
         {
-          "id": "core-gfl",
-          "label": "Core GFL",
+          "id": "core-gfl-if-needed",
+          "label": "Core GFL, if needed",
           "hours": {
             "min": 0.0,
             "max": 6.0
@@ -310,20 +296,8 @@
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "credits",
-          "required_hours": 0.0,
-          "fill_to_total": false,
-          "filter": {
-            "courses": [],
-            "ranges": [],
-            "outcomes": [
-              "GFL"
-            ],
-            "match": "any",
-            "bundle_companions": false,
-            "exclude_courses": [],
-            "exclude_ranges": []
-          }
+          "type": "manual",
+          "reason": "The major map lists this for students who still need it. Ask your advisor."
         }
       ]
     },
@@ -383,7 +357,7 @@
           "course": "EMCH 200"
         },
         {
-          "id": "choose-a-course.3",
+          "id": "choose-a-course",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -733,7 +707,7 @@
           "course": "EMCH 380"
         },
         {
-          "id": "choose-a-course.4",
+          "id": "choose-a-course.2",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,

@@ -981,19 +981,41 @@
           "course": "BIOL 101L"
         },
         {
-          "id": "chem-141",
-          "label": "CHEM 141",
+          "id": "chem-141-with-lab",
+          "label": "CHEM 141 and CHEM 141L",
           "hours": {
             "min": 4.0,
             "max": 4.0
           },
-          "min_grade": "C",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "CHEM 141"
+          "type": "all",
+          "children": [
+            {
+              "id": "chem-141",
+              "label": "CHEM 141",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 141"
+            },
+            {
+              "id": "chem-141l",
+              "label": "CHEM 141L",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 141L"
+            }
+          ]
         },
         {
           "id": "biol-102",
@@ -1026,19 +1048,41 @@
           "course": "BIOL 102L"
         },
         {
-          "id": "chem-142",
-          "label": "CHEM 142",
+          "id": "chem-142-with-lab",
+          "label": "CHEM 142 and CHEM 142L",
           "hours": {
             "min": 4.0,
             "max": 4.0
           },
-          "min_grade": "C",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "CHEM 142"
+          "type": "all",
+          "children": [
+            {
+              "id": "chem-142",
+              "label": "CHEM 142",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 142"
+            },
+            {
+              "id": "chem-142l",
+              "label": "CHEM 142L",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 142L"
+            }
+          ]
         },
         {
           "id": "chem-333",
