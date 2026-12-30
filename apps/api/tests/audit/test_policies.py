@@ -298,6 +298,7 @@ def test_checker_rejects_tampering():
         ("AP", {"status": "complete"}, "complete program"),
         ("AP", {"status": "not_started"}, "program not started"),
         ("AP", {"status": "needs_review"}, "needless review"),
+        ("AP", {"status": "partial"}, "partial program"),
         ("AS", {"status": "in_progress"}, "program in progress"),
     ],
 )

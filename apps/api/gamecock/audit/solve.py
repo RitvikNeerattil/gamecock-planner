@@ -41,6 +41,7 @@ class Model:
         self.complete = {k: self.m.new_bool_var("") for k in self.slots}
         self.vars: dict[str, list[tuple[Unit, cp.IntVar]]] = {}
         self.by_record: dict[str, dict[str, cp.IntVar]] = defaultdict(dict)
+        # Always-required named courses of the majors, or of the minors when there is no major.
         self.named: list[cp.LinearExpr] = []
         self.gaps: dict[str, cp.LinearExpr] = {}
         self.policy_gaps: list[tuple[cp.IntVar, int, bool]] = []
@@ -74,6 +75,12 @@ class Model:
                     # short courses as fit, which is slow to prove and means nothing.
                     if s.specificity:
                         self.specific.append(s.specificity * flag)
+        for new, old in self.data.retakes.items():
+            attempts = [list(self.by_record[i].values()) for i in (new, old) if i in self.by_record]
+            if len(attempts) == 2:
+                self.m.add_at_most_one(self._used(flags) for flags in attempts)
+        majors = {p.id for p in self.data.programs if p.kind == "major"}
+        self.first = majors or {p.id for p in self.data.programs}
         for p in self.data.programs:
             for s in self.slots.values():
                 if s.program == p.id:
@@ -292,11 +299,15 @@ class Model:
                         for key, t in self.slots.items()
                         if t.program == p.id and not t.prerequisite and key != k
                     }
+                    goals = [(ticks(p.total_hours.min), others)]
+                    for a in s.ancestors:
+                        inside = self._inside(self.slots[a]) - {k}
+                        goals.append((self.slots[a].block_minimum, inside))
                     demand = self.m.new_int_var(
-                        s.demand, max(s.demand, ticks(p.total_hours.min)), ""
+                        s.demand, max(s.demand, *(goal for goal, _ in goals)), ""
                     )
                     self.m.add_max_equality(
-                        demand, [s.demand, ticks(p.total_hours.min) - self._hours(others)]
+                        demand, [s.demand, *(goal - self._hours(keys) for goal, keys in goals)]
                     )
                 self.m.add_min_equality(done, [active, self._reached(hours, demand)])
                 # An atomic final course may overshoot, but no selected course can
@@ -321,7 +332,7 @@ class Model:
                 # Each missing course leaves its hours. A filled place leaves nothing,
                 # even when the course is shorter than the published hours.
                 self.gaps[k] = s.demand // limit * (limit * active - count)
-                if isinstance(n, CourseNode) and s.obligation:
+                if isinstance(n, CourseNode) and s.obligation and p.id in self.first:
                     self.named.append(done)
         else:
             self.m.add(done == 0)
