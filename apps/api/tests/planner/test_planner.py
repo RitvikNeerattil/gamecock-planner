@@ -329,6 +329,22 @@ def test_a_pair_that_allows_an_equivalent_comes_first_when_both_are_planned():
     assert layout(r)["Spring 2028"] == [C]
 
 
+def test_core_credit_that_starts_later_is_not_relied_on():
+    core = [
+        dict(outcome="AIU", effective_from="Fall 2020", overlay_with=["GHS"]),
+        dict(outcome="GHS", effective_from="Fall 2028", overlay_with=["AIU"]),
+    ]
+    rules = {"courses": [A], "outcomes": ["AIU"], "match": "any"}
+    p = program(
+        credits("a", 3, rules, component="carolina_core"),
+        credits("ghs", 3, {"outcomes": ["GHS"]}, component="carolina_core"),
+    )
+    r = build([p], [course(A, core=core)])
+    assert sorted(i.label for i in r.terms[0].items) == ["a", "ghs"]
+    r = build([p], [course(A, core=core)], locked=[Placement(course=A, term="Fall 2028")])
+    assert [i.label for t in r.terms for i in t.items] == [A]
+
+
 def test_a_plan_can_reach_the_last_year_a_term_can_name():
     assert layout(build([in_all(A)], None, start_term="Fall 2099")) == {"Fall 2099": [A]}
 
@@ -434,6 +450,32 @@ def test_an_advisor_rule_excuses_only_the_block_it_is_in():
     assert any("block" in x for x in r.unmet)
     r = checked(programs, courses, Placement(course=B, term=FALL))
     assert r.outcome == "conditional"
+
+
+def test_a_substitution_that_does_not_fit_the_terms_changes_nothing():
+    first = node("first", "all", children=[named("a", A)], hours={"min": 6, "max": 6})
+    pair = [named("b", B), named("c", C)]
+    other = node("other", "all", children=pair, hours={"min": 6, "max": 6}, fallback=True)
+    p = program(node("pick", "any", children=[first, other]))
+    courses = [course(A), course(B, seasons=["fall"]), course(C)]
+    request, catalog = ask([p], courses, start_term=SPRING, max_terms=1)
+    assert plan(request, catalog).outcome == "conditional"
+    here = Placement(course=A, term=SPRING)
+    sent = PlanCheckRequest(audit=request.audit, preferences=request.preferences, placements=[here])
+    assert check_plan(sent, catalog).outcome == "conditional"
+    # With a fall in reach the substitution fits, so missing the hours is not excused.
+    prefs = request.preferences.model_copy(update={"max_terms": 2})
+    again = sent.model_copy(update={"preferences": prefs})
+    assert check_plan(again, catalog).outcome == "needs_changes"
+
+
+def test_hours_that_only_a_lock_puts_out_of_reach_are_not_excused():
+    either = node("either", "any", children=[named("a", A), named("b", B)])
+    block = node("block", "all", children=[either], hours={"min": 6, "max": 6})
+    courses = [course(A, mutually_exclusive_with=[B]), course(B, 6)]
+    lock = Placement(course=A, term=FALL)
+    r = build([program(block, total=6)], courses, locked=[lock])
+    assert (r.outcome, r.blockers) == ("infeasible", (f"{A} is locked in {FALL}",))
 
 
 def test_a_choice_nobody_needs_is_reported():

@@ -264,8 +264,13 @@ class _Review:
             # Planned for a later course that accepts any course in a range.
             names = self.index.aliases(self.planned[i].code)
             for other in self.planned.values():
-                for c in self.index.equivalents(other.code):
-                    for leaf in iter_prereq_nodes(c.prerequisites):
+                rules = [
+                    rule
+                    for c in self.index.equivalents(other.code)
+                    for rule in (c.prerequisites, c.corequisites)
+                ]
+                for rule in rules:
+                    for leaf in iter_prereq_nodes(rule):
                         if isinstance(leaf, PrereqRange) and _names(leaf, names):
                             found.update(filter(leaf.range.matches, self.index.courses))
         for s in used:

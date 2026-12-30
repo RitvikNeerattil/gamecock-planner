@@ -431,7 +431,7 @@ def _read(plan: _Plan, values: list[int], terms: tuple[TermLabel, ...]) -> Place
     return tuple(placed)
 
 
-def _blockers(
+def blockers(
     pool: Pool, prefs: PlanPreferences, terms: tuple[TermLabel, ...] | None, *, strict: bool = True
 ) -> tuple[str, ...]:
     """The student's own settings that cannot all hold, as few as we can show."""
@@ -465,14 +465,19 @@ def _start_on_the_map(plan: _Plan, values: list[int]) -> None:
     _keep(plan, hint)
 
 
-def as_full_as_possible(problem: Problem, pool: Pool, prefs: PlanPreferences) -> bool:
-    """Whether a plan that misses published hours is proven to come as close as any can."""
-    ideal = _Plan(pool, prefs, None, strict=False)
-    ideal.m.minimize(add_up(ideal.shortfalls))
-    here = Model(problem)
-    here.m.minimize(add_up(shortfalls(here)))
-    least, ours = _solve(ideal.m, SEARCH_LIMIT), _solve(here.m, SEARCH_LIMIT)
-    return least.found and ours.found and 0 < round(ours.objective) <= least.least
+def least_short(pool: Pool, prefs: PlanPreferences) -> int:
+    """Published hours that no set of courses from the pool can avoid missing."""
+    plan = _Plan(pool, prefs, None, strict=False)
+    plan.m.minimize(add_up(plan.shortfalls))
+    return _solve(plan.m, SEARCH_LIMIT).least
+
+
+def short_of(problem: Problem) -> int | None:
+    """Published hours that a finished plan misses, or None when it misses more than hours."""
+    model = Model(problem)
+    model.m.minimize(add_up(shortfalls(model)))
+    answer = _solve(model.m, SEARCH_LIMIT)
+    return round(answer.objective) if answer.found else None
 
 
 def search(
@@ -494,9 +499,9 @@ def search(
             need.m.minimize(need.effort())
             answer = _solve(need.m, SEARCH_LIMIT)
     if answer.status == cp.INFEASIBLE:
-        reasons = _blockers(pool, prefs, None, strict=False) if explain else ()
+        locks = blockers(pool, prefs, None, strict=False) if explain else ()
         return Outcome(
-            "infeasible", blockers=reasons or ("The published requirements themselves conflict",)
+            "infeasible", blockers=locks or ("The published requirements themselves conflict",)
         )
     if not answer.found:
         return Outcome("search_limit")
@@ -562,7 +567,7 @@ def search(
         )
     if not proven:
         return Outcome("search_limit")
-    blockers: tuple[str, ...] = (f"Finish in {len(terms)} terms, from {terms[0]} to {terms[-1]}",)
+    reasons: tuple[str, ...] = (f"Finish in {len(terms)} terms, from {terms[0]} to {terms[-1]}",)
     if strict and explain:
-        blockers += _blockers(pool, prefs, terms)
-    return Outcome("infeasible", blockers=blockers)
+        reasons += blockers(pool, prefs, terms)
+    return Outcome("infeasible", blockers=reasons)

@@ -3,7 +3,6 @@ placeholders for choices that belong to the student."""
 
 from collections.abc import Collection, Iterable, Iterator
 from dataclasses import dataclass, field, replace
-from itertools import islice
 
 from gamecock.audit.normalize import (
     SCALE,
@@ -182,6 +181,7 @@ class Builder:
         self.units: dict[str, Unit] = {}
         self.reserved: dict[str, str] = {}
         self.seen: dict[str, str | None] = {}
+        self.fixed = {min(self.index.aliases(p.course)): p.term for p in request.locked if p.course}
 
     def add_course(self, code: str) -> str | None:
         """The item for a course, or None when it cannot earn credit for this student."""
@@ -224,7 +224,9 @@ class Builder:
             rid, code, hours, load, course=code, retakes=retakes,
             seasons=offered(index, code, self.map_items),
         )  # fmt: skip
-        self.units[rid] = make_unit(index, rid, code, hours, None)
+        # Core credit that starts later than the plan is not relied on, whatever the term.
+        term = self.fixed.get(key, self.request.preferences.start_term)
+        self.units[rid] = make_unit(index, rid, code, hours, term)
         self.seen[key] = rid
         return rid
 
@@ -264,7 +266,13 @@ class Builder:
             return waits, number_of(code) or 0, code
 
         found = sorted(filter(wanted.matches, self.index.courses), key=order)
-        yield from islice(filter(self.add_course, found), SHORT_LIST)
+        added: set[str] = set()
+        for code in found:
+            if len(added) == SHORT_LIST:
+                return
+            if rid := self.add_course(code):
+                added.add(rid)
+                yield code
 
     def _elective_sizes(self, slot: Slot, node: CreditsNode) -> list[int]:
         """Enough hours to fill the degree when everything else counts only once."""

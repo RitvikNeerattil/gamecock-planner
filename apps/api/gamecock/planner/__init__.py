@@ -1,12 +1,13 @@
 """Public planning service: build a plan, or check one the student edited."""
 
 from gamecock.audit.normalize import SCALE, Catalog, normalize
+from gamecock.audit.problem import Problem
 from gamecock.audit.solve import SearchLimit
 from gamecock.domain.results import PlanResult
 from gamecock.domain.student import Placement, PlanCheckRequest, PlanRequest
 from gamecock.planner.pool import Builder, PlanInputError
 from gamecock.planner.review import DISCLAIMER, review
-from gamecock.planner.schedule import Outcome, as_full_as_possible, search
+from gamecock.planner.schedule import Outcome, blockers, least_short, search, short_of
 from gamecock.planner.terms import term_range
 
 __all__ = ["PlanInputError", "PlanViolation", "check_plan", "plan"]
@@ -22,13 +23,34 @@ def _find(request: PlanRequest, catalog: Catalog) -> Outcome:
     pool = Builder(base, request).build()
     more = pool.substitutes == "left out"
     found = search(pool, prefs, terms, explain=not more)
-    if not more or found.kind == "search_limit" or (found.kind == "found" and not found.short):
-        return found
-    # Published substitutions are only for a student whom nothing else fits.
-    wider = search(Builder(base, request, substitutes=True).build(), prefs, terms)
-    if found.kind == "found" and not (wider.kind == "found" and wider.short < found.short):
-        return found
-    return wider
+    if more and (found.kind == "infeasible" or found.short):
+        # Published substitutions are only for a student whom nothing else fits.
+        pool = Builder(base, request, substitutes=True).build()
+        wider = search(pool, prefs, terms)
+        if found.kind != "found" or (wider.kind == "found" and wider.short < found.short):
+            found = wider
+    if found.short and request.locked:
+        # Hours that only the student's own locks put out of reach are not for an advisor.
+        free = _find(request.model_copy(update={"locked": ()}), catalog)
+        if free.kind == "found" and free.short < found.short:
+            return Outcome("infeasible", blockers=blockers(pool, prefs, terms))
+    return found
+
+
+def _unavoidable(problem: Problem, request: PlanRequest, catalog: Catalog) -> bool:
+    """Whether a plan that misses published hours comes as close as the planner could."""
+    base, prefs = normalize(request.audit, catalog), request.preferences
+    ours = short_of(problem)
+    pool = Builder(base, request).build()
+    if not ours or ours > least_short(pool, prefs):
+        return False
+    if pool.substitutes == "none":
+        return True
+    if ours <= least_short(Builder(base, request, substitutes=True).build(), prefs):
+        return True
+    # A substitution would do better. It counts only if it fits into the terms.
+    found = _find(request, catalog)
+    return found.kind != "found" or ours <= found.short
 
 
 def plan(request: PlanRequest, catalog: Catalog) -> PlanResult:
@@ -77,7 +99,6 @@ def check_plan(request: PlanCheckRequest, catalog: Catalog) -> PlanResult:
     if reviewed.hours_only:
         # The planner excuses hours that no plan could reach, so an edited plan is judged alike.
         fresh = PlanRequest(audit=request.audit, preferences=request.preferences)
-        pool = Builder(normalize(request.audit, catalog), fresh, substitutes=True).build()
-        if as_full_as_possible(reviewed.problem, pool, request.preferences):
+        if _unavoidable(reviewed.problem, fresh, catalog):
             return reviewed.excused()
     return reviewed.result
