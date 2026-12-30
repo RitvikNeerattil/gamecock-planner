@@ -10,6 +10,7 @@ import { useSavedFile } from "./session/saved-file";
 import { emptySession, hasUnsavedWork, hasWork, sessionReducer } from "./session/state";
 import { AuditStep } from "./steps/audit";
 import { GraphStep } from "./steps/graph";
+import { PlanStep } from "./steps/plan";
 import { ProgramsStep } from "./steps/programs";
 import { ReviewStep } from "./steps/review";
 import { UploadStep } from "./steps/upload";
@@ -60,6 +61,7 @@ function StepContent({ step }: { step: Step }) {
     case "programs": return <ProgramsStep />;
     case "audit": return <AuditStep />;
     case "graph": return <GraphStep />;
+    case "plan": return <PlanStep />;
   }
 }
 
@@ -89,7 +91,7 @@ function SessionBar() {
   const reset = async () => {
     const sure = await confirm({
       title: "Start over?",
-      body: "This clears your courses, programs and confirmations from this tab. You cannot undo it.",
+      body: "This clears your courses, programs, confirmations and plan from this tab. You cannot undo it.",
       action: "Clear everything",
       cancel: "Keep my work",
     });
@@ -178,8 +180,8 @@ export function PlannerApp() {
       </main>
       <footer className="site-footer">
         <p>
-          Your courses, choices and confirmations stay in this browser tab’s memory. Reloading or
-          closing the tab erases them.
+          Your courses, choices, confirmations and plan stay in this browser tab’s memory.
+          Reloading or closing the tab erases them.
         </p>
         <p>
           {APP_NAME} is unofficial. Always verify your plans with your academic advisor.

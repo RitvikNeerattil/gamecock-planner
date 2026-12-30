@@ -144,7 +144,8 @@ a .icon { font-size: 0.8em; }
 
 /* Tabs of a paper folder: the open one joins the page below it. */
 .steps { display: flex; flex-wrap: wrap; gap: 0.1875rem; counter-reset: step; }
-.steps li { flex: 1 1 0; min-width: min-content; max-width: 10rem; counter-increment: step; }
+/* On phones a tab is as wide as its word: six equal ones cannot hold "Programs". */
+.steps li { flex: 1 1 auto; min-width: min-content; max-width: 10rem; counter-increment: step; }
 .steps button {
   width: 100%;
   min-height: 2.75rem;
@@ -213,7 +214,7 @@ main > *, main > * > * { min-width: 0; }
 .button.quiet { border-color: transparent; background: none; padding-inline: 0.75rem; }
 .button.quiet:hover { text-decoration: underline; }
 .button.danger { color: var(--error); }
-.button:disabled { opacity: 0.6; cursor: not-allowed; }
+.button:disabled, .button[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }
 .button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 
 .link {
@@ -526,6 +527,45 @@ main > [aria-busy] { display: grid; gap: 2.5rem; }
 .choice-lists li { padding-block: 0.75rem; border-top: 1px solid var(--rule); }
 .code-list { font-family: var(--mono); font-size: 0.875rem; }
 
+/* ---- Plan ---- */
+
+.plan-settings { max-width: 60rem; }
+.plan-settings legend { padding-bottom: 0.75rem; font-size: 1.0625rem; }
+.building { display: grid; justify-items: start; gap: 0.75rem; padding: 1rem; background: var(--progress-bg); color: var(--progress); }
+.building progress { width: 100%; accent-color: var(--accent); }
+main > .plan[aria-busy] { gap: 1.5rem; }
+.plan { display: grid; padding-top: 1rem; border-top: 3px solid var(--accent); }
+.plan > * { min-width: 0; }
+.plan-header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; min-height: 2.75rem; }
+.plan-header h2 { flex: 1 1 auto; font-size: 1.5rem; letter-spacing: -0.01em; }
+.plan-header h2 .muted { letter-spacing: 0; }
+.notice-body h3 { padding-top: 0.25rem; font-size: 0.9375rem; }
+
+.plan-terms { display: grid; align-items: start; gap: 1.25rem; }
+.plan-term { min-width: 0; padding: 0.875rem 1rem 0.5rem; border: 1px solid var(--rule); border-radius: 0.5rem; background: var(--surface); }
+.plan-term-over { border-color: var(--accent); outline: 2px solid var(--accent); }
+.plan-term-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.5rem; padding-bottom: 0.5rem; }
+.plan-term h3:focus { outline: none; }
+.plan-term > .muted { padding-bottom: 0.5rem; }
+.plan-item { display: grid; gap: 0.25rem; margin-inline: -0.5rem; padding: 0.375rem 0.5rem; border-top: 1px solid var(--rule); }
+.plan-choice { margin-block: 0.25rem; border: 2px dashed var(--border); border-radius: 0.375rem; }
+.plan-choice + .plan-choice { margin-top: 0; }
+.plan-problem { border-left: 4px solid var(--error); }
+.plan-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.5rem; }
+.plan-name { display: flex; flex: 1 1 7rem; flex-wrap: wrap; align-items: center; gap: 0.125rem 0.5rem; min-width: 0; }
+.plan-controls { display: flex; gap: 0.25rem; margin-right: -0.25rem; }
+.plan-controls .button { min-height: 2.5rem; padding: 0.25rem 0.625rem; font-size: 0.875rem; }
+.plan-facts { color: var(--muted); font-size: 0.875rem; }
+.plan-problems { display: grid; gap: 0.25rem; color: var(--error); font-size: 0.9375rem; font-weight: 600; }
+.plan-problems li { display: flex; gap: 0.375rem; }
+.plan-problems .icon { margin-top: 0.25rem; }
+.plan-editor { display: grid; gap: 1rem; padding-block: 0.5rem 0.75rem; }
+.plan-editor form:not(.inline-form) { display: grid; justify-items: start; gap: 0.5rem; }
+.plan-editor .field { width: min(100%, 18rem); }
+.suggestions { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.plan-add { display: grid; gap: 0.75rem; max-width: 40rem; }
+.print-only { display: none; }
+
 /* One block per course: six columns do not fit a phone. */
 @media (max-width: 60rem) {
   .graph-table, .graph-table tbody, .graph-table tr, .graph-table th, .graph-table td { display: block; }
@@ -543,6 +583,7 @@ main > [aria-busy] { display: grid; gap: 2.5rem; }
 /* ---- Wider screens ---- */
 
 @media (min-width: 30rem) {
+  .steps li { flex: 1 1 0; }
   .steps button { font-size: 0.875rem; }
   .steps button::before { content: counter(step) ". "; display: inline; }
 }
@@ -556,6 +597,7 @@ main > [aria-busy] { display: grid; gap: 2.5rem; }
   .unavailable li { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; }
   .graph-canvas { height: min(72vh, 42rem); }
   .graph-area.with-details { grid-template-columns: minmax(0, 1fr) 22rem; }
+  .plan-terms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rules { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem; }
 }
 
@@ -579,7 +621,10 @@ main > [aria-busy] { display: grid; gap: 2.5rem; }
 }
 
 @media print {
-  .steps, .session-tools, .session-bar button, .next-step, .skip-link, .actions, .picker { display: none; }
+  .steps, .session-tools, .session-bar button, .next-step, .skip-link, .actions, .picker, .plan-settings, .plan-controls, .plan-editor, .plan-add, .undo, .building { display: none; }
+  .print-only { display: block; }
+  .plan-terms { grid-template-columns: 1fr 1fr; }
+  .plan-item, .plan-term-head { break-inside: avoid; }
   .site-header { background: none; color: #000; }
   .panel .requirements[hidden] { display: block; }
   .program { break-before: page; }

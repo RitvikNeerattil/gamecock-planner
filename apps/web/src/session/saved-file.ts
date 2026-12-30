@@ -19,7 +19,7 @@ export function useSavedFile() {
     setTimeout(() => URL.revokeObjectURL(url), 10_000);
     dispatch({ type: "file-saved" });
     announce(
-      "Saved gamecock-planner.json. It holds your courses, programs and confirmations, and no " +
+      "Saved gamecock-planner.json. It holds your courses, programs, confirmations and plan, and no " +
       "name or ID. The file is on your device and under your control.",
       true,
     );
@@ -34,7 +34,7 @@ export function useSavedFile() {
       const saved = fromFile(await file.text());
       if (hasUnsavedWork(session) && !(await confirm({
         title: "Replace your current work?",
-        body: "Opening this file replaces the courses, programs and confirmations in this tab. They have changes you have not saved.",
+        body: "Opening this file replaces the courses, programs, confirmations and plan in this tab. They have changes you have not saved.",
         action: "Open the file",
         cancel: "Keep my work",
       }))) return null;

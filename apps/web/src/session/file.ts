@@ -1,6 +1,9 @@
 /** The JSON file a student can save and open again. It has no field for a name or an ID. */
-import type { CourseRecord, Origin, RecordStatus } from "../api/types";
-import { isTerm } from "../domain/courses";
+import type { CourseRecord, Origin, PlanPreferences, RecordStatus } from "../api/types";
+import { isCatalogCode, isTerm } from "../domain/courses";
+import {
+  HOURS_RANGE, MAX_ITEMS, SUMMER_HOURS_RANGE, TERMS_RANGE, type PlanItem,
+} from "../domain/plan";
 import { MAX_PROGRAMS, MAX_RECORDS, type SavedSession, type Session } from "./state";
 
 const FORMAT = "gamecock-planner";
@@ -25,6 +28,8 @@ export function toFile(session: Session): string {
       attested: session.attested,
       choices: session.choices,
       reviewed: session.reviewed,
+      preferences: session.preferences,
+      plan: session.plan,
     },
     null,
     2,
@@ -49,12 +54,54 @@ function oneOf<T extends string>(value: unknown, options: readonly T[]): T {
   return options.find((option) => option === value) ?? fail();
 }
 
+function fields(value: unknown): Record<string, unknown> {
+  return typeof value === "object" && value !== null ? value as Record<string, unknown> : fail();
+}
+
+function term(value: unknown): string {
+  return typeof value === "string" && isTerm(value) ? value : fail();
+}
+
+function whole(value: unknown, { min, max }: { min: number; max: number }): number {
+  return Number.isInteger(value) && (value as number) >= min && (value as number) <= max
+    ? value as number : fail();
+}
+
+function preferences(value: unknown): PlanPreferences {
+  const saved = fields(value);
+  return {
+    start_term: term(saved.start_term),
+    max_hours: whole(saved.max_hours, HOURS_RANGE),
+    include_summers: saved.include_summers === true,
+    max_summer_hours: whole(saved.max_summer_hours, SUMMER_HOURS_RANGE),
+    max_terms: whole(saved.max_terms, TERMS_RANGE),
+    locked_terms: [...new Set(list(saved.locked_terms ?? [], TERMS_RANGE.max, term))],
+  };
+}
+
+function planItem(value: unknown): PlanItem {
+  const saved = fields(value);
+  const { hours } = saved;
+  if (hours != null && (typeof hours !== "number" || !(hours >= 0 && hours <= 200))) return fail();
+  const course = saved.course == null ? null : text(saved.course, 20);
+  const requirement = saved.requirement == null ? null : text(saved.requirement, 200, 1);
+  if ((course === null) === (requirement === null)) return fail();
+  if (course !== null && !isCatalogCode(course)) return fail();
+  return {
+    id: text(saved.id, 40, 1),
+    course,
+    requirement,
+    label: text(saved.label, 300, 1),
+    hours: hours ?? null,
+    term: term(saved.term),
+    locked: saved.locked === true,
+  };
+}
+
 function record(value: unknown): CourseRecord {
-  if (typeof value !== "object" || value === null) return fail();
-  const row = value as Record<string, unknown>;
-  const { hours, term } = row;
+  const row = fields(value);
+  const { hours } = row;
   if (typeof hours !== "number" || !(hours >= 0 && hours <= 200)) return fail();
-  if (term != null && (typeof term !== "string" || !isTerm(term))) return fail();
   // Copy known fields only, so nothing else in the file reaches the page or the server.
   return {
     id: text(row.id, 40, 1),
@@ -62,7 +109,7 @@ function record(value: unknown): CourseRecord {
     title: text(row.title ?? "", 200),
     hours,
     grade: row.grade == null ? null : text(row.grade, 8),
-    term: term ?? null,
+    term: row.term == null ? null : term(row.term),
     status: oneOf(row.status, STATUSES),
     origin: oneOf(row.origin, ORIGINS),
     excluded_from_gpa: row.excluded_from_gpa === true,
@@ -86,6 +133,9 @@ export function fromFile(contents: string): SavedSession {
   }
   const records = list(file.records, MAX_RECORDS, record);
   if (new Set(records.map((row) => row.id)).size !== records.length) return fail();
+  // Files saved before the planner existed have neither.
+  const plan = file.plan == null ? null : list(file.plan, MAX_ITEMS, planItem);
+  if (plan && new Set(plan.map((item) => item.id)).size !== plan.length) return fail();
   const year = file.year == null ? null : text(file.year, 9, 9);
   if (year && !/^20\d{2}-20\d{2}$/.test(year)) return fail();
   return {
@@ -95,5 +145,7 @@ export function fromFile(contents: string): SavedSession {
     attested: list(file.attested, 50, (item) => text(item, 300, 1)),
     choices: list(file.choices, 50, (item) => text(item, 300, 1)),
     reviewed: list(file.reviewed, 1000, (item) => text(item, 100, 1)),
+    preferences: file.preferences == null ? null : preferences(file.preferences),
+    plan,
   };
 }

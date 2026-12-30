@@ -35,7 +35,7 @@ describe("shell", () => {
     expect(screen.getByRole("banner")).toHaveTextContent("Not affiliated with the University");
     expect(screen.getByRole("contentinfo")).toHaveTextContent("verify your plans");
     expect(step("Upload")).toHaveAttribute("aria-current", "step");
-    expect(screen.queryByRole("button", { name: /planner/i })).toBeNull();
+    expect(step("Plan")).toBeEnabled();
   });
 
   test("changing steps moves focus, sets the title, and Back returns", async () => {

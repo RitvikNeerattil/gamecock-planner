@@ -1,7 +1,8 @@
 import { expect, test } from "vitest";
 
 import { rowIssues } from "../domain/issues";
-import { record as row } from "../testing";
+import type { PlanItem } from "../domain/plan";
+import { planResult, record as row } from "../testing";
 import { fromFile, SavedFileError, toFile } from "./file";
 import {
   emptySession, hasUnsavedWork, newRecordId, sessionReducer, type SessionAction,
@@ -81,6 +82,62 @@ test("a saved file opens to the same session, without unknown fields", () => {
   expect(opened).toMatchObject({ records, year, programIds, attested, choices, reviewed });
   expect(JSON.stringify(opened)).not.toContain("McFictional");
   expect(hasUnsavedWork(opened)).toBe(false);
+});
+
+const preferences = {
+  start_term: "Fall 2027", max_hours: 15, include_summers: true, max_summer_hours: 6,
+  max_terms: 8, locked_terms: ["Spring 2028"],
+};
+const planItem = (id: string, change: Partial<PlanItem> = {}): PlanItem => ({
+  id, course: "CSCE 146", requirement: null, label: "CSCE 146", hours: 4, term: "Fall 2027",
+  locked: true, ...change,
+});
+const choice = (id: string, requirement: string) =>
+  planItem(id, { course: null, requirement, label: "Core AIU", locked: false });
+
+test("the plan and its limits are saved, and older files open without them", () => {
+  const session = run(
+    { type: "record-saved", record: row() },
+    { type: "preferences-set", preferences },
+    { type: "plan-edited", plan: [planItem("p1"), choice("p2", "alpha/core-aiu")] },
+  );
+  const data = JSON.parse(toFile(session));
+  const { plan } = session;
+  expect(fromFile(JSON.stringify(data))).toMatchObject({ plan, preferences });
+  expect(JSON.stringify(data)).not.toContain("checked");
+  delete data.plan;
+  delete data.preferences;
+  expect(fromFile(JSON.stringify(data))).toMatchObject({ plan: null, preferences: null });
+});
+
+test("an answer about the plan is not a change to save", () => {
+  let session = run({ type: "record-saved", record: row() }, { type: "file-saved" });
+  session = sessionReducer(session, { type: "plan-checked", key: "k", result: planResult() });
+  expect(hasUnsavedWork(session)).toBe(false);
+  expect(sessionReducer(session, { type: "plan-edited", plan: [] }).checked?.key).toBe("k");
+});
+
+test("a program takes its open choices along, and a new year clears the plan", () => {
+  const toggle = (id: string) => ({ type: "program-toggled", id, year: "2026-2027" }) as const;
+  const session = run(
+    toggle("alpha"), toggle("beta"),
+    { type: "plan-edited", plan: [planItem("p1"), choice("p2", "alpha/x"), choice("p3", "beta/x")] },
+    toggle("alpha"),
+  );
+  expect(session.plan?.map((item) => item.id)).toEqual(["p1", "p3"]);
+  expect(sessionReducer(session, { type: "year-chosen", year: "2027-2028" }).plan).toBeNull();
+});
+
+test.each([
+  ["both a course and a choice", { plan: [planItem("p1", { requirement: "alpha/x" })] }],
+  ["neither", { plan: [planItem("p1", { course: null })] }],
+  ["an unknown term", { plan: [planItem("p1", { term: "Winter 2027" })] }],
+  ["a code no catalog holds", { plan: [planItem("p1", { course: "<b>" })] }],
+  ["a repeated item", { plan: [planItem("p1"), planItem("p1")] }],
+  ["a limit out of range", { preferences: { ...preferences, max_hours: 40 } }],
+])("rejects a plan with %s", (_name, change) => {
+  const file = { ...JSON.parse(toFile(emptySession)), ...change };
+  expect(() => fromFile(JSON.stringify(file))).toThrow(SavedFileError);
 });
 
 test.each([

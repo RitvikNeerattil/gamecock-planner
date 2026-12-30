@@ -366,10 +366,15 @@ export function GraphStep() {
       <Notice tone="review" icon="advisor" title="Verify with your advisor">
         <p>
           Prerequisites come from the current bulletin and can change. Check the official course
-          page before you register. Semester planning is not part of this tool yet.
+          page before you register.
           {updated && <> Catalog data for {year}, last updated <CatalogDate value={updated} />.</>}
         </p>
       </Notice>
+      <div className="next-step">
+        <button type="button" className="button primary" onClick={() => go("plan")}>
+          Next: plan your semesters
+        </button>
+      </div>
     </>
   );
 }
