@@ -18,9 +18,11 @@ Seven earlier years, 2019-2020 to 2025-2026, are read from their major maps: 85 
 - Some maps do not add up to the total they print. COVERAGE.md counts these findings for each year.
 - The R.N. to B.S.N. and Cardiovascular Technology maps leave out part of the degree. The app says how many hours are missing.
 
-Left to do:
+A plan follows the map of the concentration a student picks, in every year. Known limits:
 
-- Semester plans per concentration, for the majors that have no general map.
+- Music Education in 2026-2027 has four maps for one choice in the bulletin, so none of them is used.
+- An optional concentration without a map of its own follows the general map of the major.
+- Some Music plans list fewer hours than the degree, because the rest are advisor items such as lessons and ensembles that repeat.
 
 No program is `verified`. That needs a person to read each rule against two sources, and the University to settle the open differences.
 
