@@ -1,18 +1,20 @@
 """Keep one client, or a crowd, from using up the server.
 
-Counts live in this process only. An address is never logged or stored, and it is forgotten once
-its allowance is full again.
+Counts live in this process only. An address is never logged or stored. It is dropped when a
+limited request comes in more than REFILL_SECONDS after its last one.
 """
 
-from asyncio import Semaphore, timeout
+import asyncio
+import re
 from collections import OrderedDict
-from collections.abc import AsyncGenerator, Awaitable, Callable
+from collections.abc import Callable
 from ipaddress import IPv6Address, ip_address, ip_network
 from math import ceil
 from time import monotonic
-from typing import Literal, cast
+from typing import cast
 
 from fastapi import Request
+from starlette.concurrency import run_in_threadpool
 from starlette.responses import JSONResponse
 
 from gamecock.http.errors import error_response
@@ -45,7 +47,7 @@ class Limits:
 
     def __init__(self, forwarded_hops: int, solvers: int) -> None:
         self.forwarded_hops = forwarded_hops
-        self.solvers = Semaphore(solvers)
+        self.solvers = asyncio.Semaphore(solvers)
         self.waiting = 0
         # Least recently seen first.
         self._left: OrderedDict[tuple[str, str], tuple[float, float]] = OrderedDict()
@@ -74,13 +76,15 @@ class Limits:
 def client_of(request: Request, hops: int) -> str:
     """The address of the client, or its network for IPv6, where one client has a whole /64.
 
-    A client can send any X-Forwarded-For, so only the entries our own proxies added count.
+    A client can send any X-Forwarded-For, so only the entries our own proxies added count. A
+    header with fewer entries did not pass through all of them, and the socket address counts.
     """
     peer = request.client.host if request.client else ""
-    address = peer
-    if hops:
-        sent = ",".join(request.headers.getlist("x-forwarded-for")).split(",")
-        address = sent[-hops:][0].strip() or peer
+    sent = ",".join(request.headers.getlist("x-forwarded-for")).split(",")
+    address = sent[-hops].strip() if 0 < hops <= len(sent) else peer
+    # Some proxies add the port: 203.0.113.5:443 or [2001:db8::1]:443.
+    if match := re.fullmatch(r"\[([^\]]+)\](?::\d+)?|([\d.]+):\d+", address):
+        address = match[1] or match[2]
     try:
         parsed = ip_address(address)
     except ValueError:
@@ -92,34 +96,57 @@ def client_of(request: Request, hops: int) -> str:
     return str(parsed)
 
 
-def limits_of(request: Request) -> Limits:
+def _limits(request: Request) -> Limits:
     return cast(Limits, request.app.state.limits)
 
 
-def limited(group: Literal["parse", "compute"]) -> Callable[[Request], Awaitable[None]]:
-    async def take(request: Request) -> None:
-        limits = limits_of(request)
-        limits.take(group, client_of(request, limits.forwarded_hops))
-
-    return take
+def charge(request: Request, group: str) -> None:
+    limits = _limits(request)
+    limits.take(group, client_of(request, limits.forwarded_hops))
 
 
-async def solver(request: Request) -> AsyncGenerator[None]:
-    """Hold one of the solver places. Depend on it with scope="function", so that a slow reader
-    of the answer does not keep the place."""
-    limits = limits_of(request)
+async def _left(request: Request) -> None:
+    while (await request.receive())["type"] != "http.disconnect":
+        pass
+
+
+async def _place(request: Request, limits: Limits) -> None:
+    """Take a solver place, unless the wait is too long or the client leaves first."""
+    if not limits.solvers.locked():
+        await limits.solvers.acquire()
+        return
     busy = Refused(503, "planner-busy", "The planner is busy. Try again in a moment.", 5)
     if limits.waiting >= MAX_WAITING:
         raise busy
     limits.waiting += 1
+    place = asyncio.create_task(limits.solvers.acquire())
+    left = asyncio.create_task(_left(request))
+    taken = False
     try:
-        async with timeout(SOLVER_WAIT_SECONDS):
-            await limits.solvers.acquire()
-    except TimeoutError:
-        raise busy from None
+        await asyncio.wait(
+            {place, left}, timeout=SOLVER_WAIT_SECONDS, return_when=asyncio.FIRST_COMPLETED
+        )
+        taken = place.done() and not left.done()
+        if not taken:
+            raise busy
     finally:
         limits.waiting -= 1
-    try:
-        yield
-    finally:
+        left.cancel()
+        if not taken and not place.cancel():
+            limits.solvers.release()
+
+
+async def in_turn[T](request: Request, work: Callable[[], T]) -> T:
+    """Run ``work`` in a thread, in one of the solver places. The place is free again when the
+    thread is done, also when the request was cancelled before that."""
+    limits = _limits(request)
+    await _place(request, limits)
+    job = asyncio.ensure_future(run_in_threadpool(work))
+
+    def done(job: asyncio.Future[T]) -> None:
         limits.solvers.release()
+        if not job.cancelled():
+            job.exception()  # Seen here, so asyncio does not log it when nobody waits for it.
+
+    job.add_done_callback(done)
+    return await asyncio.shield(job)

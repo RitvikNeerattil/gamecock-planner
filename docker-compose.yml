@@ -7,8 +7,8 @@ x-api: &api
   environment:
     DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://${POSTGRES_USER:-gamecock}:${POSTGRES_PASSWORD:-gamecock-dev}@db:5432/${POSTGRES_DB:-gamecock}}
     CORS_ORIGINS: ${CORS_ORIGINS:-}
-    # The web container writes the client's address, once.
-    FORWARDED_HOPS: ${FORWARDED_HOPS:-1}
+    # 0 until a proxy in front of the web container writes X-Forwarded-For. Then 1.
+    FORWARDED_HOPS: ${FORWARDED_HOPS:-0}
     SOLVERS: ${SOLVERS:-}
 
 services:

@@ -11,8 +11,8 @@ from starlette.formparsers import MultiPartParser
 from starlette.responses import JSONResponse
 
 from gamecock.domain.student import ParsedTranscript
-from gamecock.http.errors import ErrorDetail, error_response
-from gamecock.http.limits import limited
+from gamecock.http.errors import error_response, errors
+from gamecock.http.limits import charge
 from gamecock.transcript import MAX_BYTES, NotPDF, TooLarge, TranscriptError, parse_transcript
 
 router = APIRouter()
@@ -61,6 +61,10 @@ async def upload(request: Request) -> bytes:
     raise NotPDF
 
 
+async def _charge(request: Request) -> None:
+    charge(request, "parse")
+
+
 def busy() -> JSONResponse:
     return error_response(
         503,
@@ -74,8 +78,8 @@ def busy() -> JSONResponse:
     "/api/v1/transcripts/parse",
     operation_id="parseTranscript",
     response_model=ParsedTranscript,
-    responses={status: {"model": ErrorDetail} for status in (400, 408, 422, 429, 503)},
-    dependencies=[Depends(limited("parse"))],
+    responses=errors(400, 408, 422, 429, 503),
+    dependencies=[Depends(_charge)],
     openapi_extra={
         "requestBody": {
             "required": True,

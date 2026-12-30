@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from typing import cast
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Request
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.responses import JSONResponse
 
@@ -13,19 +13,14 @@ from gamecock.catalog.repository import CatalogRepository
 from gamecock.domain.results import PlanResult
 from gamecock.domain.student import PlanCheckRequest, PlanRequest
 from gamecock.http.bounded import BoundedRoute
-from gamecock.http.errors import ErrorDetail, error_response
-from gamecock.http.limits import limited, solver
+from gamecock.http.errors import error_response, errors
+from gamecock.http.limits import in_turn
 from gamecock.planner import check_plan, plan
 
 __all__ = ["router"]
 
-router = APIRouter(
-    route_class=BoundedRoute,
-    dependencies=[Depends(limited("compute")), Depends(solver, scope="function")],
-)
-_ERRORS: dict[int | str, dict[str, object]] = {
-    status: {"model": ErrorDetail} for status in (413, 422, 429, 500, 503)
-}
+router = APIRouter(route_class=BoundedRoute)
+_ERRORS = errors(413, 422, 429, 500, 503)
 
 
 def _answer(
@@ -53,12 +48,17 @@ def _answer(
 
 
 @router.post("/api/v1/plan", response_model=PlanResult, operation_id="buildPlan", responses=_ERRORS)
-def build(body: PlanRequest, request: Request) -> PlanResult | JSONResponse:
-    return _answer(request, body.audit.year, lambda catalog: plan(body, catalog))
+async def build(body: PlanRequest, request: Request) -> PlanResult | JSONResponse:
+    return await in_turn(
+        request, lambda: _answer(request, body.audit.year, lambda catalog: plan(body, catalog))
+    )
 
 
 @router.post(
     "/api/v1/plan/check", response_model=PlanResult, operation_id="checkPlan", responses=_ERRORS
 )
-def check(body: PlanCheckRequest, request: Request) -> PlanResult | JSONResponse:
-    return _answer(request, body.audit.year, lambda catalog: check_plan(body, catalog))
+async def check(body: PlanCheckRequest, request: Request) -> PlanResult | JSONResponse:
+    return await in_turn(
+        request,
+        lambda: _answer(request, body.audit.year, lambda catalog: check_plan(body, catalog)),
+    )
