@@ -9,7 +9,14 @@ from hashlib import sha256
 from typing import Literal
 
 from gamecock.domain.base import HourRange
-from gamecock.domain.catalog import Course, Discrepancy, MapItem, Program, SourceRef
+from gamecock.domain.catalog import (
+    ConcentrationMap,
+    Course,
+    Discrepancy,
+    MapItem,
+    Program,
+    SourceRef,
+)
 from gamecock.domain.grades import MinGrade
 from gamecock.domain.requirements import (
     AllNode,
@@ -25,7 +32,7 @@ from gamecock.domain.requirements import (
 )
 
 from pipeline.maps import MapEvidence, NamedMap, planned_season, with_labs
-from pipeline.matching import pair_titles
+from pipeline.matching import pair_titles, title_words
 from pipeline.programs import ProgramEvidence
 
 Kind = Literal["course", "hours", "grade", "total", "term", "rule"]
@@ -195,6 +202,62 @@ class _Bulletin:
 _CONCENTRATIONS = re.compile(r"choose (?:an? |one )?(?:concentrations?|area|version)\b", re.I)
 
 
+def _concentrations(program: Program, *, several: bool = False) -> list[AnyNode]:
+    """The choices of one concentration, or of ``several`` at once."""
+    return [
+        node
+        for root in program.requirements
+        for node in iter_nodes(root)
+        if isinstance(node, AnyNode)
+        and (node.n > 1) == several
+        and _CONCENTRATIONS.match(node.label)
+    ]
+
+
+def map_paths(program: Program, maps: tuple[NamedMap, ...]) -> list[dict[str, str]]:
+    """For each map, the option it is for in each choice of a concentration."""
+    titles = tuple(entry.title for entry in maps)
+    taken: list[dict[str, str]] = [{} for _ in maps]
+    for choice in _concentrations(program) if len(maps) > 1 else ():
+        labels = tuple(child.label for child in choice.children)
+        for path, index in pair_titles(program.title, labels, titles):
+            taken[index][choice.id] = choice.children[path].id
+    return taken
+
+
+def concentration_maps(
+    program: Program, maps: tuple[NamedMap, ...]
+) -> tuple[ConcentrationMap, ...]:
+    """The maps that belong to one option each. When several maps fit an option, such as the
+    instruments of Music Education, none of them is for every student who picks it."""
+    found: dict[tuple[str, ...], list[NamedMap]] = defaultdict(list)
+    for entry, path in zip(maps, map_paths(program, maps), strict=True):
+        if not entry.title:
+            continue
+        if path:
+            found[tuple(path.values())].append(entry)
+            continue
+        for choice in _concentrations(program):
+            labels = tuple(child.label for child in choice.children)
+            for option, _ in pair_titles(program.title, labels, (entry.title,)):
+                found[(choice.children[option].id,)].append(entry)
+        # "Mathematics and English" is for the students who pick both.
+        for choice in _concentrations(program, several=True):
+            both = tuple(
+                child.id
+                for child in choice.children
+                if (name := title_words(child.label, program.title))
+                and name <= title_words(entry.title, program.title)
+            )
+            if len(both) == choice.n:
+                found[both].append(entry)
+    return tuple(
+        ConcentrationMap(node_ids=nodes, terms=entries[0].evidence.terms)
+        for nodes, entries in found.items()
+        if len(entries) == 1
+    )
+
+
 def _views(
     program: Program,
     evidence: ProgramEvidence,
@@ -203,20 +266,9 @@ def _views(
 ) -> list[_Bulletin]:
     """What the bulletin asks of the students each map is for. A map of one concentration is
     not compared with the rules of another. One we cannot place is compared with all."""
-    choices = [
-        node
-        for root in program.requirements
-        for node in iter_nodes(root)
-        if isinstance(node, AnyNode) and node.n == 1 and _CONCENTRATIONS.match(node.label)
-    ]
-    titles = tuple(entry.title for entry in maps)
+    choices = _concentrations(program)
     views: list[_Bulletin] = []
-    taken: list[dict[str, str]] = [{} for _ in maps]
-    for choice in choices if len(maps) > 1 else ():
-        labels = tuple(child.label for child in choice.children)
-        for path, index in pair_titles(program.title, labels, titles):
-            taken[index][choice.id] = choice.children[path].id
-    for own in taken:
+    for own in map_paths(program, maps):
         path_names = [
             child.label.casefold()
             for choice in choices

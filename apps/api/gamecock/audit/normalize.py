@@ -161,7 +161,20 @@ def select_programs(request: AuditRequest, available: Iterable[Program]) -> tupl
         raise AuditInputError("These programs cannot be combined. Choose another combination.")
     if len({r.id for r in request.records}) != len(request.records):
         raise AuditInputError("Each transcript record needs a unique ID.")
-    return programs
+    return tuple(_with_own_map(p, frozenset(request.choices)) for p in programs)
+
+
+def _with_own_map(program: Program, choices: frozenset[str]) -> Program:
+    """The program with the map of the concentration the student picked, if it has one."""
+    own = [
+        entry
+        for entry in program.concentration_maps
+        if all(f"{program.id}/{node}" in choices for node in entry.node_ids)
+    ]
+    if not own:
+        return program
+    closest = max(own, key=lambda entry: len(entry.node_ids))
+    return program.model_copy(update={"major_map": closest.terms})
 
 
 def names(node: RequirementNode) -> tuple[str, ...]:

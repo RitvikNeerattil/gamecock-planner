@@ -24,7 +24,19 @@ _GENERAL = re.compile(
 # Plans for finishing in three years. They repeat the major map in another order.
 _ACCELERATED = re.compile(r"[_-](?:asp|3yr-?plan|accelerated)(?=[_.-])", re.I)
 _FILLER = frozenset(
-    ["and", "in", "major", "concentration", "option", "ba", "bs", "bm", "bfa", "bsba"]
+    [
+        "and",
+        "in",
+        "major",
+        "concentration",
+        "specialization",
+        "option",
+        "ba",
+        "bs",
+        "bm",
+        "bfa",
+        "bsba",
+    ]
 )
 
 
@@ -80,7 +92,7 @@ def match_maps(entries: Iterable[MapLink], identifier: str) -> tuple[ProgramMap,
     return tuple(found)
 
 
-def _words(title: str, program_title: str) -> frozenset[str]:
+def title_words(title: str, program_title: str) -> frozenset[str]:
     def split(value: str) -> set[str]:
         return set(re.findall(r"[a-z0-9]+", value.casefold().replace(".", "")))
 
@@ -95,8 +107,8 @@ def pair_titles(
     """Pair the maps of two sources that describe the same concentration."""
     if len(first) == len(second) == 1:
         return ((0, 0),)
-    left = [_words(title, program_title) for title in first]
-    right = [_words(title, program_title) for title in second]
+    left = [title_words(title, program_title) for title in first]
+    right = [title_words(title, program_title) for title in second]
     scores = sorted(
         (
             (1.0 if a == b else len(a & b) / len(a | b), i, j)

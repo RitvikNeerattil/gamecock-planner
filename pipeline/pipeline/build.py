@@ -35,7 +35,13 @@ from pipeline.corroborate import (
     read_corroborations,
 )
 from pipeline.courses import parse_courses
-from pipeline.crosscheck import compare_integrative, compare_maps, confirmed_courses, manual_rules
+from pipeline.crosscheck import (
+    compare_integrative,
+    compare_maps,
+    concentration_maps,
+    confirmed_courses,
+    manual_rules,
+)
 from pipeline.discover import (
     CORE,
     FOUNDING,
@@ -112,6 +118,7 @@ def _map_rules(program: Program, maps: tuple[NamedMap, ...]) -> Program:
             ),
         }
     )
+    program = program.model_copy(update={"concentration_maps": concentration_maps(program, maps)})
     # Without a general map every student picks a concentration, and no one plan fits all.
     if maps[0].title:
         return program
