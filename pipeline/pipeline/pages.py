@@ -173,6 +173,8 @@ def rows(table: Tag) -> Iterable[Row]:
                 hours = printed_hours(label)  # A requirement of its own, not a heading.
             else:
                 level = 2
+        elif hours is None and SEMESTERS.match(label):
+            level = 2
         yield Row(
             label=label,
             detail=detail,
@@ -192,6 +194,8 @@ _CORE_HEADING = re.compile(rf"(?:{'|'.join(OUTCOMES)})\s*[-\u2013]\s*[A-Z][a-z]"
 _BRACKETED = re.compile(
     rf"\((?:at least\s+)?{HOUR_PATTERN}\s*(?:credit\s*)?(?:hours?|credits?)\)?\s*[:.]?$", re.I
 )
+# "Ballet: 6 semesters (6-12 credits)" stands above the courses to take that often.
+SEMESTERS = re.compile(r"[A-Z][A-Za-z /]*: (\d+) semesters?(?: \([^()]*\))?$")
 _CHOICE = re.compile(
     r"\b(?:select|choose|following|from|of the|courses? (?:at|in|numbered))\b", re.I
 )
@@ -292,6 +296,8 @@ class _Outline:
             elif row.level is None:
                 if row.hours and not row.alternative and row.depth == 0 and self.filled():
                     self.close(2)  # Nothing marks the end of such a band but its hours.
+                elif not row.codes and SEMESTERS.match(self.stack[-1].row.label):
+                    self.close(2)  # Such a band holds courses only.
                 self.stack[-1].entries.append(row)
             elif self.continues(row):
                 # The band's hours are those of the choice, not of everything after it.

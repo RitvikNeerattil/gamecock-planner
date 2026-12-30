@@ -56,6 +56,21 @@ class TestTables:
         assert found.rows[1].suggested
         assert found.terms[0].published_hours == hours(7)
 
+    @pytest.mark.parametrize(
+        ("cell", "suggested"),
+        [
+            ("Carolina Core GHS Course: HIST 111 or HIST 112", True),
+            ("PSYC 101 Introduction to Psychology or Carolina Core Requirement5", True),
+            ("UNIV 101 The Student in the Univ. (Elective)", True),
+            ("PHIL 325 Engineering Ethics or any CC-VSR8", True),
+            ("JOUR 580 Advanced Topics (Advanced Reporting Directed Elective)", False),
+            ("GEOG 103 Foundations of Geography (CC-GSS)", False),
+        ],
+    )
+    def test_a_course_is_an_idea_or_a_requirement(self, cell, suggested):
+        found = pdf_map(["Semester One"], [cell, "3", "", "PR"])
+        assert found.evidence.rows[0].suggested is suggested
+
     def test_a_conditional_grade_is_not_a_minimum(self):
         found = pdf_map(["Semester One"], ["PSYC 101", "3", "B (PSYC)", "PR"])
         assert found.evidence.terms[0].items[0].min_grade is None

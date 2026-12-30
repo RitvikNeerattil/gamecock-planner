@@ -7,7 +7,9 @@ from gamecock.domain.requirements import CourseFilter
 from helpers import hours, response, shape
 from test_maps import pdf_map
 
+from pipeline.crosscheck import concentration_maps
 from pipeline.discover import MapLink
+from pipeline.maps import ProgressGrade, Substitute
 from pipeline.matching import match_maps
 from pipeline.older import older_program
 from pipeline.phrases import Reference
@@ -102,14 +104,18 @@ LABS = replace(
 @pytest.mark.parametrize(
     ("printed", "credit", "expected"),
     [
-        ("CHEM 111", "4", "all(CHEM 111>=C, CHEM 111L>=C)"),
+        ("CHEM 111", "4", "all(CHEM 111>=C, optional CHEM 111L>=C)"),
         ("CHEM 111", "3", "CHEM 111>=C"),
         ("CHEM 111 & CHEM 111L", "4", "all(CHEM 111>=C, CHEM 111L>=C)"),
         (
             "CHEM 111 or PHYS 201",
             "4",
-            "1 of (all(CHEM 111>=C, CHEM 111L>=C) | all(PHYS 201>=C, PHYS 201L>=C))",
+            "1 of (all(CHEM 111>=C, optional CHEM 111L>=C) | "
+            "all(PHYS 201>=C, optional PHYS 201L>=C))",
         ),
+        ("CHEM 111 & 111L General Chemistry", "4", "all(CHEM 111>=C, CHEM 111L>=C)"),
+        ("DEMO 340 & 340P The Young Child", "4", "all(DEMO 340>=C, DEMO 340P>=C)"),
+        ("CHEM 333 & 331 Lab", "4", "all(CHEM 333>=C, CHEM 331L>=C)"),
         ("CHEM 111 or PHYS 201", "3", "1 of (CHEM 111>=C | PHYS 201>=C)"),
     ],
 )
@@ -305,3 +311,85 @@ def test_hours_the_terms_leave_out_are_not_free_electives():
     assert not block.children[0].fill_to_total
     assert (rest.label, rest.hours) == ("Hours not listed", hours(28))
     assert not rest.places
+
+
+def test_a_lecture_that_may_include_its_lab_needs_the_printed_hours():
+    program = older_program("demo-studies-ba", link(), (one(["CHEM 111", "4", "", "MR"]),), LABS)
+    assert program.requirements[0].children[0].hours == hours(4)
+
+
+def test_a_title_with_the_word_elective_is_still_a_course():
+    program = older(one(["JOUR 580 Advanced Topics (Directed Elective)", "3", "C", "MR"]))
+    assert shape(program.requirements[0]) == "all(JOUR 580>=C)"
+
+
+def test_a_suggested_course_keeps_its_area_and_is_named():
+    row = ["Carolina Core GHS Course: HIST 111 or HIST 112", "3", "", "CC-GHS"]
+    slot = older(one(row)).requirements[0].children[0]
+    assert slot.label == "Carolina Core GHS course"
+    assert slot.places.filter == CourseFilter(outcomes=("GHS",))
+    assert "HIST 111 or HIST 112" in slot.reason
+
+
+def test_a_slot_names_the_note_that_explains_it():
+    slot = older(one(["Liberal Arts Elective8", "3", "", "PR"])).requirements[0].children[0]
+    assert slot.places.filter is None
+    assert "See note 8 there." in slot.reason
+
+
+def test_notes_give_substitutes_and_grades_to_progress():
+    told = one(["CHEM 141", "4", "C", "PR"], ["EDEC 443", "4", "C", "MR"])
+    notes = {
+        "substitutes": (Substitute(courses=("CHEM 111", "CHEM 111L"), instead_of=("CHEM 141",)),),
+        "progress_grades": (
+            ProgressGrade(course="EDEC 443", grade="B"),
+            ProgressGrade(course="CHEM 141", grade="C"),
+        ),
+    }
+    evidence = told.evidence.model_copy(update=notes)
+    program = older(told.model_copy(update={"evidence": evidence}))
+    chemistry, major, grade, _ = program.requirements
+    assert shape(chemistry) == "all(1 of (CHEM 141>=C | all(CHEM 111>=C, CHEM 111L>=C)))"
+    assert [x.fallback for x in chemistry.children[0].children] == [False, True]
+    assert shape(major) == "all(EDEC 443>=C)"
+    assert shape(grade) == "ask(B or better in EDEC 443)"
+
+
+def test_a_clinical_year_outside_the_terms_is_for_an_advisor():
+    rows = (["ENGL 101", "3", "C", "CC-CMW"], ["Approved Elective", "3", "", "PR"])
+    clinic = ["Clinical Training: 18 months at an approved site (28 Credit Hours)"]
+    program = older(one(*rows, clinic))
+    _, block, clinical, _ = program.requirements
+    assert (clinical.label, clinical.hours) == ("Clinical Training", hours(28))
+    assert "does not include them" in clinical.reason
+    assert not block.children[0].fill_to_total
+
+
+def test_a_deadline_in_hours_is_not_a_part_of_the_degree():
+    apply = ["Progression: Apply for the Professional Program (60 Credit Hours)"]
+    program = older(one(["ENGL 101", "3", "C", "CC-CMW"], apply))
+    assert [root.id for root in program.requirements] == ["carolina-core", "full-rules"]
+
+
+def test_a_concentration_with_the_same_terms_is_kept():
+    math = ["MATH 141", "4", "", "MR"]
+    program = older(one(math), one(math, title="Writing", url=PAINT))
+    choice = program.requirements[1]
+    assert shape(choice) == "optional 1 of (all(ask(Rules of this concentration)))"
+    assert choice.children[0].label == "Writing"
+
+
+def test_a_picked_concentration_has_its_own_map_and_total():
+    maps = tuple(
+        pdf_map(["Semester One"], row, summary=[total, "30", "40", "31-44"], title=title, url=url)
+        for row, total, title, url in (
+            (["DEMO 201", "3", "", "MR"], "6", "Clay", link().url),
+            (["DEMO 301", "3", "", "MR"], "9", "Paint", PAINT),
+        )
+    )
+    program = older_program("demo-studies-ba", link(), maps, REFERENCE)
+    assert [m.total_hours for m in concentration_maps(program, maps, own_totals=True)] == [
+        hours(6),
+        hours(9),
+    ]
+    assert [m.total_hours for m in concentration_maps(program, maps)] == [None, None]

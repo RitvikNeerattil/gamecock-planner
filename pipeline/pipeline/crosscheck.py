@@ -226,7 +226,7 @@ def map_paths(program: Program, maps: tuple[NamedMap, ...]) -> list[dict[str, st
 
 
 def concentration_maps(
-    program: Program, maps: tuple[NamedMap, ...]
+    program: Program, maps: tuple[NamedMap, ...], *, own_totals: bool = False
 ) -> tuple[ConcentrationMap, ...]:
     """The maps that belong to one option each. When several maps fit an option, such as the
     instruments of Music Education, none of them is for every student who picks it."""
@@ -252,7 +252,12 @@ def concentration_maps(
             if len(both) == choice.n:
                 found[both].append(entry)
     return tuple(
-        ConcentrationMap(node_ids=nodes, terms=entries[0].evidence.terms)
+        ConcentrationMap(
+            node_ids=nodes,
+            terms=entries[0].evidence.terms,
+            # A map alone does not change a total that the bulletin prints.
+            total_hours=entries[0].evidence.summary.total if own_totals else None,
+        )
         for nodes, entries in found.items()
         if len(entries) == 1
     )

@@ -104,6 +104,10 @@ def _format(value: HourRange) -> str:
 def node_hours(
     node: RequirementNode, courses: dict[str, Course], *, use_published: bool = True
 ) -> HourRange | None:
+    if isinstance(node, CourseNode) and node.optional and not node.co_satisfy:
+        # A lab that was part of its lecture in some years.
+        found = courses.get(node.course)
+        return HourRange(min=0, max=found.hours.max if found else 0)
     if node.co_satisfy or node.optional or isinstance(node, AttestNode):
         return HourRange(min=0, max=0)
     if use_published and node.hours is not None:

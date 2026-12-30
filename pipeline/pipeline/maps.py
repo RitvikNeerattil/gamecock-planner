@@ -11,6 +11,7 @@ import pdfplumber
 from bs4 import Tag
 from gamecock.domain.base import CourseCode, HourRange, Model
 from gamecock.domain.catalog import Course, MapItem, MapTerm, Season, SourceRef
+from gamecock.domain.grades import MinGrade
 from pydantic import Field
 
 from pipeline.discover import YEAR, soup, text
@@ -47,10 +48,39 @@ _CODES = re.compile(rf"(?:(?:CC-\s*)?(?:{_AREAS})|CC|[CPM]R|[-/,&()\s]|or|and)+"
 _GRADE = re.compile(r"[ABCD]\+?(?=\s|$|\d)\d?")
 _SEMESTERS = re.compile(rf"emester\s+(?:\d+|{'|'.join(_ORDINALS)})\b", re.I)
 _SUGGESTED = re.compile(
-    r"\belectives?\b|carolina core|\bCC-|if needed|recommended|suggested|\be\.g\.|such as|example",
+    r"if needed|recommended|suggested|\be\.g\.|such as|example|\(electives?\)|\bor any\b"
+    r"|\bor\b(?:(?!\bor\b).)*(?:\belectives?\b|carolina core)",
     re.I,
 )
+_KIND = re.compile(r"\belectives?\b|carolina core|\bCC-", re.I)
 _HEADER = re.compile(r"course subject|course title|^(?:critical|credit)\b|^notes$|^hours\b", re.I)
+
+
+def _is_suggested(raw: str) -> bool:
+    """ "Elective (HIST 111)" and "HIST 111 or an elective" name an idea. "JOUR 580 Advanced
+    Topics (Directed Elective)" is a course whose title has the word."""
+    first = COURSE.search(raw)
+    before = raw[: first.start()] if first else raw
+    return bool(_KIND.search(before) or _SUGGESTED.search(raw))
+
+
+_TOGETHER = re.compile(
+    r"\b([A-Z]{4}) (\d{3}[A-Z]?)((?:\s*(?:&|\band\b|\+)\s*(?:[A-Z]{4} )?\d{3}[A-Z]?\b)+)(\s+Lab\b)?"
+)
+
+
+def _together(raw: str) -> tuple[tuple[str, ...], ...]:
+    """Courses a slot asks for at once: "CHEM 111 & 111L", "CHEM 333 & 331 Lab"."""
+    groups: list[tuple[str, ...]] = []
+    for match in _TOGETHER.finditer(raw):
+        subject, codes = match[1], [f"{match[1]} {match[2]}"]
+        for other, number in re.findall(r"([A-Z]{4} )?(\d{3}[A-Z]?)\b", match[3]):
+            subject = other.strip() or subject
+            codes.append(f"{subject} {number}")
+        if match[4] and codes[-1][-1].isdigit():
+            codes[-1] += "L"
+        groups.append(tuple(dict.fromkeys(codes)))
+    return tuple(groups)
 
 
 def requirement_codes(cell: str) -> tuple[str, ...]:
@@ -71,6 +101,9 @@ class MapRow(Model):
         default=False, description="The course is one idea for an elective or a Core area."
     )
     footnotes: tuple[str, ...] = ()
+    together: tuple[tuple[CourseCode, ...], ...] = Field(
+        default=(), description="Courses the slot asks for at once, such as a lecture and its lab."
+    )
 
 
 class MapSummary(Model):
@@ -82,6 +115,25 @@ class MapSummary(Model):
     program_gpa: float | None = Field(default=None, ge=0, le=4)
 
 
+class MapPart(Model):
+    """Hours a map prints outside its terms, such as a clinical year."""
+
+    label: str = Field(min_length=1, max_length=80)
+    hours: HourRange
+
+
+class Substitute(Model):
+    courses: tuple[CourseCode, ...]
+    instead_of: tuple[CourseCode, ...]
+
+
+class ProgressGrade(Model):
+    """A grade that the notes ask for before the student may go on."""
+
+    course: CourseCode
+    grade: MinGrade
+
+
 class MapEvidence(Model):
     source: SourceRef
     terms: tuple[MapTerm, ...] = Field(min_length=1)
@@ -90,6 +142,9 @@ class MapEvidence(Model):
         default=(), description="Courses the notes name, beyond those in a slot."
     )
     summary: MapSummary = Field(default_factory=MapSummary)
+    parts: tuple[MapPart, ...] = ()
+    substitutes: tuple[Substitute, ...] = ()
+    progress_grades: tuple[ProgressGrade, ...] = ()
 
 
 def _label(raw: str, codes: tuple[str, ...]) -> str:
@@ -197,7 +252,8 @@ def _tab(response: Response, tables: Sequence[Tag], prose: str) -> MapEvidence:
                     term=index,
                     item=len(items),
                     footnotes=refs,
-                    suggested=_SUGGESTED.search(raw) is not None,
+                    suggested=_is_suggested(raw),
+                    together=_together(raw),
                 )
             )
         printed = table.select_one("tfoot .hourscol, tr.plangridsum .hourscol")
@@ -291,6 +347,37 @@ def _plans(table: Sequence[Sequence[str]]) -> bool:
     return any((found := _cells(row)) and found.hours is not None for row in table)
 
 
+# A mark after a word, as in "Elective5" or "Principles of Chemistry I4".
+_MARKS = re.compile(r"(?<=[A-Za-z.)])(\d{1,2})(?=$|[\s,&/)])")
+
+
+_NOT_A_PART = re.compile(
+    r"semester|summer|maymester|winter|\bterm\b|\byear\b|progression|admission", re.I
+)
+
+
+def _part(printed: str, hours: HourRange) -> MapPart | None:
+    name, colon, _ = printed.partition(":")
+    if not colon or _NOT_A_PART.search(name):
+        return None
+    return MapPart(label=name.strip()[:80], hours=hours)
+
+
+_COURSES = r"([A-Z]{4} \d{3}[A-Z]?(?:\s*(?:and|&)\s*(?:[A-Z]{4} )?\d{3}[A-Z]?)*)"
+_INSTEAD = re.compile(rf"{_COURSES} may be taken in place of {_COURSES}")
+_PROGRESS = re.compile(
+    r"grades? of ([ABC]\+?) or (?:better|higher) in (?:either )?([A-Z]{4} \d{3}[A-Z]?)\b"
+)
+
+
+def _substitutes(notes: str) -> tuple[Substitute, ...]:
+    # Both lists begin with a course code, so "CHEM 111 and 111L" gives two.
+    return tuple(
+        Substitute(courses=mentioned_courses(match[1]), instead_of=mentioned_courses(match[2]))
+        for match in _INSTEAD.finditer(notes)
+    )
+
+
 def parse_map_tables(
     tables: Iterable[Sequence[Sequence[str | None]]],
     source: SourceRef,
@@ -299,6 +386,7 @@ def parse_map_tables(
     terms: dict[int, list[MapItem]] = {}
     totals: dict[int, HourRange | None] = {}
     metadata: list[MapRow] = []
+    parts: list[MapPart] = []
     current: int | None = None
     summary = MapSummary()
     for table in tables:
@@ -328,6 +416,9 @@ def parse_map_tables(
             if current is None:
                 continue
             if len(filled) == 1 and (extra := printed_hours(filled[0])):
+                if part := _part(filled[0], extra):
+                    parts.append(part)
+                    continue
                 # A summer, or courses that fit either of two terms, go with the term before.
                 totals[current] = _add(totals[current], extra)
                 continue
@@ -354,7 +445,9 @@ def parse_map_tables(
                     item=len(terms[current]),
                     requirement_codes=requirements,
                     program_gpa=found.program_gpa,
-                    suggested=_SUGGESTED.search(found.name) is not None,
+                    suggested=_is_suggested(found.name),
+                    together=_together(found.name),
+                    footnotes=tuple(_MARKS.findall(found.name)),
                 )
             )
     if not any(terms.values()):
@@ -363,6 +456,7 @@ def parse_map_tables(
         source=source,
         rows=tuple(metadata),
         summary=summary,
+        parts=tuple(parts),
         terms=tuple(
             MapTerm(index=index, items=tuple(items), published_hours=totals.get(index))
             for index, items in sorted(terms.items())
@@ -389,7 +483,18 @@ def parse_pdf_map(response: Response, *, year: str) -> MapEvidence:
             evidence = evidence.model_copy(update={"summary": summary})
         slots = {code for term in evidence.terms for item in term.items for code in item.courses}
         others = tuple(sorted(set(mentioned_courses(appendix)) - slots))
-        return evidence.model_copy(update={"mentioned": others})
+        notes = normalize(appendix.partition("Graduation Requirements Summary")[2])
+        grades = dict.fromkeys(_PROGRESS.findall(notes))
+        return evidence.model_copy(
+            update={
+                "mentioned": others,
+                "substitutes": _substitutes(notes),
+                "progress_grades": tuple(
+                    ProgressGrade.model_validate({"course": code, "grade": grade})
+                    for grade, code in grades
+                ),
+            }
+        )
 
 
 def planned_season(index: int) -> Season:

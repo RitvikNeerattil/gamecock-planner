@@ -33,7 +33,7 @@ from gamecock.domain.requirements import (
 
 from pipeline.discover import slug
 from pipeline.facts import COURSE_PATTERN, GRADE, course_codes, outcomes_in, printed_hours
-from pipeline.pages import BACKGROUND, Group, Row
+from pipeline.pages import BACKGROUND, SEMESTERS, Group, Row
 from pipeline.phrases import (
     HANDLED,
     SHARING,
@@ -1323,6 +1323,15 @@ class Tree:
         identifier = self.node_id(label)
         children = self.concentrations(group, self.once(children), hours)
         children = self.settle(group, children, hours, component)
+        semesters = SEMESTERS.match(row.label)
+        if semesters and hours is None and int(semesters[1]) > len(children):
+            children.append(
+                self.manual(
+                    "More semesters",
+                    f"The bulletin asks for {semesters[1]} semesters of these courses. An advisor "
+                    "counts the repeated ones.",
+                )
+            )
         children.extend(self.footnote(row, identifier))
         inside = self.notes.grade
         children.extend(self.flush(before))

@@ -9,14 +9,14 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from collections.abc import Sequence
-from dataclasses import dataclass
+from collections.abc import Iterable, Sequence
+from dataclasses import dataclass, field
 from math import fsum
 from typing import get_args
 
 from gamecock.domain.base import HourRange
 from gamecock.domain.catalog import MapItem, Program
-from gamecock.domain.grades import MinGrade
+from gamecock.domain.grades import GRADE_POINTS, MinGrade
 from gamecock.domain.requirements import (
     AllNode,
     AnyNode,
@@ -33,10 +33,14 @@ from gamecock.domain.requirements import (
 )
 
 from pipeline.discover import MapLink, slug
-from pipeline.maps import NamedMap
+from pipeline.maps import MapRow, NamedMap, Substitute
 from pipeline.phrases import Reference
 
 _ONE_COURSE = 4
+_SAME_TERMS = (
+    "The map of this concentration names no course of its own. Its notes say what differs. "
+    "Ask your advisor."
+)
 _ORDER: tuple[Component, ...] = ("carolina_core", "college", "program", "major")
 _TITLES: dict[Component, str] = {
     "carolina_core": "Carolina Core",
@@ -69,6 +73,29 @@ class _Slot:
     outcome: CoreOutcome | None = None
     elective: bool = False
     grade: MinGrade | None = None
+    together: tuple[tuple[str, ...], ...] = ()
+    """Courses that the map asks for at once."""
+    ideas: tuple[str, ...] = ()
+    """Courses that the map only suggests."""
+    notes: tuple[str, ...] = field(default=(), compare=False)
+
+
+@dataclass(frozen=True)
+class _Option:
+    """Courses that fill a slot together. ``lab`` is one that a student may need as well."""
+
+    courses: tuple[str, ...]
+    lab: str | None = None
+
+
+@dataclass(frozen=True)
+class _Extra:
+    """A part of a map that is not in its terms."""
+
+    label: str
+    reason: str
+    hours: HourRange | None = None
+    component: Component = "program"
 
 
 _Slots = dict[_Slot, list[HourRange]]
@@ -90,7 +117,7 @@ def _label(printed: str) -> str:
 
 _OPEN = re.compile(
     r"cognate|minor\b|second major|directed coursework|of your choice|advising option"
-    r"|(?:^|approved |liberal arts |program )electives?\b|\bor electives?\b",
+    r"|(?:^|approved |program )electives?\b|\bor electives?\b",
     re.I,
 )
 _LISTED = {
@@ -132,21 +159,29 @@ def _fillers(slot: _Slot, reference: Reference) -> CourseFilter | None:
     return CourseFilter(outcomes=areas) if slot.component == "carolina_core" else None
 
 
-def _slot(item: MapItem, component: Component, suggested: bool) -> _Slot:
-    label = _label(item.label)
-    if item.courses and not suggested:
-        courses = tuple(sorted(set(item.courses)))
-        return _Slot(component, " or ".join(courses), courses, grade=item.min_grade)
+def _slot(item: MapItem, row: MapRow | None) -> _Slot:
+    codes = row.requirement_codes if row else ()
+    component, notes = map_component(codes), row.footnotes if row else ()
+    label, ideas = _label(item.label), tuple[str, ...]()
     if item.courses:
+        ideas = tuple(sorted(set(item.courses)))
+        if not (row and row.suggested):
+            together = row.together if row else ()
+            name = " or ".join(ideas)
+            return _Slot(component, name, ideas, grade=item.min_grade, together=together)
         # The course is one idea for the slot, so only the kind of slot is certain.
-        label = "Carolina Core course" if component == "carolina_core" else "Course of your choice"
-    if _AREA.fullmatch(label):
+        # A language slot reads "Foreign Language or other Carolina Core Requirement".
+        certain = item.outcome not in (None, "GFL") and all(c.startswith("CC") for c in codes)
+        area = f" {item.outcome}" if certain else ""
+        core = component == "carolina_core"
+        label = f"Carolina Core{area} course" if core else "Course of your choice"
+    elif _AREA.fullmatch(label):
         areas = [a for a in get_args(CoreOutcome) if re.search(rf"\b{a}\b", label)]
         if outcome := item.outcome or next(iter(areas), None):
             return _Slot("carolina_core", f"Core {outcome}", outcome=outcome)
     if component == "program" and _ELECTIVE.fullmatch(label):
         return _Slot(component, "Electives", elective=True)
-    return _Slot(component, label[:80], grade=item.min_grade)
+    return _Slot(component, label[:80], grade=item.min_grade, ideas=ideas, notes=notes)
 
 
 def _slots(entry: NamedMap) -> _Slots:
@@ -155,8 +190,7 @@ def _slots(entry: NamedMap) -> _Slots:
     for term in entry.evidence.terms:
         for index, item in enumerate(term.items, 1):
             row = rows.get((term.index, index))
-            component = map_component(row.requirement_codes if row else ())
-            found[_slot(item, component, bool(row and row.suggested))].append(item.hours)
+            found[_slot(item, row)].append(item.hours)
     return found
 
 
@@ -182,6 +216,7 @@ class _Builder:
         self.reference = reference
         self.fill = fill
         self.required: set[str] = set()
+        self.substitutes: tuple[Substitute, ...] = ()
         self.seen: dict[str, int] = defaultdict(int)
 
     def node_id(self, label: str) -> str:
@@ -200,10 +235,11 @@ class _Builder:
             # about repeating it, which the map does not explain. A map may print the same
             # course under two components.
             options = self._options(slot, printed[0])
-            new = 0 if all(option[0] in self.required for option in options) else len(options)
+            done = all(option.courses[0] in self.required for option in options)
+            new = 0 if done else len(options)
             once, again = printed[:new], printed[new:]
             if len(options) == 1:
-                self.required.update(options[0])
+                self.required.update(options[0].courses)
             nodes = [self._course(slot, hours) for hours in once]
             if again:
                 nodes.append(
@@ -244,7 +280,7 @@ class _Builder:
                 places=Places(n=len(printed), filter=_fillers(slot, self.reference))
                 if hours.min
                 else None,
-                reason="The major map names this slot but not the courses that fill it.",
+                reason=_reason(slot),
             )
         ]
 
@@ -257,56 +293,70 @@ class _Builder:
             reason="The major map lists this for students who still need it. Ask your advisor.",
         )
 
-    def not_listed(self, hours: float, sources: tuple[str, ...]) -> tuple[ManualNode, ...]:
-        if not hours:
-            return ()
-        return (
+    def extras(self, found: Iterable[_Extra], sources: tuple[str, ...]) -> list[ManualNode]:
+        return [
             ManualNode(
-                id=self.node_id("hours-not-listed"),
-                label="Hours not listed",
-                hours=HourRange(min=hours, max=hours),
-                component="program",
+                id=self.node_id(extra.label),
+                label=extra.label,
+                hours=extra.hours,
+                component=extra.component,
                 source_ids=sources,
-                reason="The degree needs more hours than the terms of the major map list. "
-                "Ask your advisor what they are.",
-            ),
-        )
+                reason=extra.reason,
+            )
+            for extra in found
+        ]
 
-    def _options(self, slot: _Slot, hours: HourRange) -> list[tuple[str, ...]]:
-        """The courses of a slot, each with its lab when the hours are for both. "CHEM 111,
-        4 hours" and "CHEM 111 & CHEM 111L" are one choice, and a lab is never one alone."""
+    def _options(self, slot: _Slot, hours: HourRange) -> list[_Option]:
+        """The choices of a slot. "CHEM 111 & 111L" asks for both. "CHEM 111, 4 hours" was one
+        course or a lecture and its lab, depending on the year. A lab is never a choice alone."""
         labs, known = self.reference.labs, self.reference.hours
-        attached = {labs[code] for code in slot.courses if code in labs}
-        options: list[tuple[str, ...]] = []
+        groups = {group[0]: group for group in slot.together}
+        attached = {code for group in slot.together for code in group[1:]}
+        attached |= {labs[code] for code in slot.courses if code in labs}
+        options: list[_Option] = []
         for code in slot.courses:
-            if code in attached:
-                continue
-            lab = labs.get(code)
-            both = lab and code in known and lab in known and known[code].min + known[lab].min
-            options.append((code, lab) if lab and both and hours.min >= both else (code,))
+            if code in groups:
+                options.append(_Option(groups[code]))
+            elif code not in attached:
+                lab = labs.get(code)
+                both = lab and code in known and lab in known and known[code].min + known[lab].min
+                if lab in slot.courses and both and hours.min >= both:
+                    options.append(_Option((code, lab)))
+                else:
+                    options.append(_Option((code,), lab if both and hours.min >= both else None))
         return options
 
     def _course(self, slot: _Slot, hours: HourRange) -> RequirementNode:
         def course(code: str) -> CourseNode:
             return CourseNode(id=self.node_id(code), course=code, label=code, min_grade=slot.grade)
 
-        options = self._options(slot, hours)
-        choices: list[CourseNode | AllNode] = [
-            course(option[0])
-            if len(option) == 1
-            else AllNode(
-                id=self.node_id(f"{option[0]} with lab"),
-                label=" and ".join(option),
-                children=tuple(course(code) for code in option),
+        def together(codes: tuple[str, ...], lab: str | None = None) -> CourseNode | AllNode:
+            if len(codes) == 1 and not lab:
+                return course(codes[0])
+            nodes = [course(code) for code in codes]
+            if lab:
+                nodes.append(course(lab).model_copy(update={"optional": True}))
+            return AllNode(
+                id=self.node_id(f"{codes[0]} with lab"),
+                label=" and ".join(codes) + (f", with {lab} if it is separate" if lab else ""),
+                hours=hours if lab else None,
+                children=tuple(nodes),
             )
-            for option in options
-        ]
+
+        options = self._options(slot, hours)
+        choices = [together(option.courses, option.lab) for option in options]
+        choices.extend(
+            together(swap.courses).model_copy(update={"fallback": True})
+            for swap in self.substitutes
+            if any(option.courses[0] == swap.instead_of[0] for option in options)
+            and swap.courses[0] not in slot.courses
+        )
         if len(choices) == 1:
             return choices[0].model_copy(update={"hours": hours})
         # "EDEL 440, EDEL 450 or EDEL 460, 6 hours" is two of them when each has 3 hours.
         known = self.reference.hours
-        most = max(sum(known.get(code, hours).max for code in option) for option in options)
-        n = min(len(choices), max(1, int(hours.min // most))) if most else 1
+        most = max(sum(known.get(code, hours).max for code in o.courses) for o in options)
+        n = min(len(options), max(1, int(hours.min // most))) if most else 1
         return AnyNode(
             id=self.node_id("choose-a-course"),
             label=f"Choose {n} courses" if n > 1 else "Choose a course",
@@ -358,16 +408,50 @@ class _Builder:
         return found
 
 
-def _missing(entry: NamedMap) -> float:
-    """Hours of the degree that the terms of a map leave out, such as a year of clinical training
-    that it only describes. A course or less is a map that does not add up."""
-    evidence = entry.evidence
-    if evidence.summary.total is None:
-        return 0
+def _reason(slot: _Slot) -> str:
+    if slot.ideas:
+        listed = " or ".join(slot.ideas[:5]) + (" or others" if len(slot.ideas) > 5 else "")
+        text = f"The major map suggests {listed} for this slot."
+    else:
+        text = "The major map names this slot but not the courses that fill it."
+    if slot.notes:
+        plural = "s" if len(slot.notes) > 1 else ""
+        text += f" See note{plural} {' and '.join(slot.notes[:3])} there."
+    return text
+
+
+def _extras(entry: NamedMap) -> list[_Extra]:
+    """What a map asks for outside its terms, or leaves out of them."""
+    evidence, found = entry.evidence, list[_Extra]()
     items = [item for term in evidence.terms for item in term.items]
-    listed = fsum(item.hours.max for item in items if item.hours)
-    short = evidence.summary.total.min - listed
-    return short if short > _ONE_COURSE else 0
+    listed = fsum(item.hours.max for item in items)
+    apart = fsum(part.hours.min for part in evidence.parts)
+    total = evidence.summary.total.min if evidence.summary.total else 0
+    for part in evidence.parts:
+        reason = "The major map prints these hours outside its terms."
+        if total <= listed:
+            reason += f" Its total of {total:g} hours does not include them."
+        found.append(_Extra(part.label, f"{reason} Ask your advisor.", part.hours))
+    # A course or less is a map that does not add up.
+    if (short := total - listed - apart) > _ONE_COURSE:
+        reason = (
+            "The degree needs more hours than the terms of the major map list. "
+            "Ask your advisor what they are."
+        )
+        found.append(_Extra("Hours not listed", reason, HourRange(min=short, max=short)))
+    printed: dict[str, MinGrade | None] = {
+        c: item.min_grade for item in items for c in item.courses
+    }
+    for need in evidence.progress_grades:
+        now = printed.get(need.course)
+        if need.course in printed and (now is None or GRADE_POINTS[now] < GRADE_POINTS[need.grade]):
+            reason = (
+                "The notes of the major map ask for this grade before you may go on. "
+                "Its table asks for less. Ask your advisor."
+            )
+            label = f"{need.grade} or better in {need.course}"
+            found.append(_Extra(label, reason, component="major"))
+    return found
 
 
 def older_program(
@@ -384,15 +468,24 @@ def older_program(
     known = [total for total in totals if total is not None]
     if len(known) != len(totals):
         raise ValueError(f"Missing official degree total for {link.year}/{identifier}")
-    missing = [_missing(entry) for entry in maps]
-    build = _Builder(reference or Reference(), fill=not any(missing))
+    extras = [_extras(entry) for entry in maps]
+    # Free electives must not stand in for hours that the map gives to something else.
+    build = _Builder(reference or Reference(), fill=not any(x.hours for own in extras for x in own))
+    build.substitutes = tuple(
+        dict.fromkeys(swap for entry in maps for swap in entry.evidence.substitutes)
+    )
+    everyone = [extra for extra in extras[0] if all(extra in own for own in extras)]
     shared, rest = _split([_slots(entry) for entry in maps])
     sources = {entry.evidence.source.id: entry.evidence.source for entry in maps}
     roots: list[RequirementNode] = [*build.blocks(shared, tuple(sources))]
-    if any(rest):
+    roots.extend(build.extras(everyone, tuple(sources)))
+    if len(maps) > 1:
         paths, everywhere = [], frozenset(build.required)
-        for entry, left, short in zip(maps, rest, missing, strict=True):
-            if not left:
+        for entry, left, own in zip(maps, rest, extras, strict=True):
+            own = [extra for extra in own if extra not in everyone]
+            if not left and entry.title:
+                own.append(_Extra("Rules of this concentration", _SAME_TERMS, component="major"))
+            if not left and not own:
                 continue
             build.required = set(everywhere)
             cited = (entry.evidence.source.id,)
@@ -400,7 +493,7 @@ def older_program(
                 AllNode(
                     id=build.node_id(entry.title or "general-major"),
                     label=entry.title or "General major",
-                    children=(*build.blocks(left, cited), *build.not_listed(short, cited)),
+                    children=(*build.blocks(left, cited), *build.extras(own, cited)),
                 )
             )
         # A map with nothing of its own is the general major, and the others only add to it.
@@ -409,20 +502,18 @@ def older_program(
                 id=build.node_id("choose-a-concentration"),
                 label="Choose a concentration",
                 component="major",
-                optional=not all(rest),
+                optional=len(paths) < len(maps),
                 children=tuple(paths),
             )
         )
-    else:
-        roots.extend(build.not_listed(missing[0], tuple(sources)))
     roots.append(
         ManualNode(
             id=build.node_id("full-rules"),
             label=f"Full rules for {link.year}",
             component="program",
             source_ids=tuple(sources),
-            reason=f"The {link.year} bulletin is not available to this app. This list follows one "
-            "source, the major map of that year, so ask your advisor for the full rules.",
+            reason=f"This list follows the {link.year} major map alone, without all of its notes. "
+            "That year's bulletin is not available. Ask your advisor for the full rules.",
         )
     )
     return Program(

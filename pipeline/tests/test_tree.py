@@ -66,6 +66,20 @@ def test_an_opening_sentence_is_not_a_choice():
     assert shapes(f"## Major Requirements\n{rows}") == ["all(MATH 141, ask(GPA minimum))"]
 
 
+def test_techniques_counted_in_semesters_stand_side_by_side():
+    # Seen in Dance, where the first technique took in all the rows below it.
+    rows = """> Ballet: 1 semester (3 credits) |
+    > MATH 141 |
+    > Modern: 2 semesters |
+    > MATH 142 |
+    > Company |
+    > MATH 241 |"""
+    (major,) = parse(f"## Major Requirements\n{rows}").requirements
+    ballet, modern, *after = major.children
+    assert [shape(ballet), shape(modern)] == ["all(MATH 141)", "all(MATH 142, ask(More semesters))"]
+    assert "MATH 241" in [shape(node) for node in after]
+
+
 def test_a_small_band_ends_when_its_hours_are_filled():
     # Seen in Civil Engineering, where nothing else marks the end of the band.
     body = """
