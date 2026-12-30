@@ -856,6 +856,26 @@
       "CountNode": {
         "additionalProperties": false,
         "properties": {
+          "applied_in": {
+            "anyOf": [
+              {
+                "enum": [
+                  "carolina_core",
+                  "college",
+                  "program",
+                  "major",
+                  "minor",
+                  "elective"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Counts only courses that this program also applies to that component. For a rule about another choice, such as one of its courses having to fulfill the Core.",
+            "title": "Applied In"
+          },
           "co_satisfy": {
             "default": false,
             "description": "May reuse a course applied anywhere else, in any program, regardless of sharing rules and exclusive components. Adds no hours itself: a course used only here still counts toward the degree total as elective credit.",

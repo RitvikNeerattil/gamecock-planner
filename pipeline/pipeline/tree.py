@@ -366,6 +366,7 @@ class Tree:
             id=self.node_id("must-include"),
             label="Courses the selection must include",
             n=amount,
+            applied_in="major" if self.kind == "major" else "minor",
             filter=CourseFilter(courses=codes),
             co_satisfy=True,
         )
@@ -1168,6 +1169,7 @@ class Tree:
             label="Named course for the Carolina Core",
             n=amount.amount,
             component="major" if self.kind == "major" else "minor",
+            applied_in="carolina_core",
             co_satisfy=True,
             min_grade=chosen.min_grade,
             filter=CourseFilter(courses=codes, outcomes=get_args(CoreOutcome), match="all"),

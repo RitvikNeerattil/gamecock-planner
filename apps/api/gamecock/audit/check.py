@@ -317,6 +317,17 @@ class _Verifier:
         else:
             limit = n.n if isinstance(n, CountNode) else 1
             _require(len(units) <= limit, "course count")
+            if isinstance(n, CountNode) and n.applied_in:
+                others = {
+                    i
+                    for k, t in self.slots.items()
+                    if k != key
+                    and t.program == p.id
+                    and t.component == n.applied_in
+                    and not (t.reuse or t.prerequisite)
+                    for i in self.ids[k]
+                }
+                _require(set(ids) <= others, "applied elsewhere")
             complete = len(units) == limit
         if s.reuse:
             hours = 0

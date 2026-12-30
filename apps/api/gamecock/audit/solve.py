@@ -335,6 +335,12 @@ class Model:
             else:
                 limit = n.n if isinstance(n, CountNode) else 1
                 self.m.add(count <= limit)
+                if isinstance(n, CountNode) and n.applied_in:
+                    there = self._scope(p.id, ScopeRef(component=n.applied_in)) - {k}
+                    for unit, v in pairs:
+                        for rid in unit.ids:
+                            uses = self.by_record[rid]
+                            self.m.add(v <= add_up(uses[j] for j in there & uses.keys()))
                 self.m.add(done == self._reached(count, limit))
             if s.optional:
                 pass

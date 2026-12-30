@@ -546,6 +546,11 @@ export interface components {
         /** CountNode */
         CountNode: {
             /**
+             * Applied In
+             * @description Counts only courses that this program also applies to that component. For a rule about another choice, such as one of its courses having to fulfill the Core.
+             */
+            applied_in?: ("carolina_core" | "college" | "program" | "major" | "minor" | "elective") | null;
+            /**
              * Co Satisfy
              * @description May reuse a course applied anywhere else, in any program, regardless of sharing rules and exclusive components. Adds no hours itself: a course used only here still counts toward the degree total as elective credit.
              * @default false

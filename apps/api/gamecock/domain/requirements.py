@@ -157,6 +157,11 @@ class CountNode(NodeBase):
     type: Literal["count"] = "count"
     n: int = Field(ge=1)
     filter: CourseFilter
+    applied_in: Component | None = Field(
+        default=None,
+        description="Counts only courses that this program also applies to that component. For a "
+        "rule about another choice, such as one of its courses having to fulfill the Core.",
+    )
 
 
 class AttestNode(NodeBase):
