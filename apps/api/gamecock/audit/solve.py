@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from collections.abc import Iterable
+from dataclasses import replace
 from fractions import Fraction
 from itertools import batched, combinations
 from math import lcm
@@ -18,6 +19,7 @@ from gamecock.domain.requirements import (
     CountNode,
     CourseNode,
     CreditsNode,
+    ManualNode,
 )
 
 TIE_BREAK_LIMIT = 0.1
@@ -51,6 +53,7 @@ class _Model:
         self.pending: list[cp.LinearExpr] = []
         self.specific: list[cp.LinearExpr] = []
         self.substitutions: list[cp.LinearExpr] = []
+        self.spent = 0.0
         for k, s in self.slots.items():
             if k in problem.choices or not s.ancestors:
                 self.m.add(self.active[k] == 1)
@@ -230,9 +233,16 @@ class _Model:
             gap = self._positive(floor - covered, from_transfer - covered)
             self.policy_gaps.append((gap, denominator, p.kind == "major"))
 
+    def _goal(self, s: Slot) -> cp.LinearExpr:
+        """Published hours of an active group, unless a rule inside has hours nobody knows."""
+        unread = [self.active[k] for k in self.problem.unread(s.key)]
+        waived = self._used(unread) if s.block_minimum and unread else 0
+        return s.block_minimum * (self.active[s.key] - waived)
+
     def _block_hours(self, s: Slot) -> list[cp.IntVar]:
-        goal = s.block_minimum
-        return [self._reached(self._hours(self._inside(s)), goal)] if goal else []
+        if not s.block_minimum:
+            return []
+        return [self._reached(self._hours(self._inside(s)), self._goal(s))]
 
     def _inside(self, s: Slot) -> set[str]:
         return {k for k, t in self.slots.items() if s.key in t.ancestors and not t.reuse}
@@ -240,7 +250,7 @@ class _Model:
     def _block(self, s: Slot) -> None:
         """A block's published hours can ask for more than its rules leave by themselves."""
         inside = self._inside(s)
-        goal = s.block_minimum * self.active[s.key]
+        goal = self._goal(s)
         if not s.optional:
             hours = self._hours(inside)
             free = _sum(v for k, v in self.free_gaps.items() if k in inside)
@@ -297,13 +307,13 @@ class _Model:
                         for key, t in self.slots.items()
                         if t.program == p.id and not t.prerequisite and key != k
                     }
-                    goals = [(ticks(p.total_hours.min), others)]
+                    total = ticks(p.total_hours.min)
+                    goals: list[tuple[int | cp.LinearExpr, set[str]]] = [(total, others)]
                     for a in s.ancestors:
                         inside = self._inside(self.slots[a]) - {k}
-                        goals.append((self.slots[a].block_minimum, inside))
-                    demand = self.m.new_int_var(
-                        s.demand, max(s.demand, *(goal for goal, _ in goals)), ""
-                    )
+                        goals.append((self._goal(self.slots[a]), inside))
+                    most = max(total, *(self.slots[a].block_minimum for a in (*s.ancestors, k)))
+                    demand = self.m.new_int_var(s.demand, max(s.demand, most), "")
                     self.m.add_max_equality(
                         demand, [s.demand, *(goal - self._hours(keys) for goal, keys in goals)]
                     )
@@ -333,7 +343,8 @@ class _Model:
                 if isinstance(n, CourseNode) and s.obligation and p.id in self.first:
                     self.named.append(done)
         else:
-            self.m.add(done == 0)
+            approved = isinstance(n, ManualNode) and self.problem.approved
+            self.m.add(done == (active if approved else 0))
         if n.fallback:
             self.substitutions.append(-active)
 
@@ -367,14 +378,11 @@ class _Model:
                 self.m.add_hint(self.m.get_int_var_from_proto_index(i), value)
 
         # One budget covers every level, so a hard request cannot spend it several times over.
-        spent = 0.0
-
         def fix(objective: cp.LinearExpr) -> None:
-            nonlocal spent
             self.m.maximize(objective)
-            solver.parameters.max_deterministic_time = max(limit - spent, 0.0)
+            solver.parameters.max_deterministic_time = max(limit - self.spent, 0.0)
             status = solver.solve(self.m)
-            spent += solver.deterministic_time
+            self.spent += solver.deterministic_time
             if status in (cp.FEASIBLE, cp.UNKNOWN):
                 raise SearchLimit("Could not prove an optimal audit within the work limit.")
             if status != cp.OPTIMAL:
@@ -398,7 +406,7 @@ class _Model:
         fix(-work(majors_only=False))
         if len({p.kind for p in self.data.programs}) > 1:
             fix(-work(majors_only=True))
-        fix(-_sum(self.degree_gaps))
+        fix(-_sum([*self.degree_gaps, *self.free_gaps.values()]))
         shown = [-gap for gap in self.residency_gaps]
         for terms in (shown, self.substitutions, self.pending, self.specific):
             if terms:
@@ -421,4 +429,11 @@ class _Model:
 
 
 def solve(problem: Problem, *, work_limit: float = 5.0) -> Assignment:
-    return _Model(problem).optimize(work_limit)
+    model = _Model(problem)
+    found = model.optimize(work_limit)
+    if not problem.questions:
+        return found
+    # Whether advisor decisions are all that is left cannot be read off one rule at a time:
+    # one course may be wanted in two places. So the best case is solved like any other audit.
+    best = _Model(problem.best_case()).optimize(work_limit - model.spent)
+    return replace(found, best=best)

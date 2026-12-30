@@ -64,6 +64,8 @@ class Slot:
 @dataclass
 class Problem:
     ledger: Ledger
+    approved: bool = False
+    """The best case: an advisor accepts every open grade and every rule we cannot read."""
     slots: dict[str, Slot] = field(default_factory=dict)
     choices: set[str] = field(default_factory=set)
 
@@ -94,11 +96,32 @@ class Problem:
             ):
                 raise AuditInputError("Too many alternatives selected for a requirement.")
 
+    @property
+    def questions(self) -> bool:
+        """Whether an advisor's answer could change anything a student needs."""
+        return not self.approved and any(
+            s.undecided or (isinstance(s.node, ManualNode) and not s.optional)
+            for s in self.slots.values()
+        )
+
+    def best_case(self) -> Problem:
+        return Problem(self.ledger, approved=True)
+
+    def unread(self, key: str) -> list[str]:
+        """Rules inside a group whose hours are unknown, once an advisor has accepted them."""
+        if not self.approved:
+            return []
+        return [
+            k
+            for k, s in self.slots.items()
+            if key in s.ancestors and isinstance(s.node, ManualNode) and not (s.optional or s.reuse)
+        ]
+
     def undecidable(self, key: str) -> bool:
         slot = self.slots[key]
         n = slot.node
         if isinstance(n, ManualNode):
-            return True
+            return not self.approved
         if isinstance(n, AttestNode):
             return key not in self.ledger.request.attested
         if isinstance(n, AllNode | AnyNode):
@@ -178,10 +201,13 @@ class Problem:
                 if (r := ledger.records[i]).status != "in_progress"
             ]
             if False not in grades:
-                (s.undecided if None in grades else s.candidates).append(unit)
+                open_grade = None in grades and not self.approved
+                (s.undecided if open_grade else s.candidates).append(unit)
 
 
 @dataclass(frozen=True)
 class Assignment:
     active: frozenset[str]
     selected: dict[str, tuple[Unit, ...]]
+    best: Assignment | None = None
+    """The same student after every advisor decision went their way, if any is open."""

@@ -394,3 +394,37 @@ def test_bad_requests_are_rejected():
         graph([p, program(named("a", A), pid="other")])
     with pytest.raises(AuditInputError):
         graph([p], [record(A, rid="1"), record(B, rid="1")])
+
+
+@pytest.mark.parametrize(
+    ("grade", "origin", "expected"),
+    [("D", "usc", "locked"), ("S", "usc", "needs_review"), ("CR", "transfer", "needs_review")],
+)
+@pytest.mark.parametrize("field", ["prerequisites", "corequisites"])
+def test_a_finished_partner_is_judged_by_its_own_grade(field, grade, origin, expected):
+    rule = needs(B, concurrent=field == "prerequisites", min_grade="C")
+    courses = [course(A, **{field: rule}), course(B)]
+    finished = record(B, grade=grade, origin=origin)
+    result = graph([program(named("a", A))], [finished], courses)
+    assert find(result, A).status == expected
+
+    retake = record(B, "again", grade=None, status="in_progress")
+    if grade == "D":
+        result = graph([program(named("a", A))], [finished, retake], courses)
+        assert find(result, A).status == "conditional"
+
+
+def test_a_confirmed_statement_takes_one_place_of_a_choice():
+    test = node("test", "attest", prompt="Placed?")
+    many = [named(f"c{i}", f"DEMO {300 + i}") for i in range(10)]
+    p = program(node("two", "any", n=2, children=[test, *many]))
+    result = graph([p], attested=["main/test"])
+    assert [x.rule for x in result.lists] == ["Choose 1 of 10 options."]
+    with pytest.raises(AuditInputError, match="Too many"):
+        graph([p], attested=["main/test"], choices=["main/c1", "main/c2", "main/c3"])
+
+
+def test_an_unclear_grade_is_asked_about_against_its_minimum():
+    p = program(named("a", A, min_grade="C"))
+    result = graph([p], [record(A, grade="S")], [course(A)])
+    assert find(result, A).notes == ("Confirm that your grade counts as C or better.",)

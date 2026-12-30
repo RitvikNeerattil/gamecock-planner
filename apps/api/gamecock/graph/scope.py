@@ -77,17 +77,18 @@ class Scope:
 
     def _choose(self, pid: str, node: AnyNode, required: bool, minimum: MinGrade | None) -> None:
         """A picked option replaces its siblings, and a confirmed one settles the choice."""
-        if self._confirmed(pid, node):
-            return
         picked = [c for c in node.children if self._picked(pid, c)]
         if len(picked) > node.n:
             raise AuditInputError("Too many alternatives selected for a requirement.")
+        if self._confirmed(pid, node):
+            return
         for child in picked:
             self._visit(pid, child, required, minimum)
-        missing = node.n - len(picked)
-        if not missing:
+        settled = [c for c in node.children if c in picked or self._confirmed(pid, c)]
+        missing = node.n - len(settled)
+        if missing <= 0:
             return
-        rest = [c for c in node.children if c not in picked]
+        rest = [c for c in node.children if c not in settled]
         options = sum(not c.optional for c in rest)
         if options > MAX_OPTIONS:
             self._list(pid, node, required, f"Choose {missing} of {options} options.")

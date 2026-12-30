@@ -40,9 +40,26 @@ def _course(data: Ledger, rid: str, counts: bool) -> AppliedCourse:
     )
 
 
+def _met(p: ProgramAudit) -> bool:
+    """Whether finished and current work covers every requirement and every hours rule."""
+    return all(n.status in _SATISFIED for n in p.requirements if not n.optional) and all(
+        h.met is not False or h.earned + h.in_progress >= h.required for h in p.hours
+    )
+
+
+def _keys(pid: str, nodes: tuple[AuditNode, ...]) -> set[str]:
+    done = {f"{pid}/{n.id}" for n in nodes if n.status in _SATISFIED}
+    return done.union(*(_keys(pid, n.children) for n in nodes))
+
+
 class _Report:
     def __init__(
-        self, problem: Problem, assignment: Assignment, p: Program, warnings: list[str]
+        self,
+        problem: Problem,
+        assignment: Assignment,
+        p: Program,
+        warnings: list[str],
+        best: ProgramAudit | None,
     ) -> None:
         self.problem = problem
         self.data = problem.ledger
@@ -52,9 +69,9 @@ class _Report:
         self.slots = {k: s for k, s in problem.slots.items() if s.program == p.id}
         self.ids = {k: {i for u in assignment.selected[k] for i in u.ids} for k in self.slots}
         self.owner: dict[str, str] = {}
-        # Nodes with work left that no advisor decision could settle.
-        self.open: set[str] = set()
-        self.short_hours = False
+        self.best = best
+        # Rules that advisor decisions alone would settle.
+        self.settled = _keys(p.id, best.requirements) if best else set[str]()
         self.degree: set[str] = set()
         for k, s in self.slots.items():
             if not s.prerequisite:
@@ -78,8 +95,12 @@ class _Report:
         needs = [s.demand, ticks(self.p.total_hours.min) - self.total(others)]
         for a in s.ancestors:
             inside = {i for k in self.inside(a) if k != s.key for i in self.ids[k]}
-            needs.append(self.slots[a].block_minimum - self.total(inside))
+            needs.append(self.block_minimum(self.slots[a]) - self.total(inside))
         return max(needs)
+
+    def block_minimum(self, s: Slot) -> int:
+        unread = self.assignment.active.intersection(self.problem.unread(s.key))
+        return 0 if unread else s.block_minimum
 
     def inside(self, key: str) -> list[str]:
         return [k for k, t in self.slots.items() if key in t.ancestors and not t.reuse]
@@ -94,7 +115,6 @@ class _Report:
         hours = self.total(self.ids[k])
         demand = self.demand(s)
         pending = any(c.in_progress for c in courses)
-        review = bool(s.undecided)
         progress = bool(count)
         missing = 0
         if isinstance(n, AllNode | AnyNode):
@@ -110,21 +130,8 @@ class _Report:
             progress = any(
                 c.status in _SATISFIED or c.status == "partial" or c.hours_applied for c in relevant
             )
-            if isinstance(n, AnyNode):
-                choices = self.problem.choices.intersection(s.children)
-                settled = [
-                    key
-                    for key, c in zip(s.children, children, strict=True)
-                    if not c.optional
-                    and key not in self.open
-                    and (key in choices or len(choices) < n.n)
-                ]
-                review = missing > 0 and choices <= set(settled) and len(settled) >= n.n
-            else:
-                review = any(c.status == "needs_review" for c in relevant)
         elif isinstance(n, ManualNode):
-            missing = 1
-            review = True
+            missing = int(not self.problem.approved)
         elif isinstance(n, AttestNode):
             missing = int(k not in self.data.request.attested)
         elif isinstance(n, CreditsNode):
@@ -132,22 +139,16 @@ class _Report:
         else:
             missing = (n.n if isinstance(n, CountNode) else 1) - count
 
-        below_minimum = (
-            isinstance(n, AllNode | AnyNode)
-            and bool(n.hours and hours < ticks(n.hours.min))
-            and not s.reuse
-        )
+        below_minimum = hours < self.block_minimum(s)
         status: AuditStatus
         if active and not missing and not below_minimum:
             status = "in_progress" if pending else "complete"
-        elif review:
+        elif isinstance(n, ManualNode) or k in self.settled:
             status = "needs_review"
         elif progress:
             status = "partial"
         else:
             status = "not_started"
-        if status not in _SATISFIED and self._is_open(s, status, missing):
-            self.open.add(k)
         fallback = active and n.fallback and (progress or status in _SATISFIED)
         if fallback:
             parent = self.slots[s.ancestors[-1]] if s.ancestors else s
@@ -180,7 +181,7 @@ class _Report:
         elif isinstance(n, CreditsNode | CourseNode | CountNode):
             hours = min(hours, demand)
         remaining = gap(s, status, missing)
-        if below_minimum and not missing and not review:
+        if below_minimum and not missing and status != "needs_review":
             remaining = f"Take {(demand - hours) / SCALE:g} more hours in {n.label}."
         return AuditNode(
             id=n.id,
@@ -199,58 +200,17 @@ class _Report:
             children=children,
         )
 
-    def _is_open(self, s: Slot, status: AuditStatus, missing: int) -> bool:
-        if status != "needs_review":
-            return True
-        n = s.node
-        if s.block_minimum and not self._reachable(s):
-            return True
-        if isinstance(n, AllNode):
-            return any(c in self.open and not self.slots[c].node.optional for c in s.children)
-        # Even with every undecided grade approved, there may not be enough.
-        if isinstance(n, CreditsNode):
-            return self.total({i for u in s.undecided for i in u.ids}) < missing
-        return isinstance(n, CourseNode | CountNode) and self._places(s) < missing
-
-    def _reachable(self, s: Slot) -> bool:
-        """Whether approvals alone could bring a group to its published hours."""
-        inside = [self.slots[k] for k in self.inside(s.key)]
-        if any(isinstance(t.node, ManualNode) and not t.optional for t in inside):
-            return True
-        ids = {i for t in inside for i in self.ids[t.key]}
-        ids |= {i for t in inside for u in t.undecided for i in u.ids}
-        return self.total(ids) >= s.block_minimum
-
-    def _places(self, s: Slot) -> int:
-        """How many places the undecided units could fill. A lecture and its lab fill one."""
-        free = [u for u in s.undecided if len(u.ids) == 1]
-        taken = {i for u in free for i in u.ids}
-        pairs = [u for u in s.undecided if len(u.ids) > 1]
-        rivals = Counter(i for u in pairs for i in u.ids)
-        for u in sorted(pairs, key=lambda u: (sum(rivals[i] for i in u.ids), u.ids)):
-            if not taken.intersection(u.ids):
-                taken.update(u.ids)
-                free.append(u)
-        return len(free)
-
     def summary(self) -> tuple[list[HoursResult], int]:
         results = []
         p = self.p
         regs = self.data.catalog.regulations
         resident = {i for i in self.degree if self.data.records[i].origin == "usc"}
 
-        # Credit that fits nothing until an advisor approves its grade.
-        waiting = {i for s in self.slots.values() for u in s.undecided for i in u.ids} - self.degree
-        waiting_here = {i for i in waiting if self.data.records[i].origin == "usc"}
-
         def add(label: str, goal: float, ids: set[str], *, unknown: bool = False) -> None:
             earned = (
                 self.total({i for i in ids if self.data.records[i].status == "completed"}) / SCALE
             )
             pending = self.total(ids) / SCALE - earned
-            possible = self.total(ids | (waiting_here if "residence" in label else waiting)) / SCALE
-            if not unknown and possible + 1e-9 < goal:
-                self.short_hours = True
             results.append(
                 HoursResult(
                     label=label,
@@ -280,7 +240,9 @@ class _Report:
             if minimum is None:
                 self.warnings.append(f"{p.title}: Ask an advisor to confirm the residency minimum.")
             add("Hours in residence", minimum or 0, resident, unknown=minimum is None)
-            transfer = any(self.data.records[i].origin == "transfer" for i in self.data.singles)
+            used = set().union(*(u.ids for us in self.assignment.selected.values() for u in us))
+            credit = self.data.singles.keys() - self.data.idle(used).keys()
+            transfer = any(self.data.records[i].origin == "transfer" for i in credit)
             if transfer:
                 self.warnings.append(
                     f"{p.title}: Transfer credit is present. Ask an advisor to verify "
@@ -334,45 +296,16 @@ class _Report:
                 sum(reviews(c) for c in n.children if f"{p.id}/{c.id}" in self.assignment.active),
             )
 
-        required = [n for n in roots if not n.optional]
-        gap_known = (
-            any(f"{p.id}/{n.id}" in self.open for n in required)
-            or any(g.met is False for g in grades)
-            or self.short_hours
-        )
-        started = any(self.ids.values())
-        pending = any(n.status == "in_progress" for n in required) or any(
-            h.met is False for h in hours
-        )
         count = (
             sum(reviews(r) for r in roots)
             + sum(h.met is None for h in hours)
             + sum(g.met is None and g.actual is not None for g in grades)
         )
-        # Nothing is left to take, so a GPA without graded courses is a question too.
-        ungraded = [g.label for g in grades if g.met is None and g.actual is None]
-        if ungraded and started and not (gap_known or pending):
-            count += len(ungraded)
-            self.warnings.append(
-                f"{p.title}: No graded courses count toward {' or '.join(ungraded)}. "
-                "Ask an advisor to confirm the minimum is met."
-            )
-        status: AuditStatus
-        if gap_known:
-            status = "partial" if started else "not_started"
-        elif count:
-            status = "needs_review"
-        elif ungraded and not started:
-            status = "not_started"
-        elif pending:
-            status = "in_progress"
-        else:
-            status = "complete"
-        return ProgramAudit(
+        result = ProgramAudit(
             program_id=p.id,
             title=p.title,
             kind=p.kind,
-            status=status,
+            status="partial",
             trust=p.trust,
             trust_note=p.trust_note,
             requirements=roots,
@@ -382,10 +315,44 @@ class _Report:
             review_count=count,
             sources=p.sources,
         )
+        started = any(self.ids.values())
+        # The audit in which nothing is left to take: this one, or this one once approved.
+        done = next((r for r in (result, self.best) if r and _met(r)), None)
+        if done is self.best is not None:
+            count = max(count, 1)
+        status: AuditStatus
+        if done is None or any(g.met is False for g in grades):
+            status = "partial" if started else "not_started"
+        else:
+            pending = any(n.status == "in_progress" for n in done.requirements if not n.optional)
+            pending = pending or any(h.met is False for h in done.hours)
+            # With no grades to come, a GPA without graded courses is a question too.
+            ungraded = [g.label for g in grades if g.met is None and g.actual is None]
+            if ungraded and started and not pending:
+                count += len(ungraded)
+                self.warnings.append(
+                    f"{p.title}: No graded courses count toward {' or '.join(ungraded)}. "
+                    "Ask an advisor to confirm the minimum is met."
+                )
+            if count:
+                status = "needs_review"
+            elif ungraded and not started:
+                status = "not_started"
+            else:
+                status = "in_progress" if pending else "complete"
+        return result.model_copy(update={"status": status, "review_count": count})
 
 
 def evaluate(problem: Problem, assignment: Assignment) -> AuditResult:
     data = problem.ledger
+    best: dict[str, ProgramAudit] = {}
+    if assignment.best:
+        ideal = evaluate(problem.best_case(), assignment.best)
+        best = {p.program_id: p for p in ideal.programs}
+        now = [_Report(problem, assignment, p, [], None).build() for p in data.programs]
+        if any(_met(p) and not _met(best[p.program_id]) for p in now):
+            # That best case finishes one program by undoing another, so it promises nothing.
+            best = {}
     warnings = list(data.warnings)
     forgiven = {
         min(data.index.aliases(r.code)) for r in data.records.values() if r.excluded_from_gpa
@@ -395,7 +362,7 @@ def evaluate(problem: Problem, assignment: Assignment) -> AuditResult:
     programs = []
     for p in data.programs:
         warnings.extend(repeat_warnings(data, p))
-        programs.append(_Report(problem, assignment, p, warnings).build())
+        programs.append(_Report(problem, assignment, p, warnings, best.get(p.id)).build())
     used = {i for units in assignment.selected.values() for unit in units for i in unit.ids}
     idle = data.idle(used)
     warnings.extend(

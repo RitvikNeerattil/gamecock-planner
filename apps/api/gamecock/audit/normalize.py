@@ -78,7 +78,7 @@ class Ledger:
         return {
             old if new in used else new: "Being retaken. The attempt in progress is counted instead"
             if new in used
-            else "Repeated course already credited"
+            else "Repeated course already counted"
             for new, old in self.retakes.items()
         }
 
@@ -178,7 +178,7 @@ def normalize(request: AuditRequest, catalog: Catalog) -> Ledger:
         elif names & blocked or exclusive.intersection(used):
             reason = "Mutually exclusive course already credited"
         elif key in used and not again and not any(c.repeatable for c in courses):
-            reason = "Repeated course already credited"
+            reason = "Repeated course already counted"
         if reason:
             warnings.append(f"Record {r.id}: {reason}. No degree credit applied.")
             continue

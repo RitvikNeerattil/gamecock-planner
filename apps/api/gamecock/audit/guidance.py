@@ -50,7 +50,9 @@ def gap(slot: Slot, status: AuditStatus, missing: int) -> str | None:
             return (
                 f"Needs advisor review. Confirm whether the grade meets the {slot.minimum} minimum."
             )
-        return "Needs advisor review. Check the requirements below."
+        if isinstance(n, AllNode | AnyNode):
+            return "Needs advisor review. Check the requirements below."
+        return "Needs advisor review. A decision on another requirement can settle this."
     if isinstance(n, AttestNode):
         return n.prompt
     if isinstance(n, AllNode):
@@ -58,13 +60,14 @@ def gap(slot: Slot, status: AuditStatus, missing: int) -> str | None:
     if isinstance(n, AnyNode):
         return f"Complete {missing} more option{'s' if missing != 1 else ''} below."
     grade = f" with {slot.minimum} or higher" if slot.minimum else ""
+    ask = " Ask an advisor whether a grade you have counts here." if slot.undecided else ""
     if isinstance(n, CourseNode):
-        return f"Take {n.course}{grade}."
+        return f"Take {n.course}{grade}.{ask}"
     if isinstance(n, CountNode):
         amount = f"{missing} more course{'s' if missing != 1 else ''}"
     else:
         amount = f"{missing / SCALE:g} more hour{'s' if missing != SCALE else ''}"
-    return f"Take {amount} from {describe(n.filter)}{grade}."
+    return f"Take {amount} from {describe(n.filter)}{grade}.{ask}"
 
 
 def suggestions(data: Ledger, s: Slot) -> tuple[str, ...]:

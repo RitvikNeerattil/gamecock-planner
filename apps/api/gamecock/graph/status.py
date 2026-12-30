@@ -112,8 +112,8 @@ class Eligibility:
             )
             for key in keys
             if self.levels[key] != "unmet"
-            # A course in progress has its own record, and planning it again would hide the risk.
-            and self.standing(key, None) in ("confirmed", "unmet")
+            # A course the student has, or is taking, is judged by its own record and grade.
+            and self.standing(key, None) == "unmet"
         ]
 
     def _evaluate(
