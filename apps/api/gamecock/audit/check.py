@@ -21,6 +21,7 @@ from gamecock.domain.requirements import (
     AllNode,
     AnyNode,
     AttestNode,
+    CoreOutcome,
     CountNode,
     CourseNode,
     CreditsNode,
@@ -357,9 +358,13 @@ class _Verifier:
         allowed = {r.outcome for r in self.data.catalog.core.outcomes if r.overlay_allowed}
         options = []
         for s in uses:
-            if not isinstance(s.node, CreditsNode | CountNode):
-                raise AuditViolation("overlay on a named course")
-            options.append(u.outcomes.intersection(s.node.filter.outcomes))
+            areas = set[CoreOutcome]()
+            if isinstance(s.node, CreditsNode | CountNode):
+                areas.update(s.node.filter.outcomes)
+            if not areas:
+                path = (*(self.slots[k].node for k in s.ancestors), s.node)
+                areas.update([n.core_area for n in path if n.core_area][-1:])
+            options.append(u.outcomes & areas)
         _require(
             any(
                 a != b

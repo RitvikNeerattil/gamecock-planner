@@ -93,6 +93,11 @@ class NodeBase(Model):
     component: Component | None = Field(
         default=None, description="Inherited from the nearest ancestor when omitted."
     )
+    core_area: CoreOutcome | None = Field(
+        default=None,
+        description="The Carolina Core area this block stands for, inherited like `component`. "
+        "It lets a course that is required by name take part in an overlay.",
+    )
     hours: HourRange | None = Field(default=None, description="Published hours for this block.")
     min_grade: MinGrade | None = Field(
         default=None, description="Inherited by descendants unless they set their own."

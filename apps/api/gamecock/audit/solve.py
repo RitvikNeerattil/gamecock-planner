@@ -119,21 +119,14 @@ class Model:
         return add_up(terms)
 
     def _allows_overlay(self, rid: str, a: str, b: str) -> bool:
-        first, second = self.slots[a].node, self.slots[b].node
-        if not (
-            isinstance(first, CreditsNode | CountNode)
-            and isinstance(second, CreditsNode | CountNode)
-        ):
-            return False
         unit = self.data.singles[rid]
         allowed = {r.outcome for r in self.data.catalog.core.outcomes if r.overlay_allowed}
-        outcomes = unit.outcomes
         return any(
             x != y
             and (x in allowed or y in allowed)
             and ((x, y) in unit.overlays or (y, x) in unit.overlays)
-            for x in outcomes.intersection(first.filter.outcomes)
-            for y in outcomes.intersection(second.filter.outcomes)
+            for x in unit.outcomes.intersection(self.slots[a].outcomes)
+            for y in unit.outcomes.intersection(self.slots[b].outcomes)
         )
 
     def _atomic(self, p: Program) -> None:

@@ -92,7 +92,7 @@ Matching courses to requirements is an assignment problem. CSCE 146 may fit thre
 
 **Hours.** A leaf has a demand. Applied hours are capped at the demand, so a surplus never shows as extra progress. A course is atomic: its hours go to one leaf, except where an overlay or a sharing rule allows a second use.
 
-**Overlays and totals.** Outcome matches and earned hours are separate. An overlay course satisfies two outcomes but adds its hours once to the Carolina Core total and once to the degree total. A Core rule that adds no hours of its own, such as information literacy met by ENGL 102, still uses one of the two overlays.
+**Overlays and totals.** Outcome matches and earned hours are separate. An overlay course satisfies two outcomes but adds its hours once to the Carolina Core total and once to the degree total. A course that a program requires by name takes part in an overlay through the `core_area` of the block around it, never on its own. A Core rule that adds no hours of its own, such as information literacy met by ENGL 102, still uses one of the two overlays.
 
 **`any` groups.** An active group has exactly `n` active children, an inactive one has none. An `optional` child can never be one of the `n`. Only active children contribute progress, and the group is complete when `n` active children are complete. A finished 3-hour branch therefore beats an unfinished 9-hour branch. A child that only an advisor can settle (a `manual` node, or a grade such as S against a C minimum) is active only when there are too few others.
 

@@ -9,6 +9,7 @@ from gamecock.domain.requirements import (
     AnyNode,
     AttestNode,
     Component,
+    CoreOutcome,
     CountNode,
     CourseNode,
     CreditsNode,
@@ -29,6 +30,7 @@ class Slot:
     reuse: bool
     optional: bool
     obligation: bool
+    core_area: CoreOutcome | None = None
     children: tuple[str, ...] = ()
     demand: int = 0
     candidates: list[Unit] = field(default_factory=list)
@@ -37,6 +39,12 @@ class Slot:
     @property
     def contributes(self) -> bool:
         return not (self.reuse or self.prerequisite)
+
+    @property
+    def outcomes(self) -> tuple[CoreOutcome, ...]:
+        """The Core areas this leaf is for, printed on it or on the block around it."""
+        own = self.node.filter.outcomes if isinstance(self.node, CountNode | CreditsNode) else ()
+        return own or ((self.core_area,) if self.core_area else ())
 
     @property
     def block_minimum(self) -> int:
@@ -155,6 +163,7 @@ class Problem:
             node.co_satisfy or bool(parent and parent.reuse),
             node.optional or bool(parent and parent.optional),
             parent is None or (parent.obligation and not isinstance(parent.node, AnyNode)),
+            node.core_area or (parent.core_area if parent else None),
         )
         self.slots[key] = s
         if isinstance(node, AllNode | AnyNode):

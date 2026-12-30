@@ -300,6 +300,26 @@ def test_core_rule_without_hours_of_its_own_uses_an_overlay():
     assert (r.overlays_used, r.status) == (0, "partial")
 
 
+def test_a_course_required_by_name_overlays_only_from_its_own_core_area():
+    core = [
+        dict(outcome="AIU", effective_from="Fall 2020", overlay_with=["SCI"]),
+        dict(outcome="SCI", effective_from="Fall 2020"),
+    ]
+
+    def run(**written):
+        p = program(
+            named("written", A, component="carolina_core", **written),
+            node("science", "count", n=1, filter={"outcomes": ["SCI"]}, component="carolina_core"),
+        )
+        r = audit(*setup([p], [record(A)], [course(A, core=core)])).programs[0]
+        return r.overlays_used, r.status
+
+    assert run(core_area="AIU") == (1, "complete")
+    # One course cannot fill the same area twice, and an unknown area proves nothing.
+    assert run(core_area="SCI") == (0, "partial")
+    assert run() == (0, "partial")
+
+
 def test_a_retake_never_takes_away_finished_credit():
     # Neither requirement below can use the new attempt, so the D keeps its elective hours.
     free = credits("free", 0, fill_to_total=True, component="elective")

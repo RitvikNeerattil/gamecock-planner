@@ -37,6 +37,7 @@ class Entry:
         self.above = (*parent.above, parent.key) if parent else ()
         self.prereq = prereq
         self.component = spec.get("component") or (parent.component if parent else None)
+        self.area = spec.get("core_area") or (parent.area if parent else None)
         self.minimum = spec.get("min_grade") or (parent.minimum if parent else None)
         self.reuse = spec.get("co_satisfy", False) or bool(parent and parent.reuse)
         self.optional = spec.get("optional", False) or bool(parent and parent.optional)
@@ -142,14 +143,17 @@ class Search:
     def outcomes(self, r):
         return {c.outcome for c in self.courses[r.code].core}
 
+    @staticmethod
+    def areas(leaf):
+        printed = leaf.spec.get("filter", {}).get("outcomes")
+        return printed or ([leaf.area] if leaf.area else [])
+
     def overlay(self, r, a, b):
-        if "course" in (a.type, b.type):
-            return False
         pairs = {(c.outcome, o) for c in self.courses[r.code].core for o in c.overlay_with}
         return any(
             x != y and {x, y} & OVERLAY_ALLOWED and {(x, y), (y, x)} & pairs
-            for x in a.spec["filter"]["outcomes"]
-            for y in b.spec["filter"]["outcomes"]
+            for x in self.areas(a)
+            for y in self.areas(b)
         )
 
     def together(self, r, a, b):
@@ -457,6 +461,8 @@ def root(draw, key):
             n = draw(st.integers(1, min(2, choices)))
             return node(key, "any", n=n, children=children, **extra)
     flags = draw(st.sampled_from([{}, {}, {}, {"optional": True}, {"co_satisfy": True}]))
+    if component == "carolina_core" and draw(st.booleans()):
+        flags = flags | {"core_area": draw(st.sampled_from(["AIU", "SCI"]))}
     return draw(leaf(key, component == "carolina_core")) | {"component": component} | flags
 
 

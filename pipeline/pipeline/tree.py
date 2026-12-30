@@ -1120,12 +1120,14 @@ class Tree:
             if (hours is None and not asks) or (hours is not None and hours.max == 0):
                 return None
             children.append(self.manual("Catalog rule", "Empty published requirement block."))
+        areas = outcomes_in(row.label) if component == "carolina_core" else ()
         return AllNode(
             id=identifier,
             label=label,
             children=tuple(children),
             hours=hours,
             component=component,
+            core_area=areas[0] if len(areas) == 1 else None,
             min_grade=self.grade(row) or inside or grade,
             optional="optional" in row.label.casefold() or bool(extra),
         )
