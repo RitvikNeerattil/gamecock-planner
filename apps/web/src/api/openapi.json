@@ -2497,6 +2497,17 @@
             "title": "Optional",
             "type": "boolean"
           },
+          "places": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Places"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set when the rule is a slot for courses. An audit leaves it to an advisor. A plan keeps room for it, or assumes that a course the student has fills it, and says so."
+          },
           "reason": {
             "maxLength": 400,
             "minLength": 1,
@@ -2822,6 +2833,33 @@
           "term"
         ],
         "title": "Placement",
+        "type": "object"
+      },
+      "Places": {
+        "additionalProperties": false,
+        "description": "Room for courses that a source counts but does not name.",
+        "properties": {
+          "filter": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CourseFilter"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Courses that could fill a place. None when the source gives no hint."
+          },
+          "n": {
+            "minimum": 1.0,
+            "title": "N",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "n"
+        ],
+        "title": "Places",
         "type": "object"
       },
       "PlanCheckRequest": {

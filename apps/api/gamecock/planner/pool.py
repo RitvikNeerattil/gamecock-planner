@@ -3,6 +3,7 @@ placeholders for choices that belong to the student."""
 
 from collections.abc import Collection, Iterable, Iterator
 from dataclasses import dataclass, field, replace
+from itertools import pairwise
 
 from gamecock.audit.normalize import (
     SCALE,
@@ -28,6 +29,7 @@ from gamecock.domain.prerequisites import (
     PrereqRange,
 )
 from gamecock.domain.requirements import (
+    AnyNode,
     AttestNode,
     CountNode,
     CourseNode,
@@ -81,10 +83,12 @@ class Pool:
         return self.base.index
 
 
-def assumed(problem: Problem, new: Collection[str] = ()) -> None:
+def assumed(problem: Problem, new: Collection[str] = (), *, building: bool = False) -> None:
     """Let a grade that cannot be decided fill its place, and credit fill a slot that a source
-    counts but does not explain. The student is asked to confirm both. The ``new`` courses of a
-    plan were each added for a reason, so they do not fill such a slot."""
+    counts but does not explain. The student is asked to confirm both. While a plan is
+    ``building``, its ``new`` courses do not fill such a slot, because each has another reason
+    to be there. Afterwards a choice in the plan keeps its place from any other course,
+    and a course the student planned may fill whatever place is left."""
     ledger = problem.ledger
     for slot in problem.slots.values():
         slot.candidates.extend(slot.undecided)
@@ -93,17 +97,24 @@ def assumed(problem: Problem, new: Collection[str] = ()) -> None:
         if not isinstance(n, ManualNode) or not n.places or slot.optional or slot.reuse:
             continue
         slot.places = n.places.n
+        held = 0 if building else sum(key == slot.key for key in problem.reserved.values())
+        # A lab by itself does not fill a place for a course of three hours.
+        least, most = (
+            (int(h // n.places.n) for h in (n.hours.min, n.hours.max)) if n.hours else (3, 3)
+        )
+        whole = max(1, least, min(PLACEHOLDER_HOURS, most)) * SCALE
+        slot.assumable = max(0, slot.places - held)
         for rid, unit in ledger.singles.items():
             if rid in problem.reserved:
                 fits = problem.reserved[rid] == slot.key
             else:
                 r = ledger.records[rid]
+                likely = n.places.filter is not None and n.places.filter.matches(
+                    unit.codes, hours=unit.hours / SCALE, outcomes=unit.outcomes
+                )
                 fits = (
-                    rid not in new
-                    and unit.hours > 0
-                    and n.places.filter.matches(
-                        unit.codes, hours=unit.hours / SCALE, outcomes=unit.outcomes
-                    )
+                    unit.hours >= whole
+                    and (likely and rid not in new if building else likely or rid in new)
                     and ledger.fits_level(unit, n)
                     and (
                         r.status == "in_progress"
@@ -189,6 +200,18 @@ def _named(slot: Slot) -> tuple[str, ...]:
 
 def _in_fallback(problem: Problem, slot: Slot) -> bool:
     return any(problem.slots[k].node.fallback for k in (*slot.ancestors, slot.key))
+
+
+def _ruled_out(problem: Problem, slot: Slot) -> bool:
+    """Whether the student has picked other alternatives than the one this rule belongs to."""
+    path = (*slot.ancestors, slot.key)
+    for above, below in pairwise(path):
+        s = problem.slots[above]
+        if not isinstance(s.node, AnyNode) or below in problem.choices:
+            continue
+        if len(problem.choices.intersection(s.children)) == s.node.n:
+            return True
+    return False
 
 
 def offered(index: CourseIndex, code: str, map_items: Iterable[MapItem]) -> frozenset[Season]:
@@ -328,7 +351,11 @@ class Builder:
         return [chunk] * (room // chunk + 4) + [SCALE] * 2
 
     def build(self) -> Pool:
-        slots = [s for s in self.problem.slots.values() if not s.optional]
+        slots = [
+            s
+            for s in self.problem.slots.values()
+            if not s.optional and not _ruled_out(self.problem, s)
+        ]
         published = [s for s in slots if _in_fallback(self.problem, s)]
         if not self.substitutes:
             slots = [s for s in slots if s not in published]
@@ -380,7 +407,7 @@ class Builder:
         self._lock()
 
         problem = Problem(extend(self.base, self.items.values(), self.units), self.reserved)
-        assumed(problem, self.items)
+        assumed(problem, self.items, building=True)
         substitutes = "none" if not published else "added" if self.substitutes else "left out"
         pool = Pool(self.base, self.items, problem, self.conflicts, substitutes)
         _aim(pool)

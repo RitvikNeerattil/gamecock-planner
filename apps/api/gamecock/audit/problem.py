@@ -38,6 +38,8 @@ class Slot:
 
     places: int = 0
     """Courses a plan sets aside here, though only an advisor can say which ones count."""
+    assumable: int = 0
+    """How many of the places real credit may take. The others hold a choice still to be made."""
 
     @property
     def contributes(self) -> bool:

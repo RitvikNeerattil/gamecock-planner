@@ -152,7 +152,7 @@ class _Review:
             if key not in problem.slots or not may_choose(problem.slots[key].node):
                 raise PlanInputError("A planned choice does not belong to these programs.")
         certain = {(k, u) for k, s in problem.slots.items() for u in s.candidates}
-        assumed(problem)
+        assumed(problem, {self.ids[i] for i in self.planned})
         unsure = {(k, u) for k, s in problem.slots.items() for u in s.candidates} - certain
         self.problem = problem
         self.assignment = finished(problem) or solve(problem, work_only=True)

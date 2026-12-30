@@ -6,6 +6,7 @@ from audit.fixtures import A, B, C, D, course, credits, named, node, program, re
 import gamecock.planner as planner
 import gamecock.planner.schedule as schedule
 from gamecock.audit import audit as run_audit
+from gamecock.audit.normalize import normalize
 from gamecock.domain.student import (
     AuditRequest,
     Placement,
@@ -14,6 +15,7 @@ from gamecock.domain.student import (
     PlanRequest,
 )
 from gamecock.planner import PlanInputError, check_plan, plan
+from gamecock.planner.pool import Builder
 
 
 def needs(code, **kwargs):
@@ -743,3 +745,70 @@ def test_a_rule_about_an_unconfirmed_course_waits_with_it():
     assert any(line.startswith(f"Confirm that your grade in {A}") for line in built.open_items)
     sent = PlanCheckRequest(audit=request.audit, preferences=request.preferences, placements=[])
     assert check_plan(sent, catalog).open_items == built.open_items
+
+
+def test_a_longer_course_does_not_take_the_place_of_a_choice():
+    # B is there for A. It has more hours than the choice, but the choice was made for the slot.
+    courses = [course(A, prerequisites=needs(B)), course(B, 4)]
+    r = build([program(named("a", A), slot("cognate", 1), total=12)], courses)
+    assert not [p for t in r.terms for i in t.items for p in i.problems]
+    assert [i.requirement for t in r.terms for i in t.items if i.requirement] == ["main/cognate"]
+
+
+def test_a_slot_without_a_hint_takes_only_what_the_student_plans():
+    p = program(named("a", A), slot("theory", 1, filter=None), total=6)
+    request, catalog = ask([p], [course(x) for x in (A, B, D)], [record(B)])
+    r = plan(request, catalog)
+    assert [i.requirement for t in r.terms for i in t.items if i.requirement] == ["main/theory"]
+    assert not any("assumes" in line for line in r.open_items)
+    placed = [Placement(course=x, term="Fall 2027") for x in (A, D)]
+    sent = PlanCheckRequest(
+        audit=request.audit, preferences=request.preferences, placements=placed
+    )  # fmt: skip
+    checked = check_plan(sent, catalog)
+    assert (checked.outcome, checked.unmet) == ("conditional", ())
+    assert any(f"assumes that {D} counts" in line for line in checked.open_items)
+
+
+def test_a_lab_alone_does_not_fill_a_slot():
+    p = program(named("a", A), slot("cognate", 1), total=6)
+    r = build([p], [course(A), course(B, 1)], [record(B, credits=1)])
+    assert [i.requirement for t in r.terms for i in t.items if i.requirement] == ["main/cognate"]
+
+
+def test_too_many_concentrations_are_planned_one_at_a_time(monkeypatch):
+    paths = [node(f"path-{x[-3:]}", "all", children=[named(f"c-{x[-3:]}", x)]) for x in (A, B, C)]
+    p = program(node("pick", "any", n=1, children=paths), named("d", D), total=6)
+    real, asked = planner._find, []
+
+    def find(request, catalog):
+        asked.append(request.audit.choices)
+        return schedule.Outcome("search_limit") if len(asked) == 1 else real(request, catalog)
+
+    monkeypatch.setattr(planner, "_find", find)
+    # The student already has B, so its path is the shortest.
+    r = build([p], [course(x) for x in (A, B, C, D)], [record(B)])
+    assert asked == [(), (f"main/path-{B[-3:]}",)]
+    assert layout(r) == {"Fall 2027": [D]}
+    assert r.warnings[0].startswith(f"This plan follows path-{B[-3:]}.")
+
+
+def test_one_impossible_concentration_does_not_make_the_major_impossible(monkeypatch):
+    paths = [node(f"path-{x[-3:]}", "all", children=[named(f"c-{x[-3:]}", x)]) for x in (A, B)]
+    p = program(node("pick", "any", n=1, children=paths), named("d", D), total=6)
+
+    def find(request, catalog):
+        return schedule.Outcome("infeasible" if request.audit.choices else "search_limit")
+
+    monkeypatch.setattr(planner, "_find", find)
+    r = build([p], [course(x) for x in (A, B, D)], [record(B)])
+    assert r.outcome == "search_limit"
+
+
+def test_nothing_is_offered_for_an_option_the_student_did_not_pick():
+    paths = [node(f"path-{x[-3:]}", "all", children=[named(f"c-{x[-3:]}", x)]) for x in (A, B)]
+    p = program(node("pick", "any", n=1, children=paths), named("d", D), total=6)
+    picked = {"choices": (f"main/path-{B[-3:]}",)}
+    request, catalog = ask([p], [course(x) for x in (A, B, D)], audit=picked)
+    base = normalize(request.audit, catalog)
+    assert {i.course for i in Builder(base, request).build().items.values()} == {B, D}

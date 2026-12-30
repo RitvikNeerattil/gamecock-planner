@@ -175,7 +175,10 @@ class Places(Model):
     """Room for courses that a source counts but does not name."""
 
     n: int = Field(ge=1)
-    filter: CourseFilter = Field(description="Courses that could fill a place.")
+    filter: CourseFilter | None = Field(
+        default=None,
+        description="Courses that could fill a place. None when the source gives no hint.",
+    )
 
 
 class ManualNode(NodeBase):

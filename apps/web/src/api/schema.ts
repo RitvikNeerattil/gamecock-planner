@@ -1245,6 +1245,8 @@ export interface components {
              * @default false
              */
             optional: boolean;
+            /** @description Set when the rule is a slot for courses. An audit leaves it to an advisor. A plan keeps room for it, or assumes that a course the student has fills it, and says so. */
+            places?: components["schemas"]["Places"] | null;
             /** Reason */
             reason: string;
             /**
@@ -1353,6 +1355,16 @@ export interface components {
             requirement?: string | null;
             /** Term */
             term: string;
+        };
+        /**
+         * Places
+         * @description Room for courses that a source counts but does not name.
+         */
+        Places: {
+            /** @description Courses that could fill a place. None when the source gives no hint. */
+            filter?: components["schemas"]["CourseFilter"] | null;
+            /** N */
+            n: number;
         };
         /**
          * PlanCheckRequest
