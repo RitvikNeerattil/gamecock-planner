@@ -67,15 +67,22 @@ class _Report:
         return sum(self.data.singles[i].hours for i in ids)
 
     def demand(self, s: Slot) -> int:
-        if isinstance(s.node, CreditsNode) and s.node.fill_to_total:
-            others = {
-                i
-                for k, t in self.slots.items()
-                if not t.prerequisite and k != s.key
-                for i in self.ids[k]
-            }
-            return max(s.demand, ticks(self.p.total_hours.min) - self.total(others))
-        return s.demand
+        if not (isinstance(s.node, CreditsNode) and s.node.fill_to_total):
+            return s.demand
+        others = {
+            i
+            for k, t in self.slots.items()
+            if not t.prerequisite and k != s.key
+            for i in self.ids[k]
+        }
+        needs = [s.demand, ticks(self.p.total_hours.min) - self.total(others)]
+        for a in s.ancestors:
+            inside = {i for k in self.inside(a) if k != s.key for i in self.ids[k]}
+            needs.append(self.slots[a].block_minimum - self.total(inside))
+        return max(needs)
+
+    def inside(self, key: str) -> list[str]:
+        return [k for k, t in self.slots.items() if key in t.ancestors and not t.reuse]
 
     def node(self, k: str) -> AuditNode:
         s = self.slots[k]
@@ -91,13 +98,7 @@ class _Report:
         progress = bool(count)
         missing = 0
         if isinstance(n, AllNode | AnyNode):
-            ids = {
-                i
-                for j, t in self.slots.items()
-                if k in t.ancestors and not t.reuse
-                for i in self.ids[j]
-            }
-            hours = self.total(ids)
+            hours = self.total({i for j in self.inside(k) for i in self.ids[j]})
             needed = n.n if isinstance(n, AnyNode) else sum(not c.optional for c in children)
             relevant = [
                 c
@@ -202,13 +203,35 @@ class _Report:
         if status != "needs_review":
             return True
         n = s.node
+        if s.block_minimum and not self._reachable(s):
+            return True
         if isinstance(n, AllNode):
             return any(c in self.open and not self.slots[c].node.optional for c in s.children)
         # Even with every undecided grade approved, there may not be enough.
-        spare = {i for u in s.undecided for i in u.ids}
         if isinstance(n, CreditsNode):
-            return self.total(spare) < missing
-        return isinstance(n, CourseNode | CountNode) and len(spare) < missing
+            return self.total({i for u in s.undecided for i in u.ids}) < missing
+        return isinstance(n, CourseNode | CountNode) and self._places(s) < missing
+
+    def _reachable(self, s: Slot) -> bool:
+        """Whether approvals alone could bring a group to its published hours."""
+        inside = [self.slots[k] for k in self.inside(s.key)]
+        if any(isinstance(t.node, ManualNode) and not t.optional for t in inside):
+            return True
+        ids = {i for t in inside for i in self.ids[t.key]}
+        ids |= {i for t in inside for u in t.undecided for i in u.ids}
+        return self.total(ids) >= s.block_minimum
+
+    def _places(self, s: Slot) -> int:
+        """How many places the undecided units could fill. A lecture and its lab fill one."""
+        free = [u for u in s.undecided if len(u.ids) == 1]
+        taken = {i for u in free for i in u.ids}
+        pairs = [u for u in s.undecided if len(u.ids) > 1]
+        rivals = Counter(i for u in pairs for i in u.ids)
+        for u in sorted(pairs, key=lambda u: (sum(rivals[i] for i in u.ids), u.ids)):
+            if not taken.intersection(u.ids):
+                taken.update(u.ids)
+                free.append(u)
+        return len(free)
 
     def summary(self) -> tuple[list[HoursResult], int]:
         results = []
@@ -311,35 +334,38 @@ class _Report:
                 sum(reviews(c) for c in n.children if f"{p.id}/{c.id}" in self.assignment.active),
             )
 
-        count = (
-            sum(reviews(r) for r in roots)
-            + sum(h.met is None for h in hours)
-            + sum(g.met is None and g.actual is not None for g in grades)
-        )
         required = [n for n in roots if not n.optional]
-        status: AuditStatus
-
         gap_known = (
             any(f"{p.id}/{n.id}" in self.open for n in required)
             or any(g.met is False for g in grades)
             or self.short_hours
         )
         started = any(self.ids.values())
-        if gap_known:
-            status = "partial" if started else "not_started"
-        elif count:
-            status = "needs_review"
-        elif any(g.met is None for g in grades) and not started:
-            status = "not_started"
-        elif any(n.status == "in_progress" for n in required) or any(not h.met for h in hours):
-            status = "in_progress"
-        elif ungraded := [g.label for g in grades if g.met is None]:
-            status = "needs_review"
-            count = len(ungraded)
+        pending = any(n.status == "in_progress" for n in required) or any(
+            h.met is False for h in hours
+        )
+        count = (
+            sum(reviews(r) for r in roots)
+            + sum(h.met is None for h in hours)
+            + sum(g.met is None and g.actual is not None for g in grades)
+        )
+        # Nothing is left to take, so a GPA without graded courses is a question too.
+        ungraded = [g.label for g in grades if g.met is None and g.actual is None]
+        if ungraded and started and not (gap_known or pending):
+            count += len(ungraded)
             self.warnings.append(
                 f"{p.title}: No graded courses count toward {' or '.join(ungraded)}. "
                 "Ask an advisor to confirm the minimum is met."
             )
+        status: AuditStatus
+        if gap_known:
+            status = "partial" if started else "not_started"
+        elif count:
+            status = "needs_review"
+        elif ungraded and not started:
+            status = "not_started"
+        elif pending:
+            status = "in_progress"
         else:
             status = "complete"
         return ProgramAudit(
@@ -371,10 +397,14 @@ def evaluate(problem: Problem, assignment: Assignment) -> AuditResult:
         warnings.extend(repeat_warnings(data, p))
         programs.append(_Report(problem, assignment, p, warnings).build())
     used = {i for units in assignment.selected.values() for unit in units for i in unit.ids}
+    idle = data.idle(used)
+    warnings.extend(
+        f"Record {rid}: {reason}. No degree credit applied." for rid, reason in idle.items()
+    )
     return AuditResult(
         year=data.request.year,
         programs=tuple(programs),
-        unused=tuple(_course(data, i, False) for i in data.singles if i not in used),
+        unused=tuple(_course(data, i, False) for i in data.singles if i not in used | idle.keys()),
         warnings=tuple(dict.fromkeys(warnings)),
         data_updated_at=data.catalog.updated_at,
         disclaimer="This is an unofficial audit. Confirm requirements with your advisor. "
