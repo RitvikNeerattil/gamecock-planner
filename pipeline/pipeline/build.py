@@ -512,7 +512,8 @@ def build(
                 else:
                     if not maps:
                         raise ValueError(f"No major map for {year}.")
-                    program = _map_rules(older_program(identifier, group[0].link, maps), maps)
+                    older = older_program(identifier, group[0].link, maps, context.reference)
+                    program = _map_rules(older, maps)
                     evidence = Evidence(program_id=identifier, advising_maps=maps)
             except ValueError as error:
                 if not everything:

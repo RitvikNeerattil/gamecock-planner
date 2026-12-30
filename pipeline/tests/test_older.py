@@ -1,24 +1,36 @@
 """Programs of an earlier year, read from invented major maps."""
 
 import pytest
+from gamecock.domain.requirements import CourseFilter
 from helpers import hours, response, shape
 from test_maps import pdf_map
 
 from pipeline.discover import MapLink
 from pipeline.matching import match_maps
 from pipeline.older import older_program
+from pipeline.phrases import Reference
 from pipeline.validate import iter_leaf_sources
 
 YEAR = "2023-2024"
-SUMMARY = ["120", "30", "40", "31-44"]
+# The degree total is small because these maps are: most have one semester.
+SUMMARY = ["6", "30", "40", "31-44"]
 
 
 def link(title="Demo Studies", url="https://sc.edu/major_maps/2023-2024/2023_demo_map.pdf"):
     return MapLink(year=YEAR, url=url, title=title, degree="B.A.", college="Demo College")
 
 
+REFERENCE = Reference(
+    subjects={"art history": "ARTH", "demo studies": "DEMO", "history": "HIST"},
+    lists={
+        "/courses-acceptable-social-science/": CourseFilter(courses=("SOCY 101",)),
+        "/courses-acceptable-fine-arts-humanities/": CourseFilter(courses=("PHIL 102",)),
+    },
+)
+
+
 def older(*maps):
-    return older_program("demo-studies-ba", link(), maps)
+    return older_program("demo-studies-ba", link(), maps, REFERENCE)
 
 
 def one(*rows, **options):
@@ -71,6 +83,26 @@ def test_an_idea_for_a_slot_is_not_a_requirement():
 def test_a_course_printed_twice_is_for_an_advisor():
     program = older(one(*[["DANC 177", "1", "C", "MR"]] * 3))
     assert shape(program.requirements[0]) == "all(DANC 177>=C, ask(DANC 177, 2 more)>=C)"
+
+
+def test_a_course_under_two_components_is_required_once():
+    program = older(one(["DANC 177", "1", "", "PR"], *[["DANC 177", "1", "C", "MR"]] * 2))
+    program_block, major = program.requirements[:2]
+    assert shape(program_block) == "all(DANC 177)"
+    assert shape(major) == "all(ask(DANC 177, 2 more)>=C)"
+
+
+def test_a_concentration_may_print_a_shared_course_again():
+    math, again = ["MATH 141", "4", "", "MR"], ["MATH 141", "4", "C", "MR"]
+    program = older(
+        one(math, again, title="Clay"),
+        one(math, ["DEMO 301", "3", "", "MR"], title="Paint", url=PAINT),
+        one(math, ["DEMO 301", "3", "", "MR"], ["DEMO 201", "3", "", "MR"], title="Wood"),
+    )
+    assert shape(program.requirements[1]) == (
+        "1 of (all(all(ask(MATH 141, 1 more)>=C)) | all(all(DEMO 301)) | "
+        "all(all(DEMO 301, DEMO 201)))"
+    )
 
 
 def test_concentrations_share_what_every_map_prints():
@@ -160,3 +192,62 @@ def test_a_slot_says_how_many_courses_it_holds_and_what_could_fill_them():
         ("DANC 177",),
     )
     assert program.requirements[-1].places is None
+
+
+def test_a_choice_worth_two_courses_asks_for_two():
+    rows = (
+        ["DEMO 440, DEMO 450 or DEMO 460", "6", "C", "MR"],
+        ["DEMO 440 or DEMO 450", "3", "", "MR"],
+    )
+    known = Reference(hours={f"DEMO {n}": hours(3) for n in (440, 450, 460)})
+    block = older_program("demo-studies-ba", link(), (one(*rows),), known).requirements[0]
+    assert [n.n for n in block.children] == [2, 1]
+    # Without the hours of a course, nothing says that one is not enough.
+    assert [n.n for n in older(one(*rows)).requirements[0].children] == [1, 1]
+
+
+def test_a_core_slot_named_after_a_subject_is_for_that_subject():
+    block = older(one(["DEMO Major Course", "3", "", "CC,MR"])).requirements[0]
+    assert block.component == "carolina_core"
+    assert block.children[0].places.filter.ranges[0].subject == "DEMO"
+
+
+@pytest.mark.parametrize(
+    ("label", "expected"),
+    [
+        ("History", "HIST"),
+        ("Modern Art History Course", "ARTH"),
+        ("DEMO Major Course / Concentration Course", "DEMO"),
+        ("Social or Behavioral Science", "SOCY 101"),
+        ("Humanities or Fine Arts", "PHIL 102"),
+        ("Humanities or Fine Arts or Approved Elective", "any"),
+        ("Cognate or Minor Course", "any"),
+        ("Foreign language", "GFL"),
+        ("Theory Elective", None),
+        ("Business Elective", None),
+    ],
+)
+def test_the_name_of_a_slot_says_what_could_fill_it(label, expected):
+    found = older(one([label, "3", "", "MR"])).requirements[0].children[0].places.filter
+    names = found and [
+        *(r.subject or "any" for r in found.ranges), *found.courses, *found.outcomes
+    ]  # fmt: skip
+    assert names == (expected and [expected])
+
+
+def test_hours_the_terms_leave_out_are_not_free_electives():
+    rows = (["ENGL 101", "3", "C", "CC-CMW"], ["Approved Elective", "3", "", "PR"])
+
+    def total(hours):
+        return older(pdf_map(["Semester One"], *rows, summary=[hours, "30", "40", "31-44"]))
+
+    # A map that is a course short does not add up. Free electives fill the rest.
+    _, block, full = total("10").requirements
+    assert block.children[0].fill_to_total
+    assert full.id == "full-rules"
+
+    # A year of clinical training that the map only describes is a question for the advisor.
+    _, block, rest, _ = total("34").requirements
+    assert not block.children[0].fill_to_total
+    assert (rest.label, rest.hours) == ("Hours not listed", hours(28))
+    assert not rest.places
