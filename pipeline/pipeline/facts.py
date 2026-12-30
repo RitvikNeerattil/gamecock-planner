@@ -43,6 +43,8 @@ def hour_range(raw: str) -> HourRange | None:
         return None
     minimum = float(match[1])
     maximum = float(match[2]) if match[2] is not None else minimum
+    if minimum > maximum or maximum > 200:
+        return None  # A misprint or a course number, not credit hours.
     return HourRange(min=minimum, max=maximum)
 
 

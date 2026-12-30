@@ -1,0 +1,1212 @@
+"""Turn the outline of a requirements page into a domain requirement tree.
+
+The rule throughout is that a requirement is either read in full or handed to an advisor.
+Nothing is dropped silently, and an unread choice never turns into a list of required
+courses.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Iterable, Sequence
+from dataclasses import dataclass, field, replace
+
+from gamecock.domain.base import HourRange, Model
+from gamecock.domain.grades import GRADE_POINTS, MinGrade
+from gamecock.domain.requirements import (
+    AllNode,
+    AnyNode,
+    AttestNode,
+    Component,
+    CoreOutcome,
+    CountNode,
+    CourseFilter,
+    CourseNode,
+    CreditsNode,
+    ManualNode,
+    RequirementNode,
+    SubjectRange,
+    iter_nodes,
+    referenced_courses,
+)
+
+from pipeline.discover import slug
+from pipeline.facts import COURSE_PATTERN, GRADE, course_codes, outcomes_in, printed_hours
+from pipeline.pages import BACKGROUND, Group, Row
+from pipeline.phrases import (
+    HANDLED,
+    SHARING,
+    WORDS,
+    Quantity,
+    Reference,
+    counted_range,
+    language_levels,
+    must_include,
+    prose,
+    selection,
+    sentences,
+    shared_components,
+    topic,
+    without_asides,
+)
+
+HISTORY_PATH = "/undergraduate/arts-sciences/history-requirement/"
+_MIN_GRADE = re.compile(
+    r"(?:grade of\s+(?:a\s+)?[\"\u201c]?([ABCD]\+?)[\"\u201d]?\s+or\s+(?:better|higher|above)|"
+    r"([ABCD]\+?)\s+or\s+(?:better|higher)\s+(?:grade|required)|"
+    r"minimum (?:grade|course grade) of (?:a\s+)?[\"\u201c]?([ABCD]\+?)(?![\w.]))",
+    re.I,
+)
+# Tracks that a student may add but does not need, such as graduation with distinction.
+_EXTRA = re.compile(r"distinction|\bhonors\b|intensive major|exchange program", re.I)
+_SECOND_AREA = re.compile(r"^(?:\d+\.\s*)?(?:optional\s+)?(?:cognate|minor|second major)\b", re.I)
+_ELECTIVES = re.compile(r"^(?:\d+\.\s*)?(?:(?:free|general|unrestricted)\s+)?electives?\b", re.I)
+_FREE = re.compile(
+    r"any course in the university|as needed to meet (?:the )?(?:minimum|\d+)|"
+    r"hours of electives, depending on|number of electives depends|"
+    r"degree[- ]applicable credits|number of elective hours|"
+    r"minimum degree requirements must equal|(?:free|unrestricted|general) electives?\b",
+    re.I,
+)
+_PATHS = re.compile(r"\b(?:concentrations?|tracks?|emphas[ie]s|specializations?|options?)\b", re.I)
+_EVERYTHING = re.compile(
+    r"\b(?:all of the following|take all|each of the following|"
+    r"complete the following|the following (?:\w+ ){0,2}courses?\b.*\brequired)\b|"
+    r"\bfollowing courses must be\b|\bfollowing courses are required\b",
+    re.I,
+)
+_CHOOSE = re.compile(
+    r"\b(?:select|choose|chosen|selected)\b|\bone of\b|\bfrom(?: among)? the\b|\bfrom:?$|"
+    r"\boptions?\b:?$|\bfollowing:$|^(?:one|two|three|four|five|six)\b",
+    re.I,
+)
+
+
+_LISTED = re.compile(r"\b(?:following|below)\b|:$", re.I)
+_OPTIONAL_PATH = re.compile(
+    r"\b(?:students|majors) may (?:choose to complete|pursue|complete|elect to complete)\b", re.I
+)
+
+
+# "Fulfilled through ENGL 102, an overlay course" tells how, and adds nothing to the area.
+_OVERLAID = re.compile(r"(?:may be )?fulfilled (?:through|by)\b.*\boverlay\b", re.I)
+_LABS = re.compile(r"\b(?:include|including)\s+(an?|one|two)\s+lab", re.I)
+_CORE_FILLER = re.compile(
+    r"\bCC-[A-Z]{3}\b|carolina core|\b(?:select|choose|complete|take|or|an?|any|all|one|two|three|"
+    r"\d|additional|approved|overlay|stand-alone|courses?|laborator(?:y|ies)|lab|labs|science|credits?|"
+    r"hours?|elective|electives|fine|arts|the|from|list|of|must|include|including|both|with|and|"
+    r"SCI|ARP|CMW|GSS|GHS|AIU|CMS|INF|VSR|GFL|\(s\)|s)\b|[^\w]",
+    re.I,
+)
+
+
+class FootnoteReference(Model):
+    node_id: str
+    marks: tuple[str, ...]
+
+
+class PublishedHours(Model):
+    label: str
+    hours: HourRange
+    node_id: str | None = None
+    component: Component | None = None
+    subtotal: bool = False
+
+
+@dataclass
+class Notes:
+    """What the prose of one group asks for beyond its courses."""
+
+    rules: list[str] = field(default_factory=list)
+    permissions: bool = False
+    grade: MinGrade | None = None
+
+
+def short_label(value: str, default: str = "Published requirement") -> str:
+    clean = re.sub(r"^\d+\.\s*", "", value).rstrip(" :")
+    clean = re.sub(r"\s*\([^)]*(?:hours?|credits?)\*?\)\s*", " ", clean, flags=re.I).strip()
+    clean = re.sub(r"\s*\(\d+(?:\s*-\s*\d+)?\)$", "", clean)
+    plain = re.sub(r"\b(?:[A-Z]\.)+", "", clean)
+    if len(clean) > 95 or len(clean.split()) > 14 or re.search(r"[.!?;]\s", plain):
+        return default
+    return clean or default
+
+
+def printed_grade(raw: str) -> MinGrade | None:
+    match = _MIN_GRADE.search(raw)
+    if match is None:
+        return None
+    return GRADE.validate_python(next(part for part in match.groups() if part).upper())
+
+
+def grade_rule(raw: str) -> MinGrade | None:
+    """A minimum grade for a whole block. One that names courses is not about the block."""
+    if course_codes(raw) or re.search(r"\b(?:gpa|average|either|repeat\w*)\b", raw, re.I):
+        return None
+    return printed_grade(raw)
+
+
+def component_of(label: str, default: Component) -> Component:
+    lower = label.casefold()
+    for needle, component in (
+        ("carolina core", "carolina_core"),
+        ("college requirement", "college"),
+        ("program requirement", "program"),
+        ("major", "major"),
+        ("minor", "minor"),
+        ("concentration", "major"),
+    ):
+        if needle in lower:
+            return component  # type: ignore[return-value]
+    return default
+
+
+def _pooled(nodes: Iterable[RequirementNode], *, together: bool) -> CourseFilter | None:
+    """One filter for all options, when counting them in a pool loses nothing.
+
+    ``together`` admits courses printed as a pair, which is right for hours but not for a
+    number of courses.
+    """
+    courses: set[str] = set()
+    ranges: list[SubjectRange] = []
+    others: list[CourseFilter] = []
+    for node in nodes:
+        for leaf in iter_nodes(node):
+            if leaf.min_grade or leaf.co_satisfy or leaf.optional or leaf.fallback:
+                return None
+            if isinstance(leaf, CourseNode):
+                courses.add(leaf.course)
+            elif isinstance(leaf, AnyNode):
+                if leaf.n != 1:
+                    return None
+            elif isinstance(leaf, AllNode):
+                if not together:
+                    return None
+            elif isinstance(leaf, CountNode) and leaf.n == 1:
+                f = leaf.filter
+                if f.outcomes or f.course_hours or f.exclude_courses or f.exclude_ranges:
+                    others.append(f)
+                else:
+                    courses.update(f.courses)
+                    ranges.extend(f.ranges)
+            else:
+                return None
+    if others:
+        return others[0] if len(others) == 1 and not courses and not ranges else None
+    if not courses and not ranges:
+        return None
+    return CourseFilter(courses=tuple(sorted(courses)), ranges=tuple(dict.fromkeys(ranges)))
+
+
+class Tree:
+    def __init__(
+        self,
+        footnotes: dict[str, str],
+        *,
+        kind: Component = "major",
+        reference: Reference | None = None,
+        total: HourRange | None = None,
+    ) -> None:
+        self.footnotes = footnotes
+        self.kind = kind
+        self.reference = reference or Reference()
+        self.total = total
+        self.references: list[FootnoteReference] = []
+        self.totals: list[PublishedHours] = []
+        self.ids: dict[str, int] = {}
+        self.substitution_filter: CourseFilter | None = None
+        self.notes = Notes()
+        self.language: AnyNode | None = None
+        self.sharing: set[Component] = set()
+        self.cited: set[str] = set()
+        """Paths of the reference lists that some requirement uses."""
+        self.set_aside = 0
+        """Printed notes read as advice, which add no rule."""
+        self.conditions: set[str] = set()
+        """Items for conditions on other blocks, which ask for no hours themselves."""
+        self._seen_marks: set[str] = set()
+        self._filled = False
+
+    # Small builders
+
+    def node_id(self, label: str) -> str:
+        identifier = slug(label) or "requirement"
+        count = self.ids.get(identifier, 0) + 1
+        self.ids[identifier] = count
+        return identifier if count == 1 else f"{identifier}.{count}"
+
+    def grade(self, row: Row) -> MinGrade | None:
+        grades = [grade_rule(self.footnotes.get(ref, "")) for ref in row.refs]
+        direct = printed_grade(row.detail)
+        return max(
+            (grade for grade in (direct, *grades) if grade),
+            key=GRADE_POINTS.__getitem__,
+            default=None,
+        )
+
+    def manual(self, label: str, reason: str, *, hours: HourRange | None = None) -> ManualNode:
+        return ManualNode(id=self.node_id(label), label=label, reason=reason, hours=hours)
+
+    def course(self, code: str, grade: MinGrade | None = None, **more: bool) -> CourseNode:
+        return CourseNode(id=self.node_id(code), label=code, course=code, min_grade=grade, **more)
+
+    # Prose
+
+    def read_prose(self, raw: str) -> None:
+        """File each sentence of a note under what it asks of the student."""
+        for sentence in sentences(raw):
+            if HANDLED.search(sentence):
+                continue
+            if grade := grade_rule(sentence):
+                self.notes.grade = grade
+                continue
+            if SHARING.search(sentence):
+                found = shared_components(sentence, self.kind)
+                if found is None:
+                    self.notes.rules.append("Limit on sharing courses")
+                else:
+                    self.sharing |= found
+                continue
+            verdict = prose(sentence, self.total.min if self.total else None)
+            if verdict == "rule":
+                self.notes.rules.append(topic(sentence))
+            elif verdict == "permission":
+                self.notes.permissions = True
+            else:
+                self.set_aside += 1
+
+    def footnote(self, row: Row, identifier: str) -> list[RequirementNode]:
+        """Conditions from the row's footnotes. Each footnote is handled once per program."""
+        if row.refs:
+            self.references.append(FootnoteReference(node_id=identifier, marks=row.refs))
+        added: list[RequirementNode] = []
+        for mark in row.refs:
+            if mark in self._seen_marks:
+                continue
+            self._seen_marks.add(mark)
+            raw = self.footnotes.get(mark)
+            if raw is None:
+                self.notes.rules.append("Published condition")
+            elif "overlay" in raw.casefold():
+                continue
+            elif node := self.included(raw):
+                added.append(node)
+            else:
+                self.read_prose(raw)
+        return added
+
+    def flush(self, before: Notes) -> list[RequirementNode]:
+        """Advisor items for the notes gathered since ``before`` was put aside."""
+        notes, self.notes = self.notes, before
+        nodes: list[RequirementNode] = [
+            self.manual(label, "The bulletin sets a condition here that an advisor must check.")
+            for label in dict.fromkeys(notes.rules)
+        ]
+        self.conditions.update(node.id for node in nodes)
+        if notes.permissions:
+            allowed = self.manual(
+                "Approved alternatives", "The bulletin allows exceptions that need approval."
+            )
+            nodes.append(allowed.model_copy(update={"optional": True}))
+        return nodes
+
+    def included(self, raw: str) -> CountNode | None:
+        """``must include at least one of the following courses``, reusing other blocks."""
+        found = must_include(raw)
+        if found is None:
+            return None
+        amount, codes = found
+        return CountNode(
+            id=self.node_id("must-include"),
+            label="Courses the selection must include",
+            n=amount,
+            filter=CourseFilter(courses=codes),
+            co_satisfy=True,
+        )
+
+    # Rows
+
+    def course_row(self, row: Row) -> RequirementNode:
+        grade = self.grade(row)
+        co_satisfy = "overlay with" in row.detail.casefold()
+        choices: tuple[RequirementNode, ...] = tuple(
+            self.course(code, grade, co_satisfy=co_satisfy) for code in row.codes
+        )
+        label = " or ".join(row.codes)
+        body: RequirementNode = (
+            choices[0]
+            if len(choices) == 1
+            else AnyNode(id=self.node_id(label), label=label, children=choices)
+        )
+        if row.also:
+            label = " and ".join((label, *row.also))
+            others = (self.course(code, grade, co_satisfy=co_satisfy) for code in row.also)
+            body = AllNode(id=self.node_id(label), label=label, children=(body, *others))
+        return body.model_copy(update={"hours": row.hours})
+
+    def language_paths(self, raw: str, hours: HourRange | None) -> AnyNode | None:
+        match = re.search(
+            r"score (\w+) or better on (?:the )?foreign language placement test;? or "
+            r"complete the (\d{3}) and (\d{3}) courses in (.+?);? or complete the "
+            r"(\d{3}) course in another foreign language",
+            raw,
+            re.I,
+        )
+        if match is None:
+            return None
+        subjects = tuple(re.findall(r"\b[A-Z]{4}\b", match[4]))
+        if not subjects:
+            return None
+        paths: list[RequirementNode] = [
+            AttestNode(
+                id=self.node_id("language-placement"),
+                label="Language placement",
+                prompt=f"Did you score at least {match[1]} on the foreign language placement test?",
+            )
+        ]
+        for subject in subjects:
+            courses = tuple(self.course(f"{subject} {number}") for number in match.group(2, 3))
+            paths.append(
+                AllNode(
+                    id=self.node_id(f"{subject} sequence"),
+                    label=f"{subject} sequence",
+                    children=courses,
+                )
+            )
+        level = int(match[5])
+        paths.append(
+            CountNode(
+                id=self.node_id("other-language"),
+                label="Another language",
+                n=1,
+                filter=CourseFilter(
+                    ranges=(SubjectRange(min_number=level, max_number=level),),
+                    outcomes=("GFL",),
+                    match="all",
+                    exclude_ranges=tuple(
+                        SubjectRange(subject=s, min_number=level, max_number=level)
+                        for s in subjects
+                    ),
+                ),
+            )
+        )
+        return AnyNode(
+            id=self.node_id("foreign-language-path"),
+            label="Foreign language pathway",
+            hours=hours,
+            children=tuple(paths),
+        )
+
+    def proficiency(
+        self,
+        level: int,
+        hours: HourRange | None,
+        *,
+        co_satisfy: bool = False,
+        without: frozenset[str] = frozenset(),
+    ) -> RequirementNode | None:
+        """Finish the course of this level or a later one, or show proficiency by a test."""
+        accepted = sorted(
+            {
+                code
+                for number, codes in self.reference.languages.items()
+                if number >= level
+                for code in codes
+                if code[:4] not in without
+            }
+        )
+        if not accepted:
+            return None
+        return AnyNode(
+            id=self.node_id("foreign-language-path"),
+            label="Foreign language proficiency",
+            hours=hours,
+            co_satisfy=co_satisfy,
+            children=(
+                AttestNode(
+                    id=self.node_id("language-placement"),
+                    label="Language placement",
+                    prompt="Did a placement or exit test show the language level your "
+                    "program asks for?",
+                ),
+                CountNode(
+                    id=self.node_id("language-course"),
+                    label=f"Language course {level} or later",
+                    n=1,
+                    co_satisfy=co_satisfy,
+                    filter=CourseFilter(courses=tuple(accepted)),
+                ),
+            ),
+        )
+
+    def excepted(self, raw: str) -> frozenset[str]:
+        """Languages a program does not accept: ``(except Latin or Ancient Greek)``."""
+        match = re.search(r"\bexcept\s+([^).;]+)", raw, re.I)
+        if match is None:
+            return frozenset()
+        words = set(re.findall(r"[a-z]{4,}", match[1].casefold())) - {"ancient", "modern"}
+        return frozenset(
+            code
+            for name, code in self.reference.subjects.items()
+            if words & set(re.findall(r"[a-z]{4,}", name))
+        )
+
+    def core_rule(
+        self, label: str, hours: HourRange | None, group: Group, *, option: bool = False
+    ) -> RequirementNode | None:
+        outcome = self.core_area(label, group)
+        if option and re.fullmatch(
+            r"(?:or\s+)?(?:any\s+)?CC-[A-Z]{3}\s+(?:approved\s+)?courses?(?:\(s\))?", label, re.I
+        ):
+            return CountNode(
+                id=self.node_id("core-" + outcome[0]),
+                label="Core " + outcome[0],
+                n=1,
+                filter=CourseFilter(outcomes=outcome),
+            )
+        if not outcome:
+            return None
+        if hours is None:
+            return self.core_courses(label, outcome)
+        lower = label.casefold()
+        if outcome == ("GFL",) and hours.min == 0:
+            levels = [n for row in group.rows() for n in language_levels(row.label)]
+            said = " ".join(row.label for row in group.rows())
+            return self.proficiency(min(levels, default=110), hours, without=self.excepted(said))
+        accepted = self.core_filter(label, outcome)
+        if hours.min == 0:
+            # The course may overlap another Core area, so it can add no hours of its own.
+            return CountNode(
+                id=self.node_id("core-" + outcome[0]),
+                label="Core " + outcome[0],
+                n=1,
+                filter=accepted,
+            )
+        course_hours = re.search(r"\b(\d+)[- ]credit", label, re.I)
+        if course_hours and ("laboratory" in lower or "cc-sci" in lower):
+            credits = int(course_hours[1])
+            if hours.min == hours.max and hours.min % credits == 0:
+                return CountNode(
+                    id=self.node_id("lab-science"),
+                    label="Laboratory science",
+                    n=int(hours.min / credits),
+                    hours=hours,
+                    filter=accepted.model_copy(
+                        update={
+                            "bundle_companions": True,
+                            "course_hours": HourRange(min=credits, max=credits),
+                        }
+                    ),
+                )
+        credits_node = CreditsNode(
+            id=self.node_id("core-" + outcome[0]),
+            label="Core " + outcome[0],
+            hours=hours,
+            required_hours=hours.min,
+            filter=accepted,
+        )
+        labs = _LABS.search(label)
+        if labs is None:
+            return credits_node
+        return AllNode(
+            id=self.node_id("core-with-lab"),
+            label=f"Core {outcome[0]} with a laboratory",
+            hours=hours,
+            children=(
+                credits_node,
+                CountNode(
+                    id=self.node_id("lab-science"),
+                    label="Laboratory science",
+                    n=WORDS.get(labs[1].casefold(), 1),
+                    co_satisfy=True,
+                    filter=accepted.model_copy(
+                        update={
+                            "bundle_companions": True,
+                            "course_hours": HourRange(min=4, max=4),
+                        }
+                    ),
+                ),
+            ),
+        )
+
+    def core_courses(self, label: str, outcome: tuple[CoreOutcome, ...]) -> CountNode | None:
+        """A Core area printed without hours, as in ``CC-AIU course(s)``."""
+        if "CC-" not in label:
+            return None
+        amount = re.search(rf"\b({'|'.join(WORDS)})\b", label, re.I)
+        course_hours = re.search(r"\b(\d+)[- ]credit", label, re.I)
+        accepted = self.core_filter(label, outcome)
+        if course_hours:
+            credits = int(course_hours[1])
+            limits = {
+                "bundle_companions": True,
+                "course_hours": HourRange(min=credits, max=credits),
+            }
+            accepted = accepted.model_copy(update=limits)
+        return CountNode(
+            id=self.node_id("core-" + outcome[0]),
+            label="Core " + outcome[0],
+            n=WORDS[amount[1].casefold()] if amount else 1,
+            filter=accepted,
+        )
+
+    @staticmethod
+    def core_area(label: str, group: Group) -> tuple[CoreOutcome, ...]:
+        """The one Core area a row asks for, or nothing when it only mentions some."""
+        own = outcomes_in(group.row.label)
+        named = outcomes_in(" ".join(re.findall(r"\bCC-[A-Z]{3}\b", label)))
+        if named:
+            return named if len(named) == 1 else ()
+        if _OVERLAID.match(label):
+            return own if len(own) == 1 else ()
+        if course_codes(label) or re.search(r"\bmust\b|\bconcentration\b", label, re.I):
+            return ()
+        found = outcomes_in(label)
+        if len(found) != 1 or (own and found != own):
+            return ()
+        return found if own or "carolina core" in label.casefold() else ()
+
+    def core_filter(self, label: str, outcome: tuple[CoreOutcome, ...]) -> CourseFilter:
+        """Courses of a Core area, with the limits the row prints beside it."""
+        within: tuple[SubjectRange, ...] = ()
+        without: list[SubjectRange] = []
+        rest = "" if _OVERLAID.match(label) else re.sub(r"\([^)]*recommend[^)]*\)", " ", label)
+        also: tuple[str, ...] = ()
+        if match := re.match(r"(.*\d.*)\bor any (?=CC-)", rest):
+            also = course_codes(match[1])
+            rest = re.sub(COURSE_PATTERN, " ", rest)
+        subjects = self.reference.subjects
+        for match in re.finditer(r"\bnon-(\w+)|\bother than ([A-Z]{4})\b", rest):
+            code = match[2] or subjects.get(match[1].casefold())
+            if code is None and match[1].casefold() == "music":
+                code = "MUSC"
+            if code:
+                without.append(SubjectRange(subject=code))
+                rest = rest.replace(match[0], " ")
+        lowest = 101
+        if match := re.search(r"\b(\d00)-level or above\b", rest):
+            lowest = int(match[1])
+            rest = rest.replace(match[0], " ")
+        named = re.findall(r"\b([A-Z]{4})\b", rest)
+        if named or lowest > 101:
+            within = tuple(
+                SubjectRange(subject=code, min_number=lowest) for code in named or [None]
+            )
+            rest = re.sub(r"\bfrom\b.*\([A-Z]{4}\)", " ", rest)
+        if _CORE_FILLER.sub(" ", rest).strip():
+            self.notes.rules.append("Limit on the selection")
+        return CourseFilter(
+            courses=also,
+            outcomes=outcome,
+            ranges=within,
+            match="all" if within else "any",
+            exclude_ranges=tuple(without),
+        )
+
+    def free_electives(self, hours: HourRange | None) -> RequirementNode:
+        if self._filled:
+            return self.manual("More electives", "The bulletin lists electives twice.", hours=hours)
+        self._filled = True
+        return CreditsNode(
+            id=self.node_id("free-electives"),
+            label="Free electives",
+            hours=hours,
+            required_hours=hours.min if hours else 0,
+            component="elective",
+            fill_to_total=True,
+            filter=CourseFilter(ranges=(SubjectRange(),)),
+        )
+
+    def note_row(self, row: Row, group: Group, *, option: bool = False) -> RequirementNode | None:
+        """A row that names no single course. ``None`` when it adds no requirement."""
+        label = row.label
+        lower = label.casefold()
+        hours = row.hours or (None if option else self.block_hours(group, row))
+        if core := self.core_rule(label, hours, group, option=option):
+            return core
+        if "122-level proficiency" in lower and (
+            node := self.proficiency(122, row.hours, co_satisfy=True)
+        ):
+            return node
+        if row.link in self.reference.lists and hours is not None:
+            self.cited.add(row.link)
+            title = short_label(label, "Approved courses")
+            return CreditsNode(
+                id=self.node_id(title),
+                label=title,
+                hours=hours,
+                required_hours=hours.min,
+                filter=self.reference.lists[row.link],
+            )
+        if row.hours is not None and _FREE.search(label):
+            for sentence in sentences(label):
+                if not _FREE.search(sentence):
+                    self.read_prose(sentence)
+            return self.free_electives(row.hours)
+        if including := self.included(label):
+            return including
+        if self.about_language(row, group):
+            return None
+        found = counted_range(label, self.reference.subjects)
+        if found and (rule := self.range_rule(*found, hours, option=option)):
+            return rule
+        if hours is not None or option:
+            if hours is not None and hours.max == 0:
+                return None
+            title = short_label(label, "Catalog rule")
+            if len(title.split()) > 8:
+                title = "Catalog rule"
+            return self.manual(
+                title,
+                "Published selection or condition requires advisor review.",
+                hours=hours,
+            )
+        title_like = len(label.split()) <= 6 and not re.search(
+            r"\d|\b(?:must|may|only|not|no|cannot)\b", label, re.I
+        )
+        if not title_like:
+            self.read_prose(label)
+        return None
+
+    @staticmethod
+    def about_language(row: Row, group: Group) -> bool:
+        """Prose that explains the proficiency rule we already build from its course row."""
+        if not re.search(r"language|proficiency test|failing to do so", row.label, re.I):
+            return False
+        if re.search(r"\bnot\b.*\bsign\b", row.label, re.I):
+            return True  # Sign language is never on the list of accepted courses.
+        return any(
+            outcomes_in(other.label) == ("GFL",) or "122-level" in other.label.casefold()
+            for other in group.rows()
+            if other is not row
+        )
+
+    @staticmethod
+    def block_hours(group: Group, row: Row, options: Sequence[Row] = ()) -> HourRange | None:
+        """The hours printed for a block, when this row is the only thing in it."""
+        for entry in group.entries:
+            if entry is row or any(entry is option for option in options):
+                continue
+            if isinstance(entry, Group) or entry.codes or entry.hours:
+                return None
+            if grade_rule(entry.label) or _OPTIONAL_PATH.search(entry.label):
+                continue
+            if outcomes_in(row.label):
+                continue  # Prose beside a Core rule explains it.
+            if prose(entry.label) == "rule":
+                return None
+            if outcomes_in(entry.label) or _CHOOSE.search(entry.label):
+                return None
+        return group.row.hours or printed_hours(group.row.label)
+
+    def range_rule(
+        self,
+        amount: Quantity | None,
+        selector: CourseFilter,
+        hours: HourRange | None,
+        *,
+        option: bool,
+    ) -> RequirementNode | None:
+        title = "Subject electives"
+        if amount is None and hours is not None and hours.min > 0:
+            amount = Quantity(int(hours.min), int(hours.max), courses=False)
+        if amount is None:
+            if not option:
+                return None
+            amount = Quantity(1, 1, courses=True)
+        if amount.courses:
+            return CountNode(
+                id=self.node_id(title), label=title, n=amount.amount, hours=hours, filter=selector
+            )
+        return CreditsNode(
+            id=self.node_id(title),
+            label=title,
+            hours=hours or HourRange(min=amount.amount, max=amount.most),
+            required_hours=amount.amount,
+            filter=selector,
+        )
+
+    # Choices
+
+    def take_options(
+        self, entries: Sequence[Group | Row], start: int, head: Row
+    ) -> tuple[list[Row], int]:
+        """The rows a choice covers: the indented ones after it, or else plain course rows."""
+        rows: list[Row] = []
+        for entry in entries[start:]:
+            if not isinstance(entry, Row):
+                break
+            rows.append(entry)
+        indented = [i for i, row in enumerate(rows) if row.depth > head.depth]
+        if indented and indented[0] <= 1:
+            end = indented[0]
+            while end < len(rows) and (rows[end].depth > head.depth or rows[end].alternative):
+                end += 1
+            return rows[:end], start + end
+        end = 0
+        while end < len(rows) and self.plain_option(rows[end], head):
+            end += 1
+        return rows[:end], start + end
+
+    def plain_option(self, row: Row, head: Row) -> bool:
+        if row.depth < head.depth or _CHOOSE.search(row.label):
+            return False
+        # A row with hours of its own beside a choice with hours is a separate requirement.
+        separate = row.hours is not None and head.hours is not None
+        return not separate and (
+            bool(row.codes)
+            or "not taken as" in row.label.casefold()
+            or counted_range(row.label, self.reference.subjects) is not None
+        )
+
+    def choose(
+        self, parent: Group, row: Row, amount: Quantity | None, options: list[Row]
+    ) -> RequirementNode:
+        conditioned = [r for r in options if "not taken as" in r.label.casefold()]
+        plain = [r for r in options if r not in conditioned]
+        if any(re.search(r"\bapprov", r.label, re.I) and not r.codes for r in plain):
+            # "Or another course as approved" widens the choice, and an advisor decides it.
+            plain = [r for r in plain if r.codes or not re.search(r"\bapprov", r.label, re.I)]
+            self.notes.permissions = True
+        nodes = self.children(Group(Row(parent.row.label), list(plain)), self.kind, option=True)
+        title = (
+            "Elective options" if "elective" in parent.row.label.casefold() else ("Course options")
+        )
+        hours = row.hours or self.block_hours(parent, row, options) or printed_hours(row.label)
+
+        def refused() -> ManualNode:
+            return self.manual(
+                title, "Choice count or filters require advisor review.", hours=hours
+            )
+
+        if amount is not None:
+            for remark in without_asides(row.label)[1]:
+                self.read_prose(remark)
+        if amount is None or not nodes:
+            return refused()
+        if conditioned:
+            pool = _pooled(nodes, together=True)
+            named = {code for r in conditioned for code in course_codes(r.label)}
+            if pool is None or pool.ranges or not amount.courses:
+                return refused()
+            self.substitution_filter = CourseFilter(courses=tuple(sorted({*pool.courses, *named})))
+            for rule in conditioned:
+                for part in re.split(r"\s*(?:,|\bor\b)\s*", rule.label, flags=re.I):
+                    if codes := course_codes(part):
+                        nodes.append(self.course_row(Row(label=" or ".join(codes), codes=codes)))
+            by_options: dict[frozenset[str], RequirementNode] = {}
+            for node in nodes:
+                by_options.setdefault(frozenset(referenced_courses(node)), node)
+            nodes = list(by_options.values())
+        if not amount.courses:
+            pool = _pooled(nodes, together=True)
+            if pool is None:
+                return refused()
+            return CreditsNode(
+                id=self.node_id(title),
+                label=title,
+                required_hours=amount.amount,
+                hours=row.hours or HourRange(min=amount.amount, max=amount.most),
+                filter=pool,
+            )
+        ranged = any(isinstance(n, CountNode | CreditsNode) for n in nodes)
+        if ranged and amount.amount > 1:
+            pool = _pooled(nodes, together=False)
+            if pool is None:
+                return refused()
+            return CountNode(
+                id=self.node_id(title), label=title, n=amount.amount, hours=hours, filter=pool
+            )
+        if amount.amount > len(nodes):
+            return refused()
+        return AnyNode(
+            id=self.node_id(title),
+            label=title,
+            n=amount.amount,
+            hours=hours,
+            children=tuple(nodes),
+            note="Count only courses unused in the core." if conditioned else None,
+        )
+
+    # Groups
+
+    def children(
+        self, group: Group, component: Component, *, option: bool = False
+    ) -> list[RequirementNode]:
+        nodes: list[RequirementNode] = []
+        outer, self.language = self.language, None
+        index = 0
+        extra_paths = False
+        while index < len(group.entries):
+            entry = group.entries[index]
+            node, index = self.read(group, index, component, option=option)
+            if isinstance(entry, Row):
+                # "Students may choose to complete a concentration": nobody has to.
+                extra_paths = extra_paths or _OPTIONAL_PATH.search(entry.label) is not None
+            elif extra_paths and node is not None and _PATHS.search(node.label):
+                node = node.model_copy(update={"optional": True})
+            if node is not None:
+                nodes.append(node)
+            if isinstance(entry, Row):
+                nodes.extend(self.footnote(entry, node.id if node else "note"))
+        if self.language:
+            nodes.append(self.language)
+        self.language = outer
+        return nodes
+
+    def read(
+        self, group: Group, index: int, component: Component, *, option: bool
+    ) -> tuple[RequirementNode | None, int]:
+        """The requirement that starts at ``index``, and where the next one starts."""
+        entries = group.entries
+        entry = entries[index]
+        index += 1
+        if isinstance(entry, Group):
+            return self.group(entry, component), index
+        if not entry.label:
+            return None, index
+        if printed := grade_rule(entry.label):
+            self.notes.grade = self.notes.grade or printed
+            return None, index
+        following = entries[index] if index < len(entries) else None
+        if entry.codes:
+            return self.alternatives(group, entry, index)
+        amount = selection(entry.label, entry.hours)
+        if amount is None and _EVERYTHING.search(entry.label):
+            return None, index
+        choice = amount is not None or _CHOOSE.search(entry.label) is not None
+        if amount is None and _OPTIONAL_PATH.search(entry.label):
+            said = sentences(entry.label)
+            offers = [s for s in said if _OPTIONAL_PATH.search(s)]
+            for offer in offers:
+                if "in place of" not in offer.casefold():
+                    self.read_prose(offer)
+            entry = replace(entry, label=" ".join(s for s in said if s not in offers))
+            if not entry.label and not entry.hours:
+                return None, index
+        if amount is not None and isinstance(following, Group) and _LISTED.search(entry.label):
+            return self.among(entry, amount, group, index, component), len(entries)
+        if choice and following is not None:
+            options, end = self.take_options(entries, index, entry)
+            if options:
+                return self.choose(group, entry, amount, options), end
+        if component == "carolina_core":
+            if path := self.language_paths(entry.label, None):
+                self.language = path
+                return None, index
+            if self.language and outcomes_in(entry.label) == ("GFL",):
+                path = self.language.model_copy(update={"hours": entry.hours})
+                self.language = None
+                return path, index
+        if option and entry.label.endswith(":") and entry.hours is None:
+            return None, index
+        return self.note_row(entry, group, option=option), index
+
+    def alternatives(self, group: Group, entry: Row, index: int) -> tuple[RequirementNode, int]:
+        """A course and the ``or`` rows after it."""
+        child = self.course_row(entry)
+        others: list[RequirementNode] = []
+        while index < len(group.entries):
+            following = group.entries[index]
+            if not isinstance(following, Row) or not following.alternative:
+                break
+            index += 1
+            if following.codes:
+                others.append(self.course_row(following))
+            elif node := self.note_row(following, group, option=True):
+                others.append(node)
+        if others:
+            child = AnyNode(
+                id=self.node_id("choose-course"),
+                label="Choose a course",
+                children=(child, *others),
+            )
+        return child, index
+
+    def among(
+        self,
+        row: Row,
+        amount: Quantity | None,
+        group: Group,
+        start: int,
+        component: Component,
+    ) -> RequirementNode:
+        """A choice between whole blocks, such as one of several areas."""
+        nodes = [
+            node
+            for entry in group.entries[start:]
+            if isinstance(entry, Group)
+            and (node := self.group(entry, component)) is not None
+            and not node.optional
+        ]
+        hours = row.hours or group.row.hours or printed_hours(group.row.label)
+        if start > 1 and any(isinstance(e, Group) or e.codes for e in group.entries[: start - 1]):
+            hours = row.hours
+        whole = re.search(r"\b(?:courses?|hours?|credits?)\b", row.label, re.I) is None
+        if amount and amount.courses and whole and amount.amount <= len(nodes):
+            return AnyNode(
+                id=self.node_id("choose-area"),
+                label="Choose an area",
+                n=amount.amount,
+                hours=hours,
+                children=tuple(nodes),
+            )
+        return self.manual(
+            "Course options", "Choice count or filters require advisor review.", hours=hours
+        )
+
+    def collapsed(self, group: Group, component: Component, *, optional: bool) -> ManualNode:
+        """A block we name but do not read, such as graduation with distinction."""
+        for row in group.rows():
+            for sentence in sentences(row.label):
+                if SHARING.search(sentence):
+                    self.sharing |= shared_components(sentence, self.kind) or set()
+        label = short_label(group.row.label)
+        node = self.manual(
+            label,
+            "Optional. See the bulletin for what it asks."
+            if optional
+            else "Your advisor confirms the plan for this block.",
+            hours=group.row.hours or printed_hours(group.row.label),
+        )
+        return node.model_copy(update={"optional": optional, "component": component})
+
+    def history(self, group: Group, hours: HourRange | None) -> list[RequirementNode] | None:
+        """One history course beyond the Core one, so that U.S. and other history are covered."""
+        direct = [entry for entry in group.entries if isinstance(entry, Row)]
+        if len(direct) < len(group.entries) or not hours:
+            return None
+        if not any(row.link == HISTORY_PATH for row in direct):
+            return None
+        accepted = tuple(sorted({c for codes in self.reference.history for c in codes}))
+        if not accepted:
+            return None
+        self.cited.add(HISTORY_PATH)
+        return [
+            CreditsNode(
+                id=self.node_id("history-course"),
+                label="U.S. or non-U.S. history course",
+                hours=hours,
+                required_hours=hours.min,
+                filter=CourseFilter(courses=accepted),
+            ),
+            AttestNode(
+                id=self.node_id("history-mix"),
+                label="One U.S. and one non-U.S. history course",
+                prompt="Of your Carolina Core history course and this one, is one U.S. history "
+                "and the other non-U.S. history?",
+            ),
+        ]
+
+    def group(
+        self, group: Group, default: Component, *, grade: MinGrade | None = None
+    ) -> RequirementNode | None:
+        row = group.row
+        if BACKGROUND.match(row.label):
+            return None
+        named = re.sub(r"\bminor\b", " ", row.label, flags=re.I) if self.kind == "major" else ""
+        component = default
+        if self.kind == "major" and (row.level or 0) <= 0:
+            component = component_of(named, default)
+        hours = row.hours or printed_hours(row.label)
+        prose_text = " ".join(entry.label for entry in group.rows())
+        extra = _PATHS.search(row.label) is not None and _OPTIONAL_PATH.search(prose_text)
+        if _EXTRA.search(row.label):
+            return self.collapsed(group, component, optional=True)
+        if self.kind == "major" and _SECOND_AREA.search(short_label(row.label, row.label)):
+            optional = bool(
+                re.search(r"optional", row.label, re.I)
+                or re.search(r"(?:does|do) not require|\boptional\b", prose_text, re.I)
+                or (hours is not None and hours.min == 0)
+            )
+            return self.collapsed(group, component, optional=optional)
+        before, self.notes = self.notes, Notes()
+        label = short_label(row.label)
+        children: list[RequirementNode]
+        if (found := self.history(group, hours)) is not None:
+            children = found
+        elif (
+            _ELECTIVES.search(row.label)
+            and _FREE.search(prose_text or row.label)
+            and not any(isinstance(e, Group) or e.codes for e in group.entries)
+        ):
+            printed = next((r.hours for r in group.rows() if r.hours is not None), None)
+            children = [self.free_electives(printed or hours)]
+        elif options := self.is_choice(group):
+            amount = selection(row.label, hours)
+            children = [self.choose(Group(Row("")), row, amount, options)]
+        else:
+            children = self.children(group, component)
+            if component == "carolina_core" and hours is not None and hours.max == 0:
+                # Zero hours: met by a course that already counts somewhere else.
+                children = [
+                    n.model_copy(update={"co_satisfy": True, "hours": None}) for n in children
+                ]
+        identifier = self.node_id(label)
+        children = self.concentrations(group, self.once(children), hours)
+        children = self.settle(group, children, hours)
+        children.extend(self.footnote(row, identifier))
+        inside = self.notes.grade
+        children.extend(self.flush(before))
+        if not children:
+            asks = re.search(r"\b(?:hours|credits)\b", prose_text, re.I)
+            if (hours is None and not asks) or (hours is not None and hours.max == 0):
+                return None
+            children.append(self.manual("Catalog rule", "Empty published requirement block."))
+        return AllNode(
+            id=identifier,
+            label=label,
+            children=tuple(children),
+            hours=hours,
+            component=component,
+            min_grade=self.grade(row) or inside or grade,
+            optional="optional" in row.label.casefold() or bool(extra),
+        )
+
+    @staticmethod
+    def is_choice(group: Group) -> list[Row]:
+        """The options, when the heading of a block is itself a choice."""
+        options = [entry for entry in group.entries if isinstance(entry, Row)]
+        if len(options) < len(group.entries) or not any(row.codes for row in options):
+            return []
+        if _EVERYTHING.search(group.row.label) or not _CHOOSE.search(group.row.label):
+            return []
+        # A choice among the rows means the heading only introduces them.
+        return [] if any(_CHOOSE.search(row.label) for row in options) else options
+
+    def concentrations(
+        self, group: Group, children: list[RequirementNode], hours: HourRange | None
+    ) -> list[RequirementNode]:
+        """Merge paths of which a student takes one, unless the hours show they need all."""
+        options = [n for n in children if isinstance(n, AllNode) and _PATHS.search(n.label)]
+        electives = [n for n in children if "major elective" in n.label.casefold()]
+        swap = len(electives) == 1 and any(
+            "in place of" in entry.label.casefold()
+            for block in group.entries
+            if isinstance(block, Group) and "major elective" in block.row.label.casefold()
+            for entry in block.entries
+            if isinstance(entry, Row)
+        )
+        if options and swap:
+            first = electives[0]
+            paths = tuple(n.model_copy(update={"optional": False}) for n in options)
+            choice = AnyNode(
+                id=self.node_id("major-electives-or-concentration"),
+                label="Major electives or concentration",
+                children=(first, *paths),
+            )
+            return [choice if n is first else n for n in children if n not in options]
+        needed = [n for n in options if not n.optional]
+        rest = sum(self.demand(n)[0] for n in children if n not in needed)
+        if not needed or (len(needed) < 2 and (hours is None or rest < hours.min)):
+            return children
+        if hours is not None and rest + sum(self.demand(n)[0] for n in needed) <= hours.max:
+            return children
+        if hours is not None and hours.min <= rest <= hours.max:
+            # The other blocks already make up the hours, so the paths are extra.
+            return [n.model_copy(update={"optional": True}) if n in needed else n for n in children]
+        choice = AnyNode(
+            id=self.node_id("choose-concentration"),
+            label="Choose a concentration",
+            children=tuple(needed),
+        )
+        return [choice if n is needed[0] else n for n in children if n not in needed[1:]]
+
+    @staticmethod
+    def once(children: list[RequirementNode]) -> list[RequirementNode]:
+        """Drop a required course printed twice in one block. Nobody can take it twice."""
+        seen: set[str] = set()
+        kept: list[RequirementNode] = []
+        for node in children:
+            if isinstance(node, CourseNode):
+                if node.course in seen:
+                    continue
+                seen.add(node.course)
+            kept.append(node)
+        return kept
+
+    # Hours
+
+    def demand(self, node: RequirementNode) -> tuple[float, bool]:
+        """The least hours a block can ask for, and whether that is all of it."""
+        if node.optional or node.co_satisfy or isinstance(node, AttestNode):
+            return 0, True
+        if isinstance(node, CourseNode):
+            hours = node.hours or self.reference.hours.get(node.course)
+            return (hours.min, True) if hours else (0, False)
+        if isinstance(node, CreditsNode):
+            return node.required_hours, True
+        if node.id in self.conditions:
+            return 0, True
+        if isinstance(node, AnyNode) and node.hours is not None:
+            return node.hours.min, True
+        if isinstance(node, CountNode | ManualNode):
+            return (node.hours.min, True) if node.hours else (0, False)
+        parts = [self.demand(child) for child in node.children]
+        whole = all(known for _, known in parts)
+        amounts = sorted(amount for amount, _ in parts)
+        if isinstance(node, AnyNode):
+            amounts = amounts[: node.n]
+        return sum(amounts), whole
+
+    def settle(
+        self, group: Group, children: list[RequirementNode], hours: HourRange | None
+    ) -> list[RequirementNode]:
+        """Compare what we read with the published hours, so a misreading cannot pass."""
+        if hours is None or (not children and hours.min == 0):
+            return children
+        if not children:
+            if any(isinstance(entry, Group) for entry in group.entries):
+                return children
+            return [
+                self.manual(
+                    "Catalog rule", "The bulletin describes this block in prose.", hours=hours
+                )
+            ]
+        parts = [self.demand(child) for child in children]
+        total = sum(amount for amount, _ in parts)
+        printed = max((r.hours.max for r in group.totals if r.hours), default=hours.max)
+        if total > max(hours.max, printed):
+            listed = [n for n in children if not n.co_satisfy and not n.optional]
+            pool = _pooled(listed, together=True)
+            named = re.search(r"\belectives?\b", group.row.label, re.I) is not None
+            long = len(listed) >= 4 and total >= 2 * hours.max
+            if pool and (named or long) and hours.min > 0:
+                # A list much longer than its hours is a list to choose from.
+                return [
+                    *(n for n in children if n not in listed),
+                    CreditsNode(
+                        id=self.node_id("elective-options"),
+                        label="Elective options",
+                        hours=hours,
+                        required_hours=hours.min,
+                        filter=pool,
+                    ),
+                ]
+            if total <= hours.max + 4:
+                # The page contradicts itself by a course or so. Show what it lists.
+                note = self.manual(
+                    "Hours do not add up",
+                    "The courses listed here exceed the published hours of this block.",
+                )
+                self.conditions.add(note.id)
+                return [*children, note]
+            return [
+                self.manual(
+                    "Course list",
+                    "The listed courses exceed the published hours, so an advisor must confirm "
+                    "which are needed.",
+                    hours=hours,
+                )
+            ]
+        simple = not any(isinstance(entry, Group) for entry in group.entries)
+        if simple and total < hours.min and all(known for _, known in parts):
+            return [
+                *children,
+                self.manual(
+                    "Hours not listed",
+                    "The bulletin asks for more hours here than the courses it lists.",
+                    hours=HourRange(min=hours.min - total, max=hours.max - total),
+                ),
+            ]
+        return children

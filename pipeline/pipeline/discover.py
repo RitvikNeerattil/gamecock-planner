@@ -35,7 +35,8 @@ def soup(response: Response) -> BeautifulSoup:
 
 
 def text(tag: Tag) -> str:
-    return " ".join(tag.get_text(" ", strip=True).split())
+    printed = tag.get_text(" ", strip=True)
+    return " ".join(printed.replace("\u200b", "").replace("\ufeff", "").split())
 
 
 def slug(value: str) -> str:
