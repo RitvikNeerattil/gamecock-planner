@@ -240,15 +240,6 @@ class Search:
                 return False
         return True
 
-    def transferred(self, chosen):
-        """Whether transfer credit counts. Of two attempts, the unused or the later one does not."""
-        idle = set()
-        for pair in self.repeats:
-            unused = [i for i in pair if not chosen[i]]
-            later = [i for i in unused if self.records[i].status == "in_progress"]
-            idle.update(unused if len(unused) < len(pair) else later)
-        return any(r.origin == "transfer" for i, r in self.records.items() if i not in idle)
-
     def score(self, active, chosen):
         """None when infeasible. ``chosen`` maps a record to the leaves it fills."""
         ids = {leaf.key: set() for leaf in self.leaves}
@@ -368,8 +359,7 @@ class Search:
             if p["kind"] == "major":
                 usc = self.hours({i for i in applied if self.records[i].origin == "usc"})
                 minimum = self.regs["residency"][0]["minimum_hours"]
-                quarter = ZERO if self.transferred(chosen) else total / 4
-                away_short += max(ZERO, Fraction(minimum) - usc, quarter - usc)
+                away_short += max(ZERO, Fraction(minimum) - usc, total / 4 - usc)
         return (
             filled,
             -work,
