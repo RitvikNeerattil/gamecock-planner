@@ -4,6 +4,7 @@ Sharing the model means a plan and an audit cannot read a requirement differentl
 only proposes a plan. ``review.py`` audits it again before anyone sees it.
 """
 
+import math
 import re
 from collections import defaultdict
 from dataclasses import dataclass
@@ -31,7 +32,7 @@ from gamecock.prereq.evaluate import evaluate
 MENTION = re.compile(r"\b[A-Z]{4} \d{3}[A-Z]{0,2}\b")
 SOLVED = (cp.OPTIMAL, cp.FEASIBLE)
 SEARCH_LIMIT = 4.0
-POLISH_LIMIT = 0.6
+POLISH_LIMIT = 2.0
 # Weights that keep the parts of `effort` strictly in order.
 HOUR_TICK = 10**6
 SUBSTITUTION = 10**13
@@ -77,7 +78,7 @@ class _Plan(Model):
         self.by = {rid: [self.m.new_bool_var("") for _ in steps] for rid in pool.items}
         self.taken = {rid: row[-1] for rid, row in self.by.items()}
         self.escapes: list[cp.IntVar] = []
-        self.shortfalls: list[cp.LinearExpr] = []
+        self.shortfalls: list[cp.IntVar] = []
         for rid, row in self.by.items():
             for a, b in pairwise(row):
                 self.m.add_implication(a, b)
@@ -289,15 +290,21 @@ class _Plan(Model):
             + picked
         )
 
+    def map_terms(self) -> dict[str, int]:
+        """With fewer terms than the map has left, keep its order and close the gaps."""
+        last = len(self.terms or ()) - 1
+        span = max(self.pool.targets.values(), default=0)
+        return {
+            rid: k if span <= last else round(k * last / span)
+            for rid, k in self.pool.targets.items()
+        }
+
     def distance(self) -> cp.LinearExpr:
         """How many terms the planned courses sit away from their place on the official map."""
         assert self.terms is not None  # noqa: S101 - only called with terms
         last = len(self.terms) - 1
-        span = max(self.pool.targets.values(), default=0)
         away: list[cp.LinearExpr] = []
-        for rid, k in self.pool.targets.items():
-            # With fewer terms than the map has left, keep its order and close the gaps.
-            goal = k if span <= last else round(k * last / span)
+        for rid, goal in self.map_terms().items():
             row = self.by[rid]
             away.extend(row[t] + 0 for t in range(goal))
             away.extend(row[-1] - row[t] for t in range(goal, last))
@@ -330,9 +337,10 @@ class _Plan(Model):
         return add_up(late)
 
     def peak(self) -> cp.IntVar:
-        top = self.m.new_int_var(0, 30 * SCALE, "")
+        """The fullest term, in whole hours."""
+        top = self.m.new_int_var(0, 30, "")
         for row in self.loads:
-            self.m.add(row <= top)
+            self.m.add(row <= top * SCALE)
         return top
 
 
@@ -344,13 +352,47 @@ def open_ended(problem: Problem, key: str) -> bool:
     )
 
 
-def _solver(limit: float) -> cp.CpSolver:
+@dataclass(frozen=True)
+class Answer:
+    status: cp.CpSolverStatus
+    values: list[int]
+    objective: float = 0.0
+    bound: float = 0.0
+
+    @property
+    def found(self) -> bool:
+        return self.status in SOLVED
+
+
+def _solver(limit: float, seed: int = 0) -> cp.CpSolver:
     solver = cp.CpSolver()
     solver.parameters.num_workers = 1
-    solver.parameters.random_seed = 0
+    solver.parameters.random_seed = seed
     solver.parameters.max_deterministic_time = limit
     solver.parameters.linearization_level = 2
     return solver
+
+
+def _solve(model: cp.CpModel, limit: float) -> Answer:
+    """A search that is usually quick can stall on one seed, and which one differs between
+    machines. So a short try is followed by longer ones that start elsewhere. The seeds are
+    fixed, so the same request still gets the same plan."""
+    best = Answer(cp.UNKNOWN, [])
+    for seed, share in enumerate((0.15, 0.25, 0.6)):
+        solver = _solver(limit * share, seed)
+        status = solver.solve(model)
+        if status in SOLVED:
+            answer = Answer(
+                status,
+                list(solver.response_proto.solution),
+                solver.objective_value,
+                solver.best_objective_bound,
+            )
+            if not best.found or answer.objective < best.objective:
+                best = answer
+        if status in (cp.OPTIMAL, cp.INFEASIBLE):
+            return best if best.found else Answer(status, [])
+    return best
 
 
 def _keep(plan: _Plan, values: list[int]) -> None:
@@ -389,31 +431,41 @@ def _blockers(pool: Pool, prefs: PlanPreferences, terms: tuple[TermLabel, ...]) 
     return tuple(plan.guards[g] for g in core)
 
 
+def _start_on_the_map(plan: _Plan, values: list[int]) -> None:
+    """Hint each course at its own map term, and everything else where it is."""
+    hint = list(values)
+    for rid, k in plan.map_terms().items():
+        row = plan.by[rid]
+        if values[row[-1].index]:
+            for t, var in enumerate(row):
+                hint[var.index] = int(t >= k)
+    _keep(plan, hint)
+
+
 def search(pool: Pool, prefs: PlanPreferences, terms: tuple[TermLabel, ...]) -> Outcome:
     # Which courses are needed at all? This bounds the number of terms from below.
     strict = True
     need = _Plan(pool, prefs, None)
-    solver = _solver(SEARCH_LIMIT)
     need.m.minimize(need.effort())
-    status = solver.solve(need.m)
-    if status == cp.INFEASIBLE:
+    answer = _solve(need.m, SEARCH_LIMIT)
+    if answer.status == cp.INFEASIBLE:
         # Published block hours that do not add up are reported, not treated as impossible.
         strict = False
         need = _Plan(pool, prefs, None, strict=False)
         need.m.minimize(add_up(need.shortfalls))
-        status = solver.solve(need.m)
-        if status in SOLVED:
-            need.m.add(add_up(need.shortfalls) <= solver.value(add_up(need.shortfalls)))
+        answer = _solve(need.m, SEARCH_LIMIT)
+        if answer.found:
+            need.m.add(add_up(need.shortfalls) <= round(answer.objective))
             need.m.minimize(need.effort())
-            status = solver.solve(need.m)
-    if status == cp.INFEASIBLE:
+            answer = _solve(need.m, SEARCH_LIMIT)
+    if answer.status == cp.INFEASIBLE:
         return Outcome("infeasible", blockers=("The published requirements themselves conflict",))
-    if status not in SOLVED:
+    if not answer.found:
         return Outcome("search_limit")
-    least = round(solver.best_objective_bound)
-    short = solver.value(add_up(need.shortfalls))
-    base = list(solver.response_proto.solution)[: need.shared]
-    chosen = {rid: solver.value(v) for rid, v in need.taken.items()}
+    least = math.ceil(answer.bound - 1e-6)
+    short = sum(answer.values[gap.index] for gap in need.shortfalls)
+    base = answer.values[: need.shared]
+    chosen = {rid: answer.values[v.index] for rid, v in need.taken.items()}
 
     hours = least % SUBSTITUTION // HOUR_TICK
     locks = [terms.index(i.lock.term) + 1 for i in pool.items.values() if i.lock]
@@ -435,23 +487,26 @@ def search(pool: Pool, prefs: PlanPreferences, terms: tuple[TermLabel, ...]) -> 
         effort = plan.effort()
         plan.m.add(effort >= least)
         plan.m.minimize(effort)
-        solver = _solver(SEARCH_LIMIT)
-        status = solver.solve(plan.m)
-        if status == cp.INFEASIBLE:
+        answer = _solve(plan.m, SEARCH_LIMIT)
+        if answer.status == cp.INFEASIBLE:
             continue
-        if status not in SOLVED:
+        if not answer.found:
             proven = False
             continue
         # The plan is valid from here on. The rest makes it better within a small limit.
-        solver.parameters.max_deterministic_time = POLISH_LIMIT
-        values = list(solver.response_proto.solution)
-        plan.m.add(effort <= round(solver.objective_value))
-        for goal in (plan.out_of_order(), plan.distance(), plan.peak()):
-            _keep(plan, values)
-            plan.m.minimize(goal)
-            if solver.solve(plan.m) in SOLVED:
-                values = list(solver.response_proto.solution)
-                plan.m.add(goal <= round(solver.objective_value))
+        values = answer.values
+        plan.m.add(effort <= round(answer.objective))
+        for goal in (plan.out_of_order, plan.distance, plan.peak):
+            expression = goal()
+            if goal == plan.distance:
+                _start_on_the_map(plan, values)
+            else:
+                _keep(plan, values)
+            plan.m.minimize(expression)
+            answer = _solve(plan.m, POLISH_LIMIT)
+            if answer.found:
+                values = answer.values
+                plan.m.add(expression <= round(answer.objective))
         return Outcome(
             "found",
             _read(plan, values, terms),

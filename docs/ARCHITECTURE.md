@@ -164,7 +164,7 @@ The planner receives the requirement tree, not a list of missing courses, so it 
   4. Closest to the official map, counted from the first map term with work left. When there are fewer terms than the map has left, the order is kept and the gaps close.
   5. Lowest peak load.
 
-  Level 1 and a valid plan come first. The later levels keep the best answer found within a small deterministic limit. One worker and a fixed seed make plans repeatable.
+  Level 1 and a valid plan come first. The later levels keep the best answer found within a small deterministic limit. One worker and fixed seeds make plans repeatable. A search that stalls is restarted with a second and third fixed seed, because which seed stalls differs between machines.
 - **Summers** are off by default. When on, the limit for a summer term is a setting of the student (6 hours at first), not a published rule.
 - **Review.** `planner/review.py` does not trust the scheduler. It audits the student's record plus the plan with the audit engine and its independent checker, and re-checks every prerequisite, season, load and duplicate. A built plan that fails is a bug and not a result. `POST /api/v1/plan/check` runs the same review on a plan the student edited.
 - **Published hours that do not add up.** If a program's own blocks cannot reach its totals, or part of it is a rule we could not structure, the plan covers what it can and lists the shortfall for an advisor.

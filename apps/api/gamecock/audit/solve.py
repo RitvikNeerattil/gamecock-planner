@@ -43,8 +43,8 @@ class Model:
         self.by_record: dict[str, dict[str, cp.IntVar]] = defaultdict(dict)
         self.named: list[cp.LinearExpr] = []
         self.gaps: dict[str, cp.LinearExpr] = {}
-        self.policy_gaps: list[tuple[cp.LinearExpr, int, bool]] = []
-        self.total_gaps: list[cp.LinearExpr] = []
+        self.policy_gaps: list[tuple[cp.IntVar, int, bool]] = []
+        self.total_gaps: list[cp.IntVar] = []
         self.pending: list[cp.LinearExpr] = []
         self.specific: list[cp.LinearExpr] = []
         self.substitutions: list[cp.LinearExpr] = []
