@@ -58,13 +58,16 @@ docs/
 | `carolina-core.json` | outcomes, minimum hours, founding documents and integrative courses |
 | `regulations.json` | university-wide residency, sharing and repeat rules |
 | `discrepancies.json` | differences between official sources, open or resolved with evidence |
+| `evidence/<id>.json` | what each source printed: the published hours, the bulletin's copy of the maps and the major maps, before anything was combined |
+| `core-evidence.json`, `validation.json`, `applied-overrides.json` | Core lists as printed, findings of the validation step, and the reviewed corrections in use |
+| `program-index.json`, `skipped.json` | every bulletin program with its trust level, and the reason for each one left out |
 | `manifest.json` | sources with URL, retrieval time and content hash; "data last updated" |
 
 JSON in git is the source of truth: catalog changes get a readable diff and a review. Postgres is a serving copy rebuilt by the seeder. It gives indexed search over programs and courses across years and is where a future admin tool would write. Program trees are stored as JSONB, because they are always read whole.
 
 ### Requirement tree
 
-Every node has `id`, `label`, optional `hours {min,max}`, `min_grade`, `note` and `source_ids`, which it inherits from its parent when omitted. `co_satisfy` marks a rule that may reuse a course applied elsewhere and adds no hours, such as the founding documents and integrative course rules. `fallback` marks a published substitution, used only when its siblings do not fit and always reported to the student.
+Every node has `id`, `label`, optional `hours {min,max}`, `min_grade`, `note` and `source_ids`, which it inherits from its parent when omitted. `co_satisfy` marks a rule that may reuse a course applied elsewhere and adds no hours, such as the founding documents and integrative course rules. `core_area` names the Carolina Core area of a block, which lets a course required by name take part in an overlay. `fallback` marks a published substitution, used only when its siblings do not fit and always reported to the student.
 
 | `type` | Fields | Met when |
 |---|---|---|

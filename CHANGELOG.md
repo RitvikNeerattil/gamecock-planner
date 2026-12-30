@@ -6,8 +6,22 @@ Changes that have been merged to `main`, by milestone. Nothing has been released
 
 ### In progress
 
-- M4: 15 expected degree audits, worked out by hand for invented students, to test the audit engine against. The audit design was also corrected.
-- M5: plan for the web screens, accessibility and end-to-end tests.
+- M7: 209 of the 216 programs of the 2026-2027 bulletin, each major compared with its major maps.
+
+### M6: Semester plans (2026-12-30)
+
+- Planner that extends the audit model, so a plan is built and checked with the same rules. It follows the official major map where there is one, and respects prerequisites, seasons and the student's course load.
+- `POST /api/v1/plan` and a check for plans the student edits. A plan step in the web app.
+
+### M5: API and web app (2026-12-30)
+
+- Routes for programs, courses and the prerequisite graph.
+- Web flow: upload a transcript, correct what was read, choose programs, read the audit and explore the graph. Student data stays in the browser's memory.
+
+### M4: Degree audit (2026-12-30)
+
+- Audit engine that assigns courses to requirements with a solver, applies sharing, overlay, GPA, repeat and residency rules, and hands every unclear rule to an advisor.
+- 15 audits worked out by hand for invented students, all matched, and a comparison with an exhaustive search on random small catalogs.
 
 ### M3: Transcripts (2026-12-29)
 
