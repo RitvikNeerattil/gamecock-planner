@@ -625,7 +625,8 @@ def search(
     )
     if explain:
         named = blockers(pool, prefs, terms, short=short)
-        # More terms are no help to a course that needs a summer.
+        # Without summers, more terms are no help to a course that needs one.
         summer = bool(named) and all(SUMMER_ONLY in x for x in named)
+        summer = summer and not prefs.include_summers
         reasons = named if summer else reasons + named
     return Outcome("infeasible", blockers=reasons)

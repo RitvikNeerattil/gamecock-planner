@@ -587,11 +587,33 @@ def test_a_low_numbered_course_counts_where_a_program_names_it():
     assert r.outcome == "conditional"  # Three elective hours are still a choice.
 
 
+def test_a_low_numbered_course_counts_for_nothing_but_the_rule_that_names_it():
+    low = "DEMO 100"
+    core = [{"outcome": "AIU", "effective_from": "Fall 2020"}]
+    courses = [course(low, core=core), course(A, core=core), course(B)]
+    aiu = credits("aiu", 3, {"outcomes": ["AIU"]}, component="carolina_core")
+    major, minor = program(aiu), program(named("low", low), pid="minor", kind="minor")
+    r = build([major, minor], courses, [record(low, term="Fall 2026")])
+    assert r.outcome == "conditional"
+    assert [i.label for t in r.terms for i in t.items] == ["aiu"]
+
+
+def test_a_low_numbered_course_can_be_a_published_prerequisite():
+    p = program(named("a", A), prerequisites=named("low", "DEMO 100"))
+    courses = [course("DEMO 100"), course(A)]
+    r = build([p], courses, [record("DEMO 100")])
+    assert (layout(r), r.outcome) == ({"Fall 2027": [A]}, "complete")
+    assert layout(build([p], courses))["Fall 2027"] == ["DEMO 100", A]
+
+
 def test_a_summer_course_in_a_plan_without_summers_is_named():
     courses = [course(A, seasons=["summer"])]
     r = build([in_all(A)], courses)
     assert r.blockers == (f"{A} is offered only in summer, and this plan has no summer terms",)
     assert layout(build([in_all(A)], courses, include_summers=True))["Summer 2028"] == [A]
+    # With summers on, the plan is only too short to reach one.
+    r = build([in_all(A)], courses, include_summers=True, max_terms=1)
+    assert r.blockers[0].startswith("Finish in 1 term")
 
 
 def test_a_plan_keeps_the_option_it_finishes():

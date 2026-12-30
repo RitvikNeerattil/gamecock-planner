@@ -12,6 +12,7 @@ from gamecock.domain.prerequisites import (
     PrereqCourse,
     PrereqExpr,
     PrereqOther,
+    PrereqRange,
 )
 from gamecock.domain.results import PrereqStatus
 from gamecock.domain.student import CourseRecord, TermLabel
@@ -23,15 +24,58 @@ def current(
     items: Sequence[PrereqExpr], records: Sequence[CourseRecord], index: CourseIndex
 ) -> tuple[PrereqExpr, ...]:
     """The alternatives a student can still use. A course that has left the catalog is one only
-    for a student who has it, or when the bulletin names nothing else."""
-    left = tuple(i for i in items if not (isinstance(i, PrereqCourse) and _gone(i, index)))
-    had = {c for r in records for c in index.aliases(r.code)}
-    kept = tuple(i for i in items if i in left or (isinstance(i, PrereqCourse) and i.course in had))
-    return kept if left else tuple(items)
+    for a student who has passed it, or when nothing else is left."""
+
+    def usable(node: PrereqExpr) -> bool:
+        if isinstance(node, PrereqAll):
+            return all(usable(i) for i in node.items)
+        if isinstance(node, PrereqAny):
+            return any(usable(i) for i in node.items)
+        if not isinstance(node, PrereqCourse) or not _gone(node, index):
+            return True
+        return _judge(node, records, None, index, corequisite=False) != "unmet"
+
+    return tuple(i for i in items if usable(i)) or tuple(items)
 
 
 def _gone(node: PrereqCourse, index: CourseIndex) -> bool:
     return bool(index.courses) and not index.equivalents(node.course)
+
+
+def _judge(
+    node: PrereqCourse | PrereqRange,
+    records: Sequence[CourseRecord],
+    term: TermLabel | None,
+    index: CourseIndex,
+    *,
+    corequisite: bool,
+) -> PrereqStatus:
+    """What the student's own courses say about one named condition."""
+    results: list[PrereqStatus] = ["unmet"]
+    for record in records:
+        if record.superseded or record.status in ("withdrawn", "no_credit"):
+            continue
+        codes = index.aliases(record.code)
+        if isinstance(node, PrereqCourse):
+            if node.course not in codes:
+                continue
+        elif not any(node.range.matches(c) for c in codes if re.fullmatch(COURSE_CODE_PATTERN, c)):
+            continue
+        if term and record.term:
+            taken, target = term_key(record.term), term_key(term)
+            if taken > target or (taken == target and not (corequisite or node.concurrent)):
+                continue
+        if record.status == "in_progress":
+            results.append("unresolved" if term and not record.term else "conditional")
+        elif record.status == "unresolved":
+            results.append("unresolved")
+        else:
+            grade = meets_minimum(record.grade or "", node.min_grade, record.origin, record.term)
+            if grade is None or not record.grade:
+                results.append("unresolved")
+            elif grade:
+                return "confirmed"
+    return min(results, key=_ORDER.index)
 
 
 def evaluate(
@@ -53,36 +97,9 @@ def evaluate(
                 return max((visit(i) for i in node.items), key=_ORDER.index)
             return min((visit(i) for i in current(node.items, records, catalog)), key=_ORDER.index)
 
-        # Nobody can take a course that has left the catalog, so its rule is for an advisor.
-        gone = isinstance(node, PrereqCourse) and _gone(node, catalog)
-        results: list[PrereqStatus] = ["unresolved" if gone else "unmet"]
-        for record in records:
-            if record.superseded or record.status in ("withdrawn", "no_credit"):
-                continue
-            codes = catalog.aliases(record.code)
-            if isinstance(node, PrereqCourse):
-                if node.course not in codes:
-                    continue
-            elif not any(
-                node.range.matches(c) for c in codes if re.fullmatch(COURSE_CODE_PATTERN, c)
-            ):
-                continue
-            if term and record.term:
-                taken, target = term_key(record.term), term_key(term)
-                if taken > target or (taken == target and not (corequisite or node.concurrent)):
-                    continue
-            if record.status == "in_progress":
-                results.append("unresolved" if term and not record.term else "conditional")
-            elif record.status == "unresolved":
-                results.append("unresolved")
-            else:
-                grade = meets_minimum(
-                    record.grade or "", node.min_grade, record.origin, record.term
-                )
-                if grade is None or not record.grade:
-                    results.append("unresolved")
-                elif grade:
-                    return "confirmed"
-        return min(results, key=_ORDER.index)
+        found = _judge(node, records, term, catalog, corequisite=corequisite)
+        if found == "unmet" and isinstance(node, PrereqCourse) and _gone(node, catalog):
+            return "unresolved"  # Nobody can take it any more, so its rule is for an advisor.
+        return found
 
     return visit(expr) if expr else "confirmed"

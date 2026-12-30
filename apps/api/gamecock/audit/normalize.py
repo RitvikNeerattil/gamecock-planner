@@ -11,7 +11,13 @@ from gamecock.courses import CourseIndex, term_key
 from gamecock.domain.base import number_of
 from gamecock.domain.catalog import CarolinaCore, Course, Program, Regulations
 from gamecock.domain.grades import GRADE_POINTS, earns_credit, normalize_grade
-from gamecock.domain.requirements import CountNode, CourseNode, CreditsNode, iter_nodes
+from gamecock.domain.requirements import (
+    CountNode,
+    CourseNode,
+    CreditsNode,
+    RequirementNode,
+    iter_nodes,
+)
 from gamecock.domain.student import AuditRequest, CourseRecord
 
 SCALE = 1000
@@ -73,6 +79,12 @@ class Ledger:
     # Attempts in progress at a course already passed, with that finished attempt. Credit is
     # given once, so an assignment may use one of the two.
     retakes: dict[str, str] = field(default_factory=dict)
+
+    def fits_level(self, unit: Unit, node: RequirementNode) -> bool:
+        """A course below the degree credit level counts only for a rule that names it."""
+        lowest = self.catalog.regulations.max_remedial_number
+        low = any((number_of(self.records[i].code) or 999) <= lowest for i in unit.ids)
+        return not low or not unit.codes.isdisjoint(names(node))
 
     def idle(self, used: set[str]) -> dict[str, str]:
         """The attempts that earn nothing because the other one counts, with the reason."""
@@ -147,21 +159,22 @@ def select_programs(request: AuditRequest, available: Iterable[Program]) -> tupl
     return programs
 
 
+def names(node: RequirementNode) -> tuple[str, ...]:
+    """The courses a rule names one by one."""
+    if isinstance(node, CourseNode):
+        return (node.course,)
+    return node.filter.courses if isinstance(node, CountNode | CreditsNode) else ()
+
+
 def named_low(programs: Iterable[Program], index: CourseIndex, highest: int) -> frozenset[str]:
-    """Courses at the remedial level that a program requires by name, such as MUSC 100L. The
-    published program is more specific than the general rule, so they do count."""
+    """Courses at the remedial level that a program names, such as MUSC 100L. The published
+    program is more specific than the general rule, so they count, but only for that rule."""
     return frozenset(
         alias
         for p in programs
-        for root in p.requirements
+        for root in (*p.requirements, *((p.prerequisites,) if p.prerequisites else ()))
         for n in iter_nodes(root)
-        for code in (
-            (n.course,)
-            if isinstance(n, CourseNode)
-            else n.filter.courses
-            if isinstance(n, CountNode | CreditsNode)
-            else ()
-        )
+        for code in names(n)
         if (number_of(code) or 0) <= highest
         for alias in index.aliases(code)
     )
@@ -186,8 +199,8 @@ def normalize(request: AuditRequest, catalog: Catalog, *, planned: Collection[st
     finished: dict[str, str] = {}
     for r in sorted(records.values(), key=lambda r: _priority(r, planned)):
         courses = index.equivalents(r.code)
-        names = index.aliases(r.code)
-        key = min(names)
+        aliases = index.aliases(r.code)
+        key = min(aliases)
         exclusive = index.exclusions(r.code)
         reason = ""
         again = (
@@ -206,7 +219,7 @@ def normalize(request: AuditRequest, catalog: Catalog, *, planned: Collection[st
             reason = "Unknown catalog course. Check the course mapping"
         elif r.status == "completed" and not earns_credit(r.grade or "", r.origin, r.term):
             reason = "Grade earns no degree credit or needs confirmation"
-        elif names & blocked or exclusive.intersection(used):
+        elif aliases & blocked or exclusive.intersection(used):
             reason = "Mutually exclusive course already credited"
         elif key in used and not again and not any(c.repeatable for c in courses):
             reason = "Repeated course already counted"

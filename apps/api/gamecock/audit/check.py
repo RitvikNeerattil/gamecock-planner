@@ -75,7 +75,7 @@ def _ledger(data: Ledger) -> None:
                 else isinstance(n, CountNode | CreditsNode)
                 and u.codes.intersection(n.filter.courses)
                 for p in data.programs
-                for root in p.requirements
+                for root in (*p.requirements, *filter(None, (p.prerequisites,)))
                 for n in iter_nodes(root)
             ),
             "level",
@@ -230,6 +230,15 @@ class _Verifier:
             codes = frozenset().union(*(v.codes for v in singles))
             outcomes = frozenset().union(*(v.outcomes for v in singles))
             _require(u.hours == sum(v.hours for v in singles), "unit hours")
+            if any(
+                (number_of(self.data.records[i].code) or 999)
+                <= self.data.catalog.regulations.max_remedial_number
+                for i in u.ids
+            ):
+                listed = {n.course} if isinstance(n, CourseNode) else set[str]()
+                if isinstance(n, CreditsNode | CountNode):
+                    listed.update(n.filter.courses)
+                _require(bool(codes & listed), "level")
             if isinstance(n, CourseNode):
                 _require(len(singles) == 1 and n.course in codes, "named course")
             elif isinstance(n, CreditsNode | CountNode):

@@ -45,6 +45,28 @@ def test_structured_and_unstructured():
     assert evaluate(None, []) == "confirmed"
 
 
+@pytest.mark.parametrize(
+    ("records", "expected"),
+    [
+        ([], "unmet"),
+        ([record(C, grade="F", status="no_credit")], "unmet"),
+        ([record(C, grade="W", status="withdrawn")], "unmet"),
+        ([record(C, grade="D")], "unmet"),
+        ([record(C, grade="B")], "confirmed"),
+    ],
+)
+@pytest.mark.parametrize("nested", [False, True])
+def test_a_course_that_left_the_catalog_is_no_way_around_one_that_exists(records, expected, nested):
+    index = CourseIndex([course(A), course(B)])
+    old = PrereqCourse(course=C, min_grade="C")
+    records = [*records, record(A)] if nested else records
+    way = PrereqAll(items=(old, PrereqCourse(course=A))) if nested else old
+    rule = PrereqAny(items=(PrereqCourse(course=B), way))
+    assert evaluate(rule, records, index=index) == expected
+    # With no other course to take, an advisor has to say what replaces it.
+    assert evaluate(old, [], index=index) == "unresolved"
+
+
 def test_range_and_corequisite():
     expr = PrereqRange(range=SubjectRange(subject="DEMO", min_number=201))
     records = [record("DEMO 1XX"), record(A, term="Fall 2026")]

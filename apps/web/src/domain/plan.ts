@@ -208,9 +208,8 @@ export function waysOut(blockers: readonly string[], preferences: PlanPreference
   if (has(/^At most .*summer/)) ways.push("Allow more hours in a summer.");
   if (has(/^Finish in /)) {
     if (preferences.max_terms < TERMS_RANGE.max) ways.push("Allow more terms.");
-    if (!preferences.include_summers) ways.push("Use summer terms.");
   }
-  if (has(/ is offered only in summer/) && !ways.includes("Use summer terms.")) {
+  if (has(/^Finish in | is offered only in summer/) && !preferences.include_summers) {
     ways.push("Use summer terms.");
   }
   return ways.length ? ways : ["Choose other programs or options, or ask your advisor."];

@@ -210,6 +210,8 @@ class Problem:
                 continue
             if not unit.hours and isinstance(node, CreditsNode):
                 continue
+            if not ledger.fits_level(unit, node):
+                continue
             grades = [
                 meets_minimum(r.grade or "", s.minimum, r.origin, r.term)
                 for i in unit.ids
