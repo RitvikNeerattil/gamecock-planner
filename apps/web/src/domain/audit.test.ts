@@ -98,6 +98,20 @@ describe("advisor items", () => {
     expect(items[0]!.text).toBe("Reason m1.");
     expect(items[1]!.text).toContain("STAT 512");
   });
+
+  test("include an option in use while the choice is still open", () => {
+    const applied = [{
+      record_id: "r1", code: "STAT 512", hours: 3, counts_for_hours: true, in_progress: false,
+    }];
+    const items = advisorItems(programAudit({
+      requirements: [node("two", { type: "any", status: "partial", children: [
+        node("swap", { ...done, used_fallback: true, applied }),
+        node("unused", { type: "manual", status: "needs_review" }),
+        node("open", { type: "course" }),
+      ] })],
+    }), []);
+    expect(items.map((item) => item.label)).toEqual(["swap"]);
+  });
 });
 
 test("warnings name the course instead of the record id", () => {

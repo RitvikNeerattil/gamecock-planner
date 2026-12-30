@@ -143,9 +143,9 @@ a .icon { font-size: 0.8em; }
 .unofficial { font-size: 0.8125rem; }
 
 /* Tabs of a paper folder: the open one joins the page below it. */
-.steps { display: flex; gap: 0.1875rem; counter-reset: step; }
+.steps { display: flex; flex-wrap: wrap; gap: 0.1875rem; counter-reset: step; }
 /* On phones a tab is as wide as its word: six equal ones cannot hold "Programs". */
-.steps li { flex: 1 1 auto; min-width: 0; max-width: 10rem; counter-increment: step; }
+.steps li { flex: 1 1 auto; min-width: min-content; max-width: 10rem; counter-increment: step; }
 .steps button {
   width: 100%;
   min-height: 2.75rem;
@@ -575,6 +575,11 @@ main > .plan[aria-busy] { gap: 1.5rem; }
   .graph-table td::before { content: attr(data-label) ": "; color: var(--muted); font-size: 0.875rem; }
 }
 
+/* A phone with very large text: a table row becomes a block. */
+@media (max-width: 14rem) {
+  :is(.courses, .rules) :is(tbody, tr, th, td) { display: block; padding-inline: 0; text-align: left; }
+}
+
 /* ---- Wider screens ---- */
 
 @media (min-width: 30rem) {
@@ -616,7 +621,7 @@ main > .plan[aria-busy] { gap: 1.5rem; }
 }
 
 @media print {
-  .steps, .session-tools, .next-step, .skip-link, .actions, .picker, .plan-settings, .plan-controls, .plan-editor, .plan-add, .undo, .building { display: none; }
+  .steps, .session-tools, .session-bar button, .next-step, .skip-link, .actions, .picker, .plan-settings, .plan-controls, .plan-editor, .plan-add, .undo, .building { display: none; }
   .print-only { display: block; }
   .plan-terms { grid-template-columns: 1fr 1fr; }
   .plan-item, .plan-term h3 { break-inside: avoid; }
