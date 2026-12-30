@@ -64,6 +64,8 @@ class Slot:
 @dataclass
 class Problem:
     ledger: Ledger
+    reserved: dict[str, str] = field(default_factory=dict)
+    """Records that stand for a choice still to be made, and the one leaf each may fill."""
     approved: bool = False
     """The best case: an advisor accepts every open grade and every rule we cannot read."""
     slots: dict[str, Slot] = field(default_factory=dict)
@@ -105,7 +107,7 @@ class Problem:
         )
 
     def best_case(self) -> Problem:
-        return Problem(self.ledger, approved=True)
+        return Problem(self.ledger, self.reserved, approved=True)
 
     def unread(self, key: str) -> list[str]:
         """Rules inside a group whose hours are unknown, once an advisor has accepted them."""
@@ -186,6 +188,10 @@ class Problem:
         ledger = self.ledger
         bundle = not isinstance(node, CourseNode) and node.filter.bundle_companions
         for unit in ledger.bundled if bundle else ledger.singles.values():
+            if held := self.reserved.keys() & set(unit.ids):
+                if len(unit.ids) == 1 and self.reserved[next(iter(held))] == s.key:
+                    s.candidates.append(unit)
+                continue
             if isinstance(node, CourseNode):
                 if node.course not in unit.codes:
                     continue

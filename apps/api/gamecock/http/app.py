@@ -19,6 +19,7 @@ from gamecock.http.catalog import router as catalog_router
 from gamecock.http.errors import ErrorDetail, error_response
 from gamecock.http.graph import router as graph_router
 from gamecock.http.middleware import HTTPPolicy
+from gamecock.http.plan import router as plan_router
 from gamecock.http.transcripts import router as transcript_router
 from gamecock.settings import Settings
 
@@ -59,6 +60,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.catalog = repository
     app.include_router(transcript_router)
     app.include_router(audit_router)
+    app.include_router(plan_router)
     app.include_router(catalog_router)
     app.include_router(graph_router)
 

@@ -27,8 +27,10 @@ def describe(f: CourseFilter) -> str:
         groups.append(" or ".join(f.outcomes))
     options = []
     for r in f.ranges:
-        prefix = r.subject or "any subject at level"
-        end = " or higher" if r.max_number == 999 else f" to {r.max_number}"
+        prefix = r.subject or "any course numbered"
+        end = f" to {r.max_number}" if r.max_number > r.min_number else ""
+        if r.max_number == 999:
+            end = " or higher"
         options.append(f"{prefix} {r.min_number}{end}")
     if options:
         groups.append(" or ".join(options))

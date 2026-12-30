@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from gamecock.domain.base import CatalogYear, CourseCode, Hours, Model, Slug
 from gamecock.domain.grades import CreditOrigin
@@ -74,18 +74,46 @@ class PlanPreferences(Model):
     start_term: TermLabel
     max_hours: int = Field(default=16, ge=3, le=21)
     include_summers: bool = False
+    max_summer_hours: int = Field(
+        default=6, ge=1, le=18, description="The student's own limit, not a published rule."
+    )
     max_terms: int = Field(default=12, ge=1, le=18)
+    locked_terms: tuple[TermLabel, ...] = Field(
+        default=(),
+        max_length=18,
+        description="Terms that hold only their locked placements. Nothing is added to them.",
+    )
 
 
-class LockedPlacement(Model):
-    course: CourseCode
+class Placement(Model):
+    """A course, or a choice still to be made for one requirement, in a term."""
+
+    course: CourseCode | None = None
+    requirement: str | None = Field(
+        default=None, max_length=200, description="Placeholder for 'program-id/node-id'."
+    )
+    hours: Hours | None = Field(default=None, description="For a placeholder. Defaults to 3.")
     term: TermLabel
+
+    @model_validator(mode="after")
+    def _one_target(self) -> Self:
+        if (self.course is None) == (self.requirement is None):
+            raise ValueError("set exactly one of course or requirement")
+        return self
 
 
 class PlanRequest(Model):
     audit: AuditRequest
     preferences: PlanPreferences
-    locked: tuple[LockedPlacement, ...] = Field(default=(), max_length=80)
+    locked: tuple[Placement, ...] = Field(default=(), max_length=80)
+
+
+class PlanCheckRequest(Model):
+    """A plan the student edited. It is checked as it stands; nothing is moved."""
+
+    audit: AuditRequest
+    preferences: PlanPreferences
+    placements: tuple[Placement, ...] = Field(max_length=120)
 
 
 class GraphRequest(AuditRequest):
