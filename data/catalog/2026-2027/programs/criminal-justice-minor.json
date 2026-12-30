@@ -1,0 +1,155 @@
+{
+  "id": "criminal-justice-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Criminal Justice Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "prerequisites": {
+    "id": "prerequisite-must-be-passed-with-a-grade-of-c-or-higher",
+    "label": "Prerequisite (Must be passed with a grade of C or higher)",
+    "optional": false,
+    "co_satisfy": false,
+    "fallback": false,
+    "source_ids": [
+      "source-4dc7f0d60b325d0353d71bfc3e6f5eae782dcf68cde04c08522982de001e1c7f"
+    ],
+    "type": "all",
+    "children": [
+      {
+        "id": "crju-101",
+        "label": "CRJU 101",
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "course",
+        "course": "CRJU 101"
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "required-courses",
+      "label": "Required Courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-4dc7f0d60b325d0353d71bfc3e6f5eae782dcf68cde04c08522982de001e1c7f"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "crju-341",
+          "label": "CRJU 341",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "CRJU 341"
+        },
+        {
+          "id": "course-options",
+          "label": "Course options",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 2,
+          "children": [
+            {
+              "id": "crju-311",
+              "label": "CRJU 311",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CRJU 311"
+            },
+            {
+              "id": "crju-312",
+              "label": "CRJU 312",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CRJU 312"
+            },
+            {
+              "id": "crju-313",
+              "label": "CRJU 313",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CRJU 313"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electives",
+      "label": "Electives",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-4dc7f0d60b325d0353d71bfc3e6f5eae782dcf68cde04c08522982de001e1c7f"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "catalog-rule",
+          "label": "Catalog rule",
+          "hours": {
+            "min": 9.0,
+            "max": 9.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "Published selection or condition requires advisor review."
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-4dc7f0d60b325d0353d71bfc3e6f5eae782dcf68cde04c08522982de001e1c7f",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/criminology-criminal-justice/criminal-justice-minor/",
+      "retrieved_at": "2026-12-29T17:24:22.457522Z",
+      "sha256": "d14eab9ee73606bcf0eb4d703bc2618a4212821f8261e670b246d0d9c1a2385f"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 1 rule. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

@@ -11,6 +11,7 @@ from gamecock.audit.normalize import (
     Unit,
     bundle,
     make_unit,
+    named_low,
     ticks,
 )
 from gamecock.audit.problem import Problem, Slot
@@ -132,8 +133,10 @@ def is_open(slot: Slot, index: CourseIndex) -> bool:
         return not index.equivalents(n.course)
     if not isinstance(n, CountNode | CreditsNode):
         return False
+    # With "all", the named courses are the whole choice and the rest only narrows it.
+    named = n.filter.match == "all" and n.filter.courses
     return (
-        bool(n.filter.ranges or n.filter.outcomes)
+        bool((n.filter.ranges or n.filter.outcomes) and not named)
         or len(n.filter.courses) > SHORT_LIST
         or not any(index.equivalents(c) for c in n.filter.courses)
     )
@@ -177,6 +180,8 @@ class Builder:
         self.records = tuple(base.records.values())
         self.map_items = [i for p in base.programs for t in p.major_map for i in t.items]
         self.conflicts = all_conflicts(base)
+        self.lowest = base.catalog.regulations.max_remedial_number
+        self.low = named_low(base.programs, base.index, self.lowest)
         self.items: dict[str, Item] = {}
         self.units: dict[str, Unit] = {}
         self.reserved: dict[str, str] = {}
@@ -192,10 +197,7 @@ class Builder:
             return self.seen[key]
         self.seen[key] = None
         courses = index.equivalents(code)
-        if (
-            not courses
-            or (number_of(code) or 0) <= self.base.catalog.regulations.max_remedial_number
-        ):
+        if not courses or ((number_of(code) or 0) <= self.lowest and code not in self.low):
             return None
         code = code if code in index.courses else courses[0].code
         earlier = [i for i, u in self.base.singles.items() if u.codes & names]
@@ -238,9 +240,11 @@ class Builder:
             self.reserved[rid] = slot.key
 
     def _unmet_names(self, expr: PrereqExpr | None, coreq: bool) -> Iterator[str]:
-        """Courses that could still satisfy a condition the student's record does not."""
+        """Courses that could still satisfy a condition the student's record does not. A course
+        that ends after the plan starts leaves the other ways to meet it open."""
+        start = self.request.preferences.start_term
         if expr is None or (
-            evaluate(expr, self.records, index=self.index, corequisite=coreq) != "unmet"
+            evaluate(expr, self.records, start, index=self.index, corequisite=coreq) != "unmet"
         ):
             return
         match expr:

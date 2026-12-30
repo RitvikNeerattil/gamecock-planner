@@ -1,0 +1,2243 @@
+{
+  "id": "art-studio-bfa",
+  "year": "2026-2027",
+  "kind": "major",
+  "title": "Art Studio, B.F.A.",
+  "degree": "B.F.A.",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 120.0,
+    "max": 120.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "hours": {
+        "min": 32.0,
+        "max": 46.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-25a0b64b50a63d62a4f7db8199b75966efeaa11542854b4af1a3bb6d64477dc3"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "cmw-effective-engaged-and-persuasive-communication-written",
+          "label": "CMW - Effective, Engaged, and Persuasive Communication: Written",
+          "component": "carolina_core",
+          "core_area": "CMW",
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-cmw",
+              "label": "Core CMW",
+              "hours": {
+                "min": 6.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 6.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "CMW"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "arp-analytical-reasoning-and-problem-solving",
+          "label": "ARP - Analytical Reasoning and Problem Solving",
+          "component": "carolina_core",
+          "core_area": "ARP",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-arp",
+              "label": "Core ARP",
+              "hours": {
+                "min": 6.0,
+                "max": 8.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 6.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "ARP"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "sci-scientific-literacy",
+          "label": "SCI - Scientific Literacy",
+          "component": "carolina_core",
+          "core_area": "SCI",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "lab-science",
+              "label": "Laboratory science",
+              "hours": {
+                "min": 8.0,
+                "max": 8.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 2,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "SCI"
+                ],
+                "match": "any",
+                "course_hours": {
+                  "min": 4.0,
+                  "max": 4.0
+                },
+                "bundle_companions": true,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "gfl-global-citizenship-and-multicultural-understanding-foreign-language",
+          "label": "GFL - Global Citizenship and Multicultural Understanding: Foreign Language",
+          "component": "carolina_core",
+          "core_area": "GFL",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "foreign-language-path",
+              "label": "Foreign language proficiency",
+              "hours": {
+                "min": 0.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "language-placement",
+                  "label": "Language placement",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "attest",
+                  "prompt": "Did a placement or exit test show the language level your program asks for?"
+                },
+                {
+                  "id": "language-course",
+                  "label": "Language course 122 or later",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [
+                      "ARAB 122",
+                      "CHIN 122",
+                      "FREN 122",
+                      "GERM 122",
+                      "GREK 122",
+                      "ITAL 122",
+                      "JAPA 122",
+                      "LATN 122",
+                      "PORT 122",
+                      "RUSS 122",
+                      "SPAN 122"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ghs-global-citizenship-and-multicultural-understanding-historical-thinking",
+          "label": "GHS - Global Citizenship and Multicultural Understanding: Historical Thinking",
+          "component": "carolina_core",
+          "core_area": "GHS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-ghs",
+              "label": "Core GHS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "GHS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "gss-global-citizenship-and-multicultural-understanding-social-sciences",
+          "label": "GSS - Global Citizenship and Multicultural Understanding: Social Sciences",
+          "component": "carolina_core",
+          "core_area": "GSS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-gss",
+              "label": "Core GSS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "GSS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "aiu-aesthetic-and-interpretive-understanding",
+          "label": "AIU - Aesthetic and Interpretive Understanding",
+          "component": "carolina_core",
+          "core_area": "AIU",
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "arth-106",
+              "label": "ARTH 106",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ARTH 106"
+            }
+          ]
+        },
+        {
+          "id": "cms-effective-engaged-and-persuasive-communication-spoken-component",
+          "label": "CMS - Effective, Engaged, and Persuasive Communication: Spoken Component",
+          "component": "carolina_core",
+          "core_area": "CMS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-cms",
+              "label": "Core CMS",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "CMS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "inf-information-literacy",
+          "label": "INF - Information Literacy",
+          "component": "carolina_core",
+          "core_area": "INF",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-inf",
+              "label": "Core INF",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "INF"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "vsr-values-ethics-and-social-responsibility",
+          "label": "VSR - Values, Ethics, and Social Responsibility",
+          "component": "carolina_core",
+          "core_area": "VSR",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-vsr",
+              "label": "Core VSR",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "VSR"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "college-requirements",
+      "label": "College Requirements",
+      "component": "college",
+      "hours": {
+        "min": 15.0,
+        "max": 18.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-25a0b64b50a63d62a4f7db8199b75966efeaa11542854b4af1a3bb6d64477dc3"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "foreign-language",
+          "label": "Foreign Language",
+          "component": "college",
+          "hours": {
+            "min": 0.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "foreign-language-path.2",
+              "label": "Foreign language proficiency",
+              "hours": {
+                "min": 0.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": true,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "language-placement.2",
+                  "label": "Language placement",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "attest",
+                  "prompt": "Did a placement or exit test show the language level your program asks for?"
+                },
+                {
+                  "id": "language-course.2",
+                  "label": "Language course 122 or later",
+                  "optional": false,
+                  "co_satisfy": true,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [
+                      "ARAB 122",
+                      "CHIN 122",
+                      "FREN 122",
+                      "GERM 122",
+                      "GREK 122",
+                      "ITAL 122",
+                      "JAPA 122",
+                      "LATN 122",
+                      "PORT 122",
+                      "RUSS 122",
+                      "SPAN 122"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "history",
+          "label": "History",
+          "component": "college",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "history-course",
+              "label": "U.S. or non-U.S. history course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-25a0b64b50a63d62a4f7db8199b75966efeaa11542854b4af1a3bb6d64477dc3",
+                "source-125938d20bb8830eb6a71b6351b49cd273b54f1b793f16163afa012b58329437"
+              ],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [
+                  "ARTH 107",
+                  "FAME 300",
+                  "GERM 280",
+                  "HIST 101",
+                  "HIST 102",
+                  "HIST 103",
+                  "HIST 104",
+                  "HIST 105",
+                  "HIST 106",
+                  "HIST 108",
+                  "HIST 109",
+                  "HIST 110",
+                  "HIST 111",
+                  "HIST 112",
+                  "HIST 201",
+                  "HIST 214",
+                  "JSTU 101",
+                  "SOST 201",
+                  "SOST 202"
+                ],
+                "ranges": [],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            },
+            {
+              "id": "history-mix",
+              "label": "One U.S. and one non-U.S. history course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "attest",
+              "prompt": "Of your Carolina Core history course and this one, is one U.S. history and the other non-U.S. history?"
+            }
+          ]
+        },
+        {
+          "id": "social-science",
+          "label": "Social Science",
+          "component": "college",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "social-science-courses",
+              "label": "Social Science Courses",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-25a0b64b50a63d62a4f7db8199b75966efeaa11542854b4af1a3bb6d64477dc3",
+                "source-3fb8c5529733a4b01bf56a10bbc221fb5f0f3621d103ee7749c8ba01e8f773af"
+              ],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [
+                  "AFAM 201",
+                  "LASP 301",
+                  "LASP 311",
+                  "LASP 315",
+                  "LASP 322",
+                  "LASP 325",
+                  "LASP 351",
+                  "LASP 398",
+                  "LASP 425",
+                  "LASP 451",
+                  "LING 101",
+                  "LING 300",
+                  "LING 340",
+                  "LING 405",
+                  "LING 442",
+                  "LING 505",
+                  "LING 540",
+                  "LING 541",
+                  "LING 542",
+                  "LING 543",
+                  "LING 545",
+                  "LING 567",
+                  "LING 570",
+                  "LING 600",
+                  "RELG 101",
+                  "SOST 298",
+                  "SOST 299",
+                  "SOST 301",
+                  "SOST 302",
+                  "SOST 305",
+                  "SOST 405",
+                  "WGST 112",
+                  "WGST 210",
+                  "WGST 300",
+                  "WGST 301",
+                  "WGST 304",
+                  "WGST 305",
+                  "WGST 307",
+                  "WGST 308",
+                  "WGST 310",
+                  "WGST 351",
+                  "WGST 352",
+                  "WGST 381",
+                  "WGST 430",
+                  "WGST 454",
+                  "WGST 525",
+                  "WGST 554",
+                  "WGST 555"
+                ],
+                "ranges": [
+                  {
+                    "subject": "ANTH",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "COLA",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "CRJU",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "CYBR",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ECON",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "GEOG",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "GLST",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "POLI",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "PSYC",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "SOCY",
+                    "min_number": 101,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [
+                  "ANTH 161",
+                  "CRJU 202",
+                  "CRJU 399",
+                  "CRJU 494",
+                  "CYBR 399",
+                  "CYBR 498",
+                  "CYBR 499",
+                  "GEOG 105",
+                  "GEOG 201",
+                  "GEOG 202",
+                  "GLST 107",
+                  "GLST 220",
+                  "GLST 308",
+                  "GLST 369",
+                  "GLST 370",
+                  "GLST 378",
+                  "GLST 401",
+                  "GLST 490",
+                  "PSYC 120",
+                  "PSYC 220",
+                  "PSYC 221",
+                  "PSYC 226",
+                  "PSYC 227",
+                  "PSYC 228",
+                  "SOCY 220"
+                ],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "fine-arts-humanities",
+          "label": "Fine Arts/Humanities",
+          "component": "college",
+          "hours": {
+            "min": 9.0,
+            "max": 9.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "course-options",
+              "label": "Course options",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "choose-course",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "arth-335",
+                      "label": "ARTH 335",
+                      "hours": {
+                        "min": 3.0,
+                        "max": 3.0
+                      },
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTH 335"
+                    },
+                    {
+                      "id": "arth-341",
+                      "label": "ARTH 341",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTH 341"
+                    },
+                    {
+                      "id": "arth-342",
+                      "label": "ARTH 342",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTH 342"
+                    },
+                    {
+                      "id": "arth-535",
+                      "label": "ARTH 535",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTH 535"
+                    },
+                    {
+                      "id": "arth-536",
+                      "label": "ARTH 536",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTH 536"
+                    },
+                    {
+                      "id": "arth-537",
+                      "label": "ARTH 537",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTH 537"
+                    },
+                    {
+                      "id": "arth-539",
+                      "label": "ARTH 539",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTH 539"
+                    },
+                    {
+                      "id": "arth-545",
+                      "label": "ARTH 545",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTH 545"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "catalog-rule",
+              "label": "Catalog rule",
+              "hours": {
+                "min": 6.0,
+                "max": 6.0
+              },
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "Published selection or condition requires advisor review."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "program-requirements",
+      "label": "Program Requirements",
+      "component": "program",
+      "hours": {
+        "min": 0.0,
+        "max": 10.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-25a0b64b50a63d62a4f7db8199b75966efeaa11542854b4af1a3bb6d64477dc3"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "cognate-or-minor-optional",
+          "label": "Cognate or Minor Optional",
+          "component": "program",
+          "hours": {
+            "min": 0.0,
+            "max": 18.0
+          },
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "Optional. See the bulletin for what it asks."
+        },
+        {
+          "id": "electives",
+          "label": "Electives",
+          "component": "program",
+          "hours": {
+            "min": 0.0,
+            "max": 10.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "free-electives",
+              "label": "Free electives",
+              "component": "elective",
+              "hours": {
+                "min": 0.0,
+                "max": 10.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 0.0,
+              "fill_to_total": true,
+              "filter": {
+                "courses": [],
+                "ranges": [
+                  {
+                    "min_number": 101,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "major-requirements",
+      "label": "Major Requirements",
+      "component": "major",
+      "hours": {
+        "min": 63.0,
+        "max": 63.0
+      },
+      "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-25a0b64b50a63d62a4f7db8199b75966efeaa11542854b4af1a3bb6d64477dc3"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "studio-foundations",
+          "label": "Studio Foundations",
+          "component": "major",
+          "hours": {
+            "min": 12.0,
+            "max": 12.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "arts-102",
+              "label": "ARTS 102",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ARTS 102"
+            },
+            {
+              "id": "arts-103",
+              "label": "ARTS 103",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ARTS 103"
+            },
+            {
+              "id": "arts-104",
+              "label": "ARTS 104",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ARTS 104"
+            }
+          ]
+        },
+        {
+          "id": "choose-concentration",
+          "label": "Choose a concentration",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "ceramics-concentration",
+              "label": "Ceramics Concentration",
+              "component": "major",
+              "hours": {
+                "min": 51.0,
+                "max": 51.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "course-options.2",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 3,
+                  "children": [
+                    {
+                      "id": "arts-210",
+                      "label": "ARTS 210",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 210"
+                    },
+                    {
+                      "id": "arts-215",
+                      "label": "ARTS 215",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 215"
+                    },
+                    {
+                      "id": "arts-220",
+                      "label": "ARTS 220",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 220"
+                    },
+                    {
+                      "id": "arts-225",
+                      "label": "ARTS 225",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 225"
+                    },
+                    {
+                      "id": "arts-230",
+                      "label": "ARTS 230",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 230"
+                    },
+                    {
+                      "id": "arts-261",
+                      "label": "ARTS 261",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 261"
+                    }
+                  ]
+                },
+                {
+                  "id": "arts-320",
+                  "label": "ARTS 320",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 320"
+                },
+                {
+                  "id": "arts-321",
+                  "label": "ARTS 321",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 321"
+                },
+                {
+                  "id": "arts-420",
+                  "label": "ARTS 420",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 420"
+                },
+                {
+                  "id": "arts-490",
+                  "label": "ARTS 490",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 490"
+                },
+                {
+                  "id": "course-options.3",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "Choice count or filters require advisor review."
+                },
+                {
+                  "id": "published-condition",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                }
+              ]
+            },
+            {
+              "id": "graphic-design-and-illustration-concentration",
+              "label": "Graphic Design and Illustration Concentration",
+              "component": "major",
+              "hours": {
+                "min": 51.0,
+                "max": 51.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "arts-245",
+                  "label": "ARTS 245",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 245"
+                },
+                {
+                  "id": "arts-246",
+                  "label": "ARTS 246",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 246"
+                },
+                {
+                  "id": "arts-265",
+                  "label": "ARTS 265",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 265"
+                },
+                {
+                  "id": "arts-266",
+                  "label": "ARTS 266",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 266"
+                },
+                {
+                  "id": "arts-345",
+                  "label": "ARTS 345",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 345"
+                },
+                {
+                  "id": "arts-346",
+                  "label": "ARTS 346",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 346"
+                },
+                {
+                  "id": "arts-347",
+                  "label": "ARTS 347",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 347"
+                },
+                {
+                  "id": "arts-448",
+                  "label": "ARTS 448",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 448"
+                },
+                {
+                  "id": "arts-465",
+                  "label": "ARTS 465",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 465"
+                },
+                {
+                  "id": "svad-499.2",
+                  "label": "SVAD 499",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "SVAD 499"
+                },
+                {
+                  "id": "course-options.4",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "Choice count or filters require advisor review."
+                },
+                {
+                  "id": "limit-on-the-selection",
+                  "label": "Limit on the selection",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                }
+              ]
+            },
+            {
+              "id": "drawing-concentration",
+              "label": "Drawing Concentration",
+              "component": "major",
+              "hours": {
+                "min": 51.0,
+                "max": 51.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "course-options.5",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "Choice count or filters require advisor review."
+                },
+                {
+                  "id": "arts-330",
+                  "label": "ARTS 330",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 330"
+                },
+                {
+                  "id": "arts-331",
+                  "label": "ARTS 331",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 331"
+                },
+                {
+                  "id": "arts-430",
+                  "label": "ARTS 430",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 430"
+                },
+                {
+                  "id": "arts-490.2",
+                  "label": "ARTS 490",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 490"
+                },
+                {
+                  "id": "course-options.6",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "Choice count or filters require advisor review."
+                },
+                {
+                  "id": "published-condition.2",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                }
+              ]
+            },
+            {
+              "id": "painting-concentration",
+              "label": "Painting Concentration",
+              "component": "major",
+              "hours": {
+                "min": 51.0,
+                "max": 51.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "course-options.7",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 3,
+                  "children": [
+                    {
+                      "id": "arts-210.3",
+                      "label": "ARTS 210",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 210"
+                    },
+                    {
+                      "id": "arts-215.3",
+                      "label": "ARTS 215",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 215"
+                    },
+                    {
+                      "id": "arts-220.3",
+                      "label": "ARTS 220",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 220"
+                    },
+                    {
+                      "id": "arts-225.3",
+                      "label": "ARTS 225",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 225"
+                    },
+                    {
+                      "id": "arts-230.3",
+                      "label": "ARTS 230",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 230"
+                    }
+                  ]
+                },
+                {
+                  "id": "arts-310",
+                  "label": "ARTS 310",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 310"
+                },
+                {
+                  "id": "arts-311",
+                  "label": "ARTS 311",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 311"
+                },
+                {
+                  "id": "arts-410",
+                  "label": "ARTS 410",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 410"
+                },
+                {
+                  "id": "arts-490.3",
+                  "label": "ARTS 490",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 490"
+                },
+                {
+                  "id": "course-options.8",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "Choice count or filters require advisor review."
+                },
+                {
+                  "id": "published-condition.3",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                }
+              ]
+            },
+            {
+              "id": "photography-concentration",
+              "label": "Photography Concentration",
+              "component": "major",
+              "hours": {
+                "min": 51.0,
+                "max": 51.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "course-options.9",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 3,
+                  "children": [
+                    {
+                      "id": "arts-210.4",
+                      "label": "ARTS 210",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 210"
+                    },
+                    {
+                      "id": "arts-215.4",
+                      "label": "ARTS 215",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 215"
+                    },
+                    {
+                      "id": "arts-220.4",
+                      "label": "ARTS 220",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 220"
+                    },
+                    {
+                      "id": "arts-225.4",
+                      "label": "ARTS 225",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 225"
+                    },
+                    {
+                      "id": "arts-230.4",
+                      "label": "ARTS 230",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 230"
+                    },
+                    {
+                      "id": "arts-261.3",
+                      "label": "ARTS 261",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 261"
+                    }
+                  ]
+                },
+                {
+                  "id": "arts-360",
+                  "label": "ARTS 360",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 360"
+                },
+                {
+                  "id": "arts-361",
+                  "label": "ARTS 361",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 361"
+                },
+                {
+                  "id": "arts-460",
+                  "label": "ARTS 460",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 460"
+                },
+                {
+                  "id": "arts-490.4",
+                  "label": "ARTS 490",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 490"
+                },
+                {
+                  "id": "course-options.10",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "Choice count or filters require advisor review."
+                },
+                {
+                  "id": "published-condition.4",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                }
+              ]
+            },
+            {
+              "id": "printmaking-concentration",
+              "label": "Printmaking Concentration",
+              "component": "major",
+              "hours": {
+                "min": 51.0,
+                "max": 51.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "course-options.11",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 3,
+                  "children": [
+                    {
+                      "id": "arts-210.5",
+                      "label": "ARTS 210",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 210"
+                    },
+                    {
+                      "id": "arts-215.5",
+                      "label": "ARTS 215",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 215"
+                    },
+                    {
+                      "id": "arts-220.5",
+                      "label": "ARTS 220",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 220"
+                    },
+                    {
+                      "id": "arts-225.5",
+                      "label": "ARTS 225",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 225"
+                    },
+                    {
+                      "id": "arts-230.5",
+                      "label": "ARTS 230",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 230"
+                    },
+                    {
+                      "id": "arts-261.4",
+                      "label": "ARTS 261",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 261"
+                    }
+                  ]
+                },
+                {
+                  "id": "arts-315",
+                  "label": "ARTS 315",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 315"
+                },
+                {
+                  "id": "arts-316.3",
+                  "label": "ARTS 316",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 316"
+                },
+                {
+                  "id": "arts-415.2",
+                  "label": "ARTS 415",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 415"
+                },
+                {
+                  "id": "arts-490.5",
+                  "label": "ARTS 490",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 490"
+                },
+                {
+                  "id": "course-options.12",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "Choice count or filters require advisor review."
+                },
+                {
+                  "id": "published-condition.5",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                }
+              ]
+            },
+            {
+              "id": "3d-sculpture-concentration",
+              "label": "3D/Sculpture Concentration",
+              "component": "major",
+              "hours": {
+                "min": 51.0,
+                "max": 51.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "course-options.13",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 3,
+                  "children": [
+                    {
+                      "id": "arts-210.6",
+                      "label": "ARTS 210",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 210"
+                    },
+                    {
+                      "id": "arts-215.6",
+                      "label": "ARTS 215",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 215"
+                    },
+                    {
+                      "id": "arts-220.6",
+                      "label": "ARTS 220",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 220"
+                    },
+                    {
+                      "id": "arts-225.6",
+                      "label": "ARTS 225",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 225"
+                    },
+                    {
+                      "id": "arts-230.6",
+                      "label": "ARTS 230",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 230"
+                    },
+                    {
+                      "id": "arts-261.5",
+                      "label": "ARTS 261",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ARTS 261"
+                    }
+                  ]
+                },
+                {
+                  "id": "arts-325.2",
+                  "label": "ARTS 325",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 325"
+                },
+                {
+                  "id": "arts-326.2",
+                  "label": "ARTS 326",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 326"
+                },
+                {
+                  "id": "arts-425",
+                  "label": "ARTS 425",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 425"
+                },
+                {
+                  "id": "arts-490.6",
+                  "label": "ARTS 490",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ARTS 490"
+                },
+                {
+                  "id": "course-options.14",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "Choice count or filters require advisor review."
+                },
+                {
+                  "id": "published-condition.6",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "founding-documents",
+      "label": "Founding Documents",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-25a0b64b50a63d62a4f7db8199b75966efeaa11542854b4af1a3bb6d64477dc3",
+        "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3"
+      ],
+      "type": "credits",
+      "required_hours": 3.0,
+      "fill_to_total": false,
+      "filter": {
+        "courses": [
+          "AFAM 200",
+          "HIST 111",
+          "HIST 201",
+          "HIST 470",
+          "POLI 201",
+          "POLI 304",
+          "POLI 450",
+          "POLI 451",
+          "POLI 452",
+          "SCHC 327"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    },
+    {
+      "id": "integrative-course",
+      "label": "Integrative course",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e"
+      ],
+      "type": "count",
+      "n": 1,
+      "filter": {
+        "courses": [
+          "ARTS 447",
+          "ARTS 448",
+          "ARTS 490",
+          "ARTS 500",
+          "ARTS 510",
+          "ARTS 511",
+          "ARTS 517",
+          "ARTS 520",
+          "ARTS 521",
+          "ARTS 525",
+          "ARTS 526",
+          "ARTS 530",
+          "ARTS 531",
+          "ARTS 560",
+          "ARTS 561"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.0,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [
+    {
+      "a": {
+        "component": "carolina_core",
+        "where": "this"
+      },
+      "b": {
+        "component": "minor",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-25a0b64b50a63d62a4f7db8199b75966efeaa11542854b4af1a3bb6d64477dc3"
+    },
+    {
+      "a": {
+        "component": "major",
+        "where": "this"
+      },
+      "b": {
+        "component": "minor",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-25a0b64b50a63d62a4f7db8199b75966efeaa11542854b4af1a3bb6d64477dc3"
+    }
+  ],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-25a0b64b50a63d62a4f7db8199b75966efeaa11542854b4af1a3bb6d64477dc3",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/visual-art-design/art-studio-bfa/",
+      "retrieved_at": "2026-12-29T17:27:20.306324Z",
+      "sha256": "92d40e0fab2c3e15f7194969e96d823be4e5a8e8428ed4767b31080ee5e7c9ba"
+    },
+    {
+      "id": "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/founding-document-courses/",
+      "retrieved_at": "2026-12-29T17:20:48.044642Z",
+      "sha256": "7f6cfbe5f7a99d92ab9591b19aa19b7dba054aed06a40a14b950d720c049869d"
+    },
+    {
+      "id": "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/carolina-core-courses/",
+      "retrieved_at": "2026-12-29T17:20:46.765919Z",
+      "sha256": "d340592c4f3c02133464902c0e75fd93af188dbca1beef19092c04045686db0a"
+    },
+    {
+      "id": "source-3fb8c5529733a4b01bf56a10bbc221fb5f0f3621d103ee7749c8ba01e8f773af",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/courses-acceptable-social-science/",
+      "retrieved_at": "2026-12-29T17:24:19.930171Z",
+      "sha256": "a99c4a00e67b8d5d513e6fd42cf91c9533c259402fc40bbe070c11a675d7ad3f"
+    },
+    {
+      "id": "source-125938d20bb8830eb6a71b6351b49cd273b54f1b793f16163afa012b58329437",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/history-requirement/",
+      "retrieved_at": "2026-12-29T17:25:08.110806Z",
+      "sha256": "d4e758d0d5c14c3b051e602b967b54f3816b977b0f24b6a6bb975973f4214ac0"
+    },
+    {
+      "id": "source-ae431170f02a71f38306cf91cee4e4e0b4f6813788a2de49d767523c1f91a671",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_arts-bfa-ceramics_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:12.218051Z",
+      "sha256": "4f37346f6400754a5cdf76fddad09e45e91bfe27d51d0a89aecf5121d18fa85e"
+    },
+    {
+      "id": "source-abb95a0a74c19d42c1493e67015f08fdcbd8a5989b2fd56706ca956499c7f5b5",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_arts-bfa-drawing_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:13.354664Z",
+      "sha256": "7a574319caeebd64109c44174736d07a6d9d90fdcd1980dbb8352d56c76d698c"
+    },
+    {
+      "id": "source-363f2843022978c75fe55c7ae8928bb1ad6cb81d1dcc40e18ffd1bed69d0f8ac",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_arts-bfa-graphic-design_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:14.517961Z",
+      "sha256": "bd1dcc7ed4d37c07638e1392e268f4c9232eff15005b1a44d60514ba378080aa"
+    },
+    {
+      "id": "source-ba3a8491e861f999307b69229d8d8688c8c813f0b8ed3413c1a43ceb8a0b2cbd",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_arts-bfa-painting_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:15.648194Z",
+      "sha256": "b4f6fa2e6f30193802cafa2af671af080685229f59e41a60d1f4605c69594581"
+    },
+    {
+      "id": "source-3342b4cb95e05e1a3765fcb9c0fd56b7367da89e33e3dfd548ec1d2b99492d9e",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_arts-bfa-photography_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:16.793734Z",
+      "sha256": "0e66a0300aad38a83edb54b798f82268356c34869051b95757b0b9ce88a33865"
+    },
+    {
+      "id": "source-416fba6805a6bfd395ac4e4e0c02c0760edc748f0b5eae84745b6703ab30e96d",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_arts-bfa-printmaking_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:17.926455Z",
+      "sha256": "73d2c9070634f45f061995f844fd8a41bfdf20aaf9522abc7e4b8594bab4beab"
+    },
+    {
+      "id": "source-a1c94e3154f24da44d3eb3c9a977f74cd1649208eb2a0cfaa36c357bea51c7b1",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_arts-bfa-sculpture_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:19.071793Z",
+      "sha256": "060e1ede1290f2699f048d08ba4a0e26ca9f21ba7e4bac447bc71aed284cc0f8"
+    },
+    {
+      "id": "source-4e5a25e5af6636378f50cbd4f58c1dcff04d77156029bb95b4ac2e87d99c9f44",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/",
+      "retrieved_at": "2026-12-29T17:23:51.495443Z",
+      "sha256": "7730142aa145eb64c4bb78baa91ec2ee4a1f6f8e0a3a6b813b4bf00174ffa13d"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Major maps name 34 of the 47 courses these requirements name, with the same minimum grade. Official sources differ on 8 points, still open. An advisor has to check 16 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": [
+    "art-studio-bfa-grade-ebe420ba0a589c",
+    "art-studio-bfa-term-00160dc0247848",
+    "art-studio-bfa-term-10704e5b0d919b",
+    "art-studio-bfa-term-57f68edcb8c819",
+    "art-studio-bfa-term-5ded577e7763ce",
+    "art-studio-bfa-term-9ac24d70ab7d3c",
+    "art-studio-bfa-term-afdfa9aedf0408",
+    "art-studio-bfa-term-b51136e1787919"
+  ]
+}

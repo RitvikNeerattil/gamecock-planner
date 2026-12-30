@@ -214,6 +214,11 @@ export interface components {
              */
             component?: ("carolina_core" | "college" | "program" | "major" | "minor" | "elective") | null;
             /**
+             * Core Area
+             * @description The Carolina Core area this block stands for, inherited like `component`. It lets a course that is required by name take part in an overlay.
+             */
+            core_area?: ("AIU" | "ARP" | "CMS" | "CMW" | "GFL" | "GHS" | "GSS" | "INF" | "SCI" | "VSR") | null;
+            /**
              * Fallback
              * @description Permitted substitution inside an `any` node. Siblings are preferred, and using it is reported to the student for confirmation.
              * @default false
@@ -265,6 +270,11 @@ export interface components {
              * @description Inherited from the nearest ancestor when omitted.
              */
             component?: ("carolina_core" | "college" | "program" | "major" | "minor" | "elective") | null;
+            /**
+             * Core Area
+             * @description The Carolina Core area this block stands for, inherited like `component`. It lets a course that is required by name take part in an overlay.
+             */
+            core_area?: ("AIU" | "ARP" | "CMS" | "CMW" | "GFL" | "GHS" | "GSS" | "INF" | "SCI" | "VSR") | null;
             /**
              * Fallback
              * @description Permitted substitution inside an `any` node. Siblings are preferred, and using it is reported to the student for confirmation.
@@ -343,6 +353,11 @@ export interface components {
              * @description Inherited from the nearest ancestor when omitted.
              */
             component?: ("carolina_core" | "college" | "program" | "major" | "minor" | "elective") | null;
+            /**
+             * Core Area
+             * @description The Carolina Core area this block stands for, inherited like `component`. It lets a course that is required by name take part in an overlay.
+             */
+            core_area?: ("AIU" | "ARP" | "CMS" | "CMW" | "GFL" | "GHS" | "GSS" | "INF" | "SCI" | "VSR") | null;
             /**
              * Fallback
              * @description Permitted substitution inside an `any` node. Siblings are preferred, and using it is reported to the student for confirmation.
@@ -531,6 +546,11 @@ export interface components {
         /** CountNode */
         CountNode: {
             /**
+             * Applied In
+             * @description Counts only courses that this program also applies to that component. For a rule about another choice, such as one of its courses having to fulfill the Core.
+             */
+            applied_in?: ("carolina_core" | "college" | "program" | "major" | "minor" | "elective") | null;
+            /**
              * Co Satisfy
              * @description May reuse a course applied anywhere else, in any program, regardless of sharing rules and exclusive components. Adds no hours itself: a course used only here still counts toward the degree total as elective credit.
              * @default false
@@ -541,6 +561,11 @@ export interface components {
              * @description Inherited from the nearest ancestor when omitted.
              */
             component?: ("carolina_core" | "college" | "program" | "major" | "minor" | "elective") | null;
+            /**
+             * Core Area
+             * @description The Carolina Core area this block stands for, inherited like `component`. It lets a course that is required by name take part in an overlay.
+             */
+            core_area?: ("AIU" | "ARP" | "CMS" | "CMW" | "GFL" | "GHS" | "GSS" | "INF" | "SCI" | "VSR") | null;
             /**
              * Fallback
              * @description Permitted substitution inside an `any` node. Siblings are preferred, and using it is reported to the student for confirmation.
@@ -719,6 +744,11 @@ export interface components {
              * @description Inherited from the nearest ancestor when omitted.
              */
             component?: ("carolina_core" | "college" | "program" | "major" | "minor" | "elective") | null;
+            /**
+             * Core Area
+             * @description The Carolina Core area this block stands for, inherited like `component`. It lets a course that is required by name take part in an overlay.
+             */
+            core_area?: ("AIU" | "ARP" | "CMS" | "CMW" | "GFL" | "GHS" | "GSS" | "INF" | "SCI" | "VSR") | null;
             /** Course */
             course: string;
             /**
@@ -825,6 +855,11 @@ export interface components {
              * @description Inherited from the nearest ancestor when omitted.
              */
             component?: ("carolina_core" | "college" | "program" | "major" | "minor" | "elective") | null;
+            /**
+             * Core Area
+             * @description The Carolina Core area this block stands for, inherited like `component`. It lets a course that is required by name take part in an overlay.
+             */
+            core_area?: ("AIU" | "ARP" | "CMS" | "CMW" | "GFL" | "GHS" | "GSS" | "INF" | "SCI" | "VSR") | null;
             /**
              * Fallback
              * @description Permitted substitution inside an `any` node. Siblings are preferred, and using it is reported to the student for confirmation.
@@ -1180,6 +1215,11 @@ export interface components {
              * @description Inherited from the nearest ancestor when omitted.
              */
             component?: ("carolina_core" | "college" | "program" | "major" | "minor" | "elective") | null;
+            /**
+             * Core Area
+             * @description The Carolina Core area this block stands for, inherited like `component`. It lets a course that is required by name take part in an overlay.
+             */
+            core_area?: ("AIU" | "ARP" | "CMS" | "CMW" | "GFL" | "GHS" | "GSS" | "INF" | "SCI" | "VSR") | null;
             /**
              * Fallback
              * @description Permitted substitution inside an `any` node. Siblings are preferred, and using it is reported to the student for confirmation.

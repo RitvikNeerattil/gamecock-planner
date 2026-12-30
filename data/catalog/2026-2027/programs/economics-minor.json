@@ -1,0 +1,309 @@
+{
+  "id": "economics-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Economics Minor",
+  "college": "Darla Moore School of Business",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "prerequisites": {
+    "id": "prerequisite-course",
+    "label": "Prerequisite Course",
+    "hours": {
+      "min": 3.0,
+      "max": 3.0
+    },
+    "optional": false,
+    "co_satisfy": false,
+    "fallback": false,
+    "source_ids": [
+      "source-5ebe240ba6503e43f1555d973f34f7229bd09126e32787cf2c273e108c8995a5"
+    ],
+    "type": "all",
+    "children": [
+      {
+        "id": "choose-course",
+        "label": "Choose a course",
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "any",
+        "n": 1,
+        "children": [
+          {
+            "id": "math-122",
+            "label": "MATH 122",
+            "hours": {
+              "min": 3.0,
+              "max": 3.0
+            },
+            "optional": false,
+            "co_satisfy": false,
+            "fallback": false,
+            "source_ids": [],
+            "type": "course",
+            "course": "MATH 122"
+          },
+          {
+            "id": "math-141",
+            "label": "MATH 141",
+            "optional": false,
+            "co_satisfy": false,
+            "fallback": false,
+            "source_ids": [],
+            "type": "course",
+            "course": "MATH 141"
+          }
+        ]
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "required-courses",
+      "label": "Required Courses",
+      "component": "minor",
+      "hours": {
+        "min": 6.0,
+        "max": 12.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-5ebe240ba6503e43f1555d973f34f7229bd09126e32787cf2c273e108c8995a5"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "course-options",
+          "label": "Course options",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "econ-221-and-econ-222",
+              "label": "ECON 221 and ECON 222",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "econ-221",
+                  "label": "ECON 221",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECON 221"
+                },
+                {
+                  "id": "econ-222",
+                  "label": "ECON 222",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECON 222"
+                }
+              ]
+            },
+            {
+              "id": "econ-224-and-econ-221",
+              "label": "ECON 224 and ECON 221",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "econ-224",
+                  "label": "ECON 224",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECON 224"
+                },
+                {
+                  "id": "econ-221.2",
+                  "label": "ECON 221",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECON 221"
+                }
+              ]
+            },
+            {
+              "id": "econ-224-and-econ-222",
+              "label": "ECON 224 and ECON 222",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "econ-224.2",
+                  "label": "ECON 224",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECON 224"
+                },
+                {
+                  "id": "econ-222.2",
+                  "label": "ECON 222",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECON 222"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "econ-321",
+          "label": "ECON 321",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECON 321"
+        },
+        {
+          "id": "econ-322",
+          "label": "ECON 322",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECON 322"
+        },
+        {
+          "id": "published-condition",
+          "label": "Published condition",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        },
+        {
+          "id": "course-substitution",
+          "label": "Course substitution",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        }
+      ]
+    },
+    {
+      "id": "electives",
+      "label": "Electives",
+      "component": "minor",
+      "hours": {
+        "min": 6.0,
+        "max": 12.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-5ebe240ba6503e43f1555d973f34f7229bd09126e32787cf2c273e108c8995a5"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "subject-electives",
+          "label": "Subject electives",
+          "hours": {
+            "min": 6.0,
+            "max": 12.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 6.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "subject": "ECON",
+                "min_number": 300,
+                "max_number": 999
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [
+              "ECON 499",
+              "ECON 511"
+            ],
+            "exclude_ranges": []
+          }
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-5ebe240ba6503e43f1555d973f34f7229bd09126e32787cf2c273e108c8995a5",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/business/economics-minor/",
+      "retrieved_at": "2026-12-29T17:27:33.001055Z",
+      "sha256": "b33a072fb1776c33f96310835a045a46ea87e8aff246a87fe3cd5e5558550075"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 2 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

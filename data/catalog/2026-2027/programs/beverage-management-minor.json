@@ -1,0 +1,223 @@
+{
+  "id": "beverage-management-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Beverage Management Minor",
+  "college": "College of Hospitality, Retail, and Sport Management",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "required-courses",
+      "label": "Required Courses",
+      "component": "minor",
+      "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-630a084dea13a9e11c95bd77443ade2a19dbd6ac13c4459baf54f843214ef5ed"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "htmt-275",
+          "label": "HTMT 275",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "HTMT 275"
+        }
+      ]
+    },
+    {
+      "id": "select-at-least-one-tasting-course",
+      "label": "Select at least one tasting course",
+      "component": "minor",
+      "hours": {
+        "min": 3.0,
+        "max": 3.0
+      },
+      "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-630a084dea13a9e11c95bd77443ade2a19dbd6ac13c4459baf54f843214ef5ed"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "course-options",
+          "label": "Course options",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "htmt-373",
+              "label": "HTMT 373",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "HTMT 373"
+            },
+            {
+              "id": "htmt-474",
+              "label": "HTMT 474",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "HTMT 474"
+            },
+            {
+              "id": "htmt-475",
+              "label": "HTMT 475",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "HTMT 475"
+            },
+            {
+              "id": "htmt-476",
+              "label": "HTMT 476",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "HTMT 476"
+            },
+            {
+              "id": "htmt-575",
+              "label": "HTMT 575",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "HTMT 575"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "select-an-additional-12-credits-from-the-following",
+      "label": "Select an additional 12 credits from the following",
+      "component": "minor",
+      "hours": {
+        "min": 12.0,
+        "max": 12.0
+      },
+      "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-630a084dea13a9e11c95bd77443ade2a19dbd6ac13c4459baf54f843214ef5ed"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "course-options.2",
+          "label": "Course options",
+          "hours": {
+            "min": 12.0,
+            "max": 12.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 12.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [
+              "HTMT 350",
+              "HTMT 373",
+              "HTMT 375",
+              "HTMT 390",
+              "HTMT 475",
+              "HTMT 476",
+              "HTMT 574",
+              "HTMT 590",
+              "HTMT 595"
+            ],
+            "ranges": [],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpa-minimum",
+      "label": "GPA minimum",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-630a084dea13a9e11c95bd77443ade2a19dbd6ac13c4459baf54f843214ef5ed"
+      ],
+      "type": "manual",
+      "reason": "The bulletin sets a condition here that an advisor must check."
+    },
+    {
+      "id": "limit-on-sharing-courses",
+      "label": "Limit on sharing courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-630a084dea13a9e11c95bd77443ade2a19dbd6ac13c4459baf54f843214ef5ed"
+      ],
+      "type": "manual",
+      "reason": "The bulletin sets a condition here that an advisor must check."
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-630a084dea13a9e11c95bd77443ade2a19dbd6ac13c4459baf54f843214ef5ed",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/hospitality-retail-sport-management/hotel-restaurant-tourism-management/beverage-management-minor/",
+      "retrieved_at": "2026-12-29T17:28:56.519453Z",
+      "sha256": "493a82f539047afad2eec4f5bff3cc6659b606d8b0e1a74ef52e2c6732aea3e9"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 2 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

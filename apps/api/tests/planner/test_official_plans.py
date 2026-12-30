@@ -137,3 +137,19 @@ def test_minors_fit_with_the_degree(minors):
 def test_the_same_request_gives_the_same_plan():
     request = ask(new_student(CS))
     assert plan(request, catalog()) == plan(request, catalog())
+
+
+@pytest.mark.parametrize(
+    "major",
+    [
+        "liberal-studies-ba",  # Major hours that wait for an advisor.
+        "management-bsba",  # Concentrations, some of them with advisor rules.
+        "music-industry-studies-bs",  # Required courses numbered 100.
+        "nursing-generic-bsn",  # Carolina Core hours that wait for an advisor.
+        "services-management-bais",
+    ],
+)
+def test_majors_with_unusual_rules_get_a_plan(major):
+    result = plan(ask(new_student(major)), catalog())
+    assert (result.outcome, result.unmet) == ("conditional", ())
+    assert result.terms

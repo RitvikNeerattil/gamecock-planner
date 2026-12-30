@@ -1,0 +1,226 @@
+{
+  "id": "nuclear-engineering-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Nuclear Engineering Minor",
+  "college": "Molinaroli College of Engineering and Computing",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "minor-requirements",
+      "label": "Minor Requirements",
+      "component": "minor",
+      "hours": {
+        "min": 18.0,
+        "max": 18.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-3c93e4dea065e62941c93a14f33bc4085fb5abdf29e9c6055d124a6b083d8cba"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "emch-552",
+          "label": "EMCH 552",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EMCH 552"
+        },
+        {
+          "id": "emch-553",
+          "label": "EMCH 553",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EMCH 553"
+        },
+        {
+          "id": "emch-557",
+          "label": "EMCH 557",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EMCH 557"
+        },
+        {
+          "id": "emch-558",
+          "label": "EMCH 558",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EMCH 558"
+        },
+        {
+          "id": "nuclear-engineering-elective",
+          "label": "Nuclear Engineering Elective",
+          "component": "minor",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "elective-options",
+              "label": "Elective options",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "emch-550",
+                  "label": "EMCH 550",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EMCH 550"
+                },
+                {
+                  "id": "emch-555",
+                  "label": "EMCH 555",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EMCH 555"
+                },
+                {
+                  "id": "emch-556",
+                  "label": "EMCH 556",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EMCH 556"
+                },
+                {
+                  "id": "emch-573",
+                  "label": "EMCH 573",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EMCH 573"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "engineering-elective",
+          "label": "Engineering Elective",
+          "component": "minor",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "published-condition",
+              "label": "Published condition",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin sets a condition here that an advisor must check."
+            }
+          ]
+        },
+        {
+          "id": "hours-not-listed",
+          "label": "Hours not listed",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin asks for more hours here than the courses it lists."
+        },
+        {
+          "id": "published-condition.2",
+          "label": "Published condition",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-3c93e4dea065e62941c93a14f33bc4085fb5abdf29e9c6055d124a6b083d8cba",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/mechanical-engineering/nuclear-engineering-minor/",
+      "retrieved_at": "2026-12-29T17:28:47.428282Z",
+      "sha256": "b957ee0ef10370f89fbbb4c1c596ca6eb8e0753250b9932c5dc808a68b5c05c4"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 3 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

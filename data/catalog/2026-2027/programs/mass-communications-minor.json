@@ -1,0 +1,172 @@
+{
+  "id": "mass-communications-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Mass Communications Minor",
+  "college": "College of Information and Communications",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "required-courses",
+      "label": "Required Courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-1cfc42464b650c98e342692c465260e95ca1c6ec00cb79c64fb64f600539612a"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "jour-101",
+          "label": "JOUR 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "JOUR 101"
+        }
+      ]
+    },
+    {
+      "id": "principles-courses",
+      "label": "Principles Courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-1cfc42464b650c98e342692c465260e95ca1c6ec00cb79c64fb64f600539612a"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "course-options",
+          "label": "Course options",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 2,
+          "children": [
+            {
+              "id": "jour-201",
+              "label": "JOUR 201",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "JOUR 201"
+            },
+            {
+              "id": "jour-202",
+              "label": "JOUR 202",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "JOUR 202"
+            },
+            {
+              "id": "jour-203",
+              "label": "JOUR 203",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "JOUR 203"
+            },
+            {
+              "id": "jour-204",
+              "label": "JOUR 204",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "JOUR 204"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electives",
+      "label": "Electives",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-1cfc42464b650c98e342692c465260e95ca1c6ec00cb79c64fb64f600539612a"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "subject-electives",
+          "label": "Subject electives",
+          "hours": {
+            "min": 9.0,
+            "max": 9.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 9.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "subject": "JOUR",
+                "min_number": 101,
+                "max_number": 999
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-1cfc42464b650c98e342692c465260e95ca1c6ec00cb79c64fb64f600539612a",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/journalism-mass-communications/mass-communications-minor/",
+      "retrieved_at": "2026-12-29T17:29:23.908204Z",
+      "sha256": "5358469608d5314f3db6f23556cab839143a1d23db0197facac1e3b770b0af23"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

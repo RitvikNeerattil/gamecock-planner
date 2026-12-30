@@ -1,0 +1,144 @@
+{
+  "id": "sociology-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Sociology Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "required-courses",
+      "label": "Required Courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-dc1353edbc1734a7740d0fc3554f67209e9fea6cdb755347c1b56f076e160019"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "socy-101",
+          "label": "SOCY 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "SOCY 101"
+        }
+      ]
+    },
+    {
+      "id": "electives",
+      "label": "Electives",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-dc1353edbc1734a7740d0fc3554f67209e9fea6cdb755347c1b56f076e160019"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "subject-electives",
+          "label": "Subject electives",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "count",
+          "n": 1,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "subject": "SOCY",
+                "min_number": 500,
+                "max_number": 599
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "subject-electives.2",
+          "label": "Subject electives",
+          "hours": {
+            "min": 9.0,
+            "max": 9.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "count",
+          "n": 3,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "subject": "SOCY",
+                "min_number": 300,
+                "max_number": 399
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "catalog-rule",
+          "label": "Catalog rule",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "Published selection or condition requires advisor review."
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-dc1353edbc1734a7740d0fc3554f67209e9fea6cdb755347c1b56f076e160019",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/sociology/sociology-minor/",
+      "retrieved_at": "2026-12-29T17:26:56.762361Z",
+      "sha256": "73edfc32af1524c14a2897e2cf1500cc798a8cf0d065efb90f75209742fb779c"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 1 rule. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

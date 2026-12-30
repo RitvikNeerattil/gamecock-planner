@@ -1,0 +1,213 @@
+{
+  "id": "dance-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Dance Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "dance-technique-courses",
+      "label": "Dance Technique Courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-412ce864a9389b24fd8cc8bc092b97880a2a5474f195a78e8cdf97a69a5125e3"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "course-options",
+          "label": "Course options",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 6.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [
+              "DANC 102",
+              "DANC 112",
+              "DANC 170",
+              "DANC 171",
+              "DANC 178",
+              "DANC 202B",
+              "DANC 212B",
+              "DANC 278"
+            ],
+            "ranges": [],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "course-options.2",
+          "label": "Course options",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "danc-304",
+              "label": "DANC 304",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "DANC 304"
+            },
+            {
+              "id": "danc-307",
+              "label": "DANC 307",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "DANC 307"
+            },
+            {
+              "id": "danc-378",
+              "label": "DANC 378",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "DANC 378"
+            },
+            {
+              "id": "danc-380",
+              "label": "DANC 380",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "DANC 380"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "production-design",
+      "label": "Production Design",
+      "component": "minor",
+      "hours": {
+        "min": 3.0,
+        "max": 3.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-412ce864a9389b24fd8cc8bc092b97880a2a5474f195a78e8cdf97a69a5125e3"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "danc-476",
+          "label": "DANC 476",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "DANC 476"
+        }
+      ]
+    },
+    {
+      "id": "electives",
+      "label": "Electives",
+      "component": "minor",
+      "hours": {
+        "min": 6.0,
+        "max": 6.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-412ce864a9389b24fd8cc8bc092b97880a2a5474f195a78e8cdf97a69a5125e3"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "elective-options",
+          "label": "Elective options",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 6.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [
+              "DANC 101",
+              "DANC 103",
+              "DANC 160B",
+              "DANC 177",
+              "DANC 270",
+              "DANC 281",
+              "DANC 282",
+              "DANC 360",
+              "DANC 370"
+            ],
+            "ranges": [],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-412ce864a9389b24fd8cc8bc092b97880a2a5474f195a78e8cdf97a69a5125e3",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/theatre-dance/dance-minor/",
+      "retrieved_at": "2026-12-29T17:27:09.765804Z",
+      "sha256": "e4ddbdbf191aaa7c9972d1c764f5f5c2550c80155bf3a1a7e1fea7669d72a019"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

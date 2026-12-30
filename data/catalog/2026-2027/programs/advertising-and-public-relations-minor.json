@@ -1,0 +1,130 @@
+{
+  "id": "advertising-and-public-relations-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Advertising and Public Relations Minor",
+  "college": "College of Information and Communications",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "required-courses",
+      "label": "Required Courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-eefd83a00da8bc7db06449566f08f81276a219b20dabe9f204b57d1db32690a5"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "jour-101",
+          "label": "JOUR 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "JOUR 101"
+        },
+        {
+          "id": "jour-201",
+          "label": "JOUR 201",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "JOUR 201"
+        },
+        {
+          "id": "jour-202",
+          "label": "JOUR 202",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "JOUR 202"
+        }
+      ]
+    },
+    {
+      "id": "electives",
+      "label": "Electives",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-eefd83a00da8bc7db06449566f08f81276a219b20dabe9f204b57d1db32690a5"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "subject-electives",
+          "label": "Subject electives",
+          "hours": {
+            "min": 9.0,
+            "max": 9.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 9.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "subject": "JOUR",
+                "min_number": 101,
+                "max_number": 999
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-eefd83a00da8bc7db06449566f08f81276a219b20dabe9f204b57d1db32690a5",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/journalism-mass-communications/advertising-and-public-relations-minor/",
+      "retrieved_at": "2026-12-29T17:29:16.006089Z",
+      "sha256": "cfc72f8a78c54b6a057b0ba9ffd6f1070256a05282b84973bc893c51211897c9"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

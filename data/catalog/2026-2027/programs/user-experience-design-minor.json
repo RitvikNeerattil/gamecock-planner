@@ -1,0 +1,158 @@
+{
+  "id": "user-experience-design-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "User Experience and Design Minor",
+  "college": "College of Information and Communications",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "required",
+      "label": "Required",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-c8745465e5f5ccd6c2b1fc3a8e877056b7cb464ebd4c697ffadd3e07f7a75f6a"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "isci-259",
+          "label": "ISCI 259",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ISCI 259"
+        },
+        {
+          "id": "choose-course",
+          "label": "Choose a course",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "isci-249",
+              "label": "ISCI 249",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ISCI 249"
+            },
+            {
+              "id": "jour-249",
+              "label": "JOUR 249",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "JOUR 249"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electives",
+      "label": "Electives",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-c8745465e5f5ccd6c2b1fc3a8e877056b7cb464ebd4c697ffadd3e07f7a75f6a"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "elective-options",
+          "label": "Elective options",
+          "hours": {
+            "min": 12.0,
+            "max": 12.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 12.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [
+              "ISCI 250",
+              "ISCI 430",
+              "ISCI 496",
+              "ISCI 560",
+              "JOUR 203"
+            ],
+            "ranges": [],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "condition-on-isci-496",
+          "label": "Condition on ISCI 496",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        },
+        {
+          "id": "approved-alternatives",
+          "label": "Approved alternatives",
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin allows exceptions that need approval."
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-c8745465e5f5ccd6c2b1fc3a8e877056b7cb464ebd4c697ffadd3e07f7a75f6a",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/library-information-science/user-experience-design-minor/",
+      "retrieved_at": "2026-12-29T17:29:36.765936Z",
+      "sha256": "0b82e00961b557686b018ee3bc39270d5aadf1e3d22b296542a92f031b913419"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 1 rule. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

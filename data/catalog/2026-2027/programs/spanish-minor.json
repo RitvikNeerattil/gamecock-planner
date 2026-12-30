@@ -1,0 +1,179 @@
+{
+  "id": "spanish-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Spanish Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "required-course",
+      "label": "Required Course",
+      "component": "minor",
+      "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-14a914524a493885767d69af1623dda21e9107e83c63952ebfe7ac7d3581907a"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "span-302",
+          "label": "SPAN 302",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "SPAN 302"
+        }
+      ]
+    },
+    {
+      "id": "spanish-200-or-above",
+      "label": "Spanish 200 or Above",
+      "component": "minor",
+      "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-14a914524a493885767d69af1623dda21e9107e83c63952ebfe7ac7d3581907a"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "subject-electives",
+          "label": "Subject electives",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 6.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "subject": "SPAN",
+                "min_number": 200,
+                "max_number": 999
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [
+              "SPAN 615"
+            ],
+            "exclude_ranges": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "spanish-300-or-above",
+      "label": "Spanish 300 or Above",
+      "component": "minor",
+      "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-14a914524a493885767d69af1623dda21e9107e83c63952ebfe7ac7d3581907a"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "subject-electives.2",
+          "label": "Subject electives",
+          "hours": {
+            "min": 9.0,
+            "max": 9.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 9.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "subject": "SPAN",
+                "min_number": 300,
+                "max_number": 999
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [
+              "SPAN 615"
+            ],
+            "exclude_ranges": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "approval-needed",
+      "label": "Approval needed",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-14a914524a493885767d69af1623dda21e9107e83c63952ebfe7ac7d3581907a"
+      ],
+      "type": "manual",
+      "reason": "The bulletin sets a condition here that an advisor must check."
+    },
+    {
+      "id": "course-substitution",
+      "label": "Course substitution",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-14a914524a493885767d69af1623dda21e9107e83c63952ebfe7ac7d3581907a"
+      ],
+      "type": "manual",
+      "reason": "The bulletin sets a condition here that an advisor must check."
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-14a914524a493885767d69af1623dda21e9107e83c63952ebfe7ac7d3581907a",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/languages-literatures-cultures/spanish-minor/",
+      "retrieved_at": "2026-12-29T17:26:06.066540Z",
+      "sha256": "fc6fe76dd5af2ab1d559d25aea2e35af69398c0f18ce501044ee68210dd07555"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 2 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

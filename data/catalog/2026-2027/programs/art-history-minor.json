@@ -1,0 +1,128 @@
+{
+  "id": "art-history-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Art History Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "required-courses",
+      "label": "Required Courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-a86674d3da0a3a2bffad81ad591f7b2ad9f9d5c9849e3b0233d5237392df7ec2"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "arth-105",
+          "label": "ARTH 105",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ARTH 105"
+        },
+        {
+          "id": "arth-106",
+          "label": "ARTH 106",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ARTH 106"
+        }
+      ]
+    },
+    {
+      "id": "300-level-courses",
+      "label": "300-level Courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-a86674d3da0a3a2bffad81ad591f7b2ad9f9d5c9849e3b0233d5237392df7ec2"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "select-three-300-level-courses",
+          "label": "Select three 300-level courses",
+          "hours": {
+            "min": 9.0,
+            "max": 9.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "Published selection or condition requires advisor review."
+        }
+      ]
+    },
+    {
+      "id": "500-level-courses",
+      "label": "500-level courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-a86674d3da0a3a2bffad81ad591f7b2ad9f9d5c9849e3b0233d5237392df7ec2"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "select-one-500-level-course",
+          "label": "Select one 500-level course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "Published selection or condition requires advisor review."
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-a86674d3da0a3a2bffad81ad591f7b2ad9f9d5c9849e3b0233d5237392df7ec2",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/visual-art-design/art-history-minor/",
+      "retrieved_at": "2026-12-29T17:27:17.631766Z",
+      "sha256": "07cf4bd929496ef76b1f392fddc1dc1bfd12e3ba2c859c4eb294ba373ca7642b"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 2 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

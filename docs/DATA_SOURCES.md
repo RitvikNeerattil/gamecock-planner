@@ -27,6 +27,18 @@ Facts below were observed on 2026-12-29. Every record in `data/` carries its own
 
 No official minor maps were found: the expected URL returns 404 and the map archive lists none. Minors are therefore checked against Faculty Senate curriculum reports (S9), or a college or department page where one lists courses. A page that only describes the minor in prose does not count as a second source.
 
+## How a major is checked against its maps
+
+The bulletin page gives the requirements. Every major map of the program is then compared with it, one map for each concentration.
+
+- Each map is compared by itself, and a difference in some of the maps says in how many. Only a course the bulletin requires is different: it is missing when no map names it, because one concentration leaves out what another needs.
+- Compared: courses that only one source names, credit hours, minimum grades, seasons, the published totals, and the bulletin's own copy of the map.
+- The bulletin prints a range of hours and a map prints one plan. That is a difference only when the plan lies outside the range, or when the least hours of the degree differ.
+- Many maps print a lecture with the hours of its lab, such as "CHEM 111, 4 hours". The slot is split only when the hours add up exactly and the requirements name the lab.
+- Nothing is chosen silently. The audit follows the bulletin, the difference stays open in [DATA_DISCREPANCIES.md](DATA_DISCREPANCIES.md), and the program stays `ingested`.
+
+How far a map confirms the bulletin is counted per program in [COVERAGE.md](../COVERAGE.md): courses that both name with the same minimum grade. This is evidence for a later review. It never makes a program `verified`.
+
 ## Fetching rules
 
 - robots.txt is read and enforced by the fetcher for every host; a disallowed URL raises an error, it is not skipped silently.

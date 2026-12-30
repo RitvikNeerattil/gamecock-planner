@@ -1,0 +1,3993 @@
+{
+  "id": "languages-literatures-cultures-ba",
+  "year": "2026-2027",
+  "kind": "major",
+  "title": "Languages, Literatures and Cultures, B.A.",
+  "degree": "B.A.",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 120.0,
+    "max": 120.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "hours": {
+        "min": 32.0,
+        "max": 44.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-e7c76b5c249918cb4834a7781d746d95789600458752142415c519e3abcb19ee"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "cmw-effective-engaged-and-persuasive-communication-written",
+          "label": "CMW - Effective, Engaged, and Persuasive Communication: Written",
+          "component": "carolina_core",
+          "core_area": "CMW",
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-cmw",
+              "label": "Core CMW",
+              "hours": {
+                "min": 6.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 6.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "CMW"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "arp-analytical-reasoning-and-problem-solving",
+          "label": "ARP - Analytical Reasoning and Problem Solving",
+          "component": "carolina_core",
+          "core_area": "ARP",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-arp",
+              "label": "Core ARP",
+              "hours": {
+                "min": 6.0,
+                "max": 8.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 6.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "ARP"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "sci-scientific-literacy",
+          "label": "SCI - Scientific Literacy",
+          "component": "carolina_core",
+          "core_area": "SCI",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "lab-science",
+              "label": "Laboratory science",
+              "hours": {
+                "min": 8.0,
+                "max": 8.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 2,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "SCI"
+                ],
+                "match": "any",
+                "course_hours": {
+                  "min": 4.0,
+                  "max": 4.0
+                },
+                "bundle_companions": true,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "gfl-global-citizenship-and-multicultural-understanding-foreign-language",
+          "label": "GFL - Global Citizenship and Multicultural Understanding: Foreign Language",
+          "component": "carolina_core",
+          "core_area": "GFL",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "foreign-language-path",
+              "label": "Foreign language proficiency",
+              "hours": {
+                "min": 0.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "language-placement",
+                  "label": "Language placement",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "attest",
+                  "prompt": "Did a placement or exit test show the language level your program asks for?"
+                },
+                {
+                  "id": "language-course",
+                  "label": "Language course 122 or later",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [
+                      "ARAB 122",
+                      "CHIN 122",
+                      "FREN 122",
+                      "GERM 122",
+                      "GREK 122",
+                      "ITAL 122",
+                      "JAPA 122",
+                      "LATN 122",
+                      "PORT 122",
+                      "RUSS 122",
+                      "SPAN 122"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ghs-global-citizenship-and-multicultural-understanding-historical-thinking",
+          "label": "GHS - Global Citizenship and Multicultural Understanding: Historical Thinking",
+          "component": "carolina_core",
+          "core_area": "GHS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-ghs",
+              "label": "Core GHS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "GHS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "gss-global-citizenship-and-multicultural-understanding-social-sciences",
+          "label": "GSS - Global Citizenship and Multicultural Understanding: Social Sciences",
+          "component": "carolina_core",
+          "core_area": "GSS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-gss",
+              "label": "Core GSS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "GSS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "aiu-aesthetic-and-interpretive-understanding",
+          "label": "AIU - Aesthetic and Interpretive Understanding",
+          "component": "carolina_core",
+          "core_area": "AIU",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-aiu",
+              "label": "Core AIU",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "AIU"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "cms-effective-engaged-and-persuasive-communication-spoken-component",
+          "label": "CMS - Effective, Engaged, and Persuasive Communication: Spoken Component",
+          "component": "carolina_core",
+          "core_area": "CMS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-cms",
+              "label": "Core CMS",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "CMS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "inf-information-literacy",
+          "label": "INF - Information Literacy",
+          "component": "carolina_core",
+          "core_area": "INF",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-inf",
+              "label": "Core INF",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "INF"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "vsr-values-ethics-and-social-responsibility",
+          "label": "VSR - Values, Ethics, and Social Responsibility",
+          "component": "carolina_core",
+          "core_area": "VSR",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-vsr",
+              "label": "Core VSR",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "VSR"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "college-requirements",
+      "label": "College Requirements",
+      "component": "college",
+      "hours": {
+        "min": 15.0,
+        "max": 18.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-e7c76b5c249918cb4834a7781d746d95789600458752142415c519e3abcb19ee"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "foreign-language",
+          "label": "Foreign Language",
+          "component": "college",
+          "hours": {
+            "min": 0.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "foreign-language-path.2",
+              "label": "Foreign language proficiency",
+              "hours": {
+                "min": 0.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": true,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "language-placement.2",
+                  "label": "Language placement",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "attest",
+                  "prompt": "Did a placement or exit test show the language level your program asks for?"
+                },
+                {
+                  "id": "language-course.2",
+                  "label": "Language course 122 or later",
+                  "optional": false,
+                  "co_satisfy": true,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [
+                      "ARAB 122",
+                      "CHIN 122",
+                      "FREN 122",
+                      "GERM 122",
+                      "GREK 122",
+                      "ITAL 122",
+                      "JAPA 122",
+                      "LATN 122",
+                      "PORT 122",
+                      "RUSS 122",
+                      "SPAN 122"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "history",
+          "label": "History",
+          "component": "college",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "history-course",
+              "label": "U.S. or non-U.S. history course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-e7c76b5c249918cb4834a7781d746d95789600458752142415c519e3abcb19ee",
+                "source-125938d20bb8830eb6a71b6351b49cd273b54f1b793f16163afa012b58329437"
+              ],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [
+                  "ARTH 107",
+                  "FAME 300",
+                  "GERM 280",
+                  "HIST 101",
+                  "HIST 102",
+                  "HIST 103",
+                  "HIST 104",
+                  "HIST 105",
+                  "HIST 106",
+                  "HIST 108",
+                  "HIST 109",
+                  "HIST 110",
+                  "HIST 111",
+                  "HIST 112",
+                  "HIST 201",
+                  "HIST 214",
+                  "JSTU 101",
+                  "SOST 201",
+                  "SOST 202"
+                ],
+                "ranges": [],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            },
+            {
+              "id": "history-mix",
+              "label": "One U.S. and one non-U.S. history course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "attest",
+              "prompt": "Of your Carolina Core history course and this one, is one U.S. history and the other non-U.S. history?"
+            }
+          ]
+        },
+        {
+          "id": "social-science",
+          "label": "Social Science",
+          "component": "college",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "social-science-courses",
+              "label": "Social Science Courses",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-e7c76b5c249918cb4834a7781d746d95789600458752142415c519e3abcb19ee",
+                "source-3fb8c5529733a4b01bf56a10bbc221fb5f0f3621d103ee7749c8ba01e8f773af"
+              ],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [
+                  "AFAM 201",
+                  "LASP 301",
+                  "LASP 311",
+                  "LASP 315",
+                  "LASP 322",
+                  "LASP 325",
+                  "LASP 351",
+                  "LASP 398",
+                  "LASP 425",
+                  "LASP 451",
+                  "LING 101",
+                  "LING 300",
+                  "LING 340",
+                  "LING 405",
+                  "LING 442",
+                  "LING 505",
+                  "LING 540",
+                  "LING 541",
+                  "LING 542",
+                  "LING 543",
+                  "LING 545",
+                  "LING 567",
+                  "LING 570",
+                  "LING 600",
+                  "RELG 101",
+                  "SOST 298",
+                  "SOST 299",
+                  "SOST 301",
+                  "SOST 302",
+                  "SOST 305",
+                  "SOST 405",
+                  "WGST 112",
+                  "WGST 210",
+                  "WGST 300",
+                  "WGST 301",
+                  "WGST 304",
+                  "WGST 305",
+                  "WGST 307",
+                  "WGST 308",
+                  "WGST 310",
+                  "WGST 351",
+                  "WGST 352",
+                  "WGST 381",
+                  "WGST 430",
+                  "WGST 454",
+                  "WGST 525",
+                  "WGST 554",
+                  "WGST 555"
+                ],
+                "ranges": [
+                  {
+                    "subject": "ANTH",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "COLA",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "CRJU",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "CYBR",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ECON",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "GEOG",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "GLST",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "POLI",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "PSYC",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "SOCY",
+                    "min_number": 101,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [
+                  "ANTH 161",
+                  "CRJU 202",
+                  "CRJU 399",
+                  "CRJU 494",
+                  "CYBR 399",
+                  "CYBR 498",
+                  "CYBR 499",
+                  "GEOG 105",
+                  "GEOG 201",
+                  "GEOG 202",
+                  "GLST 107",
+                  "GLST 220",
+                  "GLST 308",
+                  "GLST 369",
+                  "GLST 370",
+                  "GLST 378",
+                  "GLST 401",
+                  "GLST 490",
+                  "PSYC 120",
+                  "PSYC 220",
+                  "PSYC 221",
+                  "PSYC 226",
+                  "PSYC 227",
+                  "PSYC 228",
+                  "SOCY 220"
+                ],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "fine-arts-humanities",
+          "label": "Fine Arts/Humanities",
+          "component": "college",
+          "hours": {
+            "min": 9.0,
+            "max": 9.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "course-options",
+              "label": "Course options",
+              "hours": {
+                "min": 9.0,
+                "max": 9.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "Choice count or filters require advisor review."
+            },
+            {
+              "id": "approved-alternatives",
+              "label": "Approved alternatives",
+              "optional": true,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin allows exceptions that need approval."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "program-requirements",
+      "label": "Program Requirements",
+      "component": "program",
+      "hours": {
+        "min": 13.0,
+        "max": 49.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-e7c76b5c249918cb4834a7781d746d95789600458752142415c519e3abcb19ee"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "cognate-or-minor",
+          "label": "Cognate or Minor",
+          "component": "program",
+          "hours": {
+            "min": 12.0,
+            "max": 20.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "Your advisor confirms the plan for this block."
+        },
+        {
+          "id": "electives",
+          "label": "Electives",
+          "component": "program",
+          "hours": {
+            "min": 0.0,
+            "max": 37.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "free-electives",
+              "label": "Free electives",
+              "component": "elective",
+              "hours": {
+                "min": 0.0,
+                "max": 37.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 0.0,
+              "fill_to_total": true,
+              "filter": {
+                "courses": [],
+                "ranges": [
+                  {
+                    "min_number": 101,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "major-requirements",
+      "label": "Major Requirements",
+      "component": "major",
+      "hours": {
+        "min": 24.0,
+        "max": 45.0
+      },
+      "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-e7c76b5c249918cb4834a7781d746d95789600458752142415c519e3abcb19ee"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "choose-area",
+          "label": "Choose an area",
+          "hours": {
+            "min": 24.0,
+            "max": 45.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "chinese-studies-concentration",
+              "label": "Chinese Studies Concentration",
+              "component": "major",
+              "hours": {
+                "min": 24.0,
+                "max": 24.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "chin-321",
+                  "label": "CHIN 321",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHIN 321"
+                },
+                {
+                  "id": "chin-322",
+                  "label": "CHIN 322",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHIN 322"
+                },
+                {
+                  "id": "chin-421",
+                  "label": "CHIN 421",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHIN 421"
+                },
+                {
+                  "id": "chin-422",
+                  "label": "CHIN 422",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHIN 422"
+                },
+                {
+                  "id": "course-options.2",
+                  "label": "Course options",
+                  "hours": {
+                    "min": 12.0,
+                    "max": 12.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 12.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [
+                      "CHIN 335",
+                      "CHIN 340",
+                      "CHIN 341",
+                      "CHIN 365",
+                      "CHIN 398",
+                      "CHIN 550",
+                      "FAME 365",
+                      "WGST 335"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "published-condition",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                }
+              ]
+            },
+            {
+              "id": "classics-classical-studies-concentration",
+              "label": "Classics- Classical Studies Concentration",
+              "component": "major",
+              "hours": {
+                "min": 24.0,
+                "max": 24.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "clas-586",
+                  "label": "CLAS 586",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CLAS 586"
+                },
+                {
+                  "id": "choose-course",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "cplt-301",
+                      "label": "CPLT 301",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CPLT 301"
+                    },
+                    {
+                      "id": "clas-401",
+                      "label": "CLAS 401",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CLAS 401"
+                    }
+                  ]
+                },
+                {
+                  "id": "course-options.3",
+                  "label": "Course options",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 3.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [
+                      {
+                        "subject": "GREK",
+                        "min_number": 300,
+                        "max_number": 999
+                      },
+                      {
+                        "subject": "LATN",
+                        "min_number": 300,
+                        "max_number": 999
+                      }
+                    ],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "course-options.4",
+                  "label": "Course options",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 3.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [
+                      "HIST 302",
+                      "HIST 303",
+                      "HIST 304"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "course-options.5",
+                  "label": "Course options",
+                  "hours": {
+                    "min": 12.0,
+                    "max": 12.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 12.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [
+                      "ARTH 313",
+                      "ARTH 320",
+                      "ARTH 514",
+                      "ARTH 520",
+                      "ARTH 524",
+                      "CLAS 240",
+                      "CLAS 301",
+                      "CLAS 302",
+                      "CLAS 305",
+                      "CLAS 320",
+                      "CLAS 321",
+                      "CLAS 323",
+                      "CLAS 324",
+                      "CLAS 325",
+                      "CLAS 340",
+                      "CLAS 350",
+                      "CLAS 360",
+                      "CLAS 361",
+                      "CLAS 370",
+                      "CLAS 371",
+                      "CLAS 372",
+                      "CLAS 373",
+                      "CLAS 380",
+                      "CLAS 381",
+                      "CLAS 401",
+                      "CLAS 469",
+                      "CPLT 301",
+                      "HIST 302",
+                      "HIST 303",
+                      "HIST 304",
+                      "HIST 325",
+                      "PHIL 505",
+                      "PHIL 506",
+                      "PHIL 526",
+                      "RELG 302",
+                      "RELG 310",
+                      "RELG 311",
+                      "RELG 312",
+                      "RELG 315",
+                      "RELG 316",
+                      "RELG 410"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "approved-alternatives.2",
+                  "label": "Approved alternatives",
+                  "optional": true,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin allows exceptions that need approval."
+                }
+              ]
+            },
+            {
+              "id": "classics-greek-concentration",
+              "label": "Classics- Greek Concentration",
+              "component": "major",
+              "hours": {
+                "min": 24.0,
+                "max": 24.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "subject-electives.2",
+                  "label": "Subject electives",
+                  "hours": {
+                    "min": 18.0,
+                    "max": 18.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 18.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [
+                      {
+                        "subject": "GREK",
+                        "min_number": 300,
+                        "max_number": 999
+                      }
+                    ],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "subject-electives.3",
+                  "label": "Subject electives",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 3.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [
+                      {
+                        "subject": "LATN",
+                        "min_number": 300,
+                        "max_number": 999
+                      }
+                    ],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "clas-586.2",
+                  "label": "CLAS 586",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CLAS 586"
+                }
+              ]
+            },
+            {
+              "id": "classics-latin-concentration",
+              "label": "Classics- Latin Concentration",
+              "component": "major",
+              "hours": {
+                "min": 24.0,
+                "max": 24.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "subject-electives.4",
+                  "label": "Subject electives",
+                  "hours": {
+                    "min": 18.0,
+                    "max": 18.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 18.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [
+                      {
+                        "subject": "LATN",
+                        "min_number": 300,
+                        "max_number": 999
+                      }
+                    ],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "subject-electives.5",
+                  "label": "Subject electives",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 3.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [
+                      {
+                        "subject": "GREK",
+                        "min_number": 300,
+                        "max_number": 999
+                      }
+                    ],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "clas-586.3",
+                  "label": "CLAS 586",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CLAS 586"
+                }
+              ]
+            },
+            {
+              "id": "classics-latin-pk-12-teacher-certification-concentration",
+              "label": "Classics- Latin PK-12 Teacher Certification Concentration",
+              "component": "major",
+              "hours": {
+                "min": 45.0,
+                "max": 45.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "subject-electives.6",
+                  "label": "Subject electives",
+                  "hours": {
+                    "min": 18.0,
+                    "max": 18.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 18.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [
+                      {
+                        "subject": "LATN",
+                        "min_number": 300,
+                        "max_number": 999
+                      }
+                    ],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "subject-electives.7",
+                  "label": "Subject electives",
+                  "hours": {
+                    "min": 6.0,
+                    "max": 6.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 6.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [
+                      {
+                        "subject": "GREK",
+                        "min_number": 300,
+                        "max_number": 999
+                      }
+                    ],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "clas-586.4",
+                  "label": "CLAS 586",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CLAS 586"
+                },
+                {
+                  "id": "forl-448",
+                  "label": "FORL 448",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "FORL 448"
+                },
+                {
+                  "id": "forl-474",
+                  "label": "FORL 474",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "FORL 474"
+                },
+                {
+                  "id": "published-condition.2",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                }
+              ]
+            },
+            {
+              "id": "comparative-literature-concentration",
+              "label": "Comparative Literature Concentration",
+              "component": "major",
+              "hours": {
+                "min": 30.0,
+                "max": 36.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "cplt-300",
+                  "label": "CPLT 300",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CPLT 300"
+                },
+                {
+                  "id": "cplt-415",
+                  "label": "CPLT 415",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CPLT 415"
+                },
+                {
+                  "id": "course-options.6",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 2,
+                  "children": [
+                    {
+                      "id": "cplt-301.3",
+                      "label": "CPLT 301",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CPLT 301"
+                    },
+                    {
+                      "id": "cplt-302",
+                      "label": "CPLT 302",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CPLT 302"
+                    },
+                    {
+                      "id": "cplt-303",
+                      "label": "CPLT 303",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CPLT 303"
+                    }
+                  ]
+                },
+                {
+                  "id": "course-options.7",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "cplt-499",
+                      "label": "CPLT 499",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CPLT 499"
+                    }
+                  ]
+                },
+                {
+                  "id": "subject-electives.8",
+                  "label": "Subject electives",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [
+                      {
+                        "subject": "CPLT",
+                        "min_number": 300,
+                        "max_number": 999
+                      }
+                    ],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "published-condition.3",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                },
+                {
+                  "id": "limit-on-the-selection",
+                  "label": "Limit on the selection",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                },
+                {
+                  "id": "approved-alternatives.3",
+                  "label": "Approved alternatives",
+                  "optional": true,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin allows exceptions that need approval."
+                }
+              ]
+            },
+            {
+              "id": "french-concentration",
+              "label": "French Concentration",
+              "component": "major",
+              "hours": {
+                "min": 27.0,
+                "max": 27.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "fren-309",
+                  "label": "FREN 309",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "FREN 309"
+                },
+                {
+                  "id": "fren-310",
+                  "label": "FREN 310",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "FREN 310"
+                },
+                {
+                  "id": "fren-311",
+                  "label": "FREN 311",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "FREN 311"
+                },
+                {
+                  "id": "subject-electives.9",
+                  "label": "Subject electives",
+                  "hours": {
+                    "min": 18.0,
+                    "max": 18.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 18.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [
+                      {
+                        "subject": "FREN",
+                        "min_number": 300,
+                        "max_number": 599
+                      }
+                    ],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            },
+            {
+              "id": "french-pk-12-teacher-certification-concentration",
+              "label": "French PK-12 Teacher Certification Concentration",
+              "component": "major",
+              "hours": {
+                "min": 45.0,
+                "max": 45.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "fren-309.2",
+                  "label": "FREN 309",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "FREN 309"
+                },
+                {
+                  "id": "fren-310.2",
+                  "label": "FREN 310",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "FREN 310"
+                },
+                {
+                  "id": "fren-311.2",
+                  "label": "FREN 311",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "FREN 311"
+                },
+                {
+                  "id": "fren-517",
+                  "label": "FREN 517",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "FREN 517"
+                },
+                {
+                  "id": "subject-electives.10",
+                  "label": "Subject electives",
+                  "hours": {
+                    "min": 15.0,
+                    "max": 15.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 15.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [
+                      {
+                        "subject": "FREN",
+                        "min_number": 300,
+                        "max_number": 599
+                      }
+                    ],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "forl-448.2",
+                  "label": "FORL 448",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "FORL 448"
+                },
+                {
+                  "id": "forl-474.2",
+                  "label": "FORL 474",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "FORL 474"
+                },
+                {
+                  "id": "published-condition.4",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                },
+                {
+                  "id": "limit-on-the-selection.2",
+                  "label": "Limit on the selection",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                }
+              ]
+            },
+            {
+              "id": "german-concentration",
+              "label": "German Concentration",
+              "component": "major",
+              "hours": {
+                "min": 27.0,
+                "max": 27.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "germ-310",
+                  "label": "GERM 310",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GERM 310"
+                },
+                {
+                  "id": "germ-311",
+                  "label": "GERM 311",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GERM 311"
+                },
+                {
+                  "id": "germ-340",
+                  "label": "GERM 340",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GERM 340"
+                },
+                {
+                  "id": "germ-411",
+                  "label": "GERM 411",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GERM 411"
+                },
+                {
+                  "id": "subject-electives.11",
+                  "label": "Subject electives",
+                  "hours": {
+                    "min": 15.0,
+                    "max": 15.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 15.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [
+                      {
+                        "subject": "GERM",
+                        "min_number": 220,
+                        "max_number": 598
+                      }
+                    ],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "course-options.8",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "Choice count or filters require advisor review."
+                },
+                {
+                  "id": "limit-on-the-selection.3",
+                  "label": "Limit on the selection",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                },
+                {
+                  "id": "published-condition.5",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                },
+                {
+                  "id": "approved-alternatives.4",
+                  "label": "Approved alternatives",
+                  "optional": true,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin allows exceptions that need approval."
+                }
+              ]
+            },
+            {
+              "id": "german-pk-12-teacher-certification-concentration",
+              "label": "German PK-12 Teacher Certification Concentration",
+              "component": "major",
+              "hours": {
+                "min": 45.0,
+                "max": 45.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "germ-310.2",
+                  "label": "GERM 310",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GERM 310"
+                },
+                {
+                  "id": "germ-311.2",
+                  "label": "GERM 311",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GERM 311"
+                },
+                {
+                  "id": "germ-340.2",
+                  "label": "GERM 340",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GERM 340"
+                },
+                {
+                  "id": "germ-411.2",
+                  "label": "GERM 411",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GERM 411"
+                },
+                {
+                  "id": "germ-515",
+                  "label": "GERM 515",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GERM 515"
+                },
+                {
+                  "id": "subject-electives.12",
+                  "label": "Subject electives",
+                  "hours": {
+                    "min": 12.0,
+                    "max": 12.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 12.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [
+                      {
+                        "subject": "GERM",
+                        "min_number": 220,
+                        "max_number": 598
+                      }
+                    ],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "forl-448.3",
+                  "label": "FORL 448",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "FORL 448"
+                },
+                {
+                  "id": "forl-474.3",
+                  "label": "FORL 474",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "FORL 474"
+                },
+                {
+                  "id": "course-options.9",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "Choice count or filters require advisor review."
+                },
+                {
+                  "id": "published-condition.6",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                },
+                {
+                  "id": "limit-on-the-selection.4",
+                  "label": "Limit on the selection",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                },
+                {
+                  "id": "approved-alternatives.5",
+                  "label": "Approved alternatives",
+                  "optional": true,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin allows exceptions that need approval."
+                }
+              ]
+            },
+            {
+              "id": "italian-concentration",
+              "label": "Italian Concentration",
+              "component": "major",
+              "hours": {
+                "min": 27.0,
+                "max": 27.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "ital-310",
+                  "label": "ITAL 310",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ITAL 310"
+                },
+                {
+                  "id": "ital-311",
+                  "label": "ITAL 311",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ITAL 311"
+                },
+                {
+                  "id": "course-options.10",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "ital-355",
+                      "label": "ITAL 355",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ITAL 355"
+                    },
+                    {
+                      "id": "ital-360",
+                      "label": "ITAL 360",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ITAL 360"
+                    }
+                  ]
+                },
+                {
+                  "id": "course-options.11",
+                  "label": "Course options",
+                  "hours": {
+                    "min": 18.0,
+                    "max": 18.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 18.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [
+                      "ITAL 330",
+                      "ITAL 340",
+                      "ITAL 350",
+                      "ITAL 355",
+                      "ITAL 360",
+                      "ITAL 398",
+                      "ITAL 399",
+                      "ITAL 400",
+                      "ITAL 402",
+                      "ITAL 404",
+                      "ITAL 405",
+                      "ITAL 406",
+                      "ITAL 407",
+                      "ITAL 411",
+                      "ITAL 412",
+                      "ITAL 499",
+                      "ITAL 500",
+                      "ITAL 502",
+                      "ITAL 504",
+                      "ITAL 560",
+                      "ITAL 561"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "published-condition.7",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                },
+                {
+                  "id": "approved-alternatives.6",
+                  "label": "Approved alternatives",
+                  "optional": true,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin allows exceptions that need approval."
+                }
+              ]
+            },
+            {
+              "id": "linguistics-concentration",
+              "label": "Linguistics Concentration",
+              "component": "major",
+              "hours": {
+                "min": 27.0,
+                "max": 27.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "course-options.12",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "anth-273",
+                      "label": "ANTH 273",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ANTH 273"
+                    },
+                    {
+                      "id": "forl-360",
+                      "label": "FORL 360",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "FORL 360"
+                    },
+                    {
+                      "id": "ling-273",
+                      "label": "LING 273",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 273"
+                    }
+                  ]
+                },
+                {
+                  "id": "course-options.13",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "anth-373",
+                      "label": "ANTH 373",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ANTH 373"
+                    },
+                    {
+                      "id": "engl-389",
+                      "label": "ENGL 389",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ENGL 389"
+                    },
+                    {
+                      "id": "ling-300",
+                      "label": "LING 300",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 300"
+                    },
+                    {
+                      "id": "ling-301",
+                      "label": "LING 301",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 301"
+                    },
+                    {
+                      "id": "psyc-470",
+                      "label": "PSYC 470",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "PSYC 470"
+                    }
+                  ]
+                },
+                {
+                  "id": "course-options.14",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "chin-518",
+                      "label": "CHIN 518",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CHIN 518"
+                    },
+                    {
+                      "id": "fren-517.2",
+                      "label": "FREN 517",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "FREN 517"
+                    },
+                    {
+                      "id": "germ-515.2",
+                      "label": "GERM 515",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GERM 515"
+                    },
+                    {
+                      "id": "ling-310",
+                      "label": "LING 310",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 310"
+                    },
+                    {
+                      "id": "ling-311",
+                      "label": "LING 311",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 311"
+                    },
+                    {
+                      "id": "ling-312",
+                      "label": "LING 312",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 312"
+                    },
+                    {
+                      "id": "ling-502",
+                      "label": "LING 502",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 502"
+                    },
+                    {
+                      "id": "ling-503.3",
+                      "label": "LING 503",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 503"
+                    },
+                    {
+                      "id": "ling-508",
+                      "label": "LING 508",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 508"
+                    },
+                    {
+                      "id": "span-515",
+                      "label": "SPAN 515",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 515"
+                    }
+                  ]
+                },
+                {
+                  "id": "course-options.15",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "afam-442",
+                      "label": "AFAM 442",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "AFAM 442"
+                    },
+                    {
+                      "id": "anth-271",
+                      "label": "ANTH 271",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ANTH 271"
+                    },
+                    {
+                      "id": "anth-355",
+                      "label": "ANTH 355",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ANTH 355"
+                    },
+                    {
+                      "id": "anth-442",
+                      "label": "ANTH 442",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ANTH 442"
+                    },
+                    {
+                      "id": "anth-555",
+                      "label": "ANTH 555",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ANTH 555"
+                    },
+                    {
+                      "id": "engl-455",
+                      "label": "ENGL 455",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ENGL 455"
+                    },
+                    {
+                      "id": "engl-457",
+                      "label": "ENGL 457",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ENGL 457"
+                    },
+                    {
+                      "id": "germ-518",
+                      "label": "GERM 518",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GERM 518"
+                    },
+                    {
+                      "id": "japa-500",
+                      "label": "JAPA 500",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "JAPA 500"
+                    },
+                    {
+                      "id": "ling-241",
+                      "label": "LING 241",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 241"
+                    },
+                    {
+                      "id": "ling-243",
+                      "label": "LING 243",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 243"
+                    },
+                    {
+                      "id": "ling-244",
+                      "label": "LING 244",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 244"
+                    },
+                    {
+                      "id": "ling-303",
+                      "label": "LING 303",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 303"
+                    },
+                    {
+                      "id": "ling-340",
+                      "label": "LING 340",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 340"
+                    },
+                    {
+                      "id": "ling-440",
+                      "label": "LING 440",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 440"
+                    },
+                    {
+                      "id": "ling-442",
+                      "label": "LING 442",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 442"
+                    },
+                    {
+                      "id": "ling-541",
+                      "label": "LING 541",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 541"
+                    },
+                    {
+                      "id": "ling-546",
+                      "label": "LING 546",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 546"
+                    },
+                    {
+                      "id": "ling-548.3",
+                      "label": "LING 548",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 548"
+                    },
+                    {
+                      "id": "span-280",
+                      "label": "SPAN 280",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 280"
+                    }
+                  ]
+                },
+                {
+                  "id": "course-options.16",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "engl-453",
+                      "label": "ENGL 453",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ENGL 453"
+                    },
+                    {
+                      "id": "germ-516",
+                      "label": "GERM 516",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GERM 516"
+                    },
+                    {
+                      "id": "ling-431",
+                      "label": "LING 431",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 431"
+                    },
+                    {
+                      "id": "ling-530",
+                      "label": "LING 530",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 530"
+                    },
+                    {
+                      "id": "ling-533.3",
+                      "label": "LING 533",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 533"
+                    }
+                  ]
+                },
+                {
+                  "id": "course-options.17",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "anth-374",
+                      "label": "ANTH 374",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ANTH 374"
+                    },
+                    {
+                      "id": "forl-472",
+                      "label": "FORL 472",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "FORL 472"
+                    },
+                    {
+                      "id": "forl-510",
+                      "label": "FORL 510",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "FORL 510"
+                    },
+                    {
+                      "id": "forl-511",
+                      "label": "FORL 511",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "FORL 511"
+                    },
+                    {
+                      "id": "ling-395",
+                      "label": "LING 395",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 395"
+                    },
+                    {
+                      "id": "ling-472",
+                      "label": "LING 472",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 472"
+                    },
+                    {
+                      "id": "ling-474",
+                      "label": "LING 474",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 474"
+                    },
+                    {
+                      "id": "ling-570",
+                      "label": "LING 570",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 570"
+                    },
+                    {
+                      "id": "psyc-474",
+                      "label": "PSYC 474",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "PSYC 474"
+                    }
+                  ]
+                },
+                {
+                  "id": "course-options.18",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 2,
+                  "children": [
+                    {
+                      "id": "fren-300",
+                      "label": "FREN 300",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "FREN 300"
+                    },
+                    {
+                      "id": "fren-316",
+                      "label": "FREN 316",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "FREN 316"
+                    },
+                    {
+                      "id": "fren-516",
+                      "label": "FREN 516",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "FREN 516"
+                    },
+                    {
+                      "id": "germ-316",
+                      "label": "GERM 316",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GERM 316"
+                    },
+                    {
+                      "id": "germ-416",
+                      "label": "GERM 416",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GERM 416"
+                    },
+                    {
+                      "id": "germ-517",
+                      "label": "GERM 517",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GERM 517"
+                    },
+                    {
+                      "id": "ling-345",
+                      "label": "LING 345",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 345"
+                    },
+                    {
+                      "id": "ling-512",
+                      "label": "LING 512",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 512"
+                    },
+                    {
+                      "id": "ling-514",
+                      "label": "LING 514",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 514"
+                    },
+                    {
+                      "id": "ling-542",
+                      "label": "LING 542",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 542"
+                    },
+                    {
+                      "id": "ling-554",
+                      "label": "LING 554",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 554"
+                    },
+                    {
+                      "id": "ling-556",
+                      "label": "LING 556",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 556"
+                    },
+                    {
+                      "id": "ling-565",
+                      "label": "LING 565",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 565"
+                    },
+                    {
+                      "id": "ling-567",
+                      "label": "LING 567",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LING 567"
+                    },
+                    {
+                      "id": "phil-517",
+                      "label": "PHIL 517",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "PHIL 517"
+                    },
+                    {
+                      "id": "port-316",
+                      "label": "PORT 316",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "PORT 316"
+                    },
+                    {
+                      "id": "psyc-506",
+                      "label": "PSYC 506",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "PSYC 506"
+                    },
+                    {
+                      "id": "span-316",
+                      "label": "SPAN 316",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 316"
+                    },
+                    {
+                      "id": "span-317",
+                      "label": "SPAN 317",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 317"
+                    },
+                    {
+                      "id": "span-360",
+                      "label": "SPAN 360",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 360"
+                    },
+                    {
+                      "id": "span-417",
+                      "label": "SPAN 417",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 417"
+                    },
+                    {
+                      "id": "span-513",
+                      "label": "SPAN 513",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 513"
+                    },
+                    {
+                      "id": "span-517",
+                      "label": "SPAN 517",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 517"
+                    }
+                  ]
+                },
+                {
+                  "id": "hours-not-listed",
+                  "label": "Hours not listed",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin asks for more hours here than the courses it lists."
+                },
+                {
+                  "id": "published-condition.8",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                },
+                {
+                  "id": "course-substitution",
+                  "label": "Course substitution",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                }
+              ]
+            },
+            {
+              "id": "russian-concentration",
+              "label": "Russian Concentration",
+              "component": "major",
+              "hours": {
+                "min": 24.0,
+                "max": 24.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "russ-330",
+                  "label": "RUSS 330",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "RUSS 330"
+                },
+                {
+                  "id": "choose-course.2",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "russ-320",
+                      "label": "RUSS 320",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "RUSS 320"
+                    },
+                    {
+                      "id": "russ-319",
+                      "label": "RUSS 319",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "RUSS 319"
+                    }
+                  ]
+                },
+                {
+                  "id": "hours-not-listed.2",
+                  "label": "Hours not listed",
+                  "hours": {
+                    "min": 18.0,
+                    "max": 18.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin asks for more hours here than the courses it lists."
+                },
+                {
+                  "id": "published-condition.9",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                },
+                {
+                  "id": "approval-needed",
+                  "label": "Approval needed",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                },
+                {
+                  "id": "approved-alternatives.7",
+                  "label": "Approved alternatives",
+                  "optional": true,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin allows exceptions that need approval."
+                }
+              ]
+            },
+            {
+              "id": "spanish-concentration",
+              "label": "Spanish Concentration",
+              "component": "major",
+              "hours": {
+                "min": 27.0,
+                "max": 27.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "span-302",
+                  "label": "SPAN 302",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "SPAN 302"
+                },
+                {
+                  "id": "span-303",
+                  "label": "SPAN 303",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "SPAN 303"
+                },
+                {
+                  "id": "span-312",
+                  "label": "SPAN 312",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "SPAN 312"
+                },
+                {
+                  "id": "choose-course.3",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "span-400",
+                      "label": "SPAN 400",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 400"
+                    },
+                    {
+                      "id": "span-500",
+                      "label": "SPAN 500",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 500"
+                    }
+                  ]
+                },
+                {
+                  "id": "choose-course.4",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "span-401",
+                      "label": "SPAN 401",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 401"
+                    },
+                    {
+                      "id": "span-501",
+                      "label": "SPAN 501",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 501"
+                    }
+                  ]
+                },
+                {
+                  "id": "course-options.19",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "span-404",
+                      "label": "SPAN 404",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 404"
+                    },
+                    {
+                      "id": "span-405",
+                      "label": "SPAN 405",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 405"
+                    },
+                    {
+                      "id": "span-475",
+                      "label": "SPAN 475",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 475"
+                    }
+                  ]
+                },
+                {
+                  "id": "hours-not-listed.3",
+                  "label": "Hours not listed",
+                  "hours": {
+                    "min": 9.0,
+                    "max": 9.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin asks for more hours here than the courses it lists."
+                },
+                {
+                  "id": "published-condition.10",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                },
+                {
+                  "id": "course-substitution.2",
+                  "label": "Course substitution",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                },
+                {
+                  "id": "approval-needed.2",
+                  "label": "Approval needed",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                },
+                {
+                  "id": "approved-alternatives.8",
+                  "label": "Approved alternatives",
+                  "optional": true,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin allows exceptions that need approval."
+                }
+              ]
+            },
+            {
+              "id": "spanish-pk-12-teacher-certification-concentration",
+              "label": "Spanish PK-12 Teacher Certification Concentration",
+              "component": "major",
+              "hours": {
+                "min": 45.0,
+                "max": 45.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "span-302.2",
+                  "label": "SPAN 302",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "SPAN 302"
+                },
+                {
+                  "id": "span-303.2",
+                  "label": "SPAN 303",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "SPAN 303"
+                },
+                {
+                  "id": "span-312.2",
+                  "label": "SPAN 312",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "SPAN 312"
+                },
+                {
+                  "id": "choose-course.5",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "span-400.2",
+                      "label": "SPAN 400",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 400"
+                    },
+                    {
+                      "id": "span-500.2",
+                      "label": "SPAN 500",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 500"
+                    }
+                  ]
+                },
+                {
+                  "id": "choose-course.6",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "span-401.2",
+                      "label": "SPAN 401",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 401"
+                    },
+                    {
+                      "id": "span-501.2",
+                      "label": "SPAN 501",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 501"
+                    }
+                  ]
+                },
+                {
+                  "id": "span-515.2",
+                  "label": "SPAN 515",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "SPAN 515"
+                },
+                {
+                  "id": "course-options.20",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "span-404.2",
+                      "label": "SPAN 404",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 404"
+                    },
+                    {
+                      "id": "span-405.2",
+                      "label": "SPAN 405",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 405"
+                    },
+                    {
+                      "id": "span-475.2",
+                      "label": "SPAN 475",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 475"
+                    }
+                  ]
+                },
+                {
+                  "id": "forl-448.4",
+                  "label": "FORL 448",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "FORL 448"
+                },
+                {
+                  "id": "forl-474.4",
+                  "label": "FORL 474",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "FORL 474"
+                },
+                {
+                  "id": "hours-not-listed.4",
+                  "label": "Hours not listed",
+                  "hours": {
+                    "min": 6.0,
+                    "max": 6.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin asks for more hours here than the courses it lists."
+                },
+                {
+                  "id": "published-condition.11",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                },
+                {
+                  "id": "limit-on-the-selection.5",
+                  "label": "Limit on the selection",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                },
+                {
+                  "id": "approval-needed.3",
+                  "label": "Approval needed",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "founding-documents",
+      "label": "Founding Documents",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-e7c76b5c249918cb4834a7781d746d95789600458752142415c519e3abcb19ee",
+        "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3"
+      ],
+      "type": "credits",
+      "required_hours": 3.0,
+      "fill_to_total": false,
+      "filter": {
+        "courses": [
+          "AFAM 200",
+          "HIST 111",
+          "HIST 201",
+          "HIST 470",
+          "POLI 201",
+          "POLI 304",
+          "POLI 450",
+          "POLI 451",
+          "POLI 452",
+          "SCHC 327"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    },
+    {
+      "id": "integrative-course",
+      "label": "Integrative course",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e"
+      ],
+      "type": "count",
+      "n": 1,
+      "filter": {
+        "courses": [
+          "CLAS 305",
+          "CLAS 320",
+          "CLAS 321",
+          "CLAS 586",
+          "CPLT 300",
+          "CPLT 499",
+          "FREN 309",
+          "FREN 310",
+          "FREN 311",
+          "GERM 420",
+          "GERM 430",
+          "GERM 440",
+          "GERM 450",
+          "GERM 460",
+          "HIST 305",
+          "RUSS 319",
+          "RUSS 320",
+          "SPAN 312",
+          "WGST 320",
+          "WGST 321"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.0,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [
+    {
+      "a": {
+        "component": "carolina_core",
+        "where": "this"
+      },
+      "b": {
+        "component": "minor",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-e7c76b5c249918cb4834a7781d746d95789600458752142415c519e3abcb19ee"
+    },
+    {
+      "a": {
+        "component": "major",
+        "where": "this"
+      },
+      "b": {
+        "component": "minor",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-e7c76b5c249918cb4834a7781d746d95789600458752142415c519e3abcb19ee"
+    }
+  ],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-e7c76b5c249918cb4834a7781d746d95789600458752142415c519e3abcb19ee",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/languages-literatures-cultures/languages-literatures-cultures-ba/",
+      "retrieved_at": "2026-12-29T17:26:01.091022Z",
+      "sha256": "38842170a625226382180970e7b26189e2a82d185d5471a4b58b5b631f42a980"
+    },
+    {
+      "id": "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/founding-document-courses/",
+      "retrieved_at": "2026-12-29T17:20:48.044642Z",
+      "sha256": "7f6cfbe5f7a99d92ab9591b19aa19b7dba054aed06a40a14b950d720c049869d"
+    },
+    {
+      "id": "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/carolina-core-courses/",
+      "retrieved_at": "2026-12-29T17:20:46.765919Z",
+      "sha256": "d340592c4f3c02133464902c0e75fd93af188dbca1beef19092c04045686db0a"
+    },
+    {
+      "id": "source-3fb8c5529733a4b01bf56a10bbc221fb5f0f3621d103ee7749c8ba01e8f773af",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/courses-acceptable-social-science/",
+      "retrieved_at": "2026-12-29T17:24:19.930171Z",
+      "sha256": "a99c4a00e67b8d5d513e6fd42cf91c9533c259402fc40bbe070c11a675d7ad3f"
+    },
+    {
+      "id": "source-125938d20bb8830eb6a71b6351b49cd273b54f1b793f16163afa012b58329437",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/history-requirement/",
+      "retrieved_at": "2026-12-29T17:25:08.110806Z",
+      "sha256": "d4e758d0d5c14c3b051e602b967b54f3816b977b0f24b6a6bb975973f4214ac0"
+    },
+    {
+      "id": "source-33e4a13bea458a0d3bc9fcae6d6790e62d68da29db7ff77c7337ebbdc75578b4",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_chin-studies_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:31.777177Z",
+      "sha256": "4a55c5e83fbc8516442d0777bf870e2130ef77a15bd9edf6d8446468f8737da3"
+    },
+    {
+      "id": "source-f1c7ccbf06765a16067dde7453e41eb5f9160301524af66ae988cac0245d058a",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_classics-classical-studies_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:34.072778Z",
+      "sha256": "7daf1e3e26af0c364a4cb24938c9bf53f78436c487da5ecab7d492e729716847"
+    },
+    {
+      "id": "source-86f405e950b52eba90d2612db761e6015640002da36997033450e7d1180e8181",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_classics-greek_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:35.205275Z",
+      "sha256": "b4703eaf37b0b3cbe75d6f009ec9a5a804c0859344ee0c33ae682c55d70ee40c"
+    },
+    {
+      "id": "source-e9659debc3cb6fa6eb5fa0b7705f81a7193aab2c9d46642b489120ebf0907381",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_classics-latin_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:37.500294Z",
+      "sha256": "239e96d5bda3fc380c5d9ac1ed3d18fe1f9d1cb17521ac28e5ed6d4268a4dde5"
+    },
+    {
+      "id": "source-80032276233bd6d71cc98d8778a76974f1c392f99bb2aeb4cc275e001e76f875",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_classics-latin-pk12_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:36.369674Z",
+      "sha256": "be371fde69a6d8bc3d93ec1108f9605f083192fe8fd3a2b26053cbb728d04fa3"
+    },
+    {
+      "id": "source-83270fb4048cde3780ee1f1c436b54957c57208a0f7d238978971d5516df2def",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_comp-lit_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:42.092414Z",
+      "sha256": "c7647f42ebb68b5d472328e161f635a2e91c9dbda0ef6bc1ae11116725286192"
+    },
+    {
+      "id": "source-de718d0c69745f9c2f898a9b8fc032f9b872bfe9422eaddbc566c98d7db18d25",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_fren_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:18.466480Z",
+      "sha256": "996d1c879e166468e8ffaff8ab5c3777afb06cccd491e7a6b83280f5ad5728d2"
+    },
+    {
+      "id": "source-3165bc9ff5101567225ce0a16930519e30ce6e4853d86521b040f5865b1bc74a",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_fren-pk12_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:17.316521Z",
+      "sha256": "bab875670ca13f5e6c407045b6ddb82b30bc26c90e775306b9dbbb43b9722cc0"
+    },
+    {
+      "id": "source-2dfec2d015366b598c3e7646d37c01c9700eae126b44fc7f67a424a128eeff5a",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_germ_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:30.022882Z",
+      "sha256": "0d0f0cc6d866af72179e729eff8c30b384c05a516b90cc0c18de1d7ba773c549"
+    },
+    {
+      "id": "source-bace849c3789fce54a730850aad0f62dd607e4fe43c8b67f8e5a3b83422d95a6",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_germ-pk-12_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:28.874465Z",
+      "sha256": "6b7b29c14bf15a25913c6a859245d6490d58ea9357e3b6f45f6b36e851fbb08d"
+    },
+    {
+      "id": "source-a9fb28dac6c0a4feba9471ad23475a1e0c7cc79709b132fe91264c6d18c559eb",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_ital_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:48.423128Z",
+      "sha256": "976e983f69d0a0453729c092e8eb8d22a2fc6fa978b3a6779ea90c722d6fbae6"
+    },
+    {
+      "id": "source-320083c0b4854262c86ff9305e1093d237fa92315d6d62c3fa3869b390c8cf59",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_ling_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:51.870803Z",
+      "sha256": "4fe0585f5a6c3486a5bc2f6169acdc149308723d0161bd3a7a7d22a13e4e2b2c"
+    },
+    {
+      "id": "source-f6d48f358833020dfa08f4b0c82d548d2e0ef170a06225adc1e5d7cf6b1adc63",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_russ_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:09.479965Z",
+      "sha256": "8efbc47615e71f1c8cc3d664b77ca1b9d02f1dafc9eb4335cd916159f420e924"
+    },
+    {
+      "id": "source-5b3d36869932521ea8dfa3760e64e4d05255926aa870d6b6c93bb76d49db5316",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_span_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:16.373354Z",
+      "sha256": "02e008a320dbfd7076da0845a105aeefb7fccaa64197ec1a5151d623decba12c"
+    },
+    {
+      "id": "source-92bbd5c4607a4bfdbab77f74c6da093a081d93f31c1ed31e56e261a03495db33",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_span-pk12_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:15.223767Z",
+      "sha256": "5acf807cfc64802af032e196f8f0e0d5dedf0fc9f3d7682a3c625df064ea194a"
+    },
+    {
+      "id": "source-4e5a25e5af6636378f50cbd4f58c1dcff04d77156029bb95b4ac2e87d99c9f44",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/",
+      "retrieved_at": "2026-12-29T17:23:51.495443Z",
+      "sha256": "7730142aa145eb64c4bb78baa91ec2ee4a1f6f8e0a3a6b813b4bf00174ffa13d"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Major maps name 54 of the 113 courses these requirements name, with the same minimum grade. Official sources differ on 17 points, still open. An advisor has to check 29 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": [
+    "languages-literatures-cultures-ba-course-4348660b79df43",
+    "languages-literatures-cultures-ba-hours-b6f4dc2f3b038c",
+    "languages-literatures-cultures-ba-term-0ea04ed2bb9de7",
+    "languages-literatures-cultures-ba-term-110a9108a29697",
+    "languages-literatures-cultures-ba-term-12802e5eed91ea",
+    "languages-literatures-cultures-ba-term-23ce8cd8abb402",
+    "languages-literatures-cultures-ba-term-2ef63a39ff5e6c",
+    "languages-literatures-cultures-ba-term-3b8d4dba5f1ee5",
+    "languages-literatures-cultures-ba-term-4b3217d82be18f",
+    "languages-literatures-cultures-ba-term-7c7da406587719",
+    "languages-literatures-cultures-ba-term-7cc664a0891d1e",
+    "languages-literatures-cultures-ba-term-911f1a41870279",
+    "languages-literatures-cultures-ba-term-a819706922e412",
+    "languages-literatures-cultures-ba-term-b45ec6b6f72445",
+    "languages-literatures-cultures-ba-term-ec1f681ce532b6",
+    "languages-literatures-cultures-ba-term-f22d03dca4e940",
+    "languages-literatures-cultures-ba-term-fb44c36f32a263"
+  ]
+}

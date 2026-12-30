@@ -5,6 +5,7 @@ from audit.fixtures import A, B, C, D, course, credits, named, node, program, re
 
 import gamecock.planner as planner
 import gamecock.planner.schedule as schedule
+from gamecock.audit import audit as run_audit
 from gamecock.domain.student import (
     AuditRequest,
     Placement,
@@ -58,6 +59,14 @@ def test_a_prerequisite_outside_the_degree_is_added():
     assert layout(r) == {"Fall 2027": [B], "Spring 2028": [A]}
     assert r.terms[0].items[0].min_grade == "C"
     assert r.terms[0].items[0].satisfies == ()
+
+
+def test_a_course_that_ends_too_late_leaves_the_other_prerequisite_open():
+    either = dict(op="any", items=[needs(B), needs(C)])
+    late = record(C, status="in_progress", grade=None, term="Spring 2028")
+    r = build([in_all(A)], [course(A, prerequisites=either), course(B), course(C)], [late],
+              max_terms=2)  # fmt: skip
+    assert layout(r) == {"Fall 2027": [B], "Spring 2028": [A]}
 
 
 def test_paired_courses_share_a_term():
@@ -563,3 +572,121 @@ def test_hours_no_plan_can_reach_are_excused_when_building_and_when_checking():
     free = credits("free", 0, fill_to_total=True, component="elective")
     request, catalog = ask([program(named("a", A), free, total=6)], [course(A), course(B)])
     assert check(A).outcome == "needs_changes"
+
+
+def test_a_prerequisite_that_left_the_catalog_is_for_an_advisor():
+    r = build([in_all(A)], [course(A, prerequisites=needs("GONE 101"))])
+    assert (layout(r), r.outcome) == ({"Fall 2027": [A]}, "conditional")
+    assert r.open_items == (f"{A}: confirm the prerequisite (GONE 101).",)
+    # Next to a course that still exists, it is no way around that course.
+    rule = dict(op="any", items=[needs(B), needs("GONE 101")])
+    courses = [course(A, prerequisites=rule), course(B)]
+    assert layout(build([in_all(A)], courses)) == {"Fall 2027": [B], "Spring 2028": [A]}
+    had = record("GONE 101", term="Fall 2020")
+    assert layout(build([in_all(A)], courses, [had])) == {"Fall 2027": [A]}
+
+
+def test_a_retired_prerequisite_still_being_taken_has_to_finish_first():
+    rule = dict(op="any", items=[needs(B), needs("GONE 101")])
+    p = in_all(A)
+    for term in ("Fall 2027", "Spring 2028"):
+        taking = record("GONE 101", grade=None, status="in_progress", term=term)
+        # With the other course still on offer, the plan takes that one or waits.
+        r = build([p], [course(A, prerequisites=rule), course(B)], [taking])
+        assert A not in layout(r).get("Fall 2027", [])
+        # Alone, the plan can only wait.
+        r = build([p], [course(A, prerequisites=needs("GONE 101"))], [taking])
+        first = next(term for term, codes in layout(r).items() if A in codes)
+        assert first == ("Spring 2028" if term == "Fall 2027" else "Fall 2028")
+
+
+def test_a_low_numbered_course_counts_where_a_program_names_it():
+    recital, other = "MUSC 100L", "DEMO 100"
+    courses = [course(recital, 1), course(other), course(A)]
+    p = program(named("recital", recital), credits("free", 3), total=4)
+    r = build([p], courses, [record(other), record(A)])
+    assert (layout(r), r.outcome) == ({"Fall 2027": [recital]}, "complete")
+    r = build([p], courses, [record(other), record(recital, credits=1)])
+    assert r.outcome == "conditional"  # Three elective hours are still a choice.
+
+
+def test_a_low_numbered_course_counts_for_nothing_but_the_rule_that_names_it():
+    low = "DEMO 100"
+    core = [{"outcome": "AIU", "effective_from": "Fall 2020"}]
+    courses = [course(low, core=core), course(A, core=core), course(B)]
+    aiu = credits("aiu", 3, {"outcomes": ["AIU"]}, component="carolina_core")
+    major, minor = program(aiu), program(named("low", low), pid="minor", kind="minor")
+    r = build([major, minor], courses, [record(low, term="Fall 2026")])
+    assert r.outcome == "conditional"
+    assert [i.label for t in r.terms for i in t.items] == ["aiu"]
+
+
+def test_a_low_numbered_lab_does_not_count_through_its_lecture():
+    lab = "DEMO 100L"
+    courses = [course(A, companion=lab), course(lab, 1, companion=A)]
+    minor = program(named("lab", lab), pid="minor", kind="minor")
+    taken = [record(A), record(lab, credits=1)]
+
+    def status(*codes):
+        block = credits("both", 4, {"courses": codes, "bundle_companions": True})
+        request, catalog = ask([program(block), minor], courses, taken)
+        found = {
+            p.program_id: p.requirements[0] for p in run_audit(request.audit, catalog).programs
+        }
+        return found["main"].status, found["main"].hours_applied
+
+    assert status(A) == ("partial", 3)
+    assert status(A, lab) == ("complete", 4)
+
+
+def test_a_low_numbered_course_can_be_a_published_prerequisite():
+    p = program(named("a", A), prerequisites=named("low", "DEMO 100"))
+    courses = [course("DEMO 100"), course(A)]
+    r = build([p], courses, [record("DEMO 100")])
+    assert (layout(r), r.outcome) == ({"Fall 2027": [A]}, "complete")
+    assert layout(build([p], courses))["Fall 2027"] == ["DEMO 100", A]
+
+
+def test_a_summer_course_in_a_plan_without_summers_is_named():
+    courses = [course(A, seasons=["summer"])]
+    r = build([in_all(A)], courses)
+    assert r.blockers == (f"{A} is offered only in summer, and this plan has no summer terms",)
+    assert layout(build([in_all(A)], courses, include_summers=True))["Summer 2028"] == [A]
+    # With summers on, the plan is only too short to reach one.
+    r = build([in_all(A)], courses, include_summers=True, max_terms=1)
+    assert r.blockers[0].startswith("Finish in 1 term")
+
+
+def test_a_plan_keeps_the_option_it_finishes():
+    # Both options need an advisor. An audit alone would count the hours nobody knows in option
+    # one as more work than the course that is missing in option two.
+    review = node("m", "manual", reason="Chosen with an advisor")
+    one = node("one", "all", children=[named("a", A), review], hours={"min": 12, "max": 12})
+    known = [named("b", B), node("n", "manual", reason="Chosen with an advisor")]
+    two = node("two", "all", children=known, hours={"min": 3, "max": 3})
+    programs = [program(node("pick", "any", children=[one, two]))]
+    r = checked(programs, None, Placement(course=A, term=FALL))
+    assert (r.outcome, r.unmet) == ("conditional", ())
+
+
+def test_residence_hours_inside_an_advisor_rule_are_an_open_question():
+    review = node("m", "manual", reason="Chosen with an advisor")
+    block = node("block", "all", children=[named("a", A), review], hours={"min": 12, "max": 12})
+    regs = dict(major_residency_share=0.5)
+    request, catalog = setup([program(block)], [], None, regs=regs)
+    prefs = PlanPreferences(start_term=FALL)
+    r = plan(PlanRequest(audit=request, preferences=prefs), catalog)
+    assert (r.outcome, r.unmet) == ("conditional", ())
+    assert any("cover the last 3 hours of major hours in residence" in x for x in r.open_items)
+
+
+def test_a_rule_about_an_unconfirmed_course_waits_with_it():
+    core = named("core", A, component="carolina_core", min_grade="C")
+    rule = node("rule", "count", n=1, filter={"courses": [A]}, applied_in="carolina_core",
+                co_satisfy=True)  # fmt: skip
+    request, catalog = ask([program(core, rule)], [course(A)], [record(A, grade="S")])
+    built = plan(request, catalog)
+    assert built.outcome == "conditional"
+    assert any(line.startswith(f"Confirm that your grade in {A}") for line in built.open_items)
+    sent = PlanCheckRequest(audit=request.audit, preferences=request.preferences, placements=[])
+    assert check_plan(sent, catalog).open_items == built.open_items

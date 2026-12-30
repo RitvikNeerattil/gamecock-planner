@@ -26,7 +26,7 @@ from pydantic import HttpUrl
 from pipeline.build import _companion_links
 from pipeline.crosscheck import compare_maps
 from pipeline.fetch import Response, digest
-from pipeline.maps import MapEvidence, parse_bulletin_map, parse_map_tables
+from pipeline.maps import MapEvidence, NamedMap, parse_bulletin_maps, parse_map_tables
 from pipeline.policies import apply_major_policies
 from pipeline.prerequisites import parse_prerequisite
 from pipeline.programs import ProgramEvidence, parse_program
@@ -272,9 +272,9 @@ def test_item6_bulletin_map_short_or_form_avoids_false_discrepancy() -> None:
         </div></body></html>
         """,
     )
-    bulletin_map = parse_bulletin_map(bulletin_resp)
-    assert bulletin_map is not None
-    assert bulletin_map.terms[0].items[0].courses == ("ENGL 462", "ENGL 463")
+    tabs = parse_bulletin_maps(bulletin_resp)
+    assert len(tabs) == 1
+    assert tabs[0].evidence.terms[0].items[0].courses == ("ENGL 462", "ENGL 463")
 
     bulletin_src = bulletin_resp.source()
     pdf_src = _response(pdf_url, "pdf").source(kind="major_map")
@@ -321,7 +321,11 @@ def test_item6_bulletin_map_short_or_form_avoids_false_discrepancy() -> None:
         for code in ("ENGL 462", "ENGL 463")
     }
     findings = compare_maps(
-        program, ProgramEvidence(source=bulletin_src), advising, courses, bulletin_map
+        program,
+        ProgramEvidence(source=bulletin_src),
+        (NamedMap(evidence=advising),),
+        courses,
+        tabs,
     )
     assert not any("ENGL 463" in item.detail for item in findings)
 
@@ -399,12 +403,14 @@ def test_item7_compare_maps_flags_pdf_min_grade_when_bulletin_unspecified() -> N
             url=HttpUrl(url),
         )
     }
-    findings = compare_maps(program, ProgramEvidence(source=bulletin_src), advising, courses)
-    details = [item.detail for item in findings if item.kind == "grade"]
-    assert "MATH 374: bulletin minimum unspecified; PDF shows C." in details
-    assert (
-        "Carolina Core SCI: bulletin lists no matching minimum; PDF shows C in terms 2." in details
+    findings = compare_maps(
+        program, ProgramEvidence(source=bulletin_src), (NamedMap(evidence=advising),), courses
     )
+    details = [item.detail for item in findings if item.kind == "grade"]
+    assert details == [
+        "Minimum grade none in the bulletin's requirements and C in the major map: "
+        "Carolina Core SCI, MATH 374."
+    ]
 
 
 def test_items8_12_13_program_gpa_concentration_forgiveness_and_discrepancy() -> None:

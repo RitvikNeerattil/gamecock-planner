@@ -1,0 +1,163 @@
+{
+  "id": "astronomy-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Astronomy Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 15.0,
+    "max": 15.0
+  },
+  "prerequisites": {
+    "id": "prerequisite-courses",
+    "label": "Prerequisite Courses",
+    "hours": {
+      "min": 7.0,
+      "max": 8.0
+    },
+    "optional": false,
+    "co_satisfy": false,
+    "fallback": false,
+    "source_ids": [
+      "source-91d9282d46168c15648b9b64f20334839b20680700e954c9f1424efe0b189bd7"
+    ],
+    "type": "all",
+    "children": [
+      {
+        "id": "astr-101",
+        "label": "ASTR 101",
+        "hours": {
+          "min": 4.0,
+          "max": 4.0
+        },
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "course",
+        "course": "ASTR 101"
+      },
+      {
+        "id": "choose-course",
+        "label": "Choose a course",
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "any",
+        "n": 1,
+        "children": [
+          {
+            "id": "math-122",
+            "label": "MATH 122",
+            "hours": {
+              "min": 3.0,
+              "max": 4.0
+            },
+            "optional": false,
+            "co_satisfy": false,
+            "fallback": false,
+            "source_ids": [],
+            "type": "course",
+            "course": "MATH 122"
+          },
+          {
+            "id": "math-142",
+            "label": "MATH 142",
+            "optional": false,
+            "co_satisfy": false,
+            "fallback": false,
+            "source_ids": [],
+            "type": "course",
+            "course": "MATH 142"
+          }
+        ]
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "required-courses",
+      "label": "Required Courses",
+      "component": "minor",
+      "hours": {
+        "min": 15.0,
+        "max": 15.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-91d9282d46168c15648b9b64f20334839b20680700e954c9f1424efe0b189bd7"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "astr-201",
+          "label": "ASTR 201",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ASTR 201"
+        },
+        {
+          "id": "course-options",
+          "label": "Course options",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "Choice count or filters require advisor review."
+        },
+        {
+          "id": "hours-not-listed",
+          "label": "Hours not listed",
+          "hours": {
+            "min": 8.0,
+            "max": 8.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin asks for more hours here than the courses it lists."
+        },
+        {
+          "id": "limit-on-the-selection",
+          "label": "Limit on the selection",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-91d9282d46168c15648b9b64f20334839b20680700e954c9f1424efe0b189bd7",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/physics-astronomy/astronomy-minor/",
+      "retrieved_at": "2026-12-29T17:26:25.613426Z",
+      "sha256": "cfe614fa13701cb8c7526d66f82a182bf61c146692400f388c440d8aaff42e51"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 3 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

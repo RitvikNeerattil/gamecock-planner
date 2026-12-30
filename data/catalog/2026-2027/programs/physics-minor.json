@@ -1,0 +1,199 @@
+{
+  "id": "physics-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Physics Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 17.0,
+    "max": 17.0
+  },
+  "prerequisites": {
+    "id": "prerequisite-courses",
+    "label": "Prerequisite Courses",
+    "optional": false,
+    "co_satisfy": false,
+    "fallback": false,
+    "source_ids": [
+      "source-b7f6c4f3a3662d9b78b870bed640639493b366011fa5af1acc778da8eaeee5d2"
+    ],
+    "type": "all",
+    "children": [
+      {
+        "id": "phys-211",
+        "label": "PHYS 211",
+        "hours": {
+          "min": 3.0,
+          "max": 3.0
+        },
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "course",
+        "course": "PHYS 211"
+      },
+      {
+        "id": "phys-211l",
+        "label": "PHYS 211L",
+        "hours": {
+          "min": 1.0,
+          "max": 1.0
+        },
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "course",
+        "course": "PHYS 211L"
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "required-courses",
+      "label": "Required Courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-b7f6c4f3a3662d9b78b870bed640639493b366011fa5af1acc778da8eaeee5d2"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "phys-212",
+          "label": "PHYS 212",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "PHYS 212"
+        },
+        {
+          "id": "phys-212l",
+          "label": "PHYS 212L",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "PHYS 212L"
+        },
+        {
+          "id": "phys-306",
+          "label": "PHYS 306",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "PHYS 306"
+        },
+        {
+          "id": "phys-307",
+          "label": "PHYS 307",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "PHYS 307"
+        },
+        {
+          "id": "phys-310",
+          "label": "PHYS 310",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "PHYS 310"
+        }
+      ]
+    },
+    {
+      "id": "additional-courses",
+      "label": "Additional Courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-b7f6c4f3a3662d9b78b870bed640639493b366011fa5af1acc778da8eaeee5d2"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "subject-electives",
+          "label": "Subject electives",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 3.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "subject": "PHYS",
+                "min_number": 311,
+                "max_number": 999
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-b7f6c4f3a3662d9b78b870bed640639493b366011fa5af1acc778da8eaeee5d2",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/physics-astronomy/physics-minor/",
+      "retrieved_at": "2026-12-29T17:26:28.191269Z",
+      "sha256": "35d2e83667767fc77d4dd6a890948b9daf805b0aaa2ffa895cb412b0cdcbc07c"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

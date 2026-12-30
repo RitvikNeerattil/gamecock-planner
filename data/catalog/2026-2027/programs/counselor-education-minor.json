@@ -1,0 +1,169 @@
+{
+  "id": "counselor-education-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Counselor Education Minor",
+  "college": "College of Education",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "core-courses",
+      "label": "Core Courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-d14f595e6a9ff4770b6eff9288e09d089d681d79a29ca2ce534288ab7bdc3b93"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "edce-210",
+          "label": "EDCE 210",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EDCE 210"
+        },
+        {
+          "id": "edce-340",
+          "label": "EDCE 340",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EDCE 340"
+        },
+        {
+          "id": "edce-350",
+          "label": "EDCE 350",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EDCE 350"
+        },
+        {
+          "id": "edce-360",
+          "label": "EDCE 360",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EDCE 360"
+        },
+        {
+          "id": "edce-370",
+          "label": "EDCE 370",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EDCE 370"
+        }
+      ]
+    },
+    {
+      "id": "elective-courses",
+      "label": "Elective Courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-d14f595e6a9ff4770b6eff9288e09d089d681d79a29ca2ce534288ab7bdc3b93"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "elective-options",
+          "label": "Elective options",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 3.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [
+              "EDCE 570",
+              "EDFI 300",
+              "PSYC 301",
+              "PSYC 310",
+              "SOCY 301",
+              "SOCY 305"
+            ],
+            "ranges": [],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "published-condition",
+          "label": "Published condition",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-d14f595e6a9ff4770b6eff9288e09d089d681d79a29ca2ce534288ab7bdc3b93",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/education/counselor-education-minor/",
+      "retrieved_at": "2026-12-29T17:27:51.527434Z",
+      "sha256": "e6ae19817f20343fd9440e9aec164c935c8b975c1234deea41508e2affe3de7b"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 1 rule. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

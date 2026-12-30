@@ -1,0 +1,106 @@
+{
+  "id": "environmental-studies-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Environmental Studies Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "minor-requirements",
+      "label": "Minor Requirements",
+      "component": "minor",
+      "hours": {
+        "min": 18.0,
+        "max": 18.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-af89e49b33a8c6fb3af31347bdaad3bdb0261cc3d1872b8f97417670dc181ea9"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "catalog-rule",
+          "label": "Catalog rule",
+          "hours": {
+            "min": 18.0,
+            "max": 18.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin describes this block in prose."
+        },
+        {
+          "id": "limit-on-the-selection",
+          "label": "Limit on the selection",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        },
+        {
+          "id": "published-condition",
+          "label": "Published condition",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        },
+        {
+          "id": "approved-alternatives",
+          "label": "Approved alternatives",
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin allows exceptions that need approval."
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [
+    {
+      "a": {
+        "component": "minor",
+        "where": "this"
+      },
+      "b": {
+        "component": "carolina_core",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-af89e49b33a8c6fb3af31347bdaad3bdb0261cc3d1872b8f97417670dc181ea9"
+    }
+  ],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-af89e49b33a8c6fb3af31347bdaad3bdb0261cc3d1872b8f97417670dc181ea9",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/earth-ocean-environment/environmental-studies-minor/",
+      "retrieved_at": "2026-12-29T17:24:34.351510Z",
+      "sha256": "cb20a17ccdb691e8ac336fa96c2f989655995f80a279f3ef7bab7d62ae1baa34"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 3 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

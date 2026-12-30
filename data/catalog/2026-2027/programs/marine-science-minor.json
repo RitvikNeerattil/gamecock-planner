@@ -1,0 +1,206 @@
+{
+  "id": "marine-science-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Marine Science Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "prerequisites": {
+    "id": "prerequisite-courses",
+    "label": "Prerequisite Courses",
+    "hours": {
+      "min": 8.0,
+      "max": 8.0
+    },
+    "optional": false,
+    "co_satisfy": false,
+    "fallback": false,
+    "source_ids": [
+      "source-30355e1362cf621f9afa09db2c6edd14c012af3488e8cac5b3b7171d2dc90bf2"
+    ],
+    "type": "all",
+    "children": [
+      {
+        "id": "msci-101",
+        "label": "MSCI 101",
+        "hours": {
+          "min": 4.0,
+          "max": 4.0
+        },
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "course",
+        "course": "MSCI 101"
+      },
+      {
+        "id": "msci-102",
+        "label": "MSCI 102",
+        "hours": {
+          "min": 4.0,
+          "max": 4.0
+        },
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "course",
+        "course": "MSCI 102"
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "required-courses",
+      "label": "Required Courses",
+      "component": "minor",
+      "hours": {
+        "min": 12.0,
+        "max": 12.0
+      },
+      "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-30355e1362cf621f9afa09db2c6edd14c012af3488e8cac5b3b7171d2dc90bf2"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "msci-311",
+          "label": "MSCI 311",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "MSCI 311"
+        },
+        {
+          "id": "msci-313",
+          "label": "MSCI 313",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "MSCI 313"
+        },
+        {
+          "id": "msci-314",
+          "label": "MSCI 314",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "MSCI 314"
+        }
+      ]
+    },
+    {
+      "id": "additional-courses",
+      "label": "Additional Courses",
+      "component": "minor",
+      "hours": {
+        "min": 6.0,
+        "max": 6.0
+      },
+      "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-30355e1362cf621f9afa09db2c6edd14c012af3488e8cac5b3b7171d2dc90bf2"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "catalog-rule",
+          "label": "Catalog rule",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin describes this block in prose."
+        },
+        {
+          "id": "published-condition",
+          "label": "Published condition",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [
+    {
+      "a": {
+        "component": "minor",
+        "where": "this"
+      },
+      "b": {
+        "component": "carolina_core",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-30355e1362cf621f9afa09db2c6edd14c012af3488e8cac5b3b7171d2dc90bf2"
+    },
+    {
+      "a": {
+        "component": "minor",
+        "where": "this"
+      },
+      "b": {
+        "component": "major",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-30355e1362cf621f9afa09db2c6edd14c012af3488e8cac5b3b7171d2dc90bf2"
+    }
+  ],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-30355e1362cf621f9afa09db2c6edd14c012af3488e8cac5b3b7171d2dc90bf2",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/earth-ocean-environment/marine-science-minor/",
+      "retrieved_at": "2026-12-29T17:24:40.953475Z",
+      "sha256": "97e691d27b946782271673f2405f0fdb2e2bc4f10434592c638c367b287fae9d"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 2 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

@@ -1,0 +1,157 @@
+{
+  "id": "social-work-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Social Work Minor",
+  "college": "College of Social Work",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "required-courses.2",
+      "label": "Required Courses",
+      "component": "minor",
+      "hours": {
+        "min": 6.0,
+        "max": 6.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-f64d82921eb3e00e15bb1aceaddba6b010a4baef08e0f5b047071a379998851b"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "required-courses",
+          "label": "Required Courses",
+          "component": "minor",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "sowk-201",
+              "label": "SOWK 201",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "SOWK 201"
+            },
+            {
+              "id": "sowk-222",
+              "label": "SOWK 222",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "SOWK 222"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minor-electives",
+      "label": "Minor Electives",
+      "component": "minor",
+      "hours": {
+        "min": 12.0,
+        "max": 12.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-f64d82921eb3e00e15bb1aceaddba6b010a4baef08e0f5b047071a379998851b"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "elective-options",
+          "label": "Elective options",
+          "hours": {
+            "min": 12.0,
+            "max": 12.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 12.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [
+              "SOWK 303",
+              "SOWK 304",
+              "SOWK 305",
+              "SOWK 307",
+              "SOWK 309",
+              "SOWK 322",
+              "SOWK 331",
+              "SOWK 341",
+              "SOWK 352",
+              "SOWK 360",
+              "SOWK 368",
+              "SOWK 399",
+              "SOWK 404"
+            ],
+            "ranges": [],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "published-condition",
+      "label": "Published condition",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-f64d82921eb3e00e15bb1aceaddba6b010a4baef08e0f5b047071a379998851b"
+      ],
+      "type": "manual",
+      "reason": "The bulletin sets a condition here that an advisor must check."
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-f64d82921eb3e00e15bb1aceaddba6b010a4baef08e0f5b047071a379998851b",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/social-work/social-work-minor/",
+      "retrieved_at": "2026-12-29T17:30:35.522996Z",
+      "sha256": "6cb4de4af4fbf66f25a3cf95608fec75765223727e433a3ce07897d188ced62a"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 1 rule. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

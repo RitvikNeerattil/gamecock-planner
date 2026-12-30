@@ -1,0 +1,72 @@
+{
+  "id": "russian-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Russian Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "minor-requirements",
+      "label": "Minor Requirements",
+      "component": "minor",
+      "hours": {
+        "min": 18.0,
+        "max": 18.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-2873fc4204acfdc11a14cdb7420cc454794ebc93aaa4a04fb5c1f1755c6b7779"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "course-list",
+          "label": "Course list",
+          "hours": {
+            "min": 18.0,
+            "max": 18.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The listed courses exceed the published hours, so an advisor must confirm which are needed."
+        },
+        {
+          "id": "approved-alternatives",
+          "label": "Approved alternatives",
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin allows exceptions that need approval."
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-2873fc4204acfdc11a14cdb7420cc454794ebc93aaa4a04fb5c1f1755c6b7779",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/languages-literatures-cultures/russian-minor/",
+      "retrieved_at": "2026-12-29T17:26:04.822305Z",
+      "sha256": "dcd707cef72b07ad8797587c7c6780311231cc1fab1f9f49421cab503659abc5"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 1 rule. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

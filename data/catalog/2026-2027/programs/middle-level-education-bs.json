@@ -1,0 +1,2568 @@
+{
+  "id": "middle-level-education-bs",
+  "year": "2026-2027",
+  "kind": "major",
+  "title": "Middle Level Education, B.S.",
+  "degree": "B.S.",
+  "college": "College of Education",
+  "total_hours": {
+    "min": 122.0,
+    "max": 124.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core-requirements",
+      "label": "Carolina Core Requirements",
+      "component": "carolina_core",
+      "hours": {
+        "min": 31.0,
+        "max": 44.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-ae4e0130fc7ce42adff05631e9b1ebfaaf863bfb19ed41d623b809329d5ea942"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "cmw-effective-engaged-and-persuasive-communication-written",
+          "label": "CMW – Effective, Engaged, and Persuasive Communication: Written",
+          "component": "carolina_core",
+          "core_area": "CMW",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-cmw",
+              "label": "Core CMW",
+              "hours": {
+                "min": 6.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 6.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "CMW"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "arp-analytical-reasoning-and-problem-solving",
+          "label": "ARP – Analytical Reasoning and Problem Solving",
+          "component": "carolina_core",
+          "core_area": "ARP",
+          "hours": {
+            "min": 6.0,
+            "max": 7.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "math-122-or-math-141",
+              "label": "MATH 122 or MATH 141",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "math-122",
+                  "label": "MATH 122",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MATH 122"
+                },
+                {
+                  "id": "math-141",
+                  "label": "MATH 141",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MATH 141"
+                }
+              ]
+            },
+            {
+              "id": "stat-201",
+              "label": "STAT 201",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 201"
+            }
+          ]
+        },
+        {
+          "id": "sci-scientific-literacy",
+          "label": "SCI – Scientific Literacy",
+          "component": "carolina_core",
+          "core_area": "SCI",
+          "hours": {
+            "min": 7.0,
+            "max": 7.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-with-lab",
+              "label": "Core SCI with a laboratory",
+              "hours": {
+                "min": 7.0,
+                "max": 7.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "laboratory-science",
+                  "label": "Laboratory science",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [],
+                    "outcomes": [
+                      "SCI"
+                    ],
+                    "match": "any",
+                    "course_hours": {
+                      "min": 4.0,
+                      "max": 4.0
+                    },
+                    "bundle_companions": true,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "core-sci.2",
+                  "label": "Core SCI",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [],
+                    "outcomes": [
+                      "SCI"
+                    ],
+                    "match": "any",
+                    "course_hours": {
+                      "min": 3.0,
+                      "max": 4.0
+                    },
+                    "bundle_companions": true,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gfl-global-citizenship-and-multicultural-understanding-foreign-language",
+          "label": "GFL – Global Citizenship and Multicultural Understanding: Foreign Language",
+          "component": "carolina_core",
+          "core_area": "GFL",
+          "hours": {
+            "min": 0.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "foreign-language-path",
+              "label": "Foreign language proficiency",
+              "hours": {
+                "min": 0.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "language-placement",
+                  "label": "Language placement",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "attest",
+                  "prompt": "Did a placement or exit test show the language level your program asks for?"
+                },
+                {
+                  "id": "language-course",
+                  "label": "Language course 110 or later",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [
+                      "ARAB 121",
+                      "ARAB 122",
+                      "CHIN 121",
+                      "CHIN 122",
+                      "FREN 110",
+                      "FREN 121",
+                      "FREN 122",
+                      "GERM 110",
+                      "GERM 121",
+                      "GERM 122",
+                      "GREK 121",
+                      "GREK 122",
+                      "ITAL 121",
+                      "ITAL 122",
+                      "JAPA 121",
+                      "JAPA 122",
+                      "LATN 110",
+                      "LATN 121",
+                      "LATN 122",
+                      "PORT 121",
+                      "PORT 122",
+                      "RUSS 121",
+                      "RUSS 122",
+                      "SPAN 110",
+                      "SPAN 121",
+                      "SPAN 122"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ghs-global-citizenship-and-multicultural-understanding-historical-thinking",
+          "label": "GHS – Global Citizenship and Multicultural Understanding: Historical Thinking",
+          "component": "carolina_core",
+          "core_area": "GHS",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-ghs",
+              "label": "Core GHS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "GHS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "gss-global-citizenship-and-multicultural-understanding-social-sciences",
+          "label": "GSS – Global Citizenship and Multicultural Understanding: Social Sciences",
+          "component": "carolina_core",
+          "core_area": "GSS",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-gss",
+              "label": "Core GSS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "GSS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "aiu-aesthetic-and-interpretive-understanding",
+          "label": "AIU – Aesthetic and Interpretive Understanding",
+          "component": "carolina_core",
+          "core_area": "AIU",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-aiu",
+              "label": "Core AIU",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "AIU"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "cms-effective-engaged-and-persuasive-communication-spoken-component",
+          "label": "CMS – Effective, Engaged, and Persuasive Communication: Spoken Component",
+          "component": "carolina_core",
+          "core_area": "CMS",
+          "hours": {
+            "min": 0.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-cms",
+              "label": "Core CMS",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "CMS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "inf-information-literacy",
+          "label": "INF – Information Literacy",
+          "component": "carolina_core",
+          "core_area": "INF",
+          "hours": {
+            "min": 0.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-inf",
+              "label": "Core INF",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "INF"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "vsr-values-ethics-and-social-responsibility",
+          "label": "VSR – Values, Ethics, and Social Responsibility",
+          "component": "carolina_core",
+          "core_area": "VSR",
+          "hours": {
+            "min": 0.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-vsr",
+              "label": "Core VSR",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "VSR"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "program-requirements",
+      "label": "Program Requirements",
+      "component": "program",
+      "hours": {
+        "min": 3.0,
+        "max": 6.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-ae4e0130fc7ce42adff05631e9b1ebfaaf863bfb19ed41d623b809329d5ea942"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "supporting-courses",
+          "label": "Supporting Courses",
+          "component": "program",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-sci.3",
+              "label": "Core SCI",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "SCI"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "minor-optional",
+          "label": "Minor optional",
+          "component": "program",
+          "hours": {
+            "min": 18.0,
+            "max": 18.0
+          },
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "Optional. See the bulletin for what it asks."
+        },
+        {
+          "id": "electives",
+          "label": "Electives",
+          "component": "program",
+          "hours": {
+            "min": 0.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "free-electives",
+              "label": "Free electives",
+              "component": "elective",
+              "hours": {
+                "min": 0.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 0.0,
+              "fill_to_total": true,
+              "filter": {
+                "courses": [],
+                "ranges": [
+                  {
+                    "min_number": 101,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "major-requirements",
+      "label": "Major Requirements",
+      "component": "major",
+      "hours": {
+        "min": 85.0,
+        "max": 92.0
+      },
+      "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-ae4e0130fc7ce42adff05631e9b1ebfaaf863bfb19ed41d623b809329d5ea942"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "major-courses",
+          "label": "Major Courses",
+          "component": "major",
+          "hours": {
+            "min": 49.0,
+            "max": 49.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "education-core",
+              "label": "Education Core",
+              "component": "major",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "edte-201",
+                  "label": "EDTE 201",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDTE 201"
+                },
+                {
+                  "id": "edfi-300",
+                  "label": "EDFI 300",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDFI 300"
+                },
+                {
+                  "id": "edpy-401",
+                  "label": "EDPY 401",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDPY 401"
+                }
+              ]
+            },
+            {
+              "id": "middle-level-core",
+              "label": "Middle Level Core",
+              "component": "major",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "edml-321",
+                  "label": "EDML 321",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDML 321"
+                },
+                {
+                  "id": "edte-522",
+                  "label": "EDTE 522",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDTE 522"
+                },
+                {
+                  "id": "edml-470",
+                  "label": "EDML 470",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDML 470"
+                },
+                {
+                  "id": "edml-471",
+                  "label": "EDML 471",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDML 471"
+                },
+                {
+                  "id": "edex-491",
+                  "label": "EDEX 491",
+                  "hours": {
+                    "min": 2.0,
+                    "max": 2.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDEX 491"
+                },
+                {
+                  "id": "edrm-423",
+                  "label": "EDRM 423",
+                  "hours": {
+                    "min": 2.0,
+                    "max": 2.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDRM 423"
+                },
+                {
+                  "id": "course-options",
+                  "label": "Course options",
+                  "hours": {
+                    "min": 6.0,
+                    "max": 6.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 2,
+                  "children": [
+                    {
+                      "id": "edml-553",
+                      "label": "EDML 553",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "EDML 553"
+                    },
+                    {
+                      "id": "edml-563",
+                      "label": "EDML 563",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "EDML 563"
+                    },
+                    {
+                      "id": "edml-573",
+                      "label": "EDML 573",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "EDML 573"
+                    },
+                    {
+                      "id": "edml-583",
+                      "label": "EDML 583",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "EDML 583"
+                    }
+                  ]
+                },
+                {
+                  "id": "published-condition",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                }
+              ]
+            },
+            {
+              "id": "clinical-experience",
+              "label": "Clinical Experience",
+              "component": "major",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "edml-498",
+                  "label": "EDML 498",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDML 498"
+                },
+                {
+                  "id": "edml-499",
+                  "label": "EDML 499",
+                  "hours": {
+                    "min": 12.0,
+                    "max": 12.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDML 499"
+                },
+                {
+                  "id": "edml-584",
+                  "label": "EDML 584",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDML 584"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "concentrations",
+          "label": "Concentrations",
+          "component": "major",
+          "hours": {
+            "min": 36.0,
+            "max": 41.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "course-options.2",
+              "label": "Course options",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "Choice count or filters require advisor review."
+            },
+            {
+              "id": "choose-concentration",
+              "label": "Choose concentrations",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 2,
+              "children": [
+                {
+                  "id": "english-specialization",
+                  "label": "English Specialization",
+                  "component": "major",
+                  "hours": {
+                    "min": 18.0,
+                    "max": 18.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "edml-572",
+                      "label": "EDML 572",
+                      "hours": {
+                        "min": 3.0,
+                        "max": 3.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "EDML 572"
+                    },
+                    {
+                      "id": "choose-course",
+                      "label": "Choose a course",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "any",
+                      "n": 1,
+                      "children": [
+                        {
+                          "id": "engl-431a",
+                          "label": "ENGL 431A",
+                          "hours": {
+                            "min": 3.0,
+                            "max": 3.0
+                          },
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 431A"
+                        },
+                        {
+                          "id": "engl-431b",
+                          "label": "ENGL 431B",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 431B"
+                        },
+                        {
+                          "id": "engl-432",
+                          "label": "ENGL 432",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 432"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "choose-course.2",
+                      "label": "Choose a course",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "any",
+                      "n": 1,
+                      "children": [
+                        {
+                          "id": "engl-428a",
+                          "label": "ENGL 428A",
+                          "hours": {
+                            "min": 3.0,
+                            "max": 3.0
+                          },
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 428A"
+                        },
+                        {
+                          "id": "engl-428b",
+                          "label": "ENGL 428B",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 428B"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "choose-course.3",
+                      "label": "Choose a course",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "any",
+                      "n": 1,
+                      "children": [
+                        {
+                          "id": "engl-360",
+                          "label": "ENGL 360",
+                          "hours": {
+                            "min": 3.0,
+                            "max": 3.0
+                          },
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 360"
+                        },
+                        {
+                          "id": "engl-460",
+                          "label": "ENGL 460",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 460"
+                        },
+                        {
+                          "id": "engl-461",
+                          "label": "ENGL 461",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 461"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "choose-course.4",
+                      "label": "Choose a course",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "any",
+                      "n": 1,
+                      "children": [
+                        {
+                          "id": "engl-450",
+                          "label": "ENGL 450",
+                          "hours": {
+                            "min": 3.0,
+                            "max": 3.0
+                          },
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 450"
+                        },
+                        {
+                          "id": "engl-389",
+                          "label": "ENGL 389",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 389"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "course-options.3",
+                      "label": "Course options",
+                      "hours": {
+                        "min": 3.0,
+                        "max": 3.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "any",
+                      "n": 1,
+                      "children": [
+                        {
+                          "id": "engl-380",
+                          "label": "ENGL 380",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 380"
+                        },
+                        {
+                          "id": "engl-383",
+                          "label": "ENGL 383",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 383"
+                        },
+                        {
+                          "id": "engl-384",
+                          "label": "ENGL 384",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 384"
+                        },
+                        {
+                          "id": "engl-385",
+                          "label": "ENGL 385",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 385"
+                        },
+                        {
+                          "id": "engl-386",
+                          "label": "ENGL 386",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 386"
+                        },
+                        {
+                          "id": "engl-400",
+                          "label": "ENGL 400",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 400"
+                        },
+                        {
+                          "id": "engl-401",
+                          "label": "ENGL 401",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 401"
+                        },
+                        {
+                          "id": "engl-402",
+                          "label": "ENGL 402",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 402"
+                        },
+                        {
+                          "id": "engl-403",
+                          "label": "ENGL 403",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 403"
+                        },
+                        {
+                          "id": "engl-404",
+                          "label": "ENGL 404",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 404"
+                        },
+                        {
+                          "id": "engl-405",
+                          "label": "ENGL 405",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 405"
+                        },
+                        {
+                          "id": "engl-406",
+                          "label": "ENGL 406",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 406"
+                        },
+                        {
+                          "id": "engl-407",
+                          "label": "ENGL 407",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 407"
+                        },
+                        {
+                          "id": "engl-410",
+                          "label": "ENGL 410",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 410"
+                        },
+                        {
+                          "id": "engl-411",
+                          "label": "ENGL 411",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 411"
+                        },
+                        {
+                          "id": "engl-412",
+                          "label": "ENGL 412",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 412"
+                        },
+                        {
+                          "id": "engl-413",
+                          "label": "ENGL 413",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 413"
+                        },
+                        {
+                          "id": "engl-414",
+                          "label": "ENGL 414",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 414"
+                        },
+                        {
+                          "id": "engl-415",
+                          "label": "ENGL 415",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 415"
+                        },
+                        {
+                          "id": "engl-416",
+                          "label": "ENGL 416",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 416"
+                        },
+                        {
+                          "id": "engl-419",
+                          "label": "ENGL 419",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 419"
+                        },
+                        {
+                          "id": "engl-420",
+                          "label": "ENGL 420",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 420"
+                        },
+                        {
+                          "id": "engl-421",
+                          "label": "ENGL 421",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 421"
+                        },
+                        {
+                          "id": "engl-422",
+                          "label": "ENGL 422",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 422"
+                        },
+                        {
+                          "id": "engl-423",
+                          "label": "ENGL 423",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 423"
+                        },
+                        {
+                          "id": "engl-424",
+                          "label": "ENGL 424",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 424"
+                        },
+                        {
+                          "id": "engl-427",
+                          "label": "ENGL 427",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 427"
+                        },
+                        {
+                          "id": "engl-425a",
+                          "label": "ENGL 425A",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 425A"
+                        },
+                        {
+                          "id": "engl-425b",
+                          "label": "ENGL 425B",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 425B"
+                        },
+                        {
+                          "id": "engl-426",
+                          "label": "ENGL 426",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 426"
+                        },
+                        {
+                          "id": "engl-429",
+                          "label": "ENGL 429",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 429"
+                        },
+                        {
+                          "id": "engl-435",
+                          "label": "ENGL 435",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 435"
+                        },
+                        {
+                          "id": "engl-436",
+                          "label": "ENGL 436",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 436"
+                        },
+                        {
+                          "id": "engl-437",
+                          "label": "ENGL 437",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 437"
+                        },
+                        {
+                          "id": "engl-438a",
+                          "label": "ENGL 438A",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 438A"
+                        },
+                        {
+                          "id": "engl-438b",
+                          "label": "ENGL 438B",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 438B"
+                        },
+                        {
+                          "id": "engl-438c",
+                          "label": "ENGL 438C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 438C"
+                        },
+                        {
+                          "id": "engl-438d",
+                          "label": "ENGL 438D",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 438D"
+                        },
+                        {
+                          "id": "engl-438e",
+                          "label": "ENGL 438E",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 438E"
+                        },
+                        {
+                          "id": "engl-439",
+                          "label": "ENGL 439",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ENGL 439"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "social-studies-specialization",
+                  "label": "Social Studies Specialization",
+                  "component": "major",
+                  "hours": {
+                    "min": 18.0,
+                    "max": 18.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "hist-101",
+                      "label": "HIST 101",
+                      "hours": {
+                        "min": 3.0,
+                        "max": 3.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "HIST 101"
+                    },
+                    {
+                      "id": "hist-102",
+                      "label": "HIST 102",
+                      "hours": {
+                        "min": 3.0,
+                        "max": 3.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "HIST 102"
+                    },
+                    {
+                      "id": "choose-course.5",
+                      "label": "Choose a course",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "any",
+                      "n": 1,
+                      "children": [
+                        {
+                          "id": "hist-111",
+                          "label": "HIST 111",
+                          "hours": {
+                            "min": 3.0,
+                            "max": 3.0
+                          },
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "HIST 111"
+                        },
+                        {
+                          "id": "hist-112",
+                          "label": "HIST 112",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "HIST 112"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "geog-561",
+                      "label": "GEOG 561",
+                      "hours": {
+                        "min": 3.0,
+                        "max": 3.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 561"
+                    },
+                    {
+                      "id": "course-options.4",
+                      "label": "Course options",
+                      "hours": {
+                        "min": 3.0,
+                        "max": 3.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "any",
+                      "n": 1,
+                      "children": [
+                        {
+                          "id": "hist-409",
+                          "label": "HIST 409",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "HIST 409"
+                        },
+                        {
+                          "id": "hist-410",
+                          "label": "HIST 410",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "HIST 410"
+                        },
+                        {
+                          "id": "hist-442",
+                          "label": "HIST 442",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "HIST 442"
+                        },
+                        {
+                          "id": "choose-course.6",
+                          "label": "Choose a course",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "any",
+                          "n": 1,
+                          "children": [
+                            {
+                              "id": "sost-201",
+                              "label": "SOST 201",
+                              "optional": false,
+                              "co_satisfy": false,
+                              "fallback": false,
+                              "source_ids": [],
+                              "type": "course",
+                              "course": "SOST 201"
+                            },
+                            {
+                              "id": "sost-202",
+                              "label": "SOST 202",
+                              "optional": false,
+                              "co_satisfy": false,
+                              "fallback": false,
+                              "source_ids": [],
+                              "type": "course",
+                              "course": "SOST 202"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "course-options.5",
+                      "label": "Course options",
+                      "hours": {
+                        "min": 3.0,
+                        "max": 3.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "any",
+                      "n": 1,
+                      "children": [
+                        {
+                          "id": "subject-electives",
+                          "label": "Subject electives",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "count",
+                          "n": 1,
+                          "filter": {
+                            "courses": [],
+                            "ranges": [
+                              {
+                                "subject": "HIST",
+                                "min_number": 300,
+                                "max_number": 399
+                              }
+                            ],
+                            "outcomes": [],
+                            "match": "any",
+                            "bundle_companions": false,
+                            "exclude_courses": [],
+                            "exclude_ranges": []
+                          }
+                        },
+                        {
+                          "id": "anth-219",
+                          "label": "ANTH 219",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ANTH 219"
+                        },
+                        {
+                          "id": "anth-327",
+                          "label": "ANTH 327",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ANTH 327"
+                        },
+                        {
+                          "id": "anth-331",
+                          "label": "ANTH 331",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ANTH 331"
+                        },
+                        {
+                          "id": "anth-328",
+                          "label": "ANTH 328",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ANTH 328"
+                        },
+                        {
+                          "id": "econ-224",
+                          "label": "ECON 224",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "ECON 224"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "mathematics-specialization",
+                  "label": "Mathematics Specialization",
+                  "component": "major",
+                  "hours": {
+                    "min": 18.0,
+                    "max": 19.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "course-options.6",
+                      "label": "Course options",
+                      "hours": {
+                        "min": 3.0,
+                        "max": 4.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "any",
+                      "n": 1,
+                      "children": [
+                        {
+                          "id": "edte-500",
+                          "label": "EDTE 500",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "EDTE 500"
+                        },
+                        {
+                          "id": "math-603",
+                          "label": "MATH 603",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MATH 603"
+                        },
+                        {
+                          "id": "math-142",
+                          "label": "MATH 142",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MATH 142"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "course-options.7",
+                      "label": "Course options",
+                      "hours": {
+                        "min": 3.0,
+                        "max": 3.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "any",
+                      "n": 1,
+                      "children": [
+                        {
+                          "id": "edte-501",
+                          "label": "EDTE 501",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "EDTE 501"
+                        },
+                        {
+                          "id": "math-602",
+                          "label": "MATH 602",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MATH 602"
+                        },
+                        {
+                          "id": "math-531",
+                          "label": "MATH 531",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MATH 531"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "choose-course.7",
+                      "label": "Choose a course",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "any",
+                      "n": 1,
+                      "children": [
+                        {
+                          "id": "math-401",
+                          "label": "MATH 401",
+                          "hours": {
+                            "min": 3.0,
+                            "max": 3.0
+                          },
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MATH 401"
+                        },
+                        {
+                          "id": "math-241",
+                          "label": "MATH 241",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MATH 241"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "course-options.8",
+                      "label": "Course options",
+                      "hours": {
+                        "min": 9.0,
+                        "max": 9.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "any",
+                      "n": 3,
+                      "children": [
+                        {
+                          "id": "math-141.2",
+                          "label": "MATH 141",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MATH 141"
+                        },
+                        {
+                          "id": "math-142.2",
+                          "label": "MATH 142",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MATH 142"
+                        },
+                        {
+                          "id": "math-241.2",
+                          "label": "MATH 241",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MATH 241"
+                        },
+                        {
+                          "id": "choose-course.8",
+                          "label": "Choose a course",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "any",
+                          "n": 1,
+                          "children": [
+                            {
+                              "id": "math-170",
+                              "label": "MATH 170",
+                              "optional": false,
+                              "co_satisfy": false,
+                              "fallback": false,
+                              "source_ids": [],
+                              "type": "course",
+                              "course": "MATH 170"
+                            },
+                            {
+                              "id": "math-174",
+                              "label": "MATH 174",
+                              "optional": false,
+                              "co_satisfy": false,
+                              "fallback": false,
+                              "source_ids": [],
+                              "type": "course",
+                              "course": "MATH 174"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "math-511",
+                          "label": "MATH 511",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MATH 511"
+                        },
+                        {
+                          "id": "math-544",
+                          "label": "MATH 544",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MATH 544"
+                        },
+                        {
+                          "id": "math-546",
+                          "label": "MATH 546",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MATH 546"
+                        },
+                        {
+                          "id": "math-574",
+                          "label": "MATH 574",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MATH 574"
+                        },
+                        {
+                          "id": "math-580",
+                          "label": "MATH 580",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MATH 580"
+                        },
+                        {
+                          "id": "stat-506",
+                          "label": "STAT 506",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "STAT 506"
+                        },
+                        {
+                          "id": "stat-515",
+                          "label": "STAT 515",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "STAT 515"
+                        },
+                        {
+                          "id": "stat-516",
+                          "label": "STAT 516",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "STAT 516"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "science-specialization",
+                  "label": "Science Specialization",
+                  "component": "major",
+                  "hours": {
+                    "min": 18.0,
+                    "max": 23.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "life-science",
+                      "label": "Life Science",
+                      "component": "major",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "course-options.9",
+                          "label": "Course options",
+                          "hours": {
+                            "min": 6.0,
+                            "max": 7.0
+                          },
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "credits",
+                          "required_hours": 6.0,
+                          "fill_to_total": false,
+                          "filter": {
+                            "courses": [
+                              "BIOL 110",
+                              "BIOL 206",
+                              "BIOL 243",
+                              "BIOL 270",
+                              "SMED 587"
+                            ],
+                            "ranges": [],
+                            "outcomes": [],
+                            "match": "any",
+                            "bundle_companions": false,
+                            "exclude_courses": [],
+                            "exclude_ranges": []
+                          }
+                        },
+                        {
+                          "id": "condition-on-biol-270",
+                          "label": "Condition on BIOL 270",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "manual",
+                          "reason": "The bulletin sets a condition here that an advisor must check."
+                        },
+                        {
+                          "id": "published-condition.2",
+                          "label": "Published condition",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "manual",
+                          "reason": "The bulletin sets a condition here that an advisor must check."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "physical-science",
+                      "label": "Physical Science",
+                      "component": "major",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "course-options.10",
+                          "label": "Course options",
+                          "hours": {
+                            "min": 6.0,
+                            "max": 8.0
+                          },
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "credits",
+                          "required_hours": 6.0,
+                          "fill_to_total": false,
+                          "filter": {
+                            "courses": [
+                              "CHEM 102",
+                              "CHEM 105",
+                              "CHEM 111",
+                              "PHYS 153",
+                              "PHYS 153L",
+                              "PHYS 155",
+                              "PHYS 201",
+                              "PHYS 201L",
+                              "PHYS 202",
+                              "PHYS 202L",
+                              "SMED 586"
+                            ],
+                            "ranges": [],
+                            "outcomes": [],
+                            "match": "any",
+                            "bundle_companions": false,
+                            "exclude_courses": [],
+                            "exclude_ranges": []
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "earth-science",
+                      "label": "Earth Science",
+                      "component": "major",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "course-options.11",
+                          "label": "Course options",
+                          "hours": {
+                            "min": 6.0,
+                            "max": 7.0
+                          },
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "credits",
+                          "required_hours": 6.0,
+                          "fill_to_total": false,
+                          "filter": {
+                            "courses": [
+                              "GEOG 201",
+                              "GEOG 202",
+                              "GEOL 101",
+                              "GEOL 103",
+                              "GEOL 110",
+                              "GEOL 205",
+                              "GEOL 215",
+                              "GEOL 302",
+                              "MSCI 210",
+                              "SMED 588"
+                            ],
+                            "ranges": [],
+                            "outcomes": [],
+                            "match": "any",
+                            "bundle_companions": false,
+                            "exclude_courses": [],
+                            "exclude_ranges": []
+                          }
+                        },
+                        {
+                          "id": "condition-on-geol-205",
+                          "label": "Condition on GEOL 205",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "manual",
+                          "reason": "The bulletin sets a condition here that an advisor must check."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "published-condition.3",
+              "label": "Published condition",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin sets a condition here that an advisor must check."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "founding-documents",
+      "label": "Founding Documents",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-ae4e0130fc7ce42adff05631e9b1ebfaaf863bfb19ed41d623b809329d5ea942",
+        "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3"
+      ],
+      "type": "credits",
+      "required_hours": 3.0,
+      "fill_to_total": false,
+      "filter": {
+        "courses": [
+          "AFAM 200",
+          "HIST 111",
+          "HIST 201",
+          "HIST 470",
+          "POLI 201",
+          "POLI 304",
+          "POLI 450",
+          "POLI 451",
+          "POLI 452",
+          "SCHC 327"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    },
+    {
+      "id": "integrative-course",
+      "label": "Integrative course",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e"
+      ],
+      "type": "count",
+      "n": 1,
+      "filter": {
+        "courses": [
+          "EDML 499"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    },
+    {
+      "id": "course-group-gpa",
+      "label": "GPA of 3.0 in all education courses",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-ae4e0130fc7ce42adff05631e9b1ebfaaf863bfb19ed41d623b809329d5ea942"
+      ],
+      "type": "manual",
+      "reason": "The bulletin does not list which courses this GPA covers."
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.75,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [
+    {
+      "a": {
+        "component": "carolina_core",
+        "where": "this"
+      },
+      "b": {
+        "component": "minor",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-ae4e0130fc7ce42adff05631e9b1ebfaaf863bfb19ed41d623b809329d5ea942"
+    },
+    {
+      "a": {
+        "component": "major",
+        "where": "this"
+      },
+      "b": {
+        "component": "minor",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-ae4e0130fc7ce42adff05631e9b1ebfaaf863bfb19ed41d623b809329d5ea942"
+    }
+  ],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-ae4e0130fc7ce42adff05631e9b1ebfaaf863bfb19ed41d623b809329d5ea942",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/education/teacher-education/middle-level-education-bs/",
+      "retrieved_at": "2026-12-29T17:28:07.356150Z",
+      "sha256": "a488bd17c7075bea403a6033c255d21cf5396e0e42bdec5288e4b70291b4d3cb"
+    },
+    {
+      "id": "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/founding-document-courses/",
+      "retrieved_at": "2026-12-29T17:20:48.044642Z",
+      "sha256": "7f6cfbe5f7a99d92ab9591b19aa19b7dba054aed06a40a14b950d720c049869d"
+    },
+    {
+      "id": "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/carolina-core-courses/",
+      "retrieved_at": "2026-12-29T17:20:46.765919Z",
+      "sha256": "d340592c4f3c02133464902c0e75fd93af188dbca1beef19092c04045686db0a"
+    },
+    {
+      "id": "source-c5daf44e53b8bbf04a3b19f71a333c02b1c5a503cbd3824603e2851e7a47b8eb",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_middle-ed-bs-math-engl_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:05.696207Z",
+      "sha256": "03abd7b4a3dbfaf8a57013359b7c98775f41bc12da199ed963ef8113e2c7c899"
+    },
+    {
+      "id": "source-f1d765c2c4821b3e07424d867d08cd7abb6ce0547ddb6b4461458aca87cf156b",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_middle-ed-bs-math-sci_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:06.844708Z",
+      "sha256": "9a2cd5390a4f08c46d6a35c08b96b26dbfbeaf5d09c3fe9e9468e143823ee3d0"
+    },
+    {
+      "id": "source-5d0fd75c76f39bbdc04bb68914c9fe6343343affdf71949a0148cf76d1018940",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_middle-ed-bs-math-ss_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:07.993798Z",
+      "sha256": "78c06df639cb5a967917910239fe5fbccf82e8e74a3270e0a87787cf8be6d7e7"
+    },
+    {
+      "id": "source-1fece8e4fe7751e317e30a9beb9e5bdcaa8dccb302571f9b3835b833a9c59cb2",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_middle-ed-bs-sci-engl_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:09.159283Z",
+      "sha256": "24a3263dcefed8b4f305648f90aa9faae93a3620089c6e954865769fa94033a1"
+    },
+    {
+      "id": "source-3ce71384aa5e89a06aee3fdf7ef350c3ceeccbfd17cd39a549eca9c36ed9f33f",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_middle-ed-bs-sci-ss_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:10.329400Z",
+      "sha256": "0dec8ee68c8c36e9faad63d7951b8285264547fa1e38cdc2aaca49d955dcf957"
+    },
+    {
+      "id": "source-d4152a58849eed4f559e907e16f4eb5f75b90f33c1a0e4c676384f2ed15de446",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/education/",
+      "retrieved_at": "2026-12-29T17:27:50.265175Z",
+      "sha256": "40b96d058a48a128d0d7fb53041380d0bca500e9a9d74444bb4cabfe49ed980a"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Major maps name 18 of the 103 courses these requirements name, with the same minimum grade. Official sources differ on 4 points, still open. An advisor has to check 7 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": [
+    "middle-level-education-bs-course-4348660b79df43",
+    "middle-level-education-bs-grade-eb5ed5abf3fb56",
+    "middle-level-education-bs-term-3376b704c32b78",
+    "middle-level-education-bs-term-71d3d5bb6e1ad6"
+  ]
+}

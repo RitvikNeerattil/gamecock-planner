@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Iterator
+from collections import defaultdict
+from collections.abc import Container, Iterable, Iterator
 
 from gamecock.domain.base import HourRange
 from gamecock.domain.catalog import Course, Program, SourceRef
@@ -30,6 +31,7 @@ from gamecock.domain.requirements import (
 
 from pipeline.catalog import Catalog, Finding
 from pipeline.maps import MapEvidence
+from pipeline.programs import HEADING
 
 
 def has_unparsed(expr: PrereqExpr | None) -> bool:
@@ -86,7 +88,9 @@ def prerequisite_cycles(courses: Iterable[Course]) -> tuple[tuple[str, ...], ...
 
 def _sum(hours: Iterable[HourRange]) -> HourRange:
     pairs = [(value.min, value.max) for value in hours]
-    return HourRange(min=sum(low for low, _ in pairs), max=sum(high for _, high in pairs))
+    # Alternatives can add up to more than any degree. The model stops at 200 hours.
+    low, high = (min(200, sum(side)) for side in zip(*pairs, strict=True)) if pairs else (0, 0)
+    return HourRange(min=low, max=high)
 
 
 def _overlap(a: HourRange, b: HourRange) -> bool:
@@ -152,19 +156,35 @@ def _map_findings(target: str, evidence: MapEvidence) -> Iterator[Finding]:
             )
 
 
+def _missing_courses(programs: Iterable[Program], known: Container[str]) -> Iterator[Finding]:
+    """One finding per course: colleges share approved lists, so programs repeat each other."""
+    users: dict[str, list[Program]] = defaultdict(list)
+    for program in programs:
+        roots = (
+            *program.requirements,
+            *((program.prerequisites,) if program.prerequisites else ()),
+        )
+        for code in sorted({code for root in roots for code in referenced_courses(root)}):
+            if code not in known:
+                users[code].append(program)
+    for code, found in sorted(users.items()):
+        named = ", ".join(program.id for program in found[:3])
+        more = f" and {len(found) - 3} more" if len(found) > 3 else ""
+        yield Finding(
+            kind="dangling-course",
+            target=code,
+            detail=f"Listed in the requirements of {named}{more}, "
+            "but absent from the current bulletin.",
+            source_ids=tuple(sorted({program.sources[0].id for program in found[:3]})),
+        )
+
+
 def _program_findings(program: Program, courses: dict[str, Course]) -> Iterator[Finding]:
     roots = (*program.requirements, *((program.prerequisites,) if program.prerequisites else ()))
     for root in roots:
         for leaf, sources in iter_leaf_sources(root):
             if not sources:
                 raise ValueError(f"{program.id}/{leaf.id} has no source citation")
-        for code in sorted(set(referenced_courses(root)) - courses.keys()):
-            yield Finding(
-                kind="dangling-course",
-                target=f"{program.id}/{root.id}",
-                detail=f"Requirements reference {code}, absent from the current bulletin.",
-                source_ids=tuple(source.id for source in program.sources),
-            )
         for node in iter_nodes(root):
             if isinstance(node, ManualNode) and len(node.reason) > 160:
                 raise ValueError(f"Long rule prose in {program.id}/{node.id}")
@@ -264,6 +284,7 @@ def inspect(catalog: Catalog) -> tuple[Finding, ...]:
                 source_ids=tuple(sorted({by_url[str(courses[c].url)] for c in cycle})),
             )
         )
+    findings.extend(_missing_courses(catalog.programs, courses))
     for program in catalog.programs:
         _sources(program.sources, sources)
         findings.extend(_program_findings(program, courses))
@@ -273,6 +294,17 @@ def inspect(catalog: Catalog) -> tuple[Finding, ...]:
         program = programs[record.program_id]
         if record.bulletin:
             _sources((record.bulletin.source,), sources)
+            findings.extend(
+                Finding(
+                    kind="credit-total",
+                    target=program.id,
+                    source_ids=(record.bulletin.source.id,),
+                    detail=f"The page heading says {_format(row.hours)} credits; the minor's own "
+                    f"courses ask for {_format(program.total_hours)}, which the audit uses.",
+                )
+                for row in record.bulletin.published_hours
+                if row.label == HEADING
+            )
             if program.prerequisites and program.prerequisites.hours:
                 requirement = program.prerequisites.hours
                 for row in record.bulletin.published_hours:
@@ -287,23 +319,23 @@ def inspect(catalog: Catalog) -> tuple[Finding, ...]:
                             )
                         )
         _sources((item.source for item in record.corroboration), sources)
-        for major_map in (record.bulletin_map, record.advising_map):
-            if not major_map:
-                continue
+        for entry in (*record.bulletin_maps, *record.advising_maps):
+            major_map = entry.evidence
             _sources((major_map.source,), sources)
-            findings.extend(_map_findings(program.id, major_map))
+            target = f"{program.id}: {entry.title}" if entry.title else program.id
+            findings.extend(_map_findings(target, major_map))
             named = {
                 code for term in major_map.terms for item in term.items for code in item.courses
             }
-            findings.extend(
-                Finding(
-                    kind="dangling-course",
-                    target=program.id,
-                    detail=f"Map names {code}, absent from the current bulletin.",
-                    source_ids=(major_map.source.id,),
+            if missing := sorted(named - courses.keys()):
+                findings.append(
+                    Finding(
+                        kind="dangling-course",
+                        target=target,
+                        detail=f"Map names {', '.join(missing)}, absent from the current bulletin.",
+                        source_ids=(major_map.source.id,),
+                    )
                 )
-                for code in sorted(named - courses.keys())
-            )
     core_codes = {entry.course for entry in catalog.core_details.foundational}
     core_codes.update(code for group in catalog.core.integrative for code in group.courses)
     core_codes.update(catalog.core.founding_documents)

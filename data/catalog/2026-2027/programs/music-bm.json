@@ -1,0 +1,3767 @@
+{
+  "id": "music-bm",
+  "year": "2026-2027",
+  "kind": "major",
+  "title": "Music, B.M.",
+  "degree": "B.M.",
+  "college": "School of Music",
+  "total_hours": {
+    "min": 128.0,
+    "max": 132.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "hours": {
+        "min": 31.0,
+        "max": 43.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-3460ad55d6e0560fdbdbff6ada073d0548c2cfa7269d460fef8c0f79cda6fffd"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "cmw-effective-engaged-and-persuasive-communication-written",
+          "label": "CMW - Effective, Engaged, and Persuasive Communication: Written",
+          "component": "carolina_core",
+          "core_area": "CMW",
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "engl-101",
+              "label": "ENGL 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ENGL 101"
+            },
+            {
+              "id": "engl-102",
+              "label": "ENGL 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ENGL 102"
+            }
+          ]
+        },
+        {
+          "id": "arp-analytical-reasoning-and-problem-solving",
+          "label": "ARP - Analytical Reasoning and Problem Solving",
+          "component": "carolina_core",
+          "core_area": "ARP",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-arp",
+              "label": "Core ARP",
+              "hours": {
+                "min": 6.0,
+                "max": 8.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 6.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "ARP"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "sci-scientific-literacy",
+          "label": "SCI - Scientific Literacy",
+          "component": "carolina_core",
+          "core_area": "SCI",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-sci",
+              "label": "Core SCI",
+              "hours": {
+                "min": 7.0,
+                "max": 7.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 7.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "SCI"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "gfl-global-citizenship-and-multicultural-understanding-foreign-language",
+          "label": "GFL - Global Citizenship and Multicultural Understanding: Foreign Language",
+          "component": "carolina_core",
+          "core_area": "GFL",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "foreign-language-path",
+              "label": "Foreign language proficiency",
+              "hours": {
+                "min": 0.0,
+                "max": 7.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "language-placement",
+                  "label": "Language placement",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "attest",
+                  "prompt": "Did a placement or exit test show the language level your program asks for?"
+                },
+                {
+                  "id": "language-course",
+                  "label": "Language course 110 or later",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [
+                      "ARAB 121",
+                      "ARAB 122",
+                      "CHIN 121",
+                      "CHIN 122",
+                      "FREN 110",
+                      "FREN 121",
+                      "FREN 122",
+                      "GERM 110",
+                      "GERM 121",
+                      "GERM 122",
+                      "GREK 121",
+                      "GREK 122",
+                      "ITAL 121",
+                      "ITAL 122",
+                      "JAPA 121",
+                      "JAPA 122",
+                      "LATN 110",
+                      "LATN 121",
+                      "LATN 122",
+                      "PORT 121",
+                      "PORT 122",
+                      "RUSS 121",
+                      "RUSS 122",
+                      "SPAN 110",
+                      "SPAN 121",
+                      "SPAN 122"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ghs-global-citizenship-and-multicultural-understanding-historical-thinking",
+          "label": "GHS - Global Citizenship and Multicultural Understanding: Historical Thinking",
+          "component": "carolina_core",
+          "core_area": "GHS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-ghs",
+              "label": "Core GHS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "GHS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "gss-global-citizenship-and-multicultural-understanding-social-sciences",
+          "label": "GSS - Global Citizenship and Multicultural Understanding: Social Sciences",
+          "component": "carolina_core",
+          "core_area": "GSS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-gss",
+              "label": "Core GSS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "GSS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "aiu-aesthetic-and-interpretive-understanding",
+          "label": "AIU - Aesthetic and Interpretive Understanding",
+          "component": "carolina_core",
+          "core_area": "AIU",
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "musc-115",
+              "label": "MUSC 115",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 115"
+            }
+          ]
+        },
+        {
+          "id": "cms-effective-engaged-and-persuasive-communication-spoken-component",
+          "label": "CMS - Effective, Engaged, and Persuasive Communication: Spoken Component",
+          "component": "carolina_core",
+          "core_area": "CMS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-cms",
+              "label": "Core CMS",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "CMS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "inf-information-literacy",
+          "label": "INF - Information Literacy",
+          "component": "carolina_core",
+          "core_area": "INF",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-inf",
+              "label": "Core INF",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "INF"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "vsr-values-ethics-and-social-responsibility",
+          "label": "VSR - Values, Ethics, and Social Responsibility",
+          "component": "carolina_core",
+          "core_area": "VSR",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-vsr",
+              "label": "Core VSR",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "VSR"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "program-requirements",
+      "label": "Program Requirements",
+      "component": "program",
+      "hours": {
+        "min": 0.0,
+        "max": 7.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-3460ad55d6e0560fdbdbff6ada073d0548c2cfa7269d460fef8c0f79cda6fffd"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "electives",
+          "label": "Electives",
+          "component": "program",
+          "hours": {
+            "min": 0.0,
+            "max": 7.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "catalog-rule",
+              "label": "Catalog rule",
+              "hours": {
+                "min": 0.0,
+                "max": 7.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "Published selection or condition requires advisor review."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "major-requirements",
+      "label": "Major Requirements",
+      "component": "major",
+      "hours": {
+        "min": 90.0,
+        "max": 94.0
+      },
+      "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-3460ad55d6e0560fdbdbff6ada073d0548c2cfa7269d460fef8c0f79cda6fffd"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "major-courses",
+          "label": "Major Courses",
+          "component": "major",
+          "hours": {
+            "min": 25.0,
+            "max": 25.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "musc-100",
+              "label": "MUSC 100",
+              "hours": {
+                "min": 0.0,
+                "max": 0.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 100"
+            },
+            {
+              "id": "musc-100a",
+              "label": "MUSC 100A",
+              "hours": {
+                "min": 0.0,
+                "max": 0.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 100A"
+            },
+            {
+              "id": "musc-100l",
+              "label": "MUSC 100L",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 100L"
+            },
+            {
+              "id": "musc-117",
+              "label": "MUSC 117",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 117"
+            },
+            {
+              "id": "musc-118",
+              "label": "MUSC 118",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 118"
+            },
+            {
+              "id": "musc-215",
+              "label": "MUSC 215",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 215"
+            },
+            {
+              "id": "musc-217",
+              "label": "MUSC 217",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 217"
+            },
+            {
+              "id": "musc-218",
+              "label": "MUSC 218",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 218"
+            },
+            {
+              "id": "musc-333",
+              "label": "MUSC 333",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 333"
+            },
+            {
+              "id": "musc-353",
+              "label": "MUSC 353",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 353"
+            },
+            {
+              "id": "musc-354",
+              "label": "MUSC 354",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 354"
+            },
+            {
+              "id": "course-options",
+              "label": "Course options",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "musc-445",
+                  "label": "MUSC 445",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 445"
+                },
+                {
+                  "id": "musc-544",
+                  "label": "MUSC 544",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 544"
+                },
+                {
+                  "id": "musc-546",
+                  "label": "MUSC 546",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 546"
+                }
+              ]
+            },
+            {
+              "id": "course-options.2",
+              "label": "Course options",
+              "hours": {
+                "min": 6.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 6.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [
+                  "MUSC 312",
+                  "MUSC 313",
+                  "MUSC 315",
+                  "MUSC 319",
+                  "MUSC 320",
+                  "MUSC 515",
+                  "MUSC 518",
+                  "MUSC 525",
+                  "MUSC 526",
+                  "MUSC 528"
+                ],
+                "ranges": [],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            },
+            {
+              "id": "condition-on-musc-100",
+              "label": "Condition on MUSC 100",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin sets a condition here that an advisor must check."
+            },
+            {
+              "id": "published-condition",
+              "label": "Published condition",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin sets a condition here that an advisor must check."
+            }
+          ]
+        },
+        {
+          "id": "choose-concentration",
+          "label": "Choose a concentration",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "composition-concentration",
+              "label": "Composition Concentration",
+              "component": "major",
+              "hours": {
+                "min": 65.0,
+                "max": 68.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "musc-312.2",
+                  "label": "MUSC 312",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 312"
+                },
+                {
+                  "id": "musc-316",
+                  "label": "MUSC 316",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 316"
+                },
+                {
+                  "id": "musc-336",
+                  "label": "MUSC 336",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 336"
+                },
+                {
+                  "id": "musc-416",
+                  "label": "MUSC 416",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 416"
+                },
+                {
+                  "id": "musc-515.2",
+                  "label": "MUSC 515",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 515"
+                },
+                {
+                  "id": "musc-516",
+                  "label": "MUSC 516",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 516"
+                },
+                {
+                  "id": "musc-525.2",
+                  "label": "MUSC 525",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 525"
+                },
+                {
+                  "id": "musc-540",
+                  "label": "MUSC 540",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 540"
+                },
+                {
+                  "id": "foreign-language",
+                  "label": "Foreign Language",
+                  "component": "major",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "core-aiu",
+                      "label": "Core AIU",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "count",
+                      "n": 1,
+                      "filter": {
+                        "courses": [],
+                        "ranges": [],
+                        "outcomes": [
+                          "AIU"
+                        ],
+                        "match": "any",
+                        "bundle_companions": false,
+                        "exclude_courses": [],
+                        "exclude_ranges": [
+                          {
+                            "subject": "MUSC",
+                            "min_number": 101,
+                            "max_number": 999
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "course-options.3",
+                      "label": "Course options",
+                      "hours": {
+                        "min": 3.0,
+                        "max": 3.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "credits",
+                      "required_hours": 3.0,
+                      "fill_to_total": false,
+                      "filter": {
+                        "courses": [
+                          "MUSC 500",
+                          "MUSC 543",
+                          "MUSC 544",
+                          "MUSC 545",
+                          "MUSC 546",
+                          "MUSC 548",
+                          "MUSC 549",
+                          "MUSC 555",
+                          "MUSC 557",
+                          "MUSC 558",
+                          "MUSC 559",
+                          "MUSC 587"
+                        ],
+                        "ranges": [],
+                        "outcomes": [],
+                        "match": "any",
+                        "bundle_companions": false,
+                        "exclude_courses": [],
+                        "exclude_ranges": []
+                      }
+                    },
+                    {
+                      "id": "limit-on-the-selection",
+                      "label": "Limit on the selection",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    }
+                  ]
+                },
+                {
+                  "id": "applied-music-courses",
+                  "label": "Applied Music Courses",
+                  "component": "major",
+                  "hours": {
+                    "min": 12.0,
+                    "max": 12.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.2",
+                      "label": "Catalog rule",
+                      "hours": {
+                        "min": 12.0,
+                        "max": 12.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin describes this block in prose."
+                    },
+                    {
+                      "id": "limit-on-the-selection.2",
+                      "label": "Limit on the selection",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    }
+                  ]
+                },
+                {
+                  "id": "ensembles",
+                  "label": "Ensembles",
+                  "component": "major",
+                  "hours": {
+                    "min": 8.0,
+                    "max": 8.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.3",
+                      "label": "Catalog rule",
+                      "hours": {
+                        "min": 8.0,
+                        "max": 8.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin describes this block in prose."
+                    },
+                    {
+                      "id": "published-condition.2",
+                      "label": "Published condition",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    },
+                    {
+                      "id": "limit-on-the-selection.3",
+                      "label": "Limit on the selection",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    }
+                  ]
+                },
+                {
+                  "id": "concentration-electives",
+                  "label": "Concentration Electives",
+                  "component": "major",
+                  "hours": {
+                    "min": 6.0,
+                    "max": 6.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.4",
+                      "label": "Catalog rule",
+                      "hours": {
+                        "min": 6.0,
+                        "max": 6.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin describes this block in prose."
+                    },
+                    {
+                      "id": "published-condition.3",
+                      "label": "Published condition",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    }
+                  ]
+                },
+                {
+                  "id": "hours-not-listed",
+                  "label": "Hours not listed",
+                  "hours": {
+                    "min": 14.0,
+                    "max": 17.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin asks for more hours here than the courses it lists."
+                },
+                {
+                  "id": "condition-on-musc-516",
+                  "label": "Condition on MUSC 516",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                }
+              ]
+            },
+            {
+              "id": "jazz-studies-concentration",
+              "label": "Jazz Studies Concentration",
+              "component": "major",
+              "hours": {
+                "min": 65.0,
+                "max": 68.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "musc-219",
+                  "label": "MUSC 219",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 219"
+                },
+                {
+                  "id": "musc-220",
+                  "label": "MUSC 220",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 220"
+                },
+                {
+                  "id": "musc-329",
+                  "label": "MUSC 329",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 329"
+                },
+                {
+                  "id": "musc-330",
+                  "label": "MUSC 330",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 330"
+                },
+                {
+                  "id": "musc-520",
+                  "label": "MUSC 520",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 520"
+                },
+                {
+                  "id": "foreign-language.2",
+                  "label": "Foreign Language",
+                  "component": "major",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.5",
+                      "label": "Catalog rule",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "Empty published requirement block."
+                    }
+                  ]
+                },
+                {
+                  "id": "applied-music-courses.2",
+                  "label": "Applied Music Courses",
+                  "component": "major",
+                  "hours": {
+                    "min": 32.0,
+                    "max": 32.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "musc-211z",
+                      "label": "MUSC 211Z",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 211Z"
+                    },
+                    {
+                      "id": "musc-411z",
+                      "label": "MUSC 411Z",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 411Z"
+                    },
+                    {
+                      "id": "musc-400",
+                      "label": "MUSC 400",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 400"
+                    },
+                    {
+                      "id": "musc-401",
+                      "label": "MUSC 401",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 401"
+                    },
+                    {
+                      "id": "hours-not-listed.2",
+                      "label": "Hours not listed",
+                      "hours": {
+                        "min": 28.0,
+                        "max": 28.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin asks for more hours here than the courses it lists."
+                    },
+                    {
+                      "id": "condition-on-musc-211z",
+                      "label": "Condition on MUSC 211Z",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    },
+                    {
+                      "id": "condition-on-musc-411z",
+                      "label": "Condition on MUSC 411Z",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    }
+                  ]
+                },
+                {
+                  "id": "ensembles.2",
+                  "label": "Ensembles",
+                  "component": "major",
+                  "hours": {
+                    "min": 8.0,
+                    "max": 8.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.6",
+                      "label": "Catalog rule",
+                      "hours": {
+                        "min": 8.0,
+                        "max": 8.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin describes this block in prose."
+                    }
+                  ]
+                },
+                {
+                  "id": "concentration-electives.2",
+                  "label": "Concentration Electives",
+                  "component": "major",
+                  "hours": {
+                    "min": 10.0,
+                    "max": 10.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.7",
+                      "label": "Catalog rule",
+                      "hours": {
+                        "min": 10.0,
+                        "max": 10.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin describes this block in prose."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "music-education-concentrations-choral-and-instrumental",
+              "label": "Music Education Concentrations-Choral and Instrumental",
+              "component": "major",
+              "hours": {
+                "min": 69.0,
+                "max": 69.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "professional-education-courses",
+                  "label": "Professional Education Courses",
+                  "component": "major",
+                  "hours": {
+                    "min": 22.0,
+                    "max": 22.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "course-list",
+                      "label": "Course list",
+                      "hours": {
+                        "min": 22.0,
+                        "max": 22.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The listed courses exceed the published hours, so an advisor must confirm which are needed."
+                    },
+                    {
+                      "id": "limit-on-the-selection.4",
+                      "label": "Limit on the selection",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    },
+                    {
+                      "id": "published-condition.4",
+                      "label": "Published condition",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    }
+                  ]
+                },
+                {
+                  "id": "applied-music-secondary-instrument",
+                  "label": "Applied Music-Secondary Instrument",
+                  "component": "major",
+                  "hours": {
+                    "min": 8.0,
+                    "max": 8.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "course-list.2",
+                      "label": "Course list",
+                      "hours": {
+                        "min": 8.0,
+                        "max": 8.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The listed courses exceed the published hours, so an advisor must confirm which are needed."
+                    },
+                    {
+                      "id": "published-condition.5",
+                      "label": "Published condition",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    }
+                  ]
+                },
+                {
+                  "id": "ensembles.3",
+                  "label": "Ensembles",
+                  "component": "major",
+                  "hours": {
+                    "min": 8.0,
+                    "max": 8.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "course-list.3",
+                      "label": "Course list",
+                      "hours": {
+                        "min": 8.0,
+                        "max": 8.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The listed courses exceed the published hours, so an advisor must confirm which are needed."
+                    },
+                    {
+                      "id": "published-condition.6",
+                      "label": "Published condition",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    },
+                    {
+                      "id": "condition-on-musc-123",
+                      "label": "Condition on MUSC 123",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    },
+                    {
+                      "id": "condition-on-musc-124",
+                      "label": "Condition on MUSC 124",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    },
+                    {
+                      "id": "limit-on-the-selection.5",
+                      "label": "Limit on the selection",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    },
+                    {
+                      "id": "condition-on-mued-104",
+                      "label": "Condition on MUED 104",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    }
+                  ]
+                },
+                {
+                  "id": "ensembles.4",
+                  "label": "Ensembles",
+                  "component": "major",
+                  "hours": {
+                    "min": 8.0,
+                    "max": 8.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "musc-126",
+                      "label": "MUSC 126",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 126"
+                    },
+                    {
+                      "id": "musc-130",
+                      "label": "MUSC 130",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 130"
+                    },
+                    {
+                      "id": "mued-358.2",
+                      "label": "MUED 358",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUED 358"
+                    },
+                    {
+                      "id": "mued-360.2",
+                      "label": "MUED 360",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUED 360"
+                    },
+                    {
+                      "id": "mued-551.3",
+                      "label": "MUED 551",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUED 551"
+                    },
+                    {
+                      "id": "mued-552.2",
+                      "label": "MUED 552",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUED 552"
+                    },
+                    {
+                      "id": "mued-568.2",
+                      "label": "MUED 568",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUED 568"
+                    },
+                    {
+                      "id": "hours-do-not-add-up",
+                      "label": "Hours do not add up",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The courses listed here exceed the published hours of this block."
+                    },
+                    {
+                      "id": "condition-on-musc-126",
+                      "label": "Condition on MUSC 126",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    },
+                    {
+                      "id": "condition-on-musc-130",
+                      "label": "Condition on MUSC 130",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    },
+                    {
+                      "id": "published-condition.7",
+                      "label": "Published condition",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    }
+                  ]
+                },
+                {
+                  "id": "ensembles.5",
+                  "label": "Ensembles",
+                  "component": "major",
+                  "hours": {
+                    "min": 8.0,
+                    "max": 8.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "musc-123.2",
+                      "label": "MUSC 123",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 123"
+                    },
+                    {
+                      "id": "choose-course.4",
+                      "label": "Choose a course",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "any",
+                      "n": 1,
+                      "children": [
+                        {
+                          "id": "musc-124.2",
+                          "label": "MUSC 124",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 124"
+                        },
+                        {
+                          "id": "musc-133.2",
+                          "label": "MUSC 133",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 133"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "hours-not-listed.3",
+                      "label": "Hours not listed",
+                      "hours": {
+                        "min": 6.0,
+                        "max": 6.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin asks for more hours here than the courses it lists."
+                    },
+                    {
+                      "id": "condition-on-musc-123.2",
+                      "label": "Condition on MUSC 123",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    },
+                    {
+                      "id": "condition-on-musc-124.2",
+                      "label": "Condition on MUSC 124",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    },
+                    {
+                      "id": "limit-on-the-selection.6",
+                      "label": "Limit on the selection",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    }
+                  ]
+                },
+                {
+                  "id": "hours-not-listed.4",
+                  "label": "Hours not listed",
+                  "hours": {
+                    "min": 12.0,
+                    "max": 12.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin asks for more hours here than the courses it lists."
+                }
+              ]
+            },
+            {
+              "id": "performance-concentration",
+              "label": "Performance Concentration",
+              "component": "major",
+              "hours": {
+                "min": 65.0,
+                "max": 68.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "foreign-language.3",
+                  "label": "Foreign Language",
+                  "component": "major",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "core-aiu.2",
+                      "label": "Core AIU",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "count",
+                      "n": 1,
+                      "filter": {
+                        "courses": [],
+                        "ranges": [],
+                        "outcomes": [
+                          "AIU"
+                        ],
+                        "match": "any",
+                        "bundle_companions": false,
+                        "exclude_courses": [],
+                        "exclude_ranges": [
+                          {
+                            "subject": "MUSC",
+                            "min_number": 101,
+                            "max_number": 999
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "theory-history-and-literature-electives",
+                  "label": "Theory, History, and Literature Electives",
+                  "component": "major",
+                  "hours": {
+                    "min": 9.0,
+                    "max": 9.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "elective-options",
+                      "label": "Elective options",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "any",
+                      "n": 1,
+                      "children": [
+                        {
+                          "id": "musc-312.3",
+                          "label": "MUSC 312",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 312"
+                        },
+                        {
+                          "id": "musc-313.2",
+                          "label": "MUSC 313",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 313"
+                        },
+                        {
+                          "id": "musc-315.2",
+                          "label": "MUSC 315",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 315"
+                        },
+                        {
+                          "id": "musc-319.2",
+                          "label": "MUSC 319",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 319"
+                        },
+                        {
+                          "id": "musc-320.2",
+                          "label": "MUSC 320",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 320"
+                        },
+                        {
+                          "id": "musc-515.3",
+                          "label": "MUSC 515",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 515"
+                        },
+                        {
+                          "id": "musc-518.2",
+                          "label": "MUSC 518",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 518"
+                        },
+                        {
+                          "id": "musc-525.3",
+                          "label": "MUSC 525",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 525"
+                        },
+                        {
+                          "id": "musc-526.2",
+                          "label": "MUSC 526",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 526"
+                        },
+                        {
+                          "id": "musc-528.2",
+                          "label": "MUSC 528",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 528"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "elective-options.2",
+                      "label": "Elective options",
+                      "hours": {
+                        "min": 6.0,
+                        "max": 6.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "any",
+                      "n": 2,
+                      "children": [
+                        {
+                          "id": "musc-500.2",
+                          "label": "MUSC 500",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 500"
+                        },
+                        {
+                          "id": "musc-523",
+                          "label": "MUSC 523",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 523"
+                        },
+                        {
+                          "id": "musc-526.3",
+                          "label": "MUSC 526",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 526"
+                        },
+                        {
+                          "id": "musc-528.3",
+                          "label": "MUSC 528",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 528"
+                        },
+                        {
+                          "id": "musc-543.2",
+                          "label": "MUSC 543",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 543"
+                        },
+                        {
+                          "id": "musc-544.3",
+                          "label": "MUSC 544",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 544"
+                        },
+                        {
+                          "id": "musc-545.2",
+                          "label": "MUSC 545",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 545"
+                        },
+                        {
+                          "id": "musc-546.3",
+                          "label": "MUSC 546",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 546"
+                        },
+                        {
+                          "id": "musc-548.2",
+                          "label": "MUSC 548",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 548"
+                        },
+                        {
+                          "id": "musc-549.2",
+                          "label": "MUSC 549",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 549"
+                        },
+                        {
+                          "id": "musc-555.2",
+                          "label": "MUSC 555",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 555"
+                        },
+                        {
+                          "id": "musc-557.2",
+                          "label": "MUSC 557",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 557"
+                        },
+                        {
+                          "id": "musc-558.2",
+                          "label": "MUSC 558",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 558"
+                        },
+                        {
+                          "id": "musc-559.2",
+                          "label": "MUSC 559",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 559"
+                        },
+                        {
+                          "id": "musc-587.2",
+                          "label": "MUSC 587",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 587"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "applied-music-courses.3",
+                  "label": "Applied Music Courses",
+                  "component": "major",
+                  "hours": {
+                    "min": 32.0,
+                    "max": 32.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "musc-400.2",
+                      "label": "MUSC 400",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 400"
+                    },
+                    {
+                      "id": "musc-401.2",
+                      "label": "MUSC 401",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 401"
+                    },
+                    {
+                      "id": "hours-not-listed.5",
+                      "label": "Hours not listed",
+                      "hours": {
+                        "min": 32.0,
+                        "max": 32.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin asks for more hours here than the courses it lists."
+                    },
+                    {
+                      "id": "limit-on-the-selection.7",
+                      "label": "Limit on the selection",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    }
+                  ]
+                },
+                {
+                  "id": "ensembles.6",
+                  "label": "Ensembles",
+                  "component": "major",
+                  "hours": {
+                    "min": 8.0,
+                    "max": 8.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.8",
+                      "label": "Catalog rule",
+                      "hours": {
+                        "min": 8.0,
+                        "max": 8.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin describes this block in prose."
+                    }
+                  ]
+                },
+                {
+                  "id": "concentration-electives.3",
+                  "label": "Concentration Electives",
+                  "component": "major",
+                  "hours": {
+                    "min": 13.0,
+                    "max": 13.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.9",
+                      "label": "Catalog rule",
+                      "hours": {
+                        "min": 13.0,
+                        "max": 13.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin describes this block in prose."
+                    }
+                  ]
+                },
+                {
+                  "id": "hours-not-listed.6",
+                  "label": "Hours not listed",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 6.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin asks for more hours here than the courses it lists."
+                }
+              ]
+            },
+            {
+              "id": "performance-chamber-music-concentration",
+              "label": "Performance-Chamber Music Concentration",
+              "component": "major",
+              "hours": {
+                "min": 65.0,
+                "max": 68.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "musc-592",
+                  "label": "MUSC 592",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 592"
+                },
+                {
+                  "id": "course-options.5",
+                  "label": "Course options",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 3.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [
+                      "MUSC 312",
+                      "MUSC 313",
+                      "MUSC 315",
+                      "MUSC 319",
+                      "MUSC 320",
+                      "MUSC 515",
+                      "MUSC 518",
+                      "MUSC 525",
+                      "MUSC 526",
+                      "MUSC 528"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "course-options.6",
+                  "label": "Course options",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "Choice count or filters require advisor review."
+                },
+                {
+                  "id": "foreign-language.4",
+                  "label": "Foreign Language",
+                  "component": "major",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.10",
+                      "label": "Catalog rule",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "Empty published requirement block."
+                    }
+                  ]
+                },
+                {
+                  "id": "applied-music-courses.4",
+                  "label": "Applied Music Courses",
+                  "component": "major",
+                  "hours": {
+                    "min": 32.0,
+                    "max": 32.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "musc-400.3",
+                      "label": "MUSC 400",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 400"
+                    },
+                    {
+                      "id": "musc-401.3",
+                      "label": "MUSC 401",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 401"
+                    },
+                    {
+                      "id": "musc-402",
+                      "label": "MUSC 402",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 402"
+                    },
+                    {
+                      "id": "hours-not-listed.7",
+                      "label": "Hours not listed",
+                      "hours": {
+                        "min": 32.0,
+                        "max": 32.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin asks for more hours here than the courses it lists."
+                    },
+                    {
+                      "id": "limit-on-the-selection.8",
+                      "label": "Limit on the selection",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    }
+                  ]
+                },
+                {
+                  "id": "ensembles.7",
+                  "label": "Ensembles",
+                  "component": "major",
+                  "hours": {
+                    "min": 11.0,
+                    "max": 14.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.11",
+                      "label": "Catalog rule",
+                      "hours": {
+                        "min": 11.0,
+                        "max": 14.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin describes this block in prose."
+                    }
+                  ]
+                },
+                {
+                  "id": "chamber-music-concentration-electives",
+                  "label": "Chamber Music Concentration Electives",
+                  "component": "major",
+                  "hours": {
+                    "min": 13.0,
+                    "max": 13.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.12",
+                      "label": "Catalog rule",
+                      "hours": {
+                        "min": 13.0,
+                        "max": 13.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin describes this block in prose."
+                    }
+                  ]
+                },
+                {
+                  "id": "hours-not-listed.8",
+                  "label": "Hours not listed",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 6.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin asks for more hours here than the courses it lists."
+                }
+              ]
+            },
+            {
+              "id": "performance-music-entrepreneurship-concentration",
+              "label": "Performance-Music Entrepreneurship Concentration",
+              "component": "major",
+              "hours": {
+                "min": 65.0,
+                "max": 68.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "musc-580.2",
+                  "label": "MUSC 580",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 580"
+                },
+                {
+                  "id": "musc-582",
+                  "label": "MUSC 582",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 582"
+                },
+                {
+                  "id": "musc-591.2",
+                  "label": "MUSC 591",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 591"
+                },
+                {
+                  "id": "choose-course.5",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "musc-592.2",
+                      "label": "MUSC 592",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 592"
+                    },
+                    {
+                      "id": "musc-593.2",
+                      "label": "MUSC 593",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 593"
+                    },
+                    {
+                      "id": "musc-594.2",
+                      "label": "MUSC 594",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 594"
+                    }
+                  ]
+                },
+                {
+                  "id": "foreign-language.5",
+                  "label": "Foreign Language",
+                  "component": "major",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.13",
+                      "label": "Catalog rule",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "Empty published requirement block."
+                    }
+                  ]
+                },
+                {
+                  "id": "applied-music-courses.5",
+                  "label": "Applied Music Courses",
+                  "component": "major",
+                  "hours": {
+                    "min": 32.0,
+                    "max": 32.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "musc-400.4",
+                      "label": "MUSC 400",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 400"
+                    },
+                    {
+                      "id": "musc-401.4",
+                      "label": "MUSC 401",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 401"
+                    },
+                    {
+                      "id": "musc-402.2",
+                      "label": "MUSC 402",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 402"
+                    },
+                    {
+                      "id": "hours-not-listed.9",
+                      "label": "Hours not listed",
+                      "hours": {
+                        "min": 32.0,
+                        "max": 32.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin asks for more hours here than the courses it lists."
+                    },
+                    {
+                      "id": "limit-on-the-selection.9",
+                      "label": "Limit on the selection",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    }
+                  ]
+                },
+                {
+                  "id": "ensembles.8",
+                  "label": "Ensembles",
+                  "component": "major",
+                  "hours": {
+                    "min": 8.0,
+                    "max": 8.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.14",
+                      "label": "Catalog rule",
+                      "hours": {
+                        "min": 8.0,
+                        "max": 8.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin describes this block in prose."
+                    }
+                  ]
+                },
+                {
+                  "id": "concentration-electives.4",
+                  "label": "Concentration Electives",
+                  "component": "major",
+                  "hours": {
+                    "min": 13.0,
+                    "max": 13.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.15",
+                      "label": "Catalog rule",
+                      "hours": {
+                        "min": 13.0,
+                        "max": 13.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin describes this block in prose."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "performance-music-technology-concentration",
+              "label": "Performance-Music Technology Concentration",
+              "component": "major",
+              "hours": {
+                "min": 65.0,
+                "max": 68.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "musc-336.2",
+                  "label": "MUSC 336",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 336"
+                },
+                {
+                  "id": "choose-course.6",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "musc-365",
+                      "label": "MUSC 365",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 365"
+                    },
+                    {
+                      "id": "musc-540.2",
+                      "label": "MUSC 540",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 540"
+                    },
+                    {
+                      "id": "musc-565",
+                      "label": "MUSC 565",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 565"
+                    },
+                    {
+                      "id": "musc-580.3",
+                      "label": "MUSC 580",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 580"
+                    }
+                  ]
+                },
+                {
+                  "id": "foreign-language.6",
+                  "label": "Foreign Language",
+                  "component": "major",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.16",
+                      "label": "Catalog rule",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "Empty published requirement block."
+                    }
+                  ]
+                },
+                {
+                  "id": "applied-music-courses.6",
+                  "label": "Applied Music Courses",
+                  "component": "major",
+                  "hours": {
+                    "min": 32.0,
+                    "max": 32.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "musc-400.5",
+                      "label": "MUSC 400",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 400"
+                    },
+                    {
+                      "id": "musc-401.5",
+                      "label": "MUSC 401",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 401"
+                    },
+                    {
+                      "id": "musc-402.3",
+                      "label": "MUSC 402",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 402"
+                    },
+                    {
+                      "id": "hours-not-listed.10",
+                      "label": "Hours not listed",
+                      "hours": {
+                        "min": 32.0,
+                        "max": 32.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin asks for more hours here than the courses it lists."
+                    },
+                    {
+                      "id": "limit-on-the-selection.10",
+                      "label": "Limit on the selection",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    }
+                  ]
+                },
+                {
+                  "id": "ensembles.9",
+                  "label": "Ensembles",
+                  "component": "major",
+                  "hours": {
+                    "min": 8.0,
+                    "max": 8.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.17",
+                      "label": "Catalog rule",
+                      "hours": {
+                        "min": 8.0,
+                        "max": 8.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin describes this block in prose."
+                    }
+                  ]
+                },
+                {
+                  "id": "concentration-electives.5",
+                  "label": "Concentration Electives",
+                  "component": "major",
+                  "hours": {
+                    "min": 13.0,
+                    "max": 13.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.18",
+                      "label": "Catalog rule",
+                      "hours": {
+                        "min": 13.0,
+                        "max": 13.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin describes this block in prose."
+                    }
+                  ]
+                },
+                {
+                  "id": "hours-not-listed.11",
+                  "label": "Hours not listed",
+                  "hours": {
+                    "min": 8.0,
+                    "max": 11.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin asks for more hours here than the courses it lists."
+                }
+              ]
+            },
+            {
+              "id": "performance-teaching-artistry-concentration",
+              "label": "Performance-Teaching Artistry Concentration",
+              "component": "major",
+              "hours": {
+                "min": 65.0,
+                "max": 68.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "musc-560",
+                  "label": "MUSC 560",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 560"
+                },
+                {
+                  "id": "musc-561",
+                  "label": "MUSC 561",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 561"
+                },
+                {
+                  "id": "course-options.7",
+                  "label": "Course options",
+                  "hours": {
+                    "min": 6.0,
+                    "max": 6.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 6.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [
+                      "EDFI 300",
+                      "EDPY 401",
+                      "MUED 454",
+                      "MUSC 580",
+                      "MUSC 584",
+                      "MUSC 594"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "foreign-language.7",
+                  "label": "Foreign Language",
+                  "component": "major",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.19",
+                      "label": "Catalog rule",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "Empty published requirement block."
+                    }
+                  ]
+                },
+                {
+                  "id": "applied-music-courses.7",
+                  "label": "Applied Music Courses",
+                  "component": "major",
+                  "hours": {
+                    "min": 32.0,
+                    "max": 32.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "musc-400.6",
+                      "label": "MUSC 400",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 400"
+                    },
+                    {
+                      "id": "musc-401.6",
+                      "label": "MUSC 401",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 401"
+                    },
+                    {
+                      "id": "musc-402.4",
+                      "label": "MUSC 402",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 402"
+                    },
+                    {
+                      "id": "hours-not-listed.12",
+                      "label": "Hours not listed",
+                      "hours": {
+                        "min": 32.0,
+                        "max": 32.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin asks for more hours here than the courses it lists."
+                    },
+                    {
+                      "id": "limit-on-the-selection.11",
+                      "label": "Limit on the selection",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    }
+                  ]
+                },
+                {
+                  "id": "ensembles.10",
+                  "label": "Ensembles",
+                  "component": "major",
+                  "hours": {
+                    "min": 8.0,
+                    "max": 8.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.20",
+                      "label": "Catalog rule",
+                      "hours": {
+                        "min": 8.0,
+                        "max": 8.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin describes this block in prose."
+                    }
+                  ]
+                },
+                {
+                  "id": "concentration-electives.6",
+                  "label": "Concentration Electives",
+                  "component": "major",
+                  "hours": {
+                    "min": 13.0,
+                    "max": 13.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.21",
+                      "label": "Catalog rule",
+                      "hours": {
+                        "min": 13.0,
+                        "max": 13.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin describes this block in prose."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "theory-concentration",
+              "label": "Theory Concentration",
+              "component": "major",
+              "hours": {
+                "min": 65.0,
+                "max": 68.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "musc-312.5",
+                  "label": "MUSC 312",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 312"
+                },
+                {
+                  "id": "choose-course.7",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "musc-313.4",
+                      "label": "MUSC 313",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 313"
+                    },
+                    {
+                      "id": "musc-525.5",
+                      "label": "MUSC 525",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 525"
+                    }
+                  ]
+                },
+                {
+                  "id": "musc-316.2",
+                  "label": "MUSC 316",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 316"
+                },
+                {
+                  "id": "musc-518.4",
+                  "label": "MUSC 518",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 518"
+                },
+                {
+                  "id": "course-options.8",
+                  "label": "Course options",
+                  "hours": {
+                    "min": 9.0,
+                    "max": 9.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 3,
+                  "children": [
+                    {
+                      "id": "choose-course.8",
+                      "label": "Choose a course",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "any",
+                      "n": 1,
+                      "children": [
+                        {
+                          "id": "musc-313.5",
+                          "label": "MUSC 313",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 313"
+                        },
+                        {
+                          "id": "musc-525.6",
+                          "label": "MUSC 525",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "MUSC 525"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "musc-315.4",
+                      "label": "MUSC 315",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 315"
+                    },
+                    {
+                      "id": "musc-319.4",
+                      "label": "MUSC 319",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 319"
+                    },
+                    {
+                      "id": "musc-320.4",
+                      "label": "MUSC 320",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 320"
+                    },
+                    {
+                      "id": "musc-515.5",
+                      "label": "MUSC 515",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 515"
+                    },
+                    {
+                      "id": "musc-526.5",
+                      "label": "MUSC 526",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 526"
+                    },
+                    {
+                      "id": "musc-528.5",
+                      "label": "MUSC 528",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MUSC 528"
+                    }
+                  ]
+                },
+                {
+                  "id": "foreign-language.8",
+                  "label": "Foreign Language",
+                  "component": "major",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "course-list.4",
+                      "label": "Course list",
+                      "hours": {
+                        "min": 0.0,
+                        "max": 3.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The listed courses exceed the published hours, so an advisor must confirm which are needed."
+                    },
+                    {
+                      "id": "limit-on-the-selection.12",
+                      "label": "Limit on the selection",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin sets a condition here that an advisor must check."
+                    }
+                  ]
+                },
+                {
+                  "id": "ensembles.11",
+                  "label": "Ensembles",
+                  "component": "major",
+                  "hours": {
+                    "min": 8.0,
+                    "max": 8.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.22",
+                      "label": "Catalog rule",
+                      "hours": {
+                        "min": 8.0,
+                        "max": 8.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin describes this block in prose."
+                    }
+                  ]
+                },
+                {
+                  "id": "concentration-electives.7",
+                  "label": "Concentration Electives",
+                  "component": "major",
+                  "hours": {
+                    "min": 9.0,
+                    "max": 9.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "catalog-rule.23",
+                      "label": "Catalog rule",
+                      "hours": {
+                        "min": 9.0,
+                        "max": 9.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The bulletin describes this block in prose."
+                    }
+                  ]
+                },
+                {
+                  "id": "hours-not-listed.13",
+                  "label": "Hours not listed",
+                  "hours": {
+                    "min": 27.0,
+                    "max": 30.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin asks for more hours here than the courses it lists."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "published-condition.8",
+          "label": "Published condition",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        }
+      ]
+    },
+    {
+      "id": "founding-documents",
+      "label": "Founding Documents",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-3460ad55d6e0560fdbdbff6ada073d0548c2cfa7269d460fef8c0f79cda6fffd",
+        "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3"
+      ],
+      "type": "credits",
+      "required_hours": 3.0,
+      "fill_to_total": false,
+      "filter": {
+        "courses": [
+          "AFAM 200",
+          "HIST 111",
+          "HIST 201",
+          "HIST 470",
+          "POLI 201",
+          "POLI 304",
+          "POLI 450",
+          "POLI 451",
+          "POLI 452",
+          "SCHC 327"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    },
+    {
+      "id": "integrative-course",
+      "label": "Integrative course",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e"
+      ],
+      "type": "count",
+      "n": 1,
+      "filter": {
+        "courses": [
+          "MUSC 354"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.0,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-3460ad55d6e0560fdbdbff6ada073d0548c2cfa7269d460fef8c0f79cda6fffd",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/music/music-bm/",
+      "retrieved_at": "2026-12-29T17:29:51.119422Z",
+      "sha256": "7972e393ffae17e6bee2cdbdb1e3ba0b712fc0482e36142b21ae898642134f61"
+    },
+    {
+      "id": "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/founding-document-courses/",
+      "retrieved_at": "2026-12-29T17:20:48.044642Z",
+      "sha256": "7f6cfbe5f7a99d92ab9591b19aa19b7dba054aed06a40a14b950d720c049869d"
+    },
+    {
+      "id": "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/carolina-core-courses/",
+      "retrieved_at": "2026-12-29T17:20:46.765919Z",
+      "sha256": "d340592c4f3c02133464902c0e75fd93af188dbca1beef19092c04045686db0a"
+    },
+    {
+      "id": "source-3ae43f8d2475ecad43f41f3842c9708935892ee3b6e13167aee83bd17f1a841b",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-comp_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:24.192016Z",
+      "sha256": "b76205fa1b2d55d6c78d258bfe5c5173de5f8786195ad9369352ff8229ce2d50"
+    },
+    {
+      "id": "source-2e45cb5e36d73b0e586f5a8b2fe9e2d4558bc8d8f0c3a5b3023871bc7d1d3c62",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-jazz_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:25.335494Z",
+      "sha256": "7f222d78c9dbd0991bc653155db2e287beb7f40865b1e26ef48a2bd6d26de9af"
+    },
+    {
+      "id": "source-f75bbf870f7d4d976ca209f175dd63f937aa4bb884e7bd089dab3cc5414e3e2b",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-mued-choral_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:26.487744Z",
+      "sha256": "040ffedeb48eb33dfbec5bd3ae79761a768fadb71bbae28d17ac8de51ee59c2b"
+    },
+    {
+      "id": "source-66785355ebe02d0b3691793f3d5530622e43e729ca395fdd46f42c3d14be9f16",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-mued-instr-perc_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:27.641776Z",
+      "sha256": "291cd63262e4a15f4eb62f4673df4d8a3907193f4334254e32513b3c45a08e8f"
+    },
+    {
+      "id": "source-87dc4deba65deebda80336a81dd945e7b479df1f0024db614dad7c6c6ce35ce2",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-mued-instr-strings_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:28.790421Z",
+      "sha256": "d9f8358df6f60a1487f92222e2dedf705a2932c064c034fff877e85a3963da44"
+    },
+    {
+      "id": "source-fe653dd0f7b8328d57c145ef85d4299f781915e1111d059acfc8b5a1e567a43b",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-mued-instr-wind_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:29.935636Z",
+      "sha256": "085366ede9252663eda574d08030682acdf844d95fed268d5820102de64c04ab"
+    },
+    {
+      "id": "source-4cc54de2605582752464af01f56e1890488ca075269e4802c238022d9ea58dfe",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-perform_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:35.796336Z",
+      "sha256": "8561ed54cffdc779ca88b7e326d95ab3ffcec59ad8c6e2fb1d3c461b544e79e1"
+    },
+    {
+      "id": "source-6301a10e3e246f950d4ade000a8af1a800dbf088ca2fe79516c1aae38f372fdc",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-perf_chamber_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:34.548416Z",
+      "sha256": "0a5be8340223de12b3493da1ed17d2e72157d7aef442d48bb8f5b805e0ab98c2"
+    },
+    {
+      "id": "source-c7e88fb9587b4e1be80b8aab2798c91cf80e5f2a8ab40e568d45e7fb6a223d26",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-perf-entrepr_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:31.083529Z",
+      "sha256": "a7e62453e7b0b8986cf42d497e901d212e666a338dbd89e8b900039c76c881b6"
+    },
+    {
+      "id": "source-5096bf7d578df0a7a4f7e75d1f7955468f2cae4d987b15039ce04e0ca7046e68",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-perf-technology_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:33.398250Z",
+      "sha256": "121f43a055dbb689afcab49b0586abd3bce00a3566854bd7200bf2b6b7bd9868"
+    },
+    {
+      "id": "source-6ae5a8a0cdeb02204169010f9aada5b7aa0d9725ef41d0eef5ca5edca24bb8c9",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-perf-teaching_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:32.232869Z",
+      "sha256": "efcb57305835bb2f6121ac2e178835acc36d50720c6162fd3dbbab8e0e90c99f"
+    },
+    {
+      "id": "source-0ac690bfa44e56012a3b727f391a124c631ed9d960da66cc81ebd992daef0807",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-theory_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:36.966361Z",
+      "sha256": "19e411d3b79b04003e406a970f48a58952ef954f37b86ccd6656ac0839cd1204"
+    },
+    {
+      "id": "source-50d6e9ada6dfdc3d10ab7112caa7c18e046d6221e742f348b845e40d908c1e86",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/music/",
+      "retrieved_at": "2026-12-29T17:29:45.874713Z",
+      "sha256": "12b63218b0ba412c7c0ccd2372129e0ece0d9fde6369ecf86b657bddecf78c5f"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Major maps name 52 of the 73 courses these requirements name, with the same minimum grade. Official sources differ on 14 points, still open. An advisor has to check 73 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": [
+    "music-bm-course-4348660b79df43",
+    "music-bm-grade-ec83f58d179636",
+    "music-bm-term-1c62cd6949a6b4",
+    "music-bm-term-28e24626d21a9a",
+    "music-bm-term-33216d5eb84ab0",
+    "music-bm-term-6ced3b0328740e",
+    "music-bm-term-70188f604288bc",
+    "music-bm-term-791d4e47b34fd4",
+    "music-bm-term-8e4f21e368902f",
+    "music-bm-term-9da90d07543a6a",
+    "music-bm-term-a56d368a355c95",
+    "music-bm-term-b7273f44bf4ab2",
+    "music-bm-term-e277d237bdc911",
+    "music-bm-term-fa700db1bb8ad8"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "philosophy-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Philosophy Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "prerequisites": {
+    "id": "prerequisite-course",
+    "label": "Prerequisite Course",
+    "hours": {
+      "min": 3.0,
+      "max": 3.0
+    },
+    "optional": false,
+    "co_satisfy": false,
+    "fallback": false,
+    "source_ids": [
+      "source-3fc2bf8b651069f7533f451e3b17e4851b814587f819caa92c19536d20199a11"
+    ],
+    "type": "all",
+    "children": [
+      {
+        "id": "phil-114",
+        "label": "PHIL 114",
+        "hours": {
+          "min": 3.0,
+          "max": 3.0
+        },
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "course",
+        "course": "PHIL 114"
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "required-courses",
+      "label": "Required Courses",
+      "component": "minor",
+      "hours": {
+        "min": 18.0,
+        "max": 18.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-3fc2bf8b651069f7533f451e3b17e4851b814587f819caa92c19536d20199a11"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "subject-electives",
+          "label": "Subject electives",
+          "hours": {
+            "min": 18.0,
+            "max": 18.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 18.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "subject": "PHIL",
+                "min_number": 200,
+                "max_number": 999
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-3fc2bf8b651069f7533f451e3b17e4851b814587f819caa92c19536d20199a11",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/philosophy/philosophy-minor/",
+      "retrieved_at": "2026-12-29T17:26:23.080940Z",
+      "sha256": "bc088ad17336da195f43da72cf5d119e37b10d55a781bc6e3c10e1b6e98c8449"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

@@ -1,0 +1,269 @@
+{
+  "id": "electrical-engineering-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Electrical Engineering Minor",
+  "college": "Molinaroli College of Engineering and Computing",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "prerequisites": {
+    "id": "prerequisite-courses",
+    "label": "Prerequisite Courses",
+    "hours": {
+      "min": 11.0,
+      "max": 11.0
+    },
+    "optional": false,
+    "co_satisfy": false,
+    "fallback": false,
+    "source_ids": [
+      "source-4eaabf360b968906c20b37cebeb36e80479250309a327d57328603486bd03d82"
+    ],
+    "type": "all",
+    "children": [
+      {
+        "id": "math-141",
+        "label": "MATH 141",
+        "hours": {
+          "min": 4.0,
+          "max": 4.0
+        },
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "course",
+        "course": "MATH 141"
+      },
+      {
+        "id": "math-142",
+        "label": "MATH 142",
+        "hours": {
+          "min": 4.0,
+          "max": 4.0
+        },
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "course",
+        "course": "MATH 142"
+      },
+      {
+        "id": "math-242",
+        "label": "MATH 242",
+        "hours": {
+          "min": 3.0,
+          "max": 3.0
+        },
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "course",
+        "course": "MATH 242"
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "required-core-courses",
+      "label": "Required Core Courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-4eaabf360b968906c20b37cebeb36e80479250309a327d57328603486bd03d82"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "choose-course",
+          "label": "Choose a course",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "elct-102",
+              "label": "ELCT 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ELCT 102"
+            },
+            {
+              "id": "elct-220",
+              "label": "ELCT 220",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ELCT 220"
+            }
+          ]
+        },
+        {
+          "id": "elct-221",
+          "label": "ELCT 221",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ELCT 221"
+        },
+        {
+          "id": "elct-222",
+          "label": "ELCT 222",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ELCT 222"
+        },
+        {
+          "id": "elct-371",
+          "label": "ELCT 371",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ELCT 371"
+        }
+      ]
+    },
+    {
+      "id": "required-intermediate-course",
+      "label": "Required Intermediate Course",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-4eaabf360b968906c20b37cebeb36e80479250309a327d57328603486bd03d82"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "subject-electives",
+          "label": "Subject electives",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 3.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "subject": "ELCT",
+                "min_number": 300,
+                "max_number": 399
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "required-advanced-course",
+      "label": "Required Advanced Course",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-4eaabf360b968906c20b37cebeb36e80479250309a327d57328603486bd03d82"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "subject-electives.2",
+          "label": "Subject electives",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 3.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "subject": "ELCT",
+                "min_number": 500,
+                "max_number": 599
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-4eaabf360b968906c20b37cebeb36e80479250309a327d57328603486bd03d82",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/electrical-engineering/electrical-engineering-minor/",
+      "retrieved_at": "2026-12-29T17:28:33.263865Z",
+      "sha256": "c083c11405da2585e7e2254cf1fa2cb9bac3ac51040fb59b60f543fc8539b88c"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

@@ -1,0 +1,179 @@
+{
+  "id": "integrated-information-technology-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Integrated Information Technology Minor",
+  "college": "Molinaroli College of Engineering and Computing",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "required",
+      "label": "Required",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-8711210a97fb606dd98e07b75ae0bcab113d3211b888e495a7af8c28d19df77f"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "itec-101",
+          "label": "ITEC 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ITEC 101"
+        },
+        {
+          "id": "itec-233",
+          "label": "ITEC 233",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ITEC 233"
+        }
+      ]
+    },
+    {
+      "id": "electives",
+      "label": "Electives",
+      "component": "minor",
+      "hours": {
+        "min": 12.0,
+        "max": 12.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-8711210a97fb606dd98e07b75ae0bcab113d3211b888e495a7af8c28d19df77f"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "subject-electives",
+          "label": "Subject electives",
+          "hours": {
+            "min": 12.0,
+            "max": 12.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 12.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "subject": "ITEC",
+                "min_number": 101,
+                "max_number": 999
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [
+              "ITEC 143",
+              "ITEC 242",
+              "ITEC 243",
+              "ITEC 270",
+              "ITEC 472"
+            ],
+            "exclude_ranges": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "approved-alternatives",
+      "label": "Approved alternatives",
+      "component": "minor",
+      "optional": true,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-8711210a97fb606dd98e07b75ae0bcab113d3211b888e495a7af8c28d19df77f"
+      ],
+      "type": "manual",
+      "reason": "The bulletin allows exceptions that need approval."
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [
+    {
+      "a": {
+        "component": "minor",
+        "where": "this"
+      },
+      "b": {
+        "component": "carolina_core",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-8711210a97fb606dd98e07b75ae0bcab113d3211b888e495a7af8c28d19df77f"
+    },
+    {
+      "a": {
+        "component": "minor",
+        "where": "this"
+      },
+      "b": {
+        "component": "major",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-8711210a97fb606dd98e07b75ae0bcab113d3211b888e495a7af8c28d19df77f"
+    },
+    {
+      "a": {
+        "component": "minor",
+        "where": "this"
+      },
+      "b": {
+        "component": "minor",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-8711210a97fb606dd98e07b75ae0bcab113d3211b888e495a7af8c28d19df77f"
+    }
+  ],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-8711210a97fb606dd98e07b75ae0bcab113d3211b888e495a7af8c28d19df77f",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/integrated-information-technology/integrated-information-technology-minor/",
+      "retrieved_at": "2026-12-29T17:28:37.151180Z",
+      "sha256": "3921b63eec9d66ec67452ce58a060b178ae1ec45599b299dc14e961641d07010"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

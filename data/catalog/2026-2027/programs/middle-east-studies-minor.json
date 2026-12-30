@@ -1,0 +1,176 @@
+{
+  "id": "middle-east-studies-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Middle East Studies Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "required-course",
+      "label": "Required Course",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-3e48cb3fdae9faa20bbfbc12838e4e67ff0e38fd5c0a55dfbd88912d91f0b83b"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "glst-140",
+          "label": "GLST 140",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "GLST 140"
+        }
+      ]
+    },
+    {
+      "id": "published-requirement",
+      "label": "Published requirement",
+      "component": "minor",
+      "hours": {
+        "min": 15.0,
+        "max": 15.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-3e48cb3fdae9faa20bbfbc12838e4e67ff0e38fd5c0a55dfbd88912d91f0b83b"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "course-options",
+          "label": "Course options",
+          "hours": {
+            "min": 15.0,
+            "max": 15.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 15.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [
+              "ANTH 237",
+              "CPLT 303",
+              "FAMS 361",
+              "GEOG 226",
+              "GLST 101",
+              "GLST 391",
+              "HIST 104",
+              "HIST 327",
+              "HIST 347",
+              "HIST 348",
+              "HIST 349",
+              "HIST 562",
+              "JSTU 230",
+              "JSTU 373",
+              "JSTU 381",
+              "JSTU 382",
+              "JSTU 387",
+              "POLI 449",
+              "POLI 483",
+              "RELG 230",
+              "RELG 240",
+              "RELG 250",
+              "RELG 301",
+              "RELG 354",
+              "RELG 381",
+              "RELG 382",
+              "RELG 387",
+              "RELG 551"
+            ],
+            "ranges": [
+              {
+                "subject": "ARAB",
+                "min_number": 101,
+                "max_number": 999
+              },
+              {
+                "subject": "HEBR",
+                "min_number": 101,
+                "max_number": 999
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "limit-on-the-selection",
+          "label": "Limit on the selection",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        }
+      ]
+    },
+    {
+      "id": "limit-on-sharing-courses",
+      "label": "Limit on sharing courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-3e48cb3fdae9faa20bbfbc12838e4e67ff0e38fd5c0a55dfbd88912d91f0b83b"
+      ],
+      "type": "manual",
+      "reason": "The bulletin sets a condition here that an advisor must check."
+    },
+    {
+      "id": "petition-for-substitution",
+      "label": "Petition for substitution",
+      "component": "minor",
+      "optional": true,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-3e48cb3fdae9faa20bbfbc12838e4e67ff0e38fd5c0a55dfbd88912d91f0b83b"
+      ],
+      "type": "manual",
+      "reason": "An advisor must approve substitutions."
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-3e48cb3fdae9faa20bbfbc12838e4e67ff0e38fd5c0a55dfbd88912d91f0b83b",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/interdisciplinary-studies/middle-east-studies-minor/",
+      "retrieved_at": "2026-12-29T17:25:34.038064Z",
+      "sha256": "0fcce13d38f089cd7581a37aa3e6a656b4673e6d5af209c922c7dbe21bb8f8f1"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 2 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

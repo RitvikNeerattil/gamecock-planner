@@ -58,13 +58,16 @@ docs/
 | `carolina-core.json` | outcomes, minimum hours, founding documents and integrative courses |
 | `regulations.json` | university-wide residency, sharing and repeat rules |
 | `discrepancies.json` | differences between official sources, open or resolved with evidence |
+| `evidence/<id>.json` | what each source printed: the published hours, the bulletin's copy of the maps and the major maps, before anything was combined |
+| `core-evidence.json`, `validation.json`, `applied-overrides.json` | Core lists as printed, findings of the validation step, and the reviewed corrections in use |
+| `program-index.json`, `skipped.json` | every bulletin program with its trust level, and the reason for each one left out |
 | `manifest.json` | sources with URL, retrieval time and content hash; "data last updated" |
 
 JSON in git is the source of truth: catalog changes get a readable diff and a review. Postgres is a serving copy rebuilt by the seeder. It gives indexed search over programs and courses across years and is where a future admin tool would write. Program trees are stored as JSONB, because they are always read whole.
 
 ### Requirement tree
 
-Every node has `id`, `label`, optional `hours {min,max}`, `min_grade`, `note` and `source_ids`, which it inherits from its parent when omitted. `co_satisfy` marks a rule that may reuse a course applied elsewhere and adds no hours, such as the founding documents and integrative course rules. `fallback` marks a published substitution, used only when its siblings do not fit and always reported to the student.
+Every node has `id`, `label`, optional `hours {min,max}`, `min_grade`, `note` and `source_ids`, which it inherits from its parent when omitted. `co_satisfy` marks a rule that may reuse a course applied elsewhere and adds no hours, such as the founding documents and integrative course rules. `applied_in`, on a `count` node, accepts only courses that the same program also applies to that component, as when one of a major's courses has to fulfill the Core. `core_area` names the Carolina Core area of a block, which lets a course required by name take part in an overlay. `fallback` marks a published substitution, used only when its siblings do not fit and always reported to the student.
 
 | `type` | Fields | Met when |
 |---|---|---|
@@ -92,7 +95,7 @@ Matching courses to requirements is an assignment problem. CSCE 146 may fit thre
 
 **Hours.** A leaf has a demand. Applied hours are capped at the demand, so a surplus never shows as extra progress. A course is atomic: its hours go to one leaf, except where an overlay or a sharing rule allows a second use.
 
-**Overlays and totals.** Outcome matches and earned hours are separate. An overlay course satisfies two outcomes but adds its hours once to the Carolina Core total and once to the degree total. A Core rule that adds no hours of its own, such as information literacy met by ENGL 102, still uses one of the two overlays.
+**Overlays and totals.** Outcome matches and earned hours are separate. An overlay course satisfies two outcomes but adds its hours once to the Carolina Core total and once to the degree total. A course that a program requires by name takes part in an overlay through the `core_area` of the block around it, never on its own. A Core rule that adds no hours of its own, such as information literacy met by ENGL 102, still uses one of the two overlays.
 
 **`any` groups.** An active group has exactly `n` active children, an inactive one has none. An `optional` child can never be one of the `n`. Only active children contribute progress, and the group is complete when `n` active children are complete. A finished 3-hour branch therefore beats an unfinished 9-hour branch. A child that only an advisor can settle (a `manual` node, or a grade such as S against a C minimum) is active only when there are too few others.
 

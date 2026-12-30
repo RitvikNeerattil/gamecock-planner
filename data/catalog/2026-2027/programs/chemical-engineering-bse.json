@@ -1,0 +1,3614 @@
+{
+  "id": "chemical-engineering-bse",
+  "year": "2026-2027",
+  "kind": "major",
+  "title": "Chemical Engineering, B.S.E.",
+  "degree": "B.S.E.",
+  "college": "Molinaroli College of Engineering and Computing",
+  "total_hours": {
+    "min": 131.0,
+    "max": 139.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "hours": {
+        "min": 34.0,
+        "max": 40.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-479fc94e18d7ac263b8dfa1642a5fe6b1d76ff0d3f10a87866f7485cb2df961b"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "cmw-effective-engaged-and-persuasive-communication-written",
+          "label": "CMW - Effective, Engaged, and Persuasive Communication: Written",
+          "component": "carolina_core",
+          "core_area": "CMW",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "engl-101",
+              "label": "ENGL 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ENGL 101"
+            },
+            {
+              "id": "engl-102",
+              "label": "ENGL 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ENGL 102"
+            }
+          ]
+        },
+        {
+          "id": "arp-analytical-reasoning-and-problem-solving",
+          "label": "ARP - Analytical Reasoning and Problem Solving",
+          "component": "carolina_core",
+          "core_area": "ARP",
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "math-141",
+              "label": "MATH 141",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 141"
+            },
+            {
+              "id": "math-142",
+              "label": "MATH 142",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 142"
+            }
+          ]
+        },
+        {
+          "id": "sci-scientific-literacy",
+          "label": "SCI - Scientific Literacy",
+          "component": "carolina_core",
+          "core_area": "SCI",
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "chem-111",
+              "label": "CHEM 111",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 111"
+            },
+            {
+              "id": "chem-111l",
+              "label": "CHEM 111L",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 111L"
+            },
+            {
+              "id": "phys-211",
+              "label": "PHYS 211",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "PHYS 211"
+            },
+            {
+              "id": "phys-211l",
+              "label": "PHYS 211L",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "PHYS 211L"
+            }
+          ]
+        },
+        {
+          "id": "gfl-global-citizenship-and-multicultural-understanding-foreign-language",
+          "label": "GFL - Global Citizenship and Multicultural Understanding: Foreign Language",
+          "component": "carolina_core",
+          "core_area": "GFL",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "foreign-language-path",
+              "label": "Foreign language pathway",
+              "hours": {
+                "min": 0.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "language-placement",
+                  "label": "Language placement",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "attest",
+                  "prompt": "Did you score at least two on the foreign language placement test?"
+                },
+                {
+                  "id": "fren-sequence",
+                  "label": "FREN sequence",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "fren-109",
+                      "label": "FREN 109",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "FREN 109"
+                    },
+                    {
+                      "id": "fren-110",
+                      "label": "FREN 110",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "FREN 110"
+                    }
+                  ]
+                },
+                {
+                  "id": "germ-sequence",
+                  "label": "GERM sequence",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "germ-109",
+                      "label": "GERM 109",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GERM 109"
+                    },
+                    {
+                      "id": "germ-110",
+                      "label": "GERM 110",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GERM 110"
+                    }
+                  ]
+                },
+                {
+                  "id": "latn-sequence",
+                  "label": "LATN sequence",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "latn-109",
+                      "label": "LATN 109",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LATN 109"
+                    },
+                    {
+                      "id": "latn-110",
+                      "label": "LATN 110",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "LATN 110"
+                    }
+                  ]
+                },
+                {
+                  "id": "span-sequence",
+                  "label": "SPAN sequence",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "span-109",
+                      "label": "SPAN 109",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 109"
+                    },
+                    {
+                      "id": "span-110",
+                      "label": "SPAN 110",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPAN 110"
+                    }
+                  ]
+                },
+                {
+                  "id": "other-language",
+                  "label": "Another language",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [
+                      {
+                        "min_number": 121,
+                        "max_number": 121
+                      }
+                    ],
+                    "outcomes": [
+                      "GFL"
+                    ],
+                    "match": "all",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": [
+                      {
+                        "subject": "FREN",
+                        "min_number": 121,
+                        "max_number": 121
+                      },
+                      {
+                        "subject": "GERM",
+                        "min_number": 121,
+                        "max_number": 121
+                      },
+                      {
+                        "subject": "LATN",
+                        "min_number": 121,
+                        "max_number": 121
+                      },
+                      {
+                        "subject": "SPAN",
+                        "min_number": 121,
+                        "max_number": 121
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ghs-global-citizenship-and-multicultural-understanding-historical-thinking",
+          "label": "GHS - Global Citizenship and Multicultural Understanding: Historical Thinking",
+          "component": "carolina_core",
+          "core_area": "GHS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-ghs",
+              "label": "Core GHS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "GHS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "gss-global-citizenship-and-multicultural-understanding-social-sciences",
+          "label": "GSS - Global Citizenship and Multicultural Understanding: Social Sciences",
+          "component": "carolina_core",
+          "core_area": "GSS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-gss",
+              "label": "Core GSS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "GSS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "aiu-aesthetic-and-interpretive-understanding",
+          "label": "AIU - Aesthetic and Interpretive Understanding",
+          "component": "carolina_core",
+          "core_area": "AIU",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-aiu",
+              "label": "Core AIU",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "AIU"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "cms-effective-engaged-and-persuasive-communication-spoken-component",
+          "label": "CMS - Effective, Engaged, and Persuasive Communication: Spoken Component",
+          "component": "carolina_core",
+          "core_area": "CMS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "phil-325",
+              "label": "PHIL 325",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "PHIL 325"
+            }
+          ]
+        },
+        {
+          "id": "inf-information-literacy",
+          "label": "INF - Information Literacy",
+          "component": "carolina_core",
+          "core_area": "INF",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "engl-102.2",
+              "label": "ENGL 102",
+              "optional": false,
+              "co_satisfy": true,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ENGL 102"
+            }
+          ]
+        },
+        {
+          "id": "vsr-values-ethics-and-social-responsibility",
+          "label": "VSR - Values, Ethics, and Social Responsibility",
+          "component": "carolina_core",
+          "core_area": "VSR",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "phil-325.2",
+              "label": "PHIL 325",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "PHIL 325"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "program-requirements",
+      "label": "Program Requirements",
+      "component": "program",
+      "hours": {
+        "min": 64.0,
+        "max": 66.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-479fc94e18d7ac263b8dfa1642a5fe6b1d76ff0d3f10a87866f7485cb2df961b"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "supporting-courses",
+          "label": "Supporting Courses",
+          "component": "program",
+          "hours": {
+            "min": 64.0,
+            "max": 66.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "foundational-courses",
+              "label": "Foundational Courses",
+              "component": "program",
+              "hours": {
+                "min": 20.0,
+                "max": 20.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "chem-112",
+                  "label": "CHEM 112",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 112"
+                },
+                {
+                  "id": "chem-112l",
+                  "label": "CHEM 112L",
+                  "hours": {
+                    "min": 1.0,
+                    "max": 1.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 112L"
+                },
+                {
+                  "id": "chem-333",
+                  "label": "CHEM 333",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 333"
+                },
+                {
+                  "id": "chem-334",
+                  "label": "CHEM 334",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 334"
+                },
+                {
+                  "id": "math-241",
+                  "label": "MATH 241",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MATH 241"
+                },
+                {
+                  "id": "math-242",
+                  "label": "MATH 242",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MATH 242"
+                },
+                {
+                  "id": "phys-212",
+                  "label": "PHYS 212",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 212"
+                },
+                {
+                  "id": "phys-212l",
+                  "label": "PHYS 212L",
+                  "hours": {
+                    "min": 1.0,
+                    "max": 1.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 212L"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-elective",
+              "label": "Chemistry Elective",
+              "component": "program",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "elective-options",
+                  "label": "Elective options",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "choose-course",
+                      "label": "Choose a course",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "any",
+                      "n": 1,
+                      "children": [
+                        {
+                          "id": "chem-321",
+                          "label": "CHEM 321",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "CHEM 321"
+                        },
+                        {
+                          "id": "chem-322",
+                          "label": "CHEM 322",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "CHEM 322"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "chem-511",
+                      "label": "CHEM 511",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CHEM 511"
+                    },
+                    {
+                      "id": "chem-533",
+                      "label": "CHEM 533",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CHEM 533"
+                    },
+                    {
+                      "id": "chem-541",
+                      "label": "CHEM 541",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CHEM 541"
+                    },
+                    {
+                      "id": "chem-542",
+                      "label": "CHEM 542",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CHEM 542"
+                    },
+                    {
+                      "id": "chem-545",
+                      "label": "CHEM 545",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CHEM 545"
+                    },
+                    {
+                      "id": "chem-550",
+                      "label": "CHEM 550",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CHEM 550"
+                    },
+                    {
+                      "id": "chem-555",
+                      "label": "CHEM 555",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CHEM 555"
+                    },
+                    {
+                      "id": "chem-556",
+                      "label": "CHEM 556",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CHEM 556"
+                    },
+                    {
+                      "id": "chem-621",
+                      "label": "CHEM 621",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CHEM 621"
+                    },
+                    {
+                      "id": "chem-622",
+                      "label": "CHEM 622",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CHEM 622"
+                    },
+                    {
+                      "id": "chem-623",
+                      "label": "CHEM 623",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CHEM 623"
+                    },
+                    {
+                      "id": "chem-624",
+                      "label": "CHEM 624",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CHEM 624"
+                    },
+                    {
+                      "id": "chem-633",
+                      "label": "CHEM 633",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CHEM 633"
+                    },
+                    {
+                      "id": "chem-643",
+                      "label": "CHEM 643",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CHEM 643"
+                    },
+                    {
+                      "id": "chem-644",
+                      "label": "CHEM 644",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CHEM 644"
+                    },
+                    {
+                      "id": "chem-655",
+                      "label": "CHEM 655",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CHEM 655"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "chemistry-laboratory-electives",
+              "label": "Chemistry Laboratory Electives",
+              "component": "program",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "elective-options.2",
+                  "label": "Elective options",
+                  "hours": {
+                    "min": 2.0,
+                    "max": 2.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 2.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [
+                      "CHEM 321L",
+                      "CHEM 322L",
+                      "CHEM 331L",
+                      "CHEM 332L",
+                      "CHEM 333L",
+                      "CHEM 334L",
+                      "CHEM 541L",
+                      "CHEM 542L",
+                      "CHEM 550L",
+                      "CHEM 621L"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            },
+            {
+              "id": "computer-programming-elective",
+              "label": "Computer Programming Elective",
+              "component": "program",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "choose-course.5",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "csce-106",
+                      "label": "CSCE 106",
+                      "hours": {
+                        "min": 3.0,
+                        "max": 4.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CSCE 106"
+                    },
+                    {
+                      "id": "csce-145",
+                      "label": "CSCE 145",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CSCE 145"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lower-division-engineering",
+              "label": "Lower Division Engineering",
+              "component": "program",
+              "hours": {
+                "min": 14.0,
+                "max": 15.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "choose-course.6",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "eche-101",
+                      "label": "ECHE 101",
+                      "hours": {
+                        "min": 2.0,
+                        "max": 2.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ECHE 101"
+                    },
+                    {
+                      "id": "encp-101",
+                      "label": "ENCP 101",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ENCP 101"
+                    }
+                  ]
+                },
+                {
+                  "id": "eche-300",
+                  "label": "ECHE 300",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECHE 300"
+                },
+                {
+                  "id": "choose-course.7",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "eche-310",
+                      "label": "ECHE 310",
+                      "hours": {
+                        "min": 3.0,
+                        "max": 3.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ECHE 310"
+                    },
+                    {
+                      "id": "encp-290",
+                      "label": "ENCP 290",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ENCP 290"
+                    }
+                  ]
+                },
+                {
+                  "id": "eche-311",
+                  "label": "ECHE 311",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECHE 311"
+                },
+                {
+                  "id": "choose-course.8",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "eche-320",
+                      "label": "ECHE 320",
+                      "hours": {
+                        "min": 3.0,
+                        "max": 3.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ECHE 320"
+                    },
+                    {
+                      "id": "encp-360",
+                      "label": "ENCP 360",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ENCP 360"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "professional-development-elective",
+              "label": "Professional Development Elective",
+              "component": "program",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "choose-course.9",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "eche-202",
+                      "label": "ECHE 202",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ECHE 202"
+                    },
+                    {
+                      "id": "eche-203",
+                      "label": "ECHE 203",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ECHE 203"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "engineering-electives",
+              "label": "Engineering Electives",
+              "component": "program",
+              "hours": {
+                "min": 6.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "elective-options.3",
+                  "label": "Elective options",
+                  "hours": {
+                    "min": 6.0,
+                    "max": 6.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "Choice count or filters require advisor review."
+                }
+              ]
+            },
+            {
+              "id": "technical-electives",
+              "label": "Technical Electives",
+              "component": "program",
+              "hours": {
+                "min": 12.0,
+                "max": 12.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "elective-options.4",
+                  "label": "Elective options",
+                  "hours": {
+                    "min": 12.0,
+                    "max": 12.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "Choice count or filters require advisor review."
+                }
+              ]
+            },
+            {
+              "id": "career-elective",
+              "label": "Career Elective",
+              "component": "program",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "elective-options.5",
+                  "label": "Elective options",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "Choice count or filters require advisor review."
+                },
+                {
+                  "id": "approved-alternatives",
+                  "label": "Approved alternatives",
+                  "optional": true,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin allows exceptions that need approval."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "major-requirements",
+      "label": "Major Requirements",
+      "component": "major",
+      "hours": {
+        "min": 33.0,
+        "max": 33.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-479fc94e18d7ac263b8dfa1642a5fe6b1d76ff0d3f10a87866f7485cb2df961b"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "eche-321",
+          "label": "ECHE 321",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECHE 321"
+        },
+        {
+          "id": "eche-322",
+          "label": "ECHE 322",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECHE 322"
+        },
+        {
+          "id": "eche-430",
+          "label": "ECHE 430",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECHE 430"
+        },
+        {
+          "id": "eche-440",
+          "label": "ECHE 440",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECHE 440"
+        },
+        {
+          "id": "eche-456",
+          "label": "ECHE 456",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECHE 456"
+        },
+        {
+          "id": "eche-460",
+          "label": "ECHE 460",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECHE 460"
+        },
+        {
+          "id": "eche-461",
+          "label": "ECHE 461",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECHE 461"
+        },
+        {
+          "id": "eche-465",
+          "label": "ECHE 465",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECHE 465"
+        },
+        {
+          "id": "eche-466",
+          "label": "ECHE 466",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECHE 466"
+        },
+        {
+          "id": "eche-550",
+          "label": "ECHE 550",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECHE 550"
+        },
+        {
+          "id": "eche-567",
+          "label": "ECHE 567",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECHE 567"
+        },
+        {
+          "id": "biomolecular-engineering-concentration-optional",
+          "label": "Biomolecular Engineering Concentration Optional",
+          "component": "major",
+          "hours": {
+            "min": 15.0,
+            "max": 15.0
+          },
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "choose-course.17",
+              "label": "Choose a course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "biol-302",
+                  "label": "BIOL 302",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 302"
+                },
+                {
+                  "id": "bmen-240.2",
+                  "label": "BMEN 240",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BMEN 240"
+                }
+              ]
+            },
+            {
+              "id": "chem-550.2",
+              "label": "CHEM 550",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 550"
+            },
+            {
+              "id": "choose-course.18",
+              "label": "Choose a course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "bmen-271.2",
+                  "label": "BMEN 271",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BMEN 271"
+                },
+                {
+                  "id": "bmen-391",
+                  "label": "BMEN 391",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BMEN 391"
+                }
+              ]
+            },
+            {
+              "id": "course-options",
+              "label": "Course options",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 2,
+              "children": [
+                {
+                  "id": "biol-303",
+                  "label": "BIOL 303",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 303"
+                },
+                {
+                  "id": "biol-460",
+                  "label": "BIOL 460",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 460"
+                },
+                {
+                  "id": "biol-505",
+                  "label": "BIOL 505",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 505"
+                },
+                {
+                  "id": "biol-530",
+                  "label": "BIOL 530",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 530"
+                },
+                {
+                  "id": "biol-665",
+                  "label": "BIOL 665",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 665"
+                },
+                {
+                  "id": "bmen-271.3",
+                  "label": "BMEN 271",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BMEN 271"
+                },
+                {
+                  "id": "bmen-321",
+                  "label": "BMEN 321",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BMEN 321"
+                },
+                {
+                  "id": "bmen-342",
+                  "label": "BMEN 342",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BMEN 342"
+                },
+                {
+                  "id": "bmen-345",
+                  "label": "BMEN 345",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BMEN 345"
+                },
+                {
+                  "id": "bmen-346",
+                  "label": "BMEN 346",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BMEN 346"
+                },
+                {
+                  "id": "bmen-389",
+                  "label": "BMEN 389",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BMEN 389"
+                },
+                {
+                  "id": "bmen-391.2",
+                  "label": "BMEN 391",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BMEN 391"
+                },
+                {
+                  "id": "bmen-392",
+                  "label": "BMEN 392",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BMEN 392"
+                },
+                {
+                  "id": "bmen-499",
+                  "label": "BMEN 499",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BMEN 499"
+                },
+                {
+                  "id": "bmen-546",
+                  "label": "BMEN 546",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BMEN 546"
+                },
+                {
+                  "id": "bmen-547",
+                  "label": "BMEN 547",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BMEN 547"
+                },
+                {
+                  "id": "bmen-548",
+                  "label": "BMEN 548",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BMEN 548"
+                },
+                {
+                  "id": "bmen-565",
+                  "label": "BMEN 565",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BMEN 565"
+                },
+                {
+                  "id": "bmen-572",
+                  "label": "BMEN 572",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BMEN 572"
+                },
+                {
+                  "id": "bmen-589",
+                  "label": "BMEN 589",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BMEN 589"
+                },
+                {
+                  "id": "eche-575.2",
+                  "label": "ECHE 575",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECHE 575"
+                }
+              ]
+            },
+            {
+              "id": "hours-not-listed",
+              "label": "Hours not listed",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin asks for more hours here than the courses it lists."
+            },
+            {
+              "id": "approved-alternatives.2",
+              "label": "Approved alternatives",
+              "optional": true,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin allows exceptions that need approval."
+            }
+          ]
+        },
+        {
+          "id": "energy-concentration-optional",
+          "label": "Energy Concentration Optional",
+          "component": "major",
+          "hours": {
+            "min": 15.0,
+            "max": 15.0
+          },
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "eche-573.2",
+              "label": "ECHE 573",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ECHE 573"
+            },
+            {
+              "id": "course-options.2",
+              "label": "Course options",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 4,
+              "children": [
+                {
+                  "id": "eche-372.2",
+                  "label": "ECHE 372",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECHE 372"
+                },
+                {
+                  "id": "eche-389.2",
+                  "label": "ECHE 389",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECHE 389"
+                },
+                {
+                  "id": "eche-499.2",
+                  "label": "ECHE 499",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECHE 499"
+                },
+                {
+                  "id": "eche-571.2",
+                  "label": "ECHE 571",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECHE 571"
+                },
+                {
+                  "id": "eche-574.2",
+                  "label": "ECHE 574",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECHE 574"
+                },
+                {
+                  "id": "eche-589.2",
+                  "label": "ECHE 589",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECHE 589"
+                },
+                {
+                  "id": "elct-363",
+                  "label": "ELCT 363",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ELCT 363"
+                },
+                {
+                  "id": "elct-510",
+                  "label": "ELCT 510",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ELCT 510"
+                },
+                {
+                  "id": "elct-563",
+                  "label": "ELCT 563",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ELCT 563"
+                },
+                {
+                  "id": "emch-552",
+                  "label": "EMCH 552",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EMCH 552"
+                },
+                {
+                  "id": "emch-553",
+                  "label": "EMCH 553",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EMCH 553"
+                },
+                {
+                  "id": "emch-576",
+                  "label": "EMCH 576",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EMCH 576"
+                },
+                {
+                  "id": "emch-592",
+                  "label": "EMCH 592",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EMCH 592"
+                },
+                {
+                  "id": "emch-594",
+                  "label": "EMCH 594",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EMCH 594"
+                }
+              ]
+            },
+            {
+              "id": "hours-not-listed.2",
+              "label": "Hours not listed",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin asks for more hours here than the courses it lists."
+            }
+          ]
+        },
+        {
+          "id": "interdisciplinary-engineering-concentration-optional",
+          "label": "Interdisciplinary Engineering Concentration Optional",
+          "component": "major",
+          "hours": {
+            "min": 15.0,
+            "max": 15.0
+          },
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "course-options.3",
+              "label": "Course options",
+              "hours": {
+                "min": 15.0,
+                "max": 15.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 5,
+              "children": [
+                {
+                  "id": "chem-621.2",
+                  "label": "CHEM 621",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 621"
+                },
+                {
+                  "id": "choose-course.19",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "csce-106.2",
+                      "label": "CSCE 106",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CSCE 106"
+                    },
+                    {
+                      "id": "eche-456.2",
+                      "label": "ECHE 456",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ECHE 456"
+                    }
+                  ]
+                },
+                {
+                  "id": "choose-course.20",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "eche-372.3",
+                      "label": "ECHE 372",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ECHE 372"
+                    },
+                    {
+                      "id": "emch-371",
+                      "label": "EMCH 371",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "EMCH 371"
+                    }
+                  ]
+                },
+                {
+                  "id": "choose-course.21",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "elct-220.2",
+                      "label": "ELCT 220",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ELCT 220"
+                    },
+                    {
+                      "id": "elct-221.2",
+                      "label": "ELCT 221",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ELCT 221"
+                    }
+                  ]
+                },
+                {
+                  "id": "choose-course.22",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "emch-200.2",
+                      "label": "EMCH 200",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "EMCH 200"
+                    },
+                    {
+                      "id": "eciv-200.2",
+                      "label": "ECIV 200",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ECIV 200"
+                    },
+                    {
+                      "id": "encp-200.2",
+                      "label": "ENCP 200",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ENCP 200"
+                    }
+                  ]
+                },
+                {
+                  "id": "emch-260.2",
+                  "label": "EMCH 260",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EMCH 260"
+                },
+                {
+                  "id": "emch-310.2",
+                  "label": "EMCH 310",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EMCH 310"
+                },
+                {
+                  "id": "math-526",
+                  "label": "MATH 526",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MATH 526"
+                },
+                {
+                  "id": "stat-509",
+                  "label": "STAT 509",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "STAT 509"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "materials-concentration-optional",
+          "label": "Materials Concentration Optional",
+          "component": "major",
+          "hours": {
+            "min": 15.0,
+            "max": 15.0
+          },
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "eche-372.4",
+              "label": "ECHE 372",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ECHE 372"
+            },
+            {
+              "id": "course-options.4",
+              "label": "Course options",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "eche-389.3",
+                  "label": "ECHE 389",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECHE 389"
+                },
+                {
+                  "id": "eche-571.3",
+                  "label": "ECHE 571",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECHE 571"
+                },
+                {
+                  "id": "eche-572.2",
+                  "label": "ECHE 572",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECHE 572"
+                },
+                {
+                  "id": "eche-589.3",
+                  "label": "ECHE 589",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECHE 589"
+                }
+              ]
+            },
+            {
+              "id": "course-options.5",
+              "label": "Course options",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 3,
+              "children": [
+                {
+                  "id": "chem-511.2",
+                  "label": "CHEM 511",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 511"
+                },
+                {
+                  "id": "chem-633.2",
+                  "label": "CHEM 633",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 633"
+                },
+                {
+                  "id": "chem-644.2",
+                  "label": "CHEM 644",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 644"
+                },
+                {
+                  "id": "eche-389.4",
+                  "label": "ECHE 389",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECHE 389"
+                },
+                {
+                  "id": "eche-499.3",
+                  "label": "ECHE 499",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECHE 499"
+                },
+                {
+                  "id": "eche-571.4",
+                  "label": "ECHE 571",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECHE 571"
+                },
+                {
+                  "id": "eche-572.3",
+                  "label": "ECHE 572",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECHE 572"
+                },
+                {
+                  "id": "eche-589.4",
+                  "label": "ECHE 589",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECHE 589"
+                },
+                {
+                  "id": "elct-363.2",
+                  "label": "ELCT 363",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ELCT 363"
+                },
+                {
+                  "id": "elct-563.2",
+                  "label": "ELCT 563",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ELCT 563"
+                },
+                {
+                  "id": "emch-573",
+                  "label": "EMCH 573",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EMCH 573"
+                }
+              ]
+            },
+            {
+              "id": "hours-not-listed.3",
+              "label": "Hours not listed",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin asks for more hours here than the courses it lists."
+            }
+          ]
+        },
+        {
+          "id": "environmental-engineering-concentration-optional",
+          "label": "Environmental Engineering Concentration Optional",
+          "component": "major",
+          "hours": {
+            "min": 15.0,
+            "max": 15.0
+          },
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "choose-course.23",
+              "label": "Choose a course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "chem-623.2",
+                  "label": "CHEM 623",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 623"
+                },
+                {
+                  "id": "chem-624.2",
+                  "label": "CHEM 624",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 624"
+                }
+              ]
+            },
+            {
+              "id": "eciv-350",
+              "label": "ECIV 350",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ECIV 350"
+            },
+            {
+              "id": "eciv-362",
+              "label": "ECIV 362",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ECIV 362"
+            },
+            {
+              "id": "eciv-558",
+              "label": "ECIV 558",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ECIV 558"
+            },
+            {
+              "id": "course-options.6",
+              "label": "Course options",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "envr-231.2",
+                  "label": "ENVR 231",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ENVR 231"
+                },
+                {
+                  "id": "envr-321.2",
+                  "label": "ENVR 321",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ENVR 321"
+                },
+                {
+                  "id": "envr-322",
+                  "label": "ENVR 322",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ENVR 322"
+                },
+                {
+                  "id": "envr-331.2",
+                  "label": "ENVR 331",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ENVR 331"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "numerical-methods-and-computing-concentration-optional",
+          "label": "Numerical Methods and Computing Concentration Optional",
+          "component": "major",
+          "hours": {
+            "min": 15.0,
+            "max": 15.0
+          },
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "course-options.7",
+              "label": "Course options",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "emch-201.2",
+                  "label": "EMCH 201",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EMCH 201"
+                },
+                {
+                  "id": "encp-201.2",
+                  "label": "ENCP 201",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ENCP 201"
+                }
+              ]
+            },
+            {
+              "id": "course-options.8",
+              "label": "Course options",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 4,
+              "filter": {
+                "courses": [
+                  "CSCE 145",
+                  "CSCE 146",
+                  "ECHE 521",
+                  "ECHE 589",
+                  "EMCH 501",
+                  "GEOL 575",
+                  "MATH 374",
+                  "MATH 574"
+                ],
+                "ranges": [
+                  {
+                    "subject": "MATH",
+                    "min_number": 500,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b-s-e-with-distinction",
+      "label": "B.S.E. with Distinction",
+      "component": "major",
+      "optional": true,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-479fc94e18d7ac263b8dfa1642a5fe6b1d76ff0d3f10a87866f7485cb2df961b"
+      ],
+      "type": "manual",
+      "reason": "Optional. See the bulletin for what it asks."
+    },
+    {
+      "id": "founding-documents",
+      "label": "Founding Documents",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-479fc94e18d7ac263b8dfa1642a5fe6b1d76ff0d3f10a87866f7485cb2df961b",
+        "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3"
+      ],
+      "type": "credits",
+      "required_hours": 3.0,
+      "fill_to_total": false,
+      "filter": {
+        "courses": [
+          "AFAM 200",
+          "HIST 111",
+          "HIST 201",
+          "HIST 470",
+          "POLI 201",
+          "POLI 304",
+          "POLI 450",
+          "POLI 451",
+          "POLI 452",
+          "SCHC 327"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    },
+    {
+      "id": "integrative-course",
+      "label": "Integrative course",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e"
+      ],
+      "type": "count",
+      "n": 1,
+      "filter": {
+        "courses": [
+          "ECHE 466"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    },
+    {
+      "id": "program-gpa",
+      "label": "Program GPA of 2.00",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-479fc94e18d7ac263b8dfa1642a5fe6b1d76ff0d3f10a87866f7485cb2df961b"
+      ],
+      "type": "manual",
+      "reason": "The bulletin describes in words which courses this GPA covers."
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.0,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [
+    {
+      "subjects": [
+        "AESP",
+        "BMEN",
+        "CSCE",
+        "ECHE",
+        "ECIV",
+        "ELCT",
+        "EMCH",
+        "ENCP",
+        "INDE",
+        "ITEC"
+      ],
+      "max_attempts": 2,
+      "max_repeated_courses": 4,
+      "no_repeat_at_or_above": "C",
+      "source_id": "source-a219575084d5ba4665b59f07ed2ba249a49e7df482c393bd6e6298340a5e1c1f"
+    }
+  ],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [
+    {
+      "index": 1,
+      "items": [
+        {
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 101"
+          ],
+          "outcome": "CMW",
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MATH 141",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "MATH 141"
+          ],
+          "outcome": "ARP",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "CHEM 111",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "CHEM 111"
+          ],
+          "outcome": "SCI",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "CHEM 111L",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [
+            "CHEM 111L"
+          ],
+          "outcome": "SCI",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "ECHE 101 or ENCP 101",
+          "hours": {
+            "min": 2.0,
+            "max": 2.0
+          },
+          "courses": [
+            "ECHE 101",
+            "ENCP 101"
+          ],
+          "critical": false,
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "Computer Programming Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 16.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 2,
+      "items": [
+        {
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 102"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "MATH 142",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "MATH 142"
+          ],
+          "outcome": "ARP",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "CHEM 112",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "CHEM 112"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "CHEM 112L",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [
+            "CHEM 112L"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "PHYS 211",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PHYS 211"
+          ],
+          "outcome": "SCI",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "PHYS 211L",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [
+            "PHYS 211L"
+          ],
+          "outcome": "SCI",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "ECHE 300",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECHE 300"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 18.0,
+        "max": 18.0
+      }
+    },
+    {
+      "index": 3,
+      "items": [
+        {
+          "label": "Professional Development Elective",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "ECHE 310 or ENCP 290",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECHE 310",
+            "ENCP 290"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MATH 241",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MATH 241"
+          ],
+          "critical": true,
+          "seasons": []
+        },
+        {
+          "label": "CHEM 333",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "CHEM 333"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Chemistry Lab Electives",
+          "hours": {
+            "min": 2.0,
+            "max": 2.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "PHYS 212",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PHYS 212"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "PHYS 212L",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [
+            "PHYS 212L"
+          ],
+          "critical": true,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 16.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 4,
+      "items": [
+        {
+          "label": "ECHE 311",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECHE 311"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "ECHE 320 or ENCP 360",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECHE 320",
+            "ENCP 360"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "ECHE 456",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECHE 456"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "MATH 242",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MATH 242"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "CHEM 334",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "CHEM 334"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core GHS",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GHS",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 18.0,
+        "max": 18.0
+      }
+    },
+    {
+      "index": 5,
+      "items": [
+        {
+          "label": "ECHE 321",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECHE 321"
+          ],
+          "critical": true,
+          "seasons": []
+        },
+        {
+          "label": "ECHE 440",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECHE 440"
+          ],
+          "critical": true,
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "ECHE 550",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECHE 550"
+          ],
+          "critical": false,
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "Chemistry Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core GSS",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GSS",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core GFL",
+          "hours": {
+            "min": 0.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 18.0
+      }
+    },
+    {
+      "index": 6,
+      "items": [
+        {
+          "label": "ECHE 322",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECHE 322"
+          ],
+          "critical": true,
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "label": "ECHE 460",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECHE 460"
+          ],
+          "critical": true,
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "label": "Engineering Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Technical Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core AIU",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "AIU",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core GFL",
+          "hours": {
+            "min": 0.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 18.0
+      }
+    },
+    {
+      "index": 7,
+      "items": [
+        {
+          "label": "ECHE 430",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECHE 430"
+          ],
+          "critical": true,
+          "seasons": []
+        },
+        {
+          "label": "ECHE 461",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECHE 461"
+          ],
+          "critical": true,
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "ECHE 465",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECHE 465"
+          ],
+          "critical": true,
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "Technical Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "PHIL 325",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PHIL 325"
+          ],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 8,
+      "items": [
+        {
+          "label": "ECHE 466",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECHE 466"
+          ],
+          "critical": false,
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "label": "ECHE 567",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECHE 567"
+          ],
+          "critical": false,
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "label": "Engineering Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Technical Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Technical Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Career Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 18.0,
+        "max": 18.0
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "source-479fc94e18d7ac263b8dfa1642a5fe6b1d76ff0d3f10a87866f7485cb2df961b",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/chemical-engineering/chemical-engineering-bse/",
+      "retrieved_at": "2026-12-29T17:28:15.228845Z",
+      "sha256": "c3056cc047919337aa73d3befb54d8470d383376f68ce5ef9a01fbd612f6c6f3"
+    },
+    {
+      "id": "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/founding-document-courses/",
+      "retrieved_at": "2026-12-29T17:20:48.044642Z",
+      "sha256": "7f6cfbe5f7a99d92ab9591b19aa19b7dba054aed06a40a14b950d720c049869d"
+    },
+    {
+      "id": "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/carolina-core-courses/",
+      "retrieved_at": "2026-12-29T17:20:46.765919Z",
+      "sha256": "d340592c4f3c02133464902c0e75fd93af188dbca1beef19092c04045686db0a"
+    },
+    {
+      "id": "source-b1f0c89001a5aecaac2729ec369071aa4bb897047ad8a63f49924140c9462d52",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_chem_engr_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:30.643578Z",
+      "sha256": "3ad49e78a0e1fddaa64c45936bcbbc0e1bc0c2029561e71cbfc29b7d4b502285"
+    },
+    {
+      "id": "source-a219575084d5ba4665b59f07ed2ba249a49e7df482c393bd6e6298340a5e1c1f",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/",
+      "retrieved_at": "2026-12-29T17:28:08.639184Z",
+      "sha256": "6ffb7b4bca5cf71f36ee1f8adfc1a4ecdf18e9f4522b3e49a74074ab5d731e9b"
+    },
+    {
+      "id": "source-64bc96fb82cfba572abebfd79902ff44b1e30034fa364f04afdb5444dcd843ef",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/biomedical-engineering/",
+      "retrieved_at": "2026-12-29T17:28:09.922873Z",
+      "sha256": "7f61aac94811e93ff2407b176979ac815d9c7cdff18e6694518dc3160f8a72a2"
+    },
+    {
+      "id": "source-042864b0f33e0f98b270cff6631efb1f18e3dd620b9c1c504318a4aa097c418b",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/chemical-engineering/",
+      "retrieved_at": "2026-12-29T17:28:13.909907Z",
+      "sha256": "2f3d52cd5e205f5de43af4c14aef979c9e2076ce7a7cc111a1c5583d1c3e0506"
+    },
+    {
+      "id": "source-bb33e54279bccebf71c8e66786ea9c1ac26f47fb335de53b084ecfdd0008146f",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/civil-environmental-engineering/",
+      "retrieved_at": "2026-12-29T17:28:17.794164Z",
+      "sha256": "f8966d5b3787e347654d9f6615744ee9a3def393d29d7a06c3fdcad5b7951c2f"
+    },
+    {
+      "id": "source-5dce94cefc65fd185fc6eb4d9a38b487bee9bf07a142bd325bcee80f8e9d3818",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/computer-science-engineering/",
+      "retrieved_at": "2026-12-29T17:28:21.718023Z",
+      "sha256": "bd72b3a89e15560065ca9baefb5cdbe43f1fdba53c7f1d465c0134b162854089"
+    },
+    {
+      "id": "source-533709c148b3e81fffae92f8a552bf3338133ca81dd9cf24e8f276216a036311",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/electrical-engineering/",
+      "retrieved_at": "2026-12-29T17:28:30.694787Z",
+      "sha256": "0bca9a5b41ea702ed572435180a1686728244e20d4b8d917c72616a4c274f7f7"
+    },
+    {
+      "id": "source-401c497cdeb1dd1e56dbaf96377e7a767f9a49fa3b2279693fb2e8d39afb2f5e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/integrated-information-technology/",
+      "retrieved_at": "2026-12-29T17:28:34.548016Z",
+      "sha256": "241d96e49372819507630ff3c08fb7a8bf56c4f8c57994062fb5fc0c3d15141a"
+    },
+    {
+      "id": "source-18973858b95fc1047255883774c768449c3ac0d1bf4d6570b3b1f68fffeb34ce",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/interprofessional-programs/",
+      "retrieved_at": "2026-12-29T17:28:38.430496Z",
+      "sha256": "3c303489c2d210a332cca07caefb2b4c0116f78e1bde81a339888fb5efa1c7b7"
+    },
+    {
+      "id": "source-8618886457e9d722759b1062577d945838ba12048433d436b1f8daf081240841",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/mechanical-engineering/",
+      "retrieved_at": "2026-12-29T17:28:41.038858Z",
+      "sha256": "600084b84aa4c436b564633c83412ecc967f02f8b382664c12a6361ff48237c4"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Major maps name 26 of the 125 courses these requirements name, with the same minimum grade. Official sources differ on 1 point, still open. An advisor has to check 4 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": [
+    "chemical-engineering-bse-grade-ebe420ba0a589c"
+  ]
+}

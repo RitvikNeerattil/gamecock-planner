@@ -21,10 +21,12 @@ from gamecock.domain.requirements import (
     AllNode,
     AnyNode,
     AttestNode,
+    CoreOutcome,
     CountNode,
     CourseNode,
     CreditsNode,
     ManualNode,
+    iter_nodes,
 )
 from gamecock.domain.results import AuditNode, AuditResult, ProgramAudit
 
@@ -65,7 +67,19 @@ def _ledger(data: Ledger) -> None:
             ),
             "unearned credit",
         )
-        _require((number_of(r.code) or 0) > data.catalog.regulations.max_remedial_number, "level")
+        _require(
+            (number_of(r.code) or 0) > data.catalog.regulations.max_remedial_number
+            or any(
+                u.codes.intersection((n.course,))
+                if isinstance(n, CourseNode)
+                else isinstance(n, CountNode | CreditsNode)
+                and u.codes.intersection(n.filter.courses)
+                for p in data.programs
+                for root in (*p.requirements, *filter(None, (p.prerequisites,)))
+                for n in iter_nodes(root)
+            ),
+            "level",
+        )
         _require(
             u.hours / SCALE <= r.hours and data.index.aliases(r.code) == u.codes, "credit amount"
         )
@@ -216,6 +230,13 @@ class _Verifier:
             codes = frozenset().union(*(v.codes for v in singles))
             outcomes = frozenset().union(*(v.outcomes for v in singles))
             _require(u.hours == sum(v.hours for v in singles), "unit hours")
+            listed = {n.course} if isinstance(n, CourseNode) else set[str]()
+            if isinstance(n, CreditsNode | CountNode):
+                listed.update(n.filter.courses)
+            for i in u.ids:
+                level = number_of(self.data.records[i].code) or 999
+                if level <= self.data.catalog.regulations.max_remedial_number:
+                    _require(bool(self.data.singles[i].codes & listed), "level")
             if isinstance(n, CourseNode):
                 _require(len(singles) == 1 and n.course in codes, "named course")
             elif isinstance(n, CreditsNode | CountNode):
@@ -296,6 +317,17 @@ class _Verifier:
         else:
             limit = n.n if isinstance(n, CountNode) else 1
             _require(len(units) <= limit, "course count")
+            if isinstance(n, CountNode) and n.applied_in:
+                others = {
+                    i
+                    for k, t in self.slots.items()
+                    if k != key
+                    and t.program == p.id
+                    and t.component == n.applied_in
+                    and not (t.reuse or t.prerequisite)
+                    for i in self.ids[k]
+                }
+                _require(set(ids) <= others, "applied elsewhere")
             complete = len(units) == limit
         if s.reuse:
             hours = 0
@@ -357,9 +389,13 @@ class _Verifier:
         allowed = {r.outcome for r in self.data.catalog.core.outcomes if r.overlay_allowed}
         options = []
         for s in uses:
-            if not isinstance(s.node, CreditsNode | CountNode):
-                raise AuditViolation("overlay on a named course")
-            options.append(u.outcomes.intersection(s.node.filter.outcomes))
+            areas = set[CoreOutcome]()
+            if isinstance(s.node, CreditsNode | CountNode):
+                areas.update(s.node.filter.outcomes)
+            if not areas:
+                path = (*(self.slots[k].node for k in s.ancestors), s.node)
+                areas.update([n.core_area for n in path if n.core_area][-1:])
+            options.append(u.outcomes & areas)
         _require(
             any(
                 a != b

@@ -72,6 +72,9 @@ def gap(slot: Slot, status: AuditStatus, missing: int) -> str | None:
         return f"Take {n.course}{grade}.{ask}"
     if isinstance(n, CountNode):
         amount = f"{missing} more course{'s' if missing != 1 else ''}"
+        if n.applied_in:
+            place = n.applied_in.replace("_", " ").replace("carolina core", "Carolina Core")
+            ask = f" It also has to count in the {place} part of this program.{ask}"
     else:
         amount = f"{missing / SCALE:g} more hour{'s' if missing != SCALE else ''}"
     return f"Take {amount} from {describe(n.filter)}{grade}.{ask}"

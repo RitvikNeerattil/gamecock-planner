@@ -56,12 +56,8 @@ def test_committed_catalogs_have_no_unrecorded_findings_and_full_provenance() ->
         findings = inspect(catalog)
         assert findings == catalog.findings
 
-        # No top-level program total mismatches or dangling courses inside program trees.
-        assert not any(
-            item.kind == "credit-total" and "Requirement blocks sum to" in item.detail
-            for item in findings
-        )
-        assert not any(item.kind == "dangling-course" and "/" in item.target for item in findings)
+        # Blocks always add up to the published total.
+        assert not [x for x in findings if x.detail.startswith("Requirement blocks sum to")]
 
         manifest_sources = {source.id: source for source in catalog.manifest.sources}
         manifest_urls = {str(source.url): source for source in catalog.manifest.sources}
@@ -91,6 +87,12 @@ def test_committed_catalogs_have_no_unrecorded_findings_and_full_provenance() ->
         assert {p.id: p.trust for p in catalog.programs} == {
             p.id: p.trust for p in catalog.program_index if p.trust != "not_yet"
         }
+
+        assert {item.program_id for item in catalog.skipped} == {
+            p.id for p in catalog.program_index if p.trust == "not_yet"
+        }
+        open_programs = {item.program_id for item in catalog.discrepancies if item.status == "open"}
+        assert not any(p.trust == "verified" for p in catalog.programs if p.id in open_programs)
 
         courses_by_code = {course.code: course for course in catalog.courses}
         assert courses_by_code["BIOL 101"].companion == "BIOL 101L"

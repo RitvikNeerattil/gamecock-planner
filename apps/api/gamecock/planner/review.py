@@ -45,6 +45,7 @@ from gamecock.planner.pool import (
     placeholder_unit,
     unsettled,
 )
+from gamecock.planner.schedule import finished
 from gamecock.planner.terms import in_order, limit_for, season_of, term_range
 from gamecock.prereq.evaluate import evaluate
 
@@ -53,6 +54,11 @@ DISCLAIMER = (
     "checked."
 )
 _SATISFIED = ("complete", "in_progress")
+SECTIONS = {
+    "Carolina Core hours": "carolina_core",
+    "Major hours in residence": "major",
+    "Minor hours in residence": "minor",
+}
 
 
 def open_conditions(
@@ -149,18 +155,30 @@ class _Review:
         unsure = {(k, u) for k, s in problem.slots.items() for u in s.undecided}
         assumed(problem)
         self.problem = problem
-        self.assignment = solve(problem, work_only=True)
+        self.assignment = finished(problem) or solve(problem, work_only=True)
         self.result = report(problem, self.assignment)
 
         # The audit's independent checker accepts only real credit, so it checks the plan
         # without its placeholders and unconfirmed grades.
-        real = Assignment(
-            self.assignment.active,
-            {
-                k: tuple(u for u in units if (k, u) not in unsure and not reserved.keys() & u.ids)
-                for k, units in self.assignment.selected.items()
-            },
-        )
+        kept = {
+            k: tuple(u for u in units if (k, u) not in unsure and not reserved.keys() & u.ids)
+            for k, units in self.assignment.selected.items()
+        }
+        for k, s in problem.slots.items():
+            if isinstance(s.node, CountNode) and s.node.applied_in:
+                # A rule about another choice goes when the course there does.
+                there = {
+                    i
+                    for j, t in problem.slots.items()
+                    if t.contributes
+                    and t.program == s.program
+                    and t.component == s.node.applied_in
+                    and j != k
+                    for u in kept[j]
+                    for i in u.ids
+                }
+                kept[k] = tuple(u for u in kept[k] if there.issuperset(u.ids))
+        real = Assignment(self.assignment.active, kept)
         bare = Problem(plain)
         # The plan has settled every alternative, some of them on a grade still to be confirmed.
         for s in bare.slots.values():
@@ -342,6 +360,28 @@ class _Review:
 
     # The whole degree
 
+    def advised_hours(self, program: str, component: str) -> int:
+        """Published hours of a section that its courses leave to rules only an advisor or the
+        student can settle. Those rules are listed by themselves."""
+        slots, used = self.problem.slots, self.assignment
+        section = [k for k, s in slots.items() if s.program == program and s.component == component]
+        waiting: dict[str, int] = {}
+        for k in sorted(section, key=lambda k: -len(slots[k].ancestors)):
+            s = slots[k]
+            if s.optional or not s.block_minimum or k not in used.active:
+                continue
+            if used.active.isdisjoint(unsettled(self.problem, k)):
+                continue
+            inside = [j for j, t in slots.items() if k in t.ancestors and not t.reuse]
+            taken = {i for j in inside for u in used.selected[j] for i in u.ids}
+            waiting[k] = max(
+                0,
+                s.block_minimum
+                - sum(self.problem.ledger.singles[i].hours for i in taken)
+                - sum(waiting.get(j, 0) for j in inside),
+            )
+        return sum(waiting.values())
+
     def gaps(self, result: AuditResult) -> None:
         for p in result.programs:
 
@@ -367,6 +407,13 @@ class _Review:
                 short = round(h.required - h.earned - h.in_progress, 3)
                 if h.met is None:
                     self.open.append(f"{p.title}: ask your advisor to confirm {h.label.lower()}.")
+                elif short > 0 and ticks(short) <= self.advised_hours(
+                    p.program_id, SECTIONS.get(h.label, "")
+                ):
+                    self.open.append(
+                        f"{p.title}: ask your advisor which courses cover the last {short:g} "
+                        f"hours of {h.label.lower()}. This plan has no courses for them yet."
+                    )
                 elif short > 0:
                     self.unmet.append(
                         f"{p.title}: {short:g} more hours needed for {h.label.lower()}."

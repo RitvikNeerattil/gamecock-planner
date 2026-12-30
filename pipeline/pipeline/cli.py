@@ -32,7 +32,9 @@ def main(argv: list[str] | None = None) -> int:
     discover.add_argument("--first", action="append", default=[], metavar="PROGRAM")
     builder = commands.add_parser("build", help="build and validate catalog snapshots")
     builder.add_argument("--year", action="append", required=True)
-    builder.add_argument("--program", action="append", required=True)
+    chosen = builder.add_mutually_exclusive_group(required=True)
+    chosen.add_argument("--program", action="append")
+    chosen.add_argument("--all", action="store_true", help="every major and minor")
     builder.add_argument("--refresh", action="store_true")
     builder.add_argument("--overrides", type=Path, default=OVERRIDES)
     builder.add_argument("--sources", type=Path, default=SOURCES)
@@ -69,7 +71,7 @@ def main(argv: list[str] | None = None) -> int:
             case "build":
                 build(
                     tuple(_YEAR.validate_python(year) for year in args.year),
-                    tuple(args.program),
+                    None if args.all else tuple(args.program),
                     fetcher=Fetcher(refresh=args.refresh),
                     data_root=args.data_root,
                     overrides_dir=args.overrides,

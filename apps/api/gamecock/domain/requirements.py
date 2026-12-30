@@ -93,6 +93,11 @@ class NodeBase(Model):
     component: Component | None = Field(
         default=None, description="Inherited from the nearest ancestor when omitted."
     )
+    core_area: CoreOutcome | None = Field(
+        default=None,
+        description="The Carolina Core area this block stands for, inherited like `component`. "
+        "It lets a course that is required by name take part in an overlay.",
+    )
     hours: HourRange | None = Field(default=None, description="Published hours for this block.")
     min_grade: MinGrade | None = Field(
         default=None, description="Inherited by descendants unless they set their own."
@@ -152,6 +157,11 @@ class CountNode(NodeBase):
     type: Literal["count"] = "count"
     n: int = Field(ge=1)
     filter: CourseFilter
+    applied_in: Component | None = Field(
+        default=None,
+        description="Counts only courses that this program also applies to that component. For a "
+        "rule about another choice, such as one of its courses having to fulfill the Core.",
+    )
 
 
 class AttestNode(NodeBase):

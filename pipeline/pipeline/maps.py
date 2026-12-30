@@ -3,20 +3,23 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Sequence
+from collections.abc import Container, Iterable, Mapping, Sequence
+from dataclasses import dataclass
 from io import BytesIO
 
 import pdfplumber
 from bs4 import Tag
-from gamecock.domain.base import HourRange, Model
-from gamecock.domain.catalog import MapItem, MapTerm, Season, SourceRef
+from gamecock.domain.base import CourseCode, HourRange, Model
+from gamecock.domain.catalog import Course, MapItem, MapTerm, Season, SourceRef
 from pydantic import Field
 
 from pipeline.discover import YEAR, soup, text
 from pipeline.facts import (
     COURSE,
+    OUTCOMES,
     course_codes,
     hour_range,
+    mentioned_courses,
     normalize,
     outcomes_in,
     printed_hours,
@@ -39,8 +42,24 @@ _ORDINALS = (
     "twelve",
 )
 _TERM = re.compile(rf"^\s*(?:semester|term)\s+(\d+|{'|'.join(_ORDINALS)})\b", re.I)
-_CODE = re.compile(r"\b(?:CC-[A-Z]{2,4}|CC|[CPM]R)\b")
-_GRADE = re.compile(r"[ABCD]\+?(?=\s|$|\d)")
+_AREAS = "|".join((*OUTCOMES, "INT"))
+_CODES = re.compile(rf"(?:(?:CC-\s*)?(?:{_AREAS})|CC|[CPM]R|[-/,&()\s]|or|and)+")
+_GRADE = re.compile(r"[ABCD]\+?(?=\s|$|\d)\d?")
+_SEMESTERS = re.compile(rf"emester\s+(?:\d+|{'|'.join(_ORDINALS)})\b", re.I)
+_SUGGESTED = re.compile(
+    r"\belectives?\b|carolina core|\bCC-|if needed|recommended|suggested|\be\.g\.|such as|example",
+    re.I,
+)
+_HEADER = re.compile(r"course subject|course title|^(?:critical|credit)\b|^notes$|^hours\b", re.I)
+
+
+def requirement_codes(cell: str) -> tuple[str, ...]:
+    """``CC-CMW/INF`` is short for CC-CMW and CC-INF; ``PR/CC (GFL)`` for PR and CC-GFL."""
+    found = re.findall(rf"\b(?:{_AREAS}|[CPM]R|CC)\b", cell)
+    areas = [f"CC-{code}" for code in found if len(code) == 3]
+    return tuple(
+        dict.fromkeys([c for c in found if len(c) == 2 and (c != "CC" or not areas)] + areas)
+    )
 
 
 class MapRow(Model):
@@ -48,6 +67,9 @@ class MapRow(Model):
     item: int = Field(ge=1)
     requirement_codes: tuple[str, ...] = ()
     program_gpa: bool = False
+    suggested: bool = Field(
+        default=False, description="The course is one idea for an elective or a Core area."
+    )
     footnotes: tuple[str, ...] = ()
 
 
@@ -64,6 +86,9 @@ class MapEvidence(Model):
     source: SourceRef
     terms: tuple[MapTerm, ...] = Field(min_length=1)
     rows: tuple[MapRow, ...] = ()
+    mentioned: tuple[CourseCode, ...] = Field(
+        default=(), description="Courses the notes name, beyond those in a slot."
+    )
     summary: MapSummary = Field(default_factory=MapSummary)
 
 
@@ -116,21 +141,50 @@ def _map_codes(raw: str) -> tuple[str, ...]:
     return course_codes(re.sub(r"\bor\s+(\d{3}[A-Z]{0,2})(?=\s*[-\u2013\u2014])", add_subject, raw))
 
 
-def parse_bulletin_map(response: Response) -> MapEvidence | None:
+class NamedMap(Model):
+    """A map of a program, or of one concentration when ``title`` names it."""
+
+    title: str = ""
+    evidence: MapEvidence
+
+
+def parse_bulletin_maps(response: Response) -> tuple[NamedMap, ...]:
+    """The maps on the bulletin's own tab, by the heading above each."""
     container = soup(response).select_one("#majormaptextcontainer")
     if container is None:
-        return None
+        return ()
+    found: list[tuple[str, list[Tag], list[str]]] = [("", [], [])]
+    for tag in container.select("h2, h3, table.sc_plangrid, p"):
+        printed = text(tag)
+        if tag.name == "table":
+            found[-1][1].append(tag)
+        elif tag.name == "p" or printed.startswith("Total Credit Hours"):
+            found[-1][2].append(printed)
+        elif "plangrid-heading" not in tag.get_attribute_list("class") and not re.match(
+            r"program notes|major map|on this page", printed, re.I
+        ):
+            found.append((printed, [], []))
+    return tuple(
+        NamedMap(title=title, evidence=_tab(response, tables, " ".join(prose)))
+        for title, tables, prose in found
+        if tables
+    )
+
+
+def _tab(response: Response, tables: Sequence[Tag], prose: str) -> MapEvidence:
     terms: list[MapTerm] = []
     metadata: list[MapRow] = []
-    for index, table in enumerate(container.select("table.sc_plangrid"), 1):
-        items: list[MapItem] = []
-        total = table.select_one("tfoot .hourscol, tr.plangridsum .hourscol")
+    for table in tables:
+        # A summer has no number of its own, so its courses go with the term before it.
+        caption = table.select_one("caption")
+        summer = bool(terms) and caption is not None and text(caption).casefold() == "summer"
+        index = len(terms) + (not summer)
+        items: list[MapItem] = list(terms[-1].items) if summer else []
         for row in table.select("tbody tr"):
             name, credits = row.select_one(".codecol"), row.select_one(".hourscol")
-            if name is None or credits is None:
-                continue
+            if name is None or credits is None or not text(credits):
+                continue  # Rows without hours are reminders, such as when to apply.
             hours = hour_range(text(credits))
-            raw = text(name)
             if hours is None:
                 raise ValueError(f"Unrecognized hours in bulletin map {response.url}, term {index}")
             refs = _footnotes(name)
@@ -138,19 +192,22 @@ def parse_bulletin_map(response: Response) -> MapEvidence | None:
                 sup.decompose()
             raw = text(name)
             items.append(_item(raw, hours, _map_codes(raw), critical=raw.startswith("!")))
-            metadata.append(MapRow(term=index, item=len(items), footnotes=refs))
-        terms.append(
-            MapTerm(
-                index=index,
-                items=tuple(items),
-                published_hours=hour_range(text(total)) if total else None,
+            metadata.append(
+                MapRow(
+                    term=index,
+                    item=len(items),
+                    footnotes=refs,
+                    suggested=_SUGGESTED.search(raw) is not None,
+                )
             )
-        )
-    if not terms:
-        raise ValueError(f"Missing semester tables in bulletin major map: {response.url}")
+        printed = table.select_one("tfoot .hourscol, tr.plangridsum .hourscol")
+        total = hour_range(text(printed)) if printed else None
+        if summer:
+            total = _add(terms.pop().published_hours, total)
+        terms.append(MapTerm(index=index, items=tuple(items), published_hours=total))
     match = re.search(
         r"Total Credit Hours for All Requirements:\s*([\d.]+(?:\s*[-\u2013]\s*[\d.]+)?)",
-        text(container),
+        prose,
         re.I,
     )
     summary = MapSummary(total=hour_range(match[1]) if match else None)
@@ -159,26 +216,51 @@ def parse_bulletin_map(response: Response) -> MapEvidence | None:
     )
 
 
-def _columns(table: Sequence[Sequence[str]]) -> dict[str, int]:
-    cells = [
-        " ".join(row[i] for row in table[:2] if i < len(row)).lower()
-        for i in range(max(map(len, table), default=0))
-    ]
-    labels = {
-        "title": r"(?:course.*(?:title|subject)|description)",
-        "hours": r"hours|credits",
-        "grade": r"grade",
-        "gpa": r"gpa",
-        "code": r"\bcode\b",
-        "notes": r"notes",
-        "critical": r"!|critical",
-    }
-    return {
-        name: i
-        for name, pattern in labels.items()
-        for i, cell in enumerate(cells)
-        if re.search(pattern, cell)
-    }
+def _add(first: HourRange | None, second: HourRange | None) -> HourRange | None:
+    if first is None or second is None:
+        return None
+    return HourRange(min=first.min + second.min, max=first.max + second.max)
+
+
+@dataclass(frozen=True)
+class _Cells:
+    """One course row of a map. Cells are told apart by what they hold, because the header
+    of a table is often shifted against its rows."""
+
+    name: str
+    hours: HourRange | None
+    grade: str = ""
+    codes: str = ""
+    program_gpa: bool = False
+    notes: str = ""
+    critical: bool = False
+
+
+def _cells(row: Sequence[str]) -> _Cells | None:
+    filled = [cell for cell in row if cell]
+    if not any(row[:3]):
+        return None  # The rest of a note that did not fit on its own row.
+    critical = filled[0] == "!"
+    filled = filled[critical:]
+    if not filled or hour_range(filled[0]) is not None:
+        return None
+    name, *rest = filled
+    hours = hour_range(rest[0]) if rest else None
+    grade = codes = ""
+    marked = False
+    notes: list[str] = []
+    for cell in rest[hours is not None :]:
+        if not grade and _GRADE.fullmatch(cell):
+            grade = cell
+        elif not codes and _CODES.fullmatch(cell):
+            codes = cell
+        elif re.fullmatch(r"[*\u2713\u00d7]+|yes|x", cell, re.I):
+            marked = True
+        else:
+            notes.append(cell)
+    return _Cells(
+        name, hours, grade, codes, marked, " ".join(notes), critical or name.startswith("!")
+    )
 
 
 def _summary(table: Sequence[Sequence[str]]) -> MapSummary | None:
@@ -206,10 +288,9 @@ def parse_map_tables(
     tables: Iterable[Sequence[Sequence[str | None]]],
     source: SourceRef,
 ) -> MapEvidence:
-    """Parse extracted tables. A continuation page can omit the column headers."""
-    columns: dict[str, int] = {}
+    """Parse extracted tables. A continuation page goes on with the term before it."""
     terms: dict[int, list[MapItem]] = {}
-    totals: dict[int, HourRange] = {}
+    totals: dict[int, HourRange | None] = {}
     metadata: list[MapRow] = []
     current: int | None = None
     summary = MapSummary()
@@ -220,48 +301,42 @@ def parse_map_tables(
             continue
         if not clean or clean[0][0].lower().startswith("codes:"):
             continue
-        candidate = _columns(clean)
-        if "title" in candidate and "hours" in candidate:
-            columns = candidate
+        if any(len(_SEMESTERS.findall(" ".join(row))) > 1 for row in clean):
+            continue  # A second, shorter table for students who start in another course.
         for row in clean:
-            term = next((match for cell in row if (match := _TERM.match(cell))), None)
+            filled = [cell for cell in row if cell]
+            if not filled or _HEADER.search(" ".join(filled)):
+                continue
+            term = _TERM.match(filled[0]) if len(filled) == 1 else None
             if term is not None:
                 name = term[1].lower()
                 current = int(name) if name.isdigit() else _ORDINALS.index(name) + 1
-                terms.setdefault(current, [])
-                if hours := printed_hours(term.string):
-                    totals[current] = hours
+                if current in terms:
+                    raise ValueError(f"Term {current} is printed twice: {source.url}")
+                terms[current] = []
+                totals[current] = printed_hours(term.string)
                 continue
-            if current is None or not columns or not any(row):
+            if current is None:
                 continue
-
-            def cell(key: str, row: list[str] = row, columns: dict[str, int] = columns) -> str:
-                index = columns.get(key)
-                return row[index] if index is not None and index < len(row) else ""
-
-            name = cell("title")
-            hours = hour_range(cell("hours"))
-            if not name or hours is None:
-                if (name or cell("hours")) and not re.search(
-                    r"course subject|course title|^hours?$|^credits?$|^credit$",
-                    name or cell("hours"),
-                    re.I,
-                ):
+            if len(filled) == 1 and (extra := printed_hours(filled[0])):
+                # A summer, or courses that fit either of two terms, go with the term before.
+                totals[current] = _add(totals[current], extra)
+                continue
+            found = _cells(row)
+            if found is None or found.hours is None:
+                if found is not None and (found.grade or found.codes or course_codes(found.name)):
                     raise ValueError(f"Unreadable major map row in term {current}: {source.url}")
                 continue
-            codes = _map_codes(name)
-            requirements = tuple(dict.fromkeys(_CODE.findall(cell("code"))))
-            marked = bool(re.search(r"[*\u2713\u00d7]|\b(?:yes|x)\b", cell("gpa"), re.I))
-            critical = "!" in cell("critical") or name.startswith("!")
+            requirements = requirement_codes(found.codes)
             terms[current].append(
                 _item(
-                    name,
-                    hours,
-                    codes,
+                    found.name,
+                    found.hours,
+                    _map_codes(found.name),
                     requirements=" ".join(requirements),
-                    grade=cell("grade"),
-                    notes=cell("notes"),
-                    critical=critical,
+                    grade=found.grade,
+                    notes=found.notes,
+                    critical=found.critical,
                 )
             )
             metadata.append(
@@ -269,10 +344,11 @@ def parse_map_tables(
                     term=current,
                     item=len(terms[current]),
                     requirement_codes=requirements,
-                    program_gpa=marked,
+                    program_gpa=found.program_gpa,
+                    suggested=_SUGGESTED.search(found.name) is not None,
                 )
             )
-    if not terms:
+    if not any(terms.values()):
         raise ValueError(f"No semester tables found: {source.url}")
     return MapEvidence(
         source=source,
@@ -302,8 +378,69 @@ def parse_pdf_map(response: Response, *, year: str) -> MapEvidence:
         if match is not None:
             summary = evidence.summary.model_copy(update={"program_gpa": float(match[1])})
             evidence = evidence.model_copy(update={"summary": summary})
-        return evidence
+        slots = {code for term in evidence.terms for item in term.items for code in item.courses}
+        others = tuple(sorted(set(mentioned_courses(appendix)) - slots))
+        return evidence.model_copy(update={"mentioned": others})
 
 
 def planned_season(index: int) -> Season:
     return "fall" if index % 2 else "spring"
+
+
+def _split_lab(
+    term: MapTerm, courses: Mapping[str, Course], named: Container[str], elsewhere: set[str]
+) -> MapTerm:
+    items: list[MapItem] = []
+    labs: list[MapItem] = []
+    for item in term.items:
+        lecture = courses.get(item.courses[0]) if len(item.courses) == 1 else None
+        lab = courses.get(lecture.companion) if lecture and lecture.companion else None
+        if (
+            lecture
+            and lab
+            and lab.code in named
+            and lab.code not in elsewhere
+            and item.hours.min == item.hours.max == lecture.hours.min + lab.hours.min
+        ):
+            items.append(item.model_copy(update={"hours": lecture.hours}))
+            both = {"label": lab.code, "courses": (lab.code,), "hours": lab.hours}
+            labs.append(item.model_copy(update=both))
+        else:
+            items.append(item)
+    # Labs go last, since rows refer to the slots by number.
+    return term.model_copy(update={"items": (*items, *labs)}) if labs else term
+
+
+def with_labs(
+    maps: tuple[NamedMap, ...], courses: Mapping[str, Course], named: Container[str]
+) -> tuple[NamedMap, ...]:
+    """Maps with the lab as a slot of its own.
+
+    Many maps print ``CHEM 111, 4 hours`` for the three-hour lecture and its one-hour lab.
+    A slot is split only when the hours add up exactly, the bulletin's requirements name the
+    lab, and the map does not list the lab itself.
+    """
+    result: list[NamedMap] = []
+    for entry in maps:
+        evidence = entry.evidence
+        printed = {code for term in evidence.terms for item in term.items for code in item.courses}
+        terms = tuple(_split_lab(term, courses, named, printed) for term in evidence.terms)
+        rows = list(evidence.rows)
+        for before, after in zip(evidence.terms, terms, strict=True):
+            # A lab that came out of an idea for an elective is part of that idea.
+            for number, lab in enumerate(after.items[len(before.items) :], len(before.items) + 1):
+                lectures = [
+                    i
+                    for i, item in enumerate(before.items, 1)
+                    if len(item.courses) == 1
+                    and (listing := courses.get(item.courses[0]))
+                    and listing.companion in lab.courses
+                ]
+                rows += [
+                    row.model_copy(update={"item": number})
+                    for row in evidence.rows
+                    if row.term == before.index and row.item in lectures[:1]
+                ]
+        evidence = evidence.model_copy(update={"terms": terms, "rows": tuple(rows)})
+        result.append(entry.model_copy(update={"evidence": evidence}))
+    return tuple(result)

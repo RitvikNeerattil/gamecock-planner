@@ -1,0 +1,209 @@
+{
+  "id": "mathematics-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Mathematics Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "prerequisites": {
+    "id": "prerequisite-courses",
+    "label": "Prerequisite Courses",
+    "hours": {
+      "min": 8.0,
+      "max": 8.0
+    },
+    "optional": false,
+    "co_satisfy": false,
+    "fallback": false,
+    "source_ids": [
+      "source-ee6823f82f380a5212bb90c53d82545b3f9d624d3a426191177262bb2d3fdef1"
+    ],
+    "type": "all",
+    "children": [
+      {
+        "id": "math-141",
+        "label": "MATH 141",
+        "hours": {
+          "min": 4.0,
+          "max": 4.0
+        },
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "course",
+        "course": "MATH 141"
+      },
+      {
+        "id": "math-142",
+        "label": "MATH 142",
+        "hours": {
+          "min": 4.0,
+          "max": 4.0
+        },
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "course",
+        "course": "MATH 142"
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "required-course",
+      "label": "Required Course",
+      "component": "minor",
+      "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-ee6823f82f380a5212bb90c53d82545b3f9d624d3a426191177262bb2d3fdef1"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "math-241",
+          "label": "MATH 241",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "MATH 241"
+        }
+      ]
+    },
+    {
+      "id": "additional-courses",
+      "label": "Additional Courses",
+      "component": "minor",
+      "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-ee6823f82f380a5212bb90c53d82545b3f9d624d3a426191177262bb2d3fdef1"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "course-options",
+          "label": "Course options",
+          "hours": {
+            "min": 15.0,
+            "max": 15.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 15.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [
+              "MATH 242",
+              "MATH 300",
+              "MATH 344",
+              "MATH 374"
+            ],
+            "ranges": [
+              {
+                "subject": "MATH",
+                "min_number": 500,
+                "max_number": 599
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "limit-on-the-selection",
+          "label": "Limit on the selection",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        }
+      ]
+    },
+    {
+      "id": "note",
+      "label": "Note",
+      "component": "minor",
+      "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-ee6823f82f380a5212bb90c53d82545b3f9d624d3a426191177262bb2d3fdef1"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "limit-on-duplicate-credit",
+          "label": "Limit on duplicate credit",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        },
+        {
+          "id": "published-condition",
+          "label": "Published condition",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        },
+        {
+          "id": "approved-alternatives",
+          "label": "Approved alternatives",
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin allows exceptions that need approval."
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-ee6823f82f380a5212bb90c53d82545b3f9d624d3a426191177262bb2d3fdef1",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/mathematics/mathematics-minor/",
+      "retrieved_at": "2026-12-29T17:26:15.160529Z",
+      "sha256": "801a87b0411466e60c07ae326f0186a3c24e241ffb01e6f6267b0cffcbdf521a"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 3 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}
