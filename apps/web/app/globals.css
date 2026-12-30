@@ -143,8 +143,8 @@ a .icon { font-size: 0.8em; }
 .unofficial { font-size: 0.8125rem; }
 
 /* Tabs of a paper folder: the open one joins the page below it. */
-.steps { display: flex; gap: 0.1875rem; counter-reset: step; }
-.steps li { flex: 1 1 0; min-width: 0; max-width: 10rem; counter-increment: step; }
+.steps { display: flex; flex-wrap: wrap; gap: 0.1875rem; counter-reset: step; }
+.steps li { flex: 1 1 0; min-width: min-content; max-width: 10rem; counter-increment: step; }
 .steps button {
   width: 100%;
   min-height: 2.75rem;
@@ -535,6 +535,11 @@ main > [aria-busy] { display: grid; gap: 2.5rem; }
   .graph-table td::before { content: attr(data-label) ": "; color: var(--muted); font-size: 0.875rem; }
 }
 
+/* A phone with very large text: a table row becomes a block. */
+@media (max-width: 14rem) {
+  :is(.courses, .rules) :is(tbody, tr, th, td) { display: block; padding-inline: 0; text-align: left; }
+}
+
 /* ---- Wider screens ---- */
 
 @media (min-width: 30rem) {
@@ -574,7 +579,7 @@ main > [aria-busy] { display: grid; gap: 2.5rem; }
 }
 
 @media print {
-  .steps, .session-tools, .next-step, .skip-link, .actions, .picker { display: none; }
+  .steps, .session-tools, .session-bar button, .next-step, .skip-link, .actions, .picker { display: none; }
   .site-header { background: none; color: #000; }
   .panel .requirements[hidden] { display: block; }
   .program { break-before: page; }

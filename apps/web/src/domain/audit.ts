@@ -152,6 +152,9 @@ export interface AdvisorItem {
   text: string;
 }
 
+const isStarted = (node: AuditNode): boolean =>
+  node.applied.length > 0 || node.children.some(isStarted);
+
 /** Rules only an advisor can settle, and substitutions they should confirm. */
 export function advisorItems(program: ProgramAudit, choices: readonly string[]): AdvisorItem[] {
   const items: AdvisorItem[] = [];
@@ -169,6 +172,9 @@ export function advisorItems(program: ProgramAudit, choices: readonly string[]):
       if (isDone(node) || reason === "picked") shown.forEach(visit);
       else if (node.status === "needs_review") {
         node.children.filter((child) => child.status === "needs_review").forEach(visit);
+      } else {
+        // Still open, but an option in use can already hold a question.
+        node.children.filter(isStarted).forEach(visit);
       }
     } else {
       node.children.forEach(visit);

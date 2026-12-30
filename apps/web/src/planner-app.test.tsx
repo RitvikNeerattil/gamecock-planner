@@ -125,6 +125,18 @@ describe("upload", () => {
     await title("Check your courses");
   });
 
+  test("cancelling keeps the keyboard at the upload", async () => {
+    const { user } = openApp({
+      parse: (init) => new Promise((_, reject) => {
+        init.signal!.addEventListener("abort", () => reject(new Error("aborted")));
+      }),
+    });
+    await user.upload(screen.getByLabelText("Choose a PDF"), pdf());
+    await user.click(await screen.findByRole("button", { name: "Cancel" }));
+    expect(await screen.findByLabelText("Choose a PDF")).toBeEnabled();
+    expect(screen.getByRole("heading", { name: "Your unofficial transcript" })).toHaveFocus();
+  });
+
   test("a file that is not ours is refused in plain words", async () => {
     const { user } = openApp();
     await user.upload(screen.getByLabelText("Open a saved file"),
@@ -393,8 +405,11 @@ describe("graph", () => {
     await user.click(button("Close details"));
     expect(screen.getByRole("button", { name: "CSCE 146" })).toHaveFocus();
 
+    await user.click(screen.getByRole("button", { name: "CSCE 146" }));
     await user.selectOptions(screen.getByLabelText("Status"), "locked");
     expect(screen.getByText("Showing 0 of 2 courses")).toBeVisible();
+    await user.click(button("Close details"));
+    expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
     await user.click(button("Clear the filters"));
     expect(screen.getByText("Showing 2 of 2 courses")).toBeVisible();
   });

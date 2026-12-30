@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type DragEvent } from "react";
+import { useEffect, useRef, useState, type DragEvent } from "react";
 
 import { ApiError, parseTranscript } from "../api/client";
 import { usePlanner } from "../planner-context";
@@ -75,8 +75,16 @@ export function UploadStep() {
   const [failed, setFailed] = useState<{ problem: Problem; file?: File } | null>(null);
   const [over, setOver] = useState(false);
   const request = useRef<AbortController>(undefined);
+  const stopped = useRef(false);
   const reading = state === "reading";
   const courses = session.records.length;
+
+  // The Cancel button is gone by now, so focus moves to what took its place.
+  useEffect(() => {
+    if (reading || !stopped.current) return;
+    stopped.current = false;
+    document.getElementById("upload-title")?.focus();
+  }, [reading]);
 
   const read = async (file: File) => {
     setFailed(null);
@@ -137,12 +145,13 @@ export function UploadStep() {
           }}
           onDragLeave={() => setOver(false)}
           onDrop={drop}>
-          <h2 id="upload-title">Your unofficial transcript</h2>
+          <h2 id="upload-title" tabIndex={-1}>Your unofficial transcript</h2>
           {reading ? (
             <>
               <p>Reading your transcript and removing personal details…</p>
               <progress aria-label="Reading your transcript" />
               <button type="button" className="button" onClick={() => {
+                stopped.current = true;
                 request.current?.abort();
                 announce("Stopped reading the transcript.");
               }}>

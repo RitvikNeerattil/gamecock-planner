@@ -23,8 +23,8 @@ function CourseBox({ data: { course } }: NodeProps<CourseNode>) {
       <span className="node-code"><Icon name={icon} />{course.code}</span>
       <span className="node-title">{course.title}</span>
       <span className="node-status">
-        {course.required && "Required · "}
-        {hidden > 0 && `+${hidden} ${hidden === 1 ? "rule" : "rules"} · `}{label}
+        {label}{course.required && " · Required"}
+        {hidden > 0 && ` · +${hidden} ${hidden === 1 ? "rule" : "rules"}`}
       </span>
       <Handle type="source" position={Position.Right} isConnectable={false} />
     </>

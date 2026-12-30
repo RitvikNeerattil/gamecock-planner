@@ -15,6 +15,7 @@ import {
 import { usePlanner } from "../planner-context";
 import { CourseFacts } from "../ui/course-details";
 import { Badge, Disclosure, Notice } from "../ui/parts";
+import { CatalogDate } from "../ui/provenance";
 
 // Browser only. React Flow sets inline styles, which our CSP blocks in HTML from the server.
 const GraphCanvas = dynamic(() => import("./graph-canvas"), {
@@ -199,8 +200,9 @@ function Filters({ filter, onChange, nodes }: {
 }
 
 export function GraphStep() {
-  const { session, go, announce } = usePlanner();
+  const { session, catalog, go, announce } = usePlanner();
   const { year, programIds, records, attested, choices } = session;
+  const updated = catalog.meta?.years.find((entry) => entry.year === year)?.updated_at;
   const request = year && programIds.length
     ? { year, program_ids: programIds, records, attested, choices } : null;
   const { data: graph, error, loading, retry } = useRequest(
@@ -250,7 +252,8 @@ export function GraphStep() {
     const target = [...document.querySelectorAll<HTMLElement>(
       ".graph-table button, .react-flow__node",
     )].find((element) => element.dataset.id === code || element.textContent === code);
-    target?.focus();
+    // The filters may have hidden the course that opened the details.
+    (target ?? document.getElementById("step-title"))?.focus();
   };
 
   return (
@@ -364,6 +367,7 @@ export function GraphStep() {
         <p>
           Prerequisites come from the current bulletin and can change. Check the official course
           page before you register. Semester planning is not part of this tool yet.
+          {updated && <> Catalog data for {year}, last updated <CatalogDate value={updated} />.</>}
         </p>
       </Notice>
     </>
