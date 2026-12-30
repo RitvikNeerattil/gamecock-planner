@@ -1,37 +1,49 @@
-"""Where a program's official map and a printed prerequisite disagree."""
+"""Find where a program's official major map contradicts a printed prerequisite.
+
+The bulletin and the map are both official. When the map schedules a course before anything that
+meets its printed prerequisite, we cannot tell which one is wrong. So nobody is told they are
+blocked: the graph and the planner treat that prerequisite as ``unresolved``, not ``unmet``.
+"""
 
 from gamecock.courses import CourseIndex
 from gamecock.domain.catalog import Program
-from gamecock.domain.student import CourseRecord
+from gamecock.domain.student import CourseRecord, TermLabel
 from gamecock.prereq.evaluate import evaluate
+
+MAP_CONFLICT_NOTE = (
+    "The official major map schedules this course without its printed prerequisite. "
+    "Check with your advisor."
+)
 
 
 def map_conflicts(program: Program, index: CourseIndex) -> frozenset[str]:
-    """Courses the map schedules although the map's own courses do not meet the prerequisite.
+    """Courses, with their cross-listed codes, whose printed prerequisite the map does not meet.
 
-    The University publishes both, so neither proves the student is blocked. Callers treat such
-    a prerequisite as unresolved instead of unmet.
+    Mapped courses count as passed with a high grade, and same-term courses count only where the
+    bulletin allows it. Courses that share a map item are alternatives, so they never meet each
+    other's prerequisites. Placeholders name no course and meet nothing.
     """
-    # Any real years work: only the order of the terms matters.
-    label = {
-        t.index: f"{'Fall' if t.index % 2 else 'Spring'} {2030 + t.index // 2}"
-        for t in program.major_map
-    }
-    records = [
-        CourseRecord(
-            id=f"map-{t.index}-{i}-{code}",
-            code=code,
-            hours=item.hours.min,
-            term=label[t.index],
-            status="in_progress",
-        )
-        for t in program.major_map
-        for i, item in enumerate(t.items)
+    placed = [
+        (term.index, slot, code)
+        for term in program.major_map
+        for slot, item in enumerate(term.items)
         for code in item.courses
     ]
-    return frozenset(
-        r.code
-        for r in records
-        for c in index.equivalents(r.code)
-        if evaluate(c.prerequisites, records, r.term, index=index) == "unmet"
-    )
+    conflicts: set[str] = set()
+    for term, slot, code in placed:
+        course = index.find(code)
+        if course is None or course.prerequisites is None:
+            continue
+        others = [
+            CourseRecord(id=str(n), code=c, hours=0, grade="A", term=_label(t), status="completed")
+            for n, (t, s, c) in enumerate(placed)
+            if (t, s) != (term, slot)
+        ]
+        if evaluate(course.prerequisites, others, _label(term), index=index) == "unmet":
+            conflicts |= index.aliases(code)
+    return frozenset(conflicts)
+
+
+def _label(map_term: int) -> TermLabel:
+    """Any increasing real terms will do, because only their order matters."""
+    return f"Fall {2000 + map_term}"

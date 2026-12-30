@@ -18,10 +18,7 @@ from gamecock.courses import CourseIndex, term_key
 from gamecock.domain.grades import GRADE_POINTS, MinGrade
 from gamecock.domain.prerequisites import (
     PrereqAll,
-    PrereqAny,
-    PrereqCourse,
     PrereqExpr,
-    PrereqOther,
     iter_prereq_courses,
 )
 from gamecock.domain.requirements import AnyNode, CountNode, CourseNode, CreditsNode
@@ -34,6 +31,7 @@ from gamecock.domain.results import (
     PrereqStatus,
 )
 from gamecock.domain.student import AuditRequest, CourseRecord, Placement, PlanPreferences
+from gamecock.graph.conditions import describe as describe_prerequisite
 from gamecock.planner.pool import (
     PLACEHOLDER_HOURS,
     PlanInputError,
@@ -57,25 +55,11 @@ def open_conditions(
 ) -> Iterator[str]:
     """The parts of a prerequisite that only the student or an advisor can settle."""
 
-    def text(e: PrereqExpr) -> str:
-        match e:
-            case PrereqOther(text=words):
-                return words
-            case PrereqCourse(course=code, min_grade=grade):
-                return f"{code} with {grade} or higher" if grade else code
-            case PrereqAll(items=parts):
-                return " and ".join(text(p) for p in parts)
-            case PrereqAny(items=parts):
-                return " or ".join(text(p) for p in parts)
-            case _:
-                r = e.range
-                return f"{r.subject or 'a course'} {r.min_number} to {r.max_number}"
-
     if isinstance(expr, PrereqAll):
         for part in expr.items:
             yield from open_conditions(part, records, term, index, coreq)
     elif evaluate(expr, records, term, index=index, corequisite=coreq) in ("unresolved", "unmet"):
-        yield text(expr)
+        yield describe_prerequisite(expr)
 
 
 class _Review:

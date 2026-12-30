@@ -128,13 +128,7 @@ def offered(index: CourseIndex, code: str, map_items: Iterable[MapItem]) -> froz
 
 
 def all_conflicts(base: Ledger) -> frozenset[str]:
-    index = base.index
-    return frozenset(
-        alias
-        for p in base.programs
-        for code in map_conflicts(p, index)
-        for alias in index.aliases(code)
-    )
+    return frozenset(c for p in base.programs for c in map_conflicts(p, base.index))
 
 
 class Builder:

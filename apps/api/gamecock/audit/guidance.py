@@ -1,8 +1,9 @@
 """Student-facing gaps and examples generated from the published selectors."""
 
+from itertools import islice
+
 from gamecock.audit.normalize import SCALE, Ledger
 from gamecock.audit.problem import Slot
-from gamecock.domain.base import number_of
 from gamecock.domain.requirements import (
     AllNode,
     AnyNode,
@@ -74,31 +75,6 @@ def suggestions(data: Ledger, s: Slot) -> tuple[str, ...]:
         return (node.course,)
     if not isinstance(node, CreditsNode | CountNode):
         return ()
-    f = node.filter
     taken = {c for u in data.singles.values() for c in u.codes}
-    options = []
-    for c in data.index.courses.values():
-        if (
-            c.code in taken
-            or (number_of(c.code) or 0) <= data.catalog.regulations.max_remedial_number
-        ):
-            continue
-        codes = data.index.aliases(c.code)
-        low, high = c.hours.min, c.hours.max
-        if f.bundle_companions and c.companion and c.companion in data.index.courses:
-            other = data.index.courses[c.companion]
-            low += other.hours.min
-            high += other.hours.max
-            codes = codes | data.index.aliases(other.code)
-        outcomes = frozenset(
-            x.outcome
-            for code in codes
-            if code in data.index.courses
-            for x in data.index.courses[code].core
-        )
-        hours = max(low, f.course_hours.min) if f.course_hours else low
-        if hours <= high and f.matches(codes, hours=hours, outcomes=outcomes):
-            options.append(c.code)
-        if len(options) == 5:
-            break
-    return tuple(options)
+    found = data.index.matching(node.filter, data.catalog.regulations.max_remedial_number)
+    return tuple(islice((c.code for c in found if c.code not in taken), 5))

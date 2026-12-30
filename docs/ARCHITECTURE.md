@@ -147,6 +147,41 @@ The graph, audit and planner share one evaluator. Given the courses known by a t
 
 A course in progress in spring never satisfies a prerequisite for another spring course unless concurrency is allowed. Corequisite edges are kept apart from prerequisite edges, and mutual corequisites are placed as one group, so they do not form a cycle.
 
+**Map conflicts.** The bulletin and a program's official major map can disagree. The bulletin asks for MATH 111 or MATH 115 before or with CSCE 145, but the Computer Science map puts CSCE 145 beside MATH 141 and never lists the other two. We cannot tell which source is wrong, so nobody is told they are blocked. When a selected program's own map schedules a course whose printed prerequisite is `unmet` by the map's earlier or same-term courses, that prerequisite counts as `unresolved` instead of `unmet`, with a note. `gamecock/prereq/map_conflicts.py` finds these courses for the graph and the planner. Map courses count as passed with a high grade, two courses in one map item are alternatives and never meet each other's prerequisites, and a placeholder such as "Carolina Core SCI" meets nothing.
+
+## Prerequisite graph
+
+`POST /api/v1/graph` takes the same inputs as an audit and rejects the same bad ones. It has no solver.
+
+**Which courses are drawn**
+
+1. Every course the selected programs name, including program prerequisites. A course is `required` when no alternative exists.
+2. Every course the student has, is taking, or has with an unconfirmed grade.
+3. The prerequisites and corequisites of those courses, followed downwards. Two cases stop early, because following them adds many courses nobody needs:
+   - If a group already contains a course from 1 or 2, its other alternatives are drawn, but their own prerequisites are not followed.
+   - A finished course adds no new courses. Its prerequisites no longer matter.
+
+A picked option replaces its siblings, and a confirmed `attest` option settles its choice, as in the audit.
+
+**Long choices are lists.** A choice is drawn when it has at most 8 options, or its filter only names at most 8 courses. Anything else, such as "any CSCE 500 or higher" or a Carolina Core outcome, goes in `lists` with its rule in words, the number of matching courses and the first 100 codes. The rest can be read from `GET /api/v1/courses`. For the Computer Science degree this gives about 70 courses and 10 lists, or about 40 courses once the student picks plain major electives and confirms language placement.
+
+**Nothing is dropped without a trace.** `GraphNode.groups` holds every printed group in words with its status, including text we could not structure and number ranges. A group is drawn whole or not at all: `drawn` is false when it names no course or one of its courses is not in the graph, so a half-drawn "or" can never look like the full rule. "(A and B) or C" becomes the groups "A or C" and "B or C". A condition that would need more than 32 groups is one undrawn group.
+
+**Status**
+
+| Status | Meaning |
+|---|---|
+| `complete` | Finished with the grade the program asks for. A required use sets the minimum; if every use is optional, the easiest one does |
+| `in_progress` | On the transcript as in progress |
+| `available`, `conditional`, `needs_review`, `locked` | The shared evaluator's `confirmed`, `conditional`, `unresolved`, `unmet`, for the term after everything on the transcript |
+
+- Unparsed text gives `needs_review`, unless the student already meets a printed alternative to it ("MATH 142 or equivalent" with MATH 142 passed).
+- Where the bulletin allows the same term, a course can rest on another that the student could also take next, but its status is never better than the other's. The note names the partner. So a lecture and lab that need each other are both available.
+- Courses that need each other in different terms, with no alternative, can never be taken as printed. They are `needs_review` with a note. An ordinary cycle with another way in is just `locked`.
+- A course missing from the catalog is a node without hours, `needs_review` unless the student has it.
+
+Cross-listed codes share one node, under the code a program uses, else the student's. `depth` is the longest chain of drawn prerequisites, and courses in a cycle share a depth.
+
 ## Planner
 
 The planner receives the requirement tree, not a list of missing courses, so it chooses between alternatives and schedules them together. If course A is fall-only and B is not, it can pick B.
@@ -208,15 +243,24 @@ The student reviews and can correct the parsed list before the audit.
 
 | Route | Purpose |
 |---|---|
-| `GET /api/v1/meta` | Catalog years, data dates, coverage summary |
-| `GET /api/v1/programs`, `/programs/{id}` | Search and detail, by year |
-| `GET /api/v1/courses`, `/courses/{code}` | Search and detail |
+| `GET /api/v1/meta` | Catalog years, with the data date, course count and programs per trust level of each |
+| `GET /api/v1/programs?year=` | Summaries from the program index, `not_yet` included. Filters: `q`, `kind`, `trust` |
+| `GET /api/v1/programs/{id}?year=` | Summary, full record, `attest` prompts, choices and discrepancies |
+| `GET /api/v1/courses?year=` | Search by code or title. Filters: `q`, `subject`, `outcome`, `min_number`, `max_number`. Pages: `limit` up to 100, `offset` |
+| `GET /api/v1/courses/{code}?year=` | One course with its printed prerequisite tree |
 | `POST /api/v1/transcripts/parse` | PDF in, course records out |
 | `POST /api/v1/audit` | Courses and programs in, audit out |
 | `POST /api/v1/graph` | Nodes and edges for selected programs |
 | `POST /api/v1/plan` | Audit inputs and preferences in, semester plan out |
 | `POST /api/v1/plan/check` | An edited plan in, the same plan with its problems out |
 | `GET /healthz` | Liveness and database check |
+
+- **Program detail.** `program` is the whole catalog record, and is empty for a `not_yet` program. The UI finds the Carolina Core panel by the `component` of each top-level requirement. `attests` and `choices` repeat the prompts and `any` nodes of the tree with the `ref` to send back in `attested` and `choices`.
+- **Course detail** is the catalog record plus `unparsed`, the printed text we could not structure. The same text stays in its place in the tree as an `other` item. There is no description, because we do not store them.
+- **Search** runs over the cached catalog in memory, not in Postgres. A year has about 5,000 courses, and the audit needs them in memory anyway.
+- **Caching.** Catalog `GET` routes send `Cache-Control: public, max-age=300`. Errors and every `POST` send `no-store`.
+- **Unknown values.** An unknown year is 422 `unknown-year` on every route, an unknown program or course is 404.
+- **Size limits.** The JSON `POST` routes stop reading a body at 512 KB and answer 413. Text, lists and page sizes in every request have a maximum.
 
 TypeScript types are generated from the OpenAPI document. CI fails if they are out of date.
 
@@ -227,6 +271,7 @@ TypeScript types are generated from the OpenAPI document. CI fails if they are o
 - The web server and any reverse proxy must not buffer request bodies to disk. The deployment guide states the setting for each supported host, and the Compose test uploads a near-limit PDF to prove it for our stack.
 - Access logs record method, route template, status and duration. No bodies, query values or filenames.
 - `Cache-Control: no-store` on every student-data response. Strict CSP, no third-party scripts, no analytics.
+- Course search and detail are `GET` routes, so what is typed there is in a URL. They are for looking up one course. The web app must not send them a transcript's course list, and the access log leaves out paths and query values.
 - Student state stays in browser memory. Closing the tab clears it.
 - Per-IP rate limit on parse, audit and plan.
 - Containers run as non-root.

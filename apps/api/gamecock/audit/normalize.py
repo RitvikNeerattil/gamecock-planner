@@ -1,5 +1,6 @@
 """Build the credit ledger independently of GPA attempts and requirement assignments."""
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime
 from itertools import combinations
@@ -13,6 +14,7 @@ from gamecock.domain.grades import GRADE_POINTS, earns_credit, meets_minimum, no
 from gamecock.domain.student import AuditRequest, CourseRecord
 
 SCALE = 1000
+UNAVAILABLE = "Choose distinct programs available in this catalog year."
 
 
 class AuditInputError(ValueError):
@@ -118,23 +120,28 @@ def bundle(singles: dict[str, Unit]) -> tuple[Unit, ...]:
     return tuple(paired)
 
 
-def normalize(request: AuditRequest, catalog: Catalog) -> Ledger:
+def select_programs(request: AuditRequest, available: Iterable[Program]) -> tuple[Program, ...]:
+    """The chosen programs, once the request is consistent. The graph uses this too."""
     ids = set(request.program_ids)
-    programs = tuple(sorted((p for p in catalog.programs if p.id in ids), key=lambda p: p.id))
+    programs = tuple(sorted((p for p in available if p.id in ids), key=lambda p: p.id))
     if (
         len(ids) != len(request.program_ids)
-        or {p.id for p in programs} != ids
-        or len(programs) != len(ids)
+        or [p.id for p in programs] != sorted(ids)
         or any(p.year != request.year for p in programs)
-        or catalog.regulations.year != request.year
-        or catalog.core.year != request.year
     ):
-        raise AuditInputError("Choose distinct programs available in this catalog year.")
+        raise AuditInputError(UNAVAILABLE)
     if any(ids.intersection(p.excluded_with) for p in programs):
         raise AuditInputError("These programs cannot be combined. Choose another combination.")
-    records = {r.id: r for r in sorted(request.records, key=lambda r: r.id)}
-    if len(records) != len(request.records):
+    if len({r.id for r in request.records}) != len(request.records):
         raise AuditInputError("Each transcript record needs a unique ID.")
+    return programs
+
+
+def normalize(request: AuditRequest, catalog: Catalog) -> Ledger:
+    programs = select_programs(request, catalog.programs)
+    if catalog.regulations.year != request.year or catalog.core.year != request.year:
+        raise AuditInputError(UNAVAILABLE)
+    records = {r.id: r for r in sorted(request.records, key=lambda r: r.id)}
 
     index = CourseIndex(catalog.courses)
     warnings: list[str] = []

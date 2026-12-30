@@ -1,6 +1,7 @@
 """The planner's rules on small invented catalogs."""
 
 import pytest
+from audit.fixtures import A, B, C, D, course, credits, named, node, program, record, setup
 
 import gamecock.planner.schedule as schedule
 from gamecock.domain.student import (
@@ -11,8 +12,6 @@ from gamecock.domain.student import (
     PlanRequest,
 )
 from gamecock.planner import PlanInputError, check_plan, plan
-
-from ..audit.fixtures import A, B, C, D, course, credits, named, node, program, record, setup
 
 
 def needs(code, **kwargs):

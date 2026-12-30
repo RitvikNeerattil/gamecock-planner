@@ -1,9 +1,11 @@
 """Catalog equivalence and chronological order used by audit and prerequisites."""
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from functools import cached_property
 
+from gamecock.domain.base import number_of
 from gamecock.domain.catalog import Course
+from gamecock.domain.requirements import CourseFilter
 
 
 def term_key(term: str) -> tuple[int, int]:
@@ -47,5 +49,32 @@ class CourseIndex:
     def aliases(self, code: str) -> frozenset[str]:
         return self.groups.get(code, frozenset({code}))
 
+    def key(self, code: str) -> str:
+        """One name for a course and all of its cross-listed codes."""
+        return min(self.aliases(code))
+
     def equivalents(self, code: str) -> tuple[Course, ...]:
         return tuple(self.courses[k] for k in sorted(self.aliases(code)) if k in self.courses)
+
+    def find(self, code: str) -> Course | None:
+        """The course printed under this code, or else a cross-listed equivalent."""
+        return self.courses.get(code) or next(iter(self.equivalents(code)), None)
+
+    def matching(self, f: CourseFilter, above: int) -> Iterator[Course]:
+        """Catalog courses the filter accepts, skipping numbers that earn no degree credit."""
+        for c in self.courses.values():
+            if (number_of(c.code) or 0) <= above:
+                continue
+            codes = self.aliases(c.code)
+            low, high = c.hours.min, c.hours.max
+            if f.bundle_companions and c.companion and c.companion in self.courses:
+                other = self.courses[c.companion]
+                low += other.hours.min
+                high += other.hours.max
+                codes = codes | self.aliases(other.code)
+            outcomes = frozenset(
+                x.outcome for code in codes if code in self.courses for x in self.courses[code].core
+            )
+            hours = max(low, f.course_hours.min) if f.course_hours else low
+            if hours <= high and f.matches(codes, hours=hours, outcomes=outcomes):
+                yield c

@@ -2,10 +2,10 @@
 
 from itertools import combinations, product
 
+from audit.fixtures import A, B, C, D, course, named, node, program
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
-from ..audit.fixtures import A, B, C, D, course, named, node, program
 from .test_planner import build
 
 CODES = (A, B, C, D)

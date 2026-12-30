@@ -4,13 +4,12 @@ import json
 from collections import Counter
 
 import pytest
+from audit.test_official_cases import CASES, catalog
 
 from gamecock.audit import audit
 from gamecock.domain.requirements import iter_nodes
 from gamecock.domain.student import AuditRequest, CourseRecord, PlanPreferences, PlanRequest
 from gamecock.planner import plan
-
-from ..audit.test_official_cases import CASES, catalog
 
 CS = "computer-science-bscs"
 

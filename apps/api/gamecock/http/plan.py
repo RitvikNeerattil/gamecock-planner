@@ -12,14 +12,15 @@ from gamecock.audit.solve import SearchLimit
 from gamecock.catalog.repository import CatalogRepository
 from gamecock.domain.results import PlanResult
 from gamecock.domain.student import PlanCheckRequest, PlanRequest
+from gamecock.http.bounded import BoundedRoute
 from gamecock.http.errors import ErrorDetail, error_response
 from gamecock.planner import check_plan, plan
 
 __all__ = ["router"]
 
-router = APIRouter()
+router = APIRouter(route_class=BoundedRoute)
 _ERRORS: dict[int | str, dict[str, object]] = {
-    status: {"model": ErrorDetail} for status in (422, 500, 503)
+    status: {"model": ErrorDetail} for status in (413, 422, 500, 503)
 }
 
 

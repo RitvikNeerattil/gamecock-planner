@@ -1,8 +1,8 @@
 import importlib
 
-from gamecock.settings import DEFAULT_CATALOG_DIR
+from audit.test_route import Counting, client
 
-from ..audit.test_route import Counting, client
+from gamecock.settings import DEFAULT_CATALOG_DIR
 
 URL = "/api/v1/plan"
 MINOR = "cybersecurity-operations-minor"

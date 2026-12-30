@@ -1,6 +1,270 @@
 {
   "components": {
     "schemas": {
+      "AllNode": {
+        "additionalProperties": false,
+        "properties": {
+          "children": {
+            "items": {
+              "$ref": "#/components/schemas/RequirementNode"
+            },
+            "minItems": 1,
+            "title": "Children",
+            "type": "array"
+          },
+          "co_satisfy": {
+            "default": false,
+            "description": "May reuse a course applied anywhere else, in any program, regardless of sharing rules and exclusive components. Adds no hours itself: a course used only here still counts toward the degree total as elective credit.",
+            "title": "Co Satisfy",
+            "type": "boolean"
+          },
+          "component": {
+            "anyOf": [
+              {
+                "enum": [
+                  "carolina_core",
+                  "college",
+                  "program",
+                  "major",
+                  "minor",
+                  "elective"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inherited from the nearest ancestor when omitted.",
+            "title": "Component"
+          },
+          "fallback": {
+            "default": false,
+            "description": "Permitted substitution inside an `any` node. Siblings are preferred, and using it is reported to the student for confirmation.",
+            "title": "Fallback",
+            "type": "boolean"
+          },
+          "hours": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HourRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Published hours for this block."
+          },
+          "id": {
+            "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "min_grade": {
+            "anyOf": [
+              {
+                "enum": [
+                  "A",
+                  "B+",
+                  "B",
+                  "C+",
+                  "C",
+                  "D+",
+                  "D"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inherited by descendants unless they set their own.",
+            "title": "Min Grade"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 600,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "optional": {
+            "default": false,
+            "description": "Shown, but not needed to graduate.",
+            "title": "Optional",
+            "type": "boolean"
+          },
+          "source_ids": {
+            "default": [],
+            "description": "Sources supporting this rule. Inherited when omitted.",
+            "items": {
+              "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "title": "Source Ids",
+            "type": "array"
+          },
+          "type": {
+            "const": "all",
+            "default": "all",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "children"
+        ],
+        "title": "AllNode",
+        "type": "object"
+      },
+      "AnyNode": {
+        "additionalProperties": false,
+        "properties": {
+          "children": {
+            "items": {
+              "$ref": "#/components/schemas/RequirementNode"
+            },
+            "minItems": 1,
+            "title": "Children",
+            "type": "array"
+          },
+          "co_satisfy": {
+            "default": false,
+            "description": "May reuse a course applied anywhere else, in any program, regardless of sharing rules and exclusive components. Adds no hours itself: a course used only here still counts toward the degree total as elective credit.",
+            "title": "Co Satisfy",
+            "type": "boolean"
+          },
+          "component": {
+            "anyOf": [
+              {
+                "enum": [
+                  "carolina_core",
+                  "college",
+                  "program",
+                  "major",
+                  "minor",
+                  "elective"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inherited from the nearest ancestor when omitted.",
+            "title": "Component"
+          },
+          "fallback": {
+            "default": false,
+            "description": "Permitted substitution inside an `any` node. Siblings are preferred, and using it is reported to the student for confirmation.",
+            "title": "Fallback",
+            "type": "boolean"
+          },
+          "hours": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HourRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Published hours for this block."
+          },
+          "id": {
+            "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "min_grade": {
+            "anyOf": [
+              {
+                "enum": [
+                  "A",
+                  "B+",
+                  "B",
+                  "C+",
+                  "C",
+                  "D+",
+                  "D"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inherited by descendants unless they set their own.",
+            "title": "Min Grade"
+          },
+          "n": {
+            "default": 1,
+            "minimum": 1.0,
+            "title": "N",
+            "type": "integer"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 600,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "optional": {
+            "default": false,
+            "description": "Shown, but not needed to graduate.",
+            "title": "Optional",
+            "type": "boolean"
+          },
+          "source_ids": {
+            "default": [],
+            "description": "Sources supporting this rule. Inherited when omitted.",
+            "items": {
+              "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "title": "Source Ids",
+            "type": "array"
+          },
+          "type": {
+            "const": "any",
+            "default": "any",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "children"
+        ],
+        "title": "AnyNode",
+        "type": "object"
+      },
       "AppliedCourse": {
         "additionalProperties": false,
         "properties": {
@@ -36,6 +300,159 @@
           "hours"
         ],
         "title": "AppliedCourse",
+        "type": "object"
+      },
+      "AttestNode": {
+        "additionalProperties": false,
+        "description": "Something only the student can confirm, for example a placement score.",
+        "properties": {
+          "co_satisfy": {
+            "default": false,
+            "description": "May reuse a course applied anywhere else, in any program, regardless of sharing rules and exclusive components. Adds no hours itself: a course used only here still counts toward the degree total as elective credit.",
+            "title": "Co Satisfy",
+            "type": "boolean"
+          },
+          "component": {
+            "anyOf": [
+              {
+                "enum": [
+                  "carolina_core",
+                  "college",
+                  "program",
+                  "major",
+                  "minor",
+                  "elective"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inherited from the nearest ancestor when omitted.",
+            "title": "Component"
+          },
+          "fallback": {
+            "default": false,
+            "description": "Permitted substitution inside an `any` node. Siblings are preferred, and using it is reported to the student for confirmation.",
+            "title": "Fallback",
+            "type": "boolean"
+          },
+          "hours": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HourRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Published hours for this block."
+          },
+          "id": {
+            "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "min_grade": {
+            "anyOf": [
+              {
+                "enum": [
+                  "A",
+                  "B+",
+                  "B",
+                  "C+",
+                  "C",
+                  "D+",
+                  "D"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inherited by descendants unless they set their own.",
+            "title": "Min Grade"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 600,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "optional": {
+            "default": false,
+            "description": "Shown, but not needed to graduate.",
+            "title": "Optional",
+            "type": "boolean"
+          },
+          "prompt": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Prompt",
+            "type": "string"
+          },
+          "source_ids": {
+            "default": [],
+            "description": "Sources supporting this rule. Inherited when omitted.",
+            "items": {
+              "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "title": "Source Ids",
+            "type": "array"
+          },
+          "type": {
+            "const": "attest",
+            "default": "attest",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "prompt"
+        ],
+        "title": "AttestNode",
+        "type": "object"
+      },
+      "AttestPrompt": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "prompt": {
+            "title": "Prompt",
+            "type": "string"
+          },
+          "ref": {
+            "description": "Send it in `attested` when the student confirms it.",
+            "title": "Ref",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "label",
+          "prompt"
+        ],
+        "title": "AttestPrompt",
         "type": "object"
       },
       "AuditNode": {
@@ -181,6 +598,8 @@
             "default": [],
             "description": "Attest nodes as 'program-id/node-id'.",
             "items": {
+              "description": "'program-id/node-id'",
+              "maxLength": 200,
               "type": "string"
             },
             "maxItems": 50,
@@ -191,6 +610,8 @@
             "default": [],
             "description": "Children of `any` nodes the student picked, as 'program-id/node-id', for example a concentration in place of major electives.",
             "items": {
+              "description": "'program-id/node-id'",
+              "maxLength": 200,
               "type": "string"
             },
             "maxItems": 50,
@@ -278,6 +699,598 @@
           "disclaimer"
         ],
         "title": "AuditResult",
+        "type": "object"
+      },
+      "ChoiceOption": {
+        "additionalProperties": false,
+        "properties": {
+          "fallback": {
+            "description": "A published substitution, not a normal option.",
+            "title": "Fallback",
+            "type": "boolean"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "ref": {
+            "description": "Send it in `choices` when the student picks it.",
+            "title": "Ref",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "label",
+          "fallback"
+        ],
+        "title": "ChoiceOption",
+        "type": "object"
+      },
+      "CoreCredit": {
+        "additionalProperties": false,
+        "properties": {
+          "effective_from": {
+            "pattern": "^(Spring|Summer|Fall) 20\\d{2}$",
+            "title": "Effective From",
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "AIU",
+              "ARP",
+              "CMS",
+              "CMW",
+              "GFL",
+              "GHS",
+              "GSS",
+              "INF",
+              "SCI",
+              "VSR"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "overlay_with": {
+            "default": [],
+            "items": {
+              "enum": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "type": "string"
+            },
+            "title": "Overlay With",
+            "type": "array"
+          }
+        },
+        "required": [
+          "outcome",
+          "effective_from"
+        ],
+        "title": "CoreCredit",
+        "type": "object"
+      },
+      "CountNode": {
+        "additionalProperties": false,
+        "properties": {
+          "co_satisfy": {
+            "default": false,
+            "description": "May reuse a course applied anywhere else, in any program, regardless of sharing rules and exclusive components. Adds no hours itself: a course used only here still counts toward the degree total as elective credit.",
+            "title": "Co Satisfy",
+            "type": "boolean"
+          },
+          "component": {
+            "anyOf": [
+              {
+                "enum": [
+                  "carolina_core",
+                  "college",
+                  "program",
+                  "major",
+                  "minor",
+                  "elective"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inherited from the nearest ancestor when omitted.",
+            "title": "Component"
+          },
+          "fallback": {
+            "default": false,
+            "description": "Permitted substitution inside an `any` node. Siblings are preferred, and using it is reported to the student for confirmation.",
+            "title": "Fallback",
+            "type": "boolean"
+          },
+          "filter": {
+            "$ref": "#/components/schemas/CourseFilter"
+          },
+          "hours": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HourRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Published hours for this block."
+          },
+          "id": {
+            "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "min_grade": {
+            "anyOf": [
+              {
+                "enum": [
+                  "A",
+                  "B+",
+                  "B",
+                  "C+",
+                  "C",
+                  "D+",
+                  "D"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inherited by descendants unless they set their own.",
+            "title": "Min Grade"
+          },
+          "n": {
+            "minimum": 1.0,
+            "title": "N",
+            "type": "integer"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 600,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "optional": {
+            "default": false,
+            "description": "Shown, but not needed to graduate.",
+            "title": "Optional",
+            "type": "boolean"
+          },
+          "source_ids": {
+            "default": [],
+            "description": "Sources supporting this rule. Inherited when omitted.",
+            "items": {
+              "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "title": "Source Ids",
+            "type": "array"
+          },
+          "type": {
+            "const": "count",
+            "default": "count",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "n",
+          "filter"
+        ],
+        "title": "CountNode",
+        "type": "object"
+      },
+      "CourseDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "pattern": "^[A-Z]{4} [A-Z]?\\d{3}[A-Z]{0,2}$",
+            "title": "Code",
+            "type": "string"
+          },
+          "companion": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z]{4} [A-Z]?\\d{3}[A-Z]{0,2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Paired lecture or lab, for example CHEM 111 and CHEM 111L.",
+            "title": "Companion"
+          },
+          "core": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/CoreCredit"
+            },
+            "title": "Core",
+            "type": "array"
+          },
+          "corequisites": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PrereqExpr"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cross_listed": {
+            "default": [],
+            "description": "Interchangeable: the same course under another code.",
+            "items": {
+              "pattern": "^[A-Z]{4} [A-Z]?\\d{3}[A-Z]{0,2}$",
+              "type": "string"
+            },
+            "title": "Cross Listed",
+            "type": "array"
+          },
+          "hours": {
+            "$ref": "#/components/schemas/HourRange"
+          },
+          "max_degree_hours": {
+            "anyOf": [
+              {
+                "maximum": 200.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Degree Hours"
+          },
+          "mutually_exclusive_with": {
+            "default": [],
+            "description": "Not interchangeable, but credit is given for only one.",
+            "items": {
+              "pattern": "^[A-Z]{4} [A-Z]?\\d{3}[A-Z]{0,2}$",
+              "type": "string"
+            },
+            "title": "Mutually Exclusive With",
+            "type": "array"
+          },
+          "prerequisites": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PrereqExpr"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "repeatable": {
+            "default": false,
+            "description": "May be repeated for credit.",
+            "title": "Repeatable",
+            "type": "boolean"
+          },
+          "seasons": {
+            "default": [],
+            "description": "Published term restriction. Empty means unknown.",
+            "items": {
+              "enum": [
+                "fall",
+                "spring",
+                "summer"
+              ],
+              "type": "string"
+            },
+            "title": "Seasons",
+            "type": "array"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "unparsed": {
+            "description": "Printed conditions we could not structure. The same text is an `other` item in `prerequisites` or `corequisites`. An advisor must review it.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Unparsed",
+            "type": "array"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "url": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "title",
+          "hours",
+          "url",
+          "unparsed",
+          "updated_at"
+        ],
+        "title": "CourseDetail",
+        "type": "object"
+      },
+      "CourseFilter": {
+        "additionalProperties": false,
+        "description": "Selects courses.\n\n``courses``, ``ranges`` and ``outcomes`` are selectors. With ``match=\"any\"`` one hit is\nenough; with ``match=\"all\"`` every selector that is set must hit, for example \"course\n121 that carries GFL\". Then ``course_hours`` must hold and no exclusion may apply.\n\nWith ``bundle_companions`` a course and its companion, such as a 3-hour lecture and its\n1-hour lab, are judged and applied as one unit: hours are added, outcomes are the union\nof both, and each course must meet the minimum grade. A single course that satisfies\n``course_hours`` alone still matches.",
+        "properties": {
+          "bundle_companions": {
+            "default": false,
+            "title": "Bundle Companions",
+            "type": "boolean"
+          },
+          "course_hours": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HourRange"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "courses": {
+            "default": [],
+            "items": {
+              "pattern": "^[A-Z]{4} [A-Z]?\\d{3}[A-Z]{0,2}$",
+              "type": "string"
+            },
+            "title": "Courses",
+            "type": "array"
+          },
+          "exclude_courses": {
+            "default": [],
+            "items": {
+              "pattern": "^[A-Z]{4} [A-Z]?\\d{3}[A-Z]{0,2}$",
+              "type": "string"
+            },
+            "title": "Exclude Courses",
+            "type": "array"
+          },
+          "exclude_ranges": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SubjectRange"
+            },
+            "title": "Exclude Ranges",
+            "type": "array"
+          },
+          "match": {
+            "default": "any",
+            "enum": [
+              "any",
+              "all"
+            ],
+            "title": "Match",
+            "type": "string"
+          },
+          "outcomes": {
+            "default": [],
+            "items": {
+              "enum": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "type": "string"
+            },
+            "title": "Outcomes",
+            "type": "array"
+          },
+          "ranges": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SubjectRange"
+            },
+            "title": "Ranges",
+            "type": "array"
+          }
+        },
+        "title": "CourseFilter",
+        "type": "object"
+      },
+      "CourseList": {
+        "additionalProperties": false,
+        "properties": {
+          "courses": {
+            "items": {
+              "$ref": "#/components/schemas/CourseSummary"
+            },
+            "title": "Courses",
+            "type": "array"
+          },
+          "total": {
+            "description": "Matches before `limit` and `offset`.",
+            "title": "Total",
+            "type": "integer"
+          },
+          "year": {
+            "pattern": "^20\\d{2}-20\\d{2}$",
+            "title": "Year",
+            "type": "string"
+          }
+        },
+        "required": [
+          "year",
+          "total",
+          "courses"
+        ],
+        "title": "CourseList",
+        "type": "object"
+      },
+      "CourseNode": {
+        "additionalProperties": false,
+        "properties": {
+          "co_satisfy": {
+            "default": false,
+            "description": "May reuse a course applied anywhere else, in any program, regardless of sharing rules and exclusive components. Adds no hours itself: a course used only here still counts toward the degree total as elective credit.",
+            "title": "Co Satisfy",
+            "type": "boolean"
+          },
+          "component": {
+            "anyOf": [
+              {
+                "enum": [
+                  "carolina_core",
+                  "college",
+                  "program",
+                  "major",
+                  "minor",
+                  "elective"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inherited from the nearest ancestor when omitted.",
+            "title": "Component"
+          },
+          "course": {
+            "pattern": "^[A-Z]{4} [A-Z]?\\d{3}[A-Z]{0,2}$",
+            "title": "Course",
+            "type": "string"
+          },
+          "fallback": {
+            "default": false,
+            "description": "Permitted substitution inside an `any` node. Siblings are preferred, and using it is reported to the student for confirmation.",
+            "title": "Fallback",
+            "type": "boolean"
+          },
+          "hours": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HourRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Published hours for this block."
+          },
+          "id": {
+            "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "min_grade": {
+            "anyOf": [
+              {
+                "enum": [
+                  "A",
+                  "B+",
+                  "B",
+                  "C+",
+                  "C",
+                  "D+",
+                  "D"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inherited by descendants unless they set their own.",
+            "title": "Min Grade"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 600,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "optional": {
+            "default": false,
+            "description": "Shown, but not needed to graduate.",
+            "title": "Optional",
+            "type": "boolean"
+          },
+          "source_ids": {
+            "default": [],
+            "description": "Sources supporting this rule. Inherited when omitted.",
+            "items": {
+              "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "title": "Source Ids",
+            "type": "array"
+          },
+          "type": {
+            "const": "course",
+            "default": "course",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "course"
+        ],
+        "title": "CourseNode",
         "type": "object"
       },
       "CourseRecord": {
@@ -375,6 +1388,277 @@
         "title": "CourseRecord",
         "type": "object"
       },
+      "CourseSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "pattern": "^[A-Z]{4} [A-Z]?\\d{3}[A-Z]{0,2}$",
+            "title": "Code",
+            "type": "string"
+          },
+          "core": {
+            "items": {
+              "enum": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "type": "string"
+            },
+            "title": "Core",
+            "type": "array"
+          },
+          "hours": {
+            "$ref": "#/components/schemas/HourRange"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "title",
+          "hours",
+          "core"
+        ],
+        "title": "CourseSummary",
+        "type": "object"
+      },
+      "CreditsNode": {
+        "additionalProperties": false,
+        "properties": {
+          "co_satisfy": {
+            "default": false,
+            "description": "May reuse a course applied anywhere else, in any program, regardless of sharing rules and exclusive components. Adds no hours itself: a course used only here still counts toward the degree total as elective credit.",
+            "title": "Co Satisfy",
+            "type": "boolean"
+          },
+          "component": {
+            "anyOf": [
+              {
+                "enum": [
+                  "carolina_core",
+                  "college",
+                  "program",
+                  "major",
+                  "minor",
+                  "elective"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inherited from the nearest ancestor when omitted.",
+            "title": "Component"
+          },
+          "fallback": {
+            "default": false,
+            "description": "Permitted substitution inside an `any` node. Siblings are preferred, and using it is reported to the student for confirmation.",
+            "title": "Fallback",
+            "type": "boolean"
+          },
+          "fill_to_total": {
+            "default": false,
+            "description": "Free electives: at least `required_hours`, then whatever is still needed to reach the program's total hours.",
+            "title": "Fill To Total",
+            "type": "boolean"
+          },
+          "filter": {
+            "$ref": "#/components/schemas/CourseFilter"
+          },
+          "hours": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HourRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Published hours for this block."
+          },
+          "id": {
+            "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "min_grade": {
+            "anyOf": [
+              {
+                "enum": [
+                  "A",
+                  "B+",
+                  "B",
+                  "C+",
+                  "C",
+                  "D+",
+                  "D"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inherited by descendants unless they set their own.",
+            "title": "Min Grade"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 600,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "optional": {
+            "default": false,
+            "description": "Shown, but not needed to graduate.",
+            "title": "Optional",
+            "type": "boolean"
+          },
+          "required_hours": {
+            "maximum": 200.0,
+            "minimum": 0.0,
+            "title": "Required Hours",
+            "type": "number"
+          },
+          "source_ids": {
+            "default": [],
+            "description": "Sources supporting this rule. Inherited when omitted.",
+            "items": {
+              "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "title": "Source Ids",
+            "type": "array"
+          },
+          "type": {
+            "const": "credits",
+            "default": "credits",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "required_hours",
+          "filter"
+        ],
+        "title": "CreditsNode",
+        "type": "object"
+      },
+      "Discrepancy": {
+        "additionalProperties": false,
+        "description": "A difference between official sources. Never resolved without evidence.",
+        "properties": {
+          "detail": {
+            "maxLength": 600,
+            "minLength": 1,
+            "title": "Detail",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "course",
+              "hours",
+              "grade",
+              "total",
+              "term",
+              "rule"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "program_id": {
+            "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+            "title": "Program Id",
+            "type": "string"
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "maxLength": 600,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution"
+          },
+          "reviewed_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed By"
+          },
+          "source_ids": {
+            "items": {
+              "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "minItems": 2,
+            "title": "Source Ids",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "resolved"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "year": {
+            "pattern": "^20\\d{2}-20\\d{2}$",
+            "title": "Year",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "program_id",
+          "year",
+          "kind",
+          "detail",
+          "source_ids",
+          "status"
+        ],
+        "title": "Discrepancy",
+        "type": "object"
+      },
       "ErrorDetail": {
         "properties": {
           "detail": {
@@ -449,6 +1733,387 @@
         "title": "GpaResult",
         "type": "object"
       },
+      "GpaRule": {
+        "additionalProperties": false,
+        "description": "A minimum GPA over all USC work, or over the courses that belong to some nodes.\n\n``node_ids`` says which courses are in scope: those the nodes name, plus those applied\nto them. Every graded attempt of such a course counts, including repeated ones; forgiven\nattempts are left out only with ``apply_forgiveness``.",
+        "properties": {
+          "apply_forgiveness": {
+            "default": false,
+            "description": "Institutional GPA honours grade forgiveness. Program GPAs do not, unless the college says so.",
+            "title": "Apply Forgiveness",
+            "type": "boolean"
+          },
+          "extra_courses": {
+            "default": [],
+            "items": {
+              "pattern": "^[A-Z]{4} [A-Z]?\\d{3}[A-Z]{0,2}$",
+              "type": "string"
+            },
+            "title": "Extra Courses",
+            "type": "array"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "minimum": {
+            "maximum": 4.0,
+            "minimum": 0.0,
+            "title": "Minimum",
+            "type": "number"
+          },
+          "node_ids": {
+            "default": [],
+            "items": {
+              "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "title": "Node Ids",
+            "type": "array"
+          },
+          "scope": {
+            "enum": [
+              "institutional",
+              "nodes"
+            ],
+            "title": "Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "minimum",
+          "scope"
+        ],
+        "title": "GpaRule",
+        "type": "object"
+      },
+      "GraphEdge": {
+        "additionalProperties": false,
+        "properties": {
+          "concurrent": {
+            "default": false,
+            "title": "Concurrent",
+            "type": "boolean"
+          },
+          "group": {
+            "description": "Edges to one target sharing a group are alternatives.",
+            "title": "Group",
+            "type": "string"
+          },
+          "kind": {
+            "default": "prerequisite",
+            "enum": [
+              "prerequisite",
+              "corequisite"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "min_grade": {
+            "anyOf": [
+              {
+                "enum": [
+                  "A",
+                  "B+",
+                  "B",
+                  "C+",
+                  "C",
+                  "D+",
+                  "D"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Grade"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "target": {
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "group"
+        ],
+        "title": "GraphEdge",
+        "type": "object"
+      },
+      "GraphGroup": {
+        "additionalProperties": false,
+        "description": "One printed condition of a course. Every group must be met; one alternative meets it.",
+        "properties": {
+          "drawn": {
+            "description": "True when the group has edges, one for each course in it. False when it has none, because it names no course or one of its courses is left out of the graph.",
+            "title": "Drawn",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "The same value as `GraphEdge.group`.",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "prerequisite",
+              "corequisite"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "status": {
+            "description": "From the student's own records.",
+            "enum": [
+              "confirmed",
+              "conditional",
+              "unresolved",
+              "unmet"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "text": {
+            "description": "Every alternative, including text we could not structure.",
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "text",
+          "status",
+          "drawn"
+        ],
+        "title": "GraphGroup",
+        "type": "object"
+      },
+      "GraphList": {
+        "additionalProperties": false,
+        "description": "A choice too long to draw, such as any course of a subject above a level.",
+        "properties": {
+          "course_count": {
+            "description": "Catalog courses that match.",
+            "minimum": 0.0,
+            "title": "Course Count",
+            "type": "integer"
+          },
+          "courses": {
+            "description": "Matching codes, at most the first 100.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Courses",
+            "type": "array"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "node_id": {
+            "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+            "title": "Node Id",
+            "type": "string"
+          },
+          "program_id": {
+            "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+            "title": "Program Id",
+            "type": "string"
+          },
+          "required": {
+            "title": "Required",
+            "type": "boolean"
+          },
+          "rule": {
+            "description": "What to choose, in plain language.",
+            "title": "Rule",
+            "type": "string"
+          }
+        },
+        "required": [
+          "program_id",
+          "node_id",
+          "label",
+          "required",
+          "rule",
+          "course_count",
+          "courses"
+        ],
+        "title": "GraphList",
+        "type": "object"
+      },
+      "GraphNode": {
+        "additionalProperties": false,
+        "description": "One course. Cross-listed codes share a node.",
+        "properties": {
+          "aliases": {
+            "default": [],
+            "description": "Cross-listed codes, same course.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Aliases",
+            "type": "array"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "depth": {
+            "description": "Longest chain of drawn prerequisites before this course. Courses that are prerequisites of each other share a depth.",
+            "minimum": 0.0,
+            "title": "Depth",
+            "type": "integer"
+          },
+          "groups": {
+            "default": [],
+            "description": "All printed prerequisites and corequisites, drawn or not.",
+            "items": {
+              "$ref": "#/components/schemas/GraphGroup"
+            },
+            "title": "Groups",
+            "type": "array"
+          },
+          "hours": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HourRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "None when the course is not in this catalog."
+          },
+          "notes": {
+            "default": [],
+            "description": "Plain-language warnings to show.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "program_ids": {
+            "default": [],
+            "description": "Selected programs that name this course.",
+            "items": {
+              "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "title": "Program Ids",
+            "type": "array"
+          },
+          "required": {
+            "description": "False for an alternative, a prerequisite or an elective.",
+            "title": "Required",
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "complete",
+              "in_progress",
+              "available",
+              "conditional",
+              "locked",
+              "needs_review"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "unparsed": {
+            "default": [],
+            "description": "Conditions we could not structure.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Unparsed",
+            "type": "array"
+          }
+        },
+        "required": [
+          "code",
+          "title",
+          "hours",
+          "status",
+          "required",
+          "depth"
+        ],
+        "title": "GraphNode",
+        "type": "object"
+      },
+      "GraphRequest": {
+        "additionalProperties": false,
+        "description": "Same inputs as an audit, so both agree on placements and chosen concentrations.",
+        "properties": {
+          "attested": {
+            "default": [],
+            "description": "Attest nodes as 'program-id/node-id'.",
+            "items": {
+              "description": "'program-id/node-id'",
+              "maxLength": 200,
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Attested",
+            "type": "array"
+          },
+          "choices": {
+            "default": [],
+            "description": "Children of `any` nodes the student picked, as 'program-id/node-id', for example a concentration in place of major electives.",
+            "items": {
+              "description": "'program-id/node-id'",
+              "maxLength": 200,
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Choices",
+            "type": "array"
+          },
+          "program_ids": {
+            "items": {
+              "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "maxItems": 6,
+            "minItems": 1,
+            "title": "Program Ids",
+            "type": "array"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/CourseRecord"
+            },
+            "maxItems": 200,
+            "title": "Records",
+            "type": "array"
+          },
+          "year": {
+            "pattern": "^20\\d{2}-20\\d{2}$",
+            "title": "Year",
+            "type": "string"
+          }
+        },
+        "required": [
+          "year",
+          "program_ids",
+          "records"
+        ],
+        "title": "GraphRequest",
+        "type": "object"
+      },
       "Health": {
         "properties": {
           "database": {
@@ -470,6 +2135,29 @@
           "database"
         ],
         "title": "Health",
+        "type": "object"
+      },
+      "HourRange": {
+        "additionalProperties": false,
+        "properties": {
+          "max": {
+            "maximum": 200.0,
+            "minimum": 0.0,
+            "title": "Max",
+            "type": "number"
+          },
+          "min": {
+            "maximum": 200.0,
+            "minimum": 0.0,
+            "title": "Min",
+            "type": "number"
+          }
+        },
+        "required": [
+          "min",
+          "max"
+        ],
+        "title": "HourRange",
         "type": "object"
       },
       "HoursResult": {
@@ -520,7 +2208,262 @@
         "title": "HoursResult",
         "type": "object"
       },
+      "ManualNode": {
+        "additionalProperties": false,
+        "description": "A published rule we could not structure. Never counted as met or unmet.",
+        "properties": {
+          "co_satisfy": {
+            "default": false,
+            "description": "May reuse a course applied anywhere else, in any program, regardless of sharing rules and exclusive components. Adds no hours itself: a course used only here still counts toward the degree total as elective credit.",
+            "title": "Co Satisfy",
+            "type": "boolean"
+          },
+          "component": {
+            "anyOf": [
+              {
+                "enum": [
+                  "carolina_core",
+                  "college",
+                  "program",
+                  "major",
+                  "minor",
+                  "elective"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inherited from the nearest ancestor when omitted.",
+            "title": "Component"
+          },
+          "fallback": {
+            "default": false,
+            "description": "Permitted substitution inside an `any` node. Siblings are preferred, and using it is reported to the student for confirmation.",
+            "title": "Fallback",
+            "type": "boolean"
+          },
+          "hours": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HourRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Published hours for this block."
+          },
+          "id": {
+            "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "min_grade": {
+            "anyOf": [
+              {
+                "enum": [
+                  "A",
+                  "B+",
+                  "B",
+                  "C+",
+                  "C",
+                  "D+",
+                  "D"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inherited by descendants unless they set their own.",
+            "title": "Min Grade"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 600,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "optional": {
+            "default": false,
+            "description": "Shown, but not needed to graduate.",
+            "title": "Optional",
+            "type": "boolean"
+          },
+          "reason": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "source_ids": {
+            "default": [],
+            "description": "Sources supporting this rule. Inherited when omitted.",
+            "items": {
+              "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "title": "Source Ids",
+            "type": "array"
+          },
+          "type": {
+            "const": "manual",
+            "default": "manual",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "reason"
+        ],
+        "title": "ManualNode",
+        "type": "object"
+      },
+      "MapItem": {
+        "additionalProperties": false,
+        "properties": {
+          "courses": {
+            "default": [],
+            "description": "Any one of these.",
+            "items": {
+              "pattern": "^[A-Z]{4} [A-Z]?\\d{3}[A-Z]{0,2}$",
+              "type": "string"
+            },
+            "title": "Courses",
+            "type": "array"
+          },
+          "critical": {
+            "default": false,
+            "title": "Critical",
+            "type": "boolean"
+          },
+          "hours": {
+            "$ref": "#/components/schemas/HourRange"
+          },
+          "label": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "min_grade": {
+            "anyOf": [
+              {
+                "enum": [
+                  "A",
+                  "B+",
+                  "B",
+                  "C+",
+                  "C",
+                  "D+",
+                  "D"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Grade"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "AIU",
+                  "ARP",
+                  "CMS",
+                  "CMW",
+                  "GFL",
+                  "GHS",
+                  "GSS",
+                  "INF",
+                  "SCI",
+                  "VSR"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "seasons": {
+            "default": [],
+            "items": {
+              "enum": [
+                "fall",
+                "spring",
+                "summer"
+              ],
+              "type": "string"
+            },
+            "title": "Seasons",
+            "type": "array"
+          }
+        },
+        "required": [
+          "label",
+          "hours"
+        ],
+        "title": "MapItem",
+        "type": "object"
+      },
+      "MapTerm": {
+        "additionalProperties": false,
+        "properties": {
+          "index": {
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "Index",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MapItem"
+            },
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "published_hours": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HourRange"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "index",
+          "items"
+        ],
+        "title": "MapTerm",
+        "type": "object"
+      },
       "Meta": {
+        "additionalProperties": false,
         "properties": {
           "catalog_years": {
             "items": {
@@ -529,10 +2472,18 @@
             },
             "title": "Catalog Years",
             "type": "array"
+          },
+          "years": {
+            "items": {
+              "$ref": "#/components/schemas/YearMeta"
+            },
+            "title": "Years",
+            "type": "array"
           }
         },
         "required": [
-          "catalog_years"
+          "catalog_years",
+          "years"
         ],
         "title": "Meta",
         "type": "object"
@@ -1049,6 +3000,388 @@
         "title": "PlannedTerm",
         "type": "object"
       },
+      "PrereqAll": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PrereqExpr"
+            },
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "op": {
+            "const": "all",
+            "default": "all",
+            "title": "Op",
+            "type": "string"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "PrereqAll",
+        "type": "object"
+      },
+      "PrereqAny": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PrereqExpr"
+            },
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "op": {
+            "const": "any",
+            "default": "any",
+            "title": "Op",
+            "type": "string"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "PrereqAny",
+        "type": "object"
+      },
+      "PrereqCourse": {
+        "additionalProperties": false,
+        "properties": {
+          "concurrent": {
+            "default": false,
+            "description": "May be taken in the same term.",
+            "title": "Concurrent",
+            "type": "boolean"
+          },
+          "course": {
+            "pattern": "^[A-Z]{4} [A-Z]?\\d{3}[A-Z]{0,2}$",
+            "title": "Course",
+            "type": "string"
+          },
+          "min_grade": {
+            "anyOf": [
+              {
+                "enum": [
+                  "A",
+                  "B+",
+                  "B",
+                  "C+",
+                  "C",
+                  "D+",
+                  "D"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Grade"
+          },
+          "op": {
+            "const": "course",
+            "default": "course",
+            "title": "Op",
+            "type": "string"
+          }
+        },
+        "required": [
+          "course"
+        ],
+        "title": "PrereqCourse",
+        "type": "object"
+      },
+      "PrereqExpr": {
+        "discriminator": {
+          "mapping": {
+            "all": "#/components/schemas/PrereqAll",
+            "any": "#/components/schemas/PrereqAny",
+            "course": "#/components/schemas/PrereqCourse",
+            "other": "#/components/schemas/PrereqOther",
+            "range": "#/components/schemas/PrereqRange"
+          },
+          "propertyName": "op"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/PrereqCourse"
+          },
+          {
+            "$ref": "#/components/schemas/PrereqRange"
+          },
+          {
+            "$ref": "#/components/schemas/PrereqOther"
+          },
+          {
+            "$ref": "#/components/schemas/PrereqAll"
+          },
+          {
+            "$ref": "#/components/schemas/PrereqAny"
+          }
+        ]
+      },
+      "PrereqGraph": {
+        "additionalProperties": false,
+        "properties": {
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/GraphEdge"
+            },
+            "title": "Edges",
+            "type": "array"
+          },
+          "lists": {
+            "default": [],
+            "description": "Choices left out of `nodes`. The student's own courses are always nodes.",
+            "items": {
+              "$ref": "#/components/schemas/GraphList"
+            },
+            "title": "Lists",
+            "type": "array"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/GraphNode"
+            },
+            "title": "Nodes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "nodes",
+          "edges"
+        ],
+        "title": "PrereqGraph",
+        "type": "object"
+      },
+      "PrereqOther": {
+        "additionalProperties": false,
+        "description": "A condition that is not a course, or text the grammar does not cover.",
+        "properties": {
+          "op": {
+            "const": "other",
+            "default": "other",
+            "title": "Op",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "PrereqOther",
+        "type": "object"
+      },
+      "PrereqRange": {
+        "additionalProperties": false,
+        "description": "Any one course in a range, for example \"MATH 111 or higher\".",
+        "properties": {
+          "concurrent": {
+            "default": false,
+            "title": "Concurrent",
+            "type": "boolean"
+          },
+          "min_grade": {
+            "anyOf": [
+              {
+                "enum": [
+                  "A",
+                  "B+",
+                  "B",
+                  "C+",
+                  "C",
+                  "D+",
+                  "D"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Grade"
+          },
+          "op": {
+            "const": "range",
+            "default": "range",
+            "title": "Op",
+            "type": "string"
+          },
+          "range": {
+            "$ref": "#/components/schemas/SubjectRange"
+          }
+        },
+        "required": [
+          "range"
+        ],
+        "title": "PrereqRange",
+        "type": "object"
+      },
+      "Program": {
+        "additionalProperties": false,
+        "properties": {
+          "college": {
+            "title": "College",
+            "type": "string"
+          },
+          "degree": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Degree"
+          },
+          "discrepancy_ids": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Discrepancy Ids",
+            "type": "array"
+          },
+          "excluded_with": {
+            "default": [],
+            "description": "Programs that may not be combined with this one.",
+            "items": {
+              "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "title": "Excluded With",
+            "type": "array"
+          },
+          "gpa_rules": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/GpaRule"
+            },
+            "title": "Gpa Rules",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "major",
+              "minor"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "major_map": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/MapTerm"
+            },
+            "title": "Major Map",
+            "type": "array"
+          },
+          "prerequisites": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RequirementNode"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Needed to start the program. Outside its hours, sharing rules, exclusive components and residency shares, so it needs no component."
+          },
+          "repeat_rules": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/RepeatRule"
+            },
+            "title": "Repeat Rules",
+            "type": "array"
+          },
+          "requirements": {
+            "items": {
+              "$ref": "#/components/schemas/RequirementNode"
+            },
+            "minItems": 1,
+            "title": "Requirements",
+            "type": "array"
+          },
+          "sharing": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SharingRule"
+            },
+            "title": "Sharing",
+            "type": "array"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceRef"
+            },
+            "minItems": 1,
+            "title": "Sources",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "total_hours": {
+            "$ref": "#/components/schemas/HourRange",
+            "description": "Degree total for a major, minor total for a minor."
+          },
+          "trust": {
+            "enum": [
+              "verified",
+              "ingested"
+            ],
+            "title": "Trust",
+            "type": "string"
+          },
+          "trust_note": {
+            "anyOf": [
+              {
+                "maxLength": 600,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trust Note"
+          },
+          "year": {
+            "pattern": "^20\\d{2}-20\\d{2}$",
+            "title": "Year",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "year",
+          "kind",
+          "title",
+          "college",
+          "total_hours",
+          "requirements",
+          "sources",
+          "trust"
+        ],
+        "title": "Program",
+        "type": "object"
+      },
       "ProgramAudit": {
         "additionalProperties": false,
         "properties": {
@@ -1156,6 +3489,367 @@
         "title": "ProgramAudit",
         "type": "object"
       },
+      "ProgramChoice": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/ChoiceOption"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "pick": {
+            "description": "How many options are needed.",
+            "title": "Pick",
+            "type": "integer"
+          },
+          "ref": {
+            "title": "Ref",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "label",
+          "pick",
+          "options"
+        ],
+        "title": "ProgramChoice",
+        "type": "object"
+      },
+      "ProgramDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "attests": {
+            "items": {
+              "$ref": "#/components/schemas/AttestPrompt"
+            },
+            "title": "Attests",
+            "type": "array"
+          },
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/ProgramChoice"
+            },
+            "title": "Choices",
+            "type": "array"
+          },
+          "discrepancies": {
+            "items": {
+              "$ref": "#/components/schemas/Discrepancy"
+            },
+            "title": "Discrepancies",
+            "type": "array"
+          },
+          "program": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Program"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "None when `summary.trust` is `not_yet`. Its top-level requirements each carry a `component`, which is how the Carolina Core panel is found."
+          },
+          "summary": {
+            "$ref": "#/components/schemas/ProgramSummary"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "summary",
+          "program",
+          "attests",
+          "choices",
+          "discrepancies",
+          "updated_at"
+        ],
+        "title": "ProgramDetail",
+        "type": "object"
+      },
+      "ProgramList": {
+        "additionalProperties": false,
+        "properties": {
+          "programs": {
+            "description": "Sorted by title.",
+            "items": {
+              "$ref": "#/components/schemas/ProgramSummary"
+            },
+            "title": "Programs",
+            "type": "array"
+          },
+          "year": {
+            "pattern": "^20\\d{2}-20\\d{2}$",
+            "title": "Year",
+            "type": "string"
+          }
+        },
+        "required": [
+          "year",
+          "programs"
+        ],
+        "title": "ProgramList",
+        "type": "object"
+      },
+      "ProgramSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "bulletin_url": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "title": "Bulletin Url",
+            "type": "string"
+          },
+          "college": {
+            "title": "College",
+            "type": "string"
+          },
+          "excluded_with": {
+            "default": [],
+            "items": {
+              "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "title": "Excluded With",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "major",
+              "minor",
+              "certificate"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "trust": {
+            "enum": [
+              "not_yet",
+              "ingested",
+              "verified"
+            ],
+            "title": "Trust",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "college",
+          "trust",
+          "bulletin_url"
+        ],
+        "title": "ProgramSummary",
+        "type": "object"
+      },
+      "RepeatRule": {
+        "additionalProperties": false,
+        "description": "A college's limits on repeating its own courses. Breaches are warnings, not failures.\n\nWithdrawn and audited enrolments are not attempts. Courses marked ``repeatable`` are\nexempt.",
+        "properties": {
+          "max_attempts": {
+            "minimum": 1.0,
+            "title": "Max Attempts",
+            "type": "integer"
+          },
+          "max_repeated_courses": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Repeated Courses"
+          },
+          "no_repeat_at_or_above": {
+            "anyOf": [
+              {
+                "enum": [
+                  "A",
+                  "B+",
+                  "B",
+                  "C+",
+                  "C",
+                  "D+",
+                  "D"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "No Repeat At Or Above"
+          },
+          "source_id": {
+            "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "subjects": {
+            "items": {
+              "pattern": "^[A-Z]{4}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Subjects",
+            "type": "array"
+          }
+        },
+        "required": [
+          "subjects",
+          "max_attempts",
+          "source_id"
+        ],
+        "title": "RepeatRule",
+        "type": "object"
+      },
+      "RequirementNode": {
+        "discriminator": {
+          "mapping": {
+            "all": "#/components/schemas/AllNode",
+            "any": "#/components/schemas/AnyNode",
+            "attest": "#/components/schemas/AttestNode",
+            "count": "#/components/schemas/CountNode",
+            "course": "#/components/schemas/CourseNode",
+            "credits": "#/components/schemas/CreditsNode",
+            "manual": "#/components/schemas/ManualNode"
+          },
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AllNode"
+          },
+          {
+            "$ref": "#/components/schemas/AnyNode"
+          },
+          {
+            "$ref": "#/components/schemas/CourseNode"
+          },
+          {
+            "$ref": "#/components/schemas/CreditsNode"
+          },
+          {
+            "$ref": "#/components/schemas/CountNode"
+          },
+          {
+            "$ref": "#/components/schemas/AttestNode"
+          },
+          {
+            "$ref": "#/components/schemas/ManualNode"
+          }
+        ]
+      },
+      "ScopeRef": {
+        "additionalProperties": false,
+        "description": "Part of a student's combined requirements: a component, or one node of this program.",
+        "properties": {
+          "component": {
+            "anyOf": [
+              {
+                "enum": [
+                  "carolina_core",
+                  "college",
+                  "program",
+                  "major",
+                  "minor",
+                  "elective"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Component"
+          },
+          "node_id": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Node Id"
+          },
+          "where": {
+            "default": "this",
+            "enum": [
+              "this",
+              "others",
+              "anywhere"
+            ],
+            "title": "Where",
+            "type": "string"
+          }
+        },
+        "title": "ScopeRef",
+        "type": "object"
+      },
+      "SharingRule": {
+        "additionalProperties": false,
+        "description": "Limits courses counted in both ``a`` and ``b``. ``max_courses=0`` forbids sharing.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/ScopeRef"
+          },
+          "b": {
+            "$ref": "#/components/schemas/ScopeRef"
+          },
+          "max_courses": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Max Courses",
+            "type": "integer"
+          },
+          "note": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Note",
+            "type": "string"
+          },
+          "source_id": {
+            "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "a",
+          "b",
+          "note",
+          "source_id"
+        ],
+        "title": "SharingRule",
+        "type": "object"
+      },
       "SourceRef": {
         "additionalProperties": false,
         "properties": {
@@ -1200,6 +3894,40 @@
           "sha256"
         ],
         "title": "SourceRef",
+        "type": "object"
+      },
+      "SubjectRange": {
+        "additionalProperties": false,
+        "description": "Courses of one subject; ``subject=None`` means any subject.",
+        "properties": {
+          "max_number": {
+            "default": 999,
+            "maximum": 999.0,
+            "minimum": 0.0,
+            "title": "Max Number",
+            "type": "integer"
+          },
+          "min_number": {
+            "default": 101,
+            "maximum": 999.0,
+            "minimum": 0.0,
+            "title": "Min Number",
+            "type": "integer"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z]{4}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject"
+          }
+        },
+        "title": "SubjectRange",
         "type": "object"
       },
       "TranscriptTotals": {
@@ -1272,6 +4000,60 @@
         },
         "title": "TranscriptTotals",
         "type": "object"
+      },
+      "TrustCounts": {
+        "additionalProperties": false,
+        "properties": {
+          "ingested": {
+            "title": "Ingested",
+            "type": "integer"
+          },
+          "not_yet": {
+            "title": "Not Yet",
+            "type": "integer"
+          },
+          "verified": {
+            "title": "Verified",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "verified",
+          "ingested",
+          "not_yet"
+        ],
+        "title": "TrustCounts",
+        "type": "object"
+      },
+      "YearMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "course_count": {
+            "title": "Course Count",
+            "type": "integer"
+          },
+          "programs": {
+            "$ref": "#/components/schemas/TrustCounts"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "year": {
+            "pattern": "^20\\d{2}-20\\d{2}$",
+            "title": "Year",
+            "type": "string"
+          }
+        },
+        "required": [
+          "year",
+          "updated_at",
+          "course_count",
+          "programs"
+        ],
+        "title": "YearMeta",
+        "type": "object"
       }
     }
   },
@@ -1304,6 +4086,313 @@
               }
             },
             "description": "Successful Response"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Content Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": " Post"
+      }
+    },
+    "/api/v1/courses": {
+      "get": {
+        "description": "Codes that start with `q` come first, then titles that contain every word of it.",
+        "operationId": "listCourses",
+        "parameters": [
+          {
+            "description": "Catalog year, for example 2026-2027.",
+            "in": "query",
+            "name": "year",
+            "required": true,
+            "schema": {
+              "description": "Catalog year, for example 2026-2027.",
+              "pattern": "^20\\d{2}-20\\d{2}$",
+              "title": "Year",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "default": "",
+              "maxLength": 100,
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "subject",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Z]{4}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Subject"
+            }
+          },
+          {
+            "in": "query",
+            "name": "outcome",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "AIU",
+                    "ARP",
+                    "CMS",
+                    "CMW",
+                    "GFL",
+                    "GHS",
+                    "GSS",
+                    "INF",
+                    "SCI",
+                    "VSR"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Outcome"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_number",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 999,
+              "minimum": 0,
+              "title": "Min Number",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_number",
+            "required": false,
+            "schema": {
+              "default": 999,
+              "maximum": 999,
+              "minimum": 0,
+              "title": "Max Number",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 100000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Courses"
+      }
+    },
+    "/api/v1/courses/{code}": {
+      "get": {
+        "operationId": "getCourse",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Z]{4} [A-Z]?\\d{3}[A-Z]{0,2}$",
+              "title": "Code",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Catalog year, for example 2026-2027.",
+            "in": "query",
+            "name": "year",
+            "required": true,
+            "schema": {
+              "description": "Catalog year, for example 2026-2027.",
+              "pattern": "^20\\d{2}-20\\d{2}$",
+              "title": "Year",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Course"
+      }
+    },
+    "/api/v1/graph": {
+      "post": {
+        "operationId": "buildGraph",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GraphRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrereqGraph"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Content Too Large"
           },
           "422": {
             "content": {
@@ -1391,6 +4480,16 @@
             },
             "description": "Successful Response"
           },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Content Too Large"
+          },
           "422": {
             "content": {
               "application/json": {
@@ -1449,6 +4548,16 @@
             },
             "description": "Successful Response"
           },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Content Too Large"
+          },
           "422": {
             "content": {
               "application/json": {
@@ -1481,6 +4590,183 @@
           }
         },
         "summary": "Check"
+      }
+    },
+    "/api/v1/programs": {
+      "get": {
+        "operationId": "listPrograms",
+        "parameters": [
+          {
+            "description": "Catalog year, for example 2026-2027.",
+            "in": "query",
+            "name": "year",
+            "required": true,
+            "schema": {
+              "description": "Catalog year, for example 2026-2027.",
+              "pattern": "^20\\d{2}-20\\d{2}$",
+              "title": "Year",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "default": "",
+              "maxLength": 100,
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "major",
+                    "minor",
+                    "certificate"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
+            }
+          },
+          {
+            "in": "query",
+            "name": "trust",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "not_yet",
+                    "ingested",
+                    "verified"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Trust"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgramList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Programs"
+      }
+    },
+    "/api/v1/programs/{program_id}": {
+      "get": {
+        "operationId": "getProgram",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "program_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*$",
+              "title": "Program Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Catalog year, for example 2026-2027.",
+            "in": "query",
+            "name": "year",
+            "required": true,
+            "schema": {
+              "description": "Catalog year, for example 2026-2027.",
+              "pattern": "^20\\d{2}-20\\d{2}$",
+              "title": "Year",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgramDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Program"
       }
     },
     "/api/v1/transcripts/parse": {
