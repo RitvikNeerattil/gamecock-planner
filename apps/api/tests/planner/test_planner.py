@@ -5,6 +5,7 @@ from audit.fixtures import A, B, C, D, course, credits, named, node, program, re
 
 import gamecock.planner as planner
 import gamecock.planner.schedule as schedule
+from gamecock.audit import audit as run_audit
 from gamecock.domain.student import (
     AuditRequest,
     Placement,
@@ -577,6 +578,20 @@ def test_a_prerequisite_that_left_the_catalog_is_for_an_advisor():
     assert layout(build([in_all(A)], courses, [had])) == {"Fall 2027": [A]}
 
 
+def test_a_retired_prerequisite_still_being_taken_has_to_finish_first():
+    rule = dict(op="any", items=[needs(B), needs("GONE 101")])
+    p = in_all(A)
+    for term in ("Fall 2027", "Spring 2028"):
+        taking = record("GONE 101", grade=None, status="in_progress", term=term)
+        # With the other course still on offer, the plan takes that one or waits.
+        r = build([p], [course(A, prerequisites=rule), course(B)], [taking])
+        assert A not in layout(r).get("Fall 2027", [])
+        # Alone, the plan can only wait.
+        r = build([p], [course(A, prerequisites=needs("GONE 101"))], [taking])
+        first = next(term for term, codes in layout(r).items() if A in codes)
+        assert first == ("Spring 2028" if term == "Fall 2027" else "Fall 2028")
+
+
 def test_a_low_numbered_course_counts_where_a_program_names_it():
     recital, other = "MUSC 100L", "DEMO 100"
     courses = [course(recital, 1), course(other), course(A)]
@@ -596,6 +611,24 @@ def test_a_low_numbered_course_counts_for_nothing_but_the_rule_that_names_it():
     r = build([major, minor], courses, [record(low, term="Fall 2026")])
     assert r.outcome == "conditional"
     assert [i.label for t in r.terms for i in t.items] == ["aiu"]
+
+
+def test_a_low_numbered_lab_does_not_count_through_its_lecture():
+    lab = "DEMO 100L"
+    courses = [course(A, companion=lab), course(lab, 1, companion=A)]
+    minor = program(named("lab", lab), pid="minor", kind="minor")
+    taken = [record(A), record(lab, credits=1)]
+
+    def status(*codes):
+        block = credits("both", 4, {"courses": codes, "bundle_companions": True})
+        request, catalog = ask([program(block), minor], courses, taken)
+        found = {
+            p.program_id: p.requirements[0] for p in run_audit(request.audit, catalog).programs
+        }
+        return found["main"].status, found["main"].hours_applied
+
+    assert status(A) == ("partial", 3)
+    assert status(A, lab) == ("complete", 4)
 
 
 def test_a_low_numbered_course_can_be_a_published_prerequisite():

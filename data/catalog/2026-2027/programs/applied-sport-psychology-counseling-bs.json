@@ -130,36 +130,10 @@
               "type": "all",
               "children": [
                 {
-                  "id": "core-sci",
-                  "label": "Core SCI",
-                  "hours": {
-                    "min": 7.0,
-                    "max": 7.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "credits",
-                  "required_hours": 7.0,
-                  "fill_to_total": false,
-                  "filter": {
-                    "courses": [],
-                    "ranges": [],
-                    "outcomes": [
-                      "SCI"
-                    ],
-                    "match": "any",
-                    "bundle_companions": false,
-                    "exclude_courses": [],
-                    "exclude_ranges": []
-                  }
-                },
-                {
-                  "id": "lab-science",
+                  "id": "laboratory-science",
                   "label": "Laboratory science",
                   "optional": false,
-                  "co_satisfy": true,
+                  "co_satisfy": false,
                   "fallback": false,
                   "source_ids": [],
                   "type": "count",
@@ -173,6 +147,31 @@
                     "match": "any",
                     "course_hours": {
                       "min": 4.0,
+                      "max": 4.0
+                    },
+                    "bundle_companions": true,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "core-sci.2",
+                  "label": "Core SCI",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [],
+                    "outcomes": [
+                      "SCI"
+                    ],
+                    "match": "any",
+                    "course_hours": {
+                      "min": 3.0,
                       "max": 4.0
                     },
                     "bundle_companions": true,

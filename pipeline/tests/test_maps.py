@@ -240,8 +240,58 @@ class TestComparison:
         rows[1][2] = "C+"
         entry = pdf_map(*rows)
         assert [f.kind for f in compare_maps(program, evidence, (entry,), COURSES)] == ["grade"]
-        known = evidence.model_copy(update={"part_grades": (("MATH 141", "C+"),)})
+        known = evidence.model_copy(update={"part_grades": (("teaching", "MATH 141", "C+"),)})
         assert compare_maps(program, known, (entry,), COURSES) == ()
+
+    def test_a_grade_is_compared_within_its_own_concentration(self):
+        # Seen in Dance, where one concentration asks for C+ and the other for C.
+        body = """
+            ## 4. Major Requirements (3 hours)
+            # Teaching Concentration (3 hours)
+            {} |
+            MATH 141 | 3
+            # Performance Concentration (3 hours)
+            {} |
+            MATH 141 | 3
+        """.format(
+            *(f"All courses must be passed with a grade of {g} or higher" for g in ("C+", "C"))
+        )
+        program, evidence = parse_program(page(body, total="3"), year="2026-2027")
+
+        def compare(teaching, performance):
+            maps = [
+                pdf_map(["Semester One"], ["MATH 141", "3", g], title=t, url=f"{PDF}?{t}")
+                for t, g in (("Teaching", teaching), ("Performance", performance))
+            ]
+            courses = {"MATH 141": course("MATH 141", 3)}
+            return [f.detail for f in compare_maps(program, evidence, tuple(maps), courses)]
+
+        assert compare("C+", "C") == []
+        assert compare("C", "C") == [
+            "Minimum grade C+ in the bulletin's requirements and C in the major map: "
+            "MATH 141 (in 1 of 2 maps)."
+        ]
+
+    def test_a_grade_printed_beside_a_choice_for_the_core(self):
+        # Seen in Art History, where the choice stands under an area it does not fill.
+        body = """
+            ## 1. Carolina Core (3 hours)
+            # AIU - Aesthetic and Interpretive Understanding
+            CC-AIU course(s) | 3
+            Choose 1 of the following to fulfill a Carolina Core Requirement: |
+            > ARTS 101 (must be passed with a grade of C or higher)
+            > ARTS 103
+            ## 4. Major Requirements (4 hours)
+            MATH 141 | 4
+        """
+        program, evidence = parse_program(page(body, total="7"), year="2026-2027")
+        assert program.requirements[0].children[0].children[1].id == "named-core-course"
+        graded = program.model_dump()
+        graded["requirements"][0]["children"][0]["children"][1]["min_grade"] = "C"
+        entry = pdf_map(["Semester One"], ["ARTS 101", "3", "C", "CC-AIU"], ["MATH 141", "4"])
+        courses = {**COURSES, "ARTS 103": course("ARTS 103", 3)}
+        found = compare_maps(Program.model_validate(graded), evidence, (entry,), courses)
+        assert [item.kind for item in found] == []
 
     def test_integrative_courses_the_core_page_leaves_out(self):
         program, evidence = parse_program(page(BODY, total="10"), year="2026-2027")

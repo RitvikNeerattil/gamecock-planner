@@ -435,37 +435,38 @@
               }
             },
             {
-              "id": "course-options",
-              "label": "Course options",
+              "id": "named-core-course",
+              "label": "Named course for the Carolina Core",
               "component": "major",
               "optional": false,
               "co_satisfy": true,
               "fallback": false,
               "source_ids": [],
-              "type": "any",
+              "type": "count",
               "n": 1,
-              "children": [
-                {
-                  "id": "anth-101",
-                  "label": "ANTH 101",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "course",
-                  "course": "ANTH 101"
-                },
-                {
-                  "id": "anth-161",
-                  "label": "ANTH 161",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "course",
-                  "course": "ANTH 161"
-                }
-              ]
+              "filter": {
+                "courses": [
+                  "ANTH 101",
+                  "ANTH 161"
+                ],
+                "ranges": [],
+                "outcomes": [
+                  "AIU",
+                  "ARP",
+                  "CMS",
+                  "CMW",
+                  "GFL",
+                  "GHS",
+                  "GSS",
+                  "INF",
+                  "SCI",
+                  "VSR"
+                ],
+                "match": "all",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
             }
           ]
         }

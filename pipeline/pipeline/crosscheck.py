@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from collections.abc import Callable, Collection, Iterable, Iterator, Mapping
 from hashlib import sha256
@@ -19,6 +20,7 @@ from gamecock.domain.requirements import (
     CourseNode,
     CreditsNode,
     RequirementNode,
+    iter_nodes,
     referenced_courses,
 )
 
@@ -124,6 +126,18 @@ def _open_choices(
             yield from _open_choices(child, grade)
 
 
+def _condition_grades(
+    node: RequirementNode, inherited: MinGrade | None = None
+) -> Iterator[tuple[str, MinGrade]]:
+    """Grades that a condition on other blocks prints for the courses it names."""
+    grade = node.min_grade or inherited
+    if isinstance(node, CountNode | CreditsNode) and node.co_satisfy and grade:
+        yield from ((code, grade) for code in node.filter.courses)
+    elif isinstance(node, AllNode | AnyNode):
+        for child in node.children:
+            yield from _condition_grades(child, grade)
+
+
 class _Bulletin:
     """What the bulletin's requirements say about a course or a Core area."""
 
@@ -131,7 +145,7 @@ class _Bulletin:
         self,
         program: Program,
         courses: Mapping[str, Course],
-        part_grades: tuple[tuple[str, MinGrade], ...] = (),
+        part_grades: Collection[tuple[str, MinGrade]] = (),
     ) -> None:
         self.part_grades = part_grades
         roots = (
@@ -144,6 +158,8 @@ class _Bulletin:
         for root in roots:
             for code, hours, grade in explicit_courses(root):
                 self.facts[code].add((hours, grade))
+            for code, grade in _condition_grades(root):
+                self.facts[code].add((None, grade))
         self.named = {code for root in roots for code in referenced_courses(root)}
         self.choices = [choice for root in roots for choice in _open_choices(root)]
 
@@ -174,6 +190,57 @@ class _Bulletin:
 
     def core_grades(self, outcome: str) -> set[MinGrade | None]:
         return {grade for selected, grade in self.choices if outcome in selected.outcomes}
+
+
+_CONCENTRATIONS = re.compile(r"choose (?:an? |one )?(?:concentrations?|area|version)\b", re.I)
+
+
+def _views(
+    program: Program,
+    evidence: ProgramEvidence,
+    maps: tuple[NamedMap, ...],
+    courses: Mapping[str, Course],
+) -> list[_Bulletin]:
+    """What the bulletin asks of the students each map is for. A map of one concentration is
+    not compared with the rules of another. One we cannot place is compared with all."""
+    choices = [
+        node
+        for root in program.requirements
+        for node in iter_nodes(root)
+        if isinstance(node, AnyNode) and node.n == 1 and _CONCENTRATIONS.match(node.label)
+    ]
+    titles = tuple(entry.title for entry in maps)
+    views: list[_Bulletin] = []
+    taken: list[dict[str, str]] = [{} for _ in maps]
+    for choice in choices if len(maps) > 1 else ():
+        labels = tuple(child.label for child in choice.children)
+        for path, index in pair_titles(program.title, labels, titles):
+            taken[index][choice.id] = choice.children[path].id
+    for own in taken:
+        path_names = [
+            child.label.casefold()
+            for choice in choices
+            if choice.id in own
+            for child in choice.children
+            if child.id == own[choice.id]
+        ]
+        parts = {
+            (code, grade)
+            for part, code, grade in evidence.part_grades
+            if not path_names or any(part in name for name in path_names)
+        }
+        roots = tuple(_only(root, own) for root in program.requirements)
+        view = program.model_copy(update={"requirements": roots})
+        views.append(_Bulletin(view, courses, parts))
+    return views
+
+
+def _only(node: RequirementNode, own: Mapping[str, str]) -> RequirementNode:
+    """The tree without the paths that a student of this map does not take."""
+    if not isinstance(node, AllNode | AnyNode):
+        return node
+    kept = [c for c in node.children if node.id not in own or c.id == own[node.id]]
+    return node.model_copy(update={"children": tuple(_only(c, own) for c in kept)})
 
 
 def _suggested(evidence: MapEvidence) -> set[tuple[int, int]]:
@@ -210,7 +277,8 @@ def compare_maps(
     findings: list[Discrepancy] = []
     pdfs = [entry.evidence for entry in maps]
     sources = (evidence.source, *(pdf.source for pdf in pdfs))
-    bulletin = _Bulletin(program, courses, evidence.part_grades)
+    bulletin = _Bulletin(program, courses)
+    views = _views(program, evidence, maps, courses)
 
     def record(kind: Kind, key: str, detail: str) -> None:
         findings.append(discrepancy(program, kind, key, detail, *sources))
@@ -255,8 +323,8 @@ def compare_maps(
             "Named in some of the major maps but not in the bulletin's requirements: "
             f"{_listing(alone, room=900)}.",
         )
-    _compare_hours(bulletin, mapped, record)
-    _compare_grades(bulletin, pdfs, record)
+    _compare_hours(views, mapped, record)
+    _compare_grades(views, pdfs, record)
     _compare_seasons(courses, mapped, record)
     _compare_totals(program, evidence, pdfs, record)
     pairs = pair_titles(
@@ -283,26 +351,29 @@ Record = Callable[[Kind, str, str], None]
 _Placed = list[dict[str, list[tuple[int, MapItem]]]]
 
 
-def _compare_hours(bulletin: _Bulletin, mapped: _Placed, record: Record) -> None:
+def _compare_hours(views: list[_Bulletin], mapped: _Placed, record: Record) -> None:
     different: list[str] = []
-    for code in sorted(bulletin.facts.keys() & set().union(*mapped)):
-        published = {hours for hours, _ in bulletin.facts[code] if hours is not None}
-        # A slot for a lecture and its lab together prints the hours of both.
-        pair = {bulletin.courses[code].companion} if code in bulletin.courses else set()
-        slots = [
-            {item.hours for _, item in items.get(code, ()) if not pair.intersection(item.courses)}
-            for items in mapped
-        ]
-        shown = [hours for hours in slots if hours]
+    for code in sorted(set().union(*mapped)):
+        shown: list[tuple[set[HourRange], set[HourRange]]] = []
+        for bulletin, items in zip(views, mapped, strict=True):
+            published = {hours for hours, _ in bulletin.facts.get(code, ()) if hours is not None}
+            # A slot for a lecture and its lab together prints the hours of both.
+            pair = {bulletin.courses[code].companion} if code in bulletin.courses else set()
+            printed = {
+                item.hours for _, item in items.get(code, ()) if not pair.intersection(item.courses)
+            }
+            if published and printed:
+                shown.append((published, printed))
         other = [
-            hours
-            for hours in shown
-            if not any(a.max >= b.min and a.min <= b.max for a in published for b in hours)
+            (published, printed)
+            for published, printed in shown
+            if not any(a.max >= b.min and a.min <= b.max for a in published for b in printed)
         ]
-        if published and other:
+        if other:
+            first, second = (set().union(*side) for side in zip(*other, strict=True))
             different.append(
-                f"{code} ({'/'.join(sorted(map(_hours, published)))} "
-                f"against {'/'.join(sorted(map(_hours, set().union(*other))))}"
+                f"{code} ({'/'.join(sorted(map(_hours, first)))} "
+                f"against {'/'.join(sorted(map(_hours, second)))}"
                 f"{_share(len(other), len(shown))})"
             )
     if different:
@@ -317,12 +388,12 @@ def _share(different: int, total: int) -> str:
     return "" if different == total else f" in {different} of {total} maps"
 
 
-def _compare_grades(bulletin: _Bulletin, pdfs: list[MapEvidence], record: Record) -> None:
+def _compare_grades(views: list[_Bulletin], pdfs: list[MapEvidence], record: Record) -> None:
     """Group the differences, because one rule usually explains many courses."""
-    shown: dict[str, list[set[MinGrade | None]]] = defaultdict(list)
-    expected: dict[str, set[MinGrade | None]] = {}
-    for pdf in pdfs:
+    shown: dict[str, list[tuple[set[MinGrade | None], set[MinGrade | None]]]] = defaultdict(list)
+    for bulletin, pdf in zip(views, pdfs, strict=True):
         here: dict[str, set[MinGrade | None]] = defaultdict(set)
+        expected: dict[str, set[MinGrade | None]] = {}
         for _, item in _slots(pdf):
             for code in item.courses:
                 here[code].add(item.min_grade)
@@ -332,15 +403,16 @@ def _compare_grades(bulletin: _Bulletin, pdfs: list[MapEvidence], record: Record
                 here[key].add(item.min_grade)
                 expected[key] = bulletin.core_grades(item.outcome)
         for name, grades in here.items():
-            shown[name].append(grades)
+            shown[name].append((expected[name], grades))
     grouped: dict[tuple[str, str], list[str]] = defaultdict(list)
     for name in sorted(shown):
-        other = [grades for grades in shown[name] if not expected[name] & grades]
-        if expected[name] and other:
-            first = "/".join(sorted(grade or "none" for grade in expected[name]))
-            second = "/".join(sorted(grade or "none" for grade in set().union(*other)))
-            share = _share(len(other), len(shown[name]))
-            grouped[(first, second)].append(f"{name} ({share.strip()})" if share else name)
+        other = [pair for pair in shown[name] if pair[0] and not pair[0] & pair[1]]
+        for published in sorted({_grades(pair[0]) for pair in other}):
+            same = [printed for wanted, printed in other if _grades(wanted) == published]
+            share = _share(len(same), len(shown[name]))
+            grouped[(published, _grades(set().union(*same)))].append(
+                f"{name} ({share.strip()})" if share else name
+            )
     for (first, second), names in sorted(grouped.items()):
         record(
             "grade",
@@ -348,6 +420,10 @@ def _compare_grades(bulletin: _Bulletin, pdfs: list[MapEvidence], record: Record
             f"Minimum grade {first} in the bulletin's requirements and {second} "
             f"in the major map: {_listing(names)}.",
         )
+
+
+def _grades(values: Collection[MinGrade | None]) -> str:
+    return "/".join(sorted(grade or "none" for grade in values))
 
 
 def _compare_seasons(courses: Mapping[str, Course], mapped: _Placed, record: Record) -> None:

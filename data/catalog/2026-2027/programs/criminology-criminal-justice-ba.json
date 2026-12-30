@@ -1507,37 +1507,93 @@
       }
     },
     {
-      "id": "integrative-course",
+      "id": "integrative-choice",
       "label": "Integrative course",
       "component": "major",
       "optional": false,
       "co_satisfy": true,
       "fallback": false,
       "source_ids": [
-        "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e"
+        "source-61de20055008685c807a3852f6f5a2895bafc9c7c64a715a714377c13f200c0f"
       ],
-      "note": "The program page also lists CRJU 551. Ask your advisor.",
-      "type": "count",
+      "type": "any",
       "n": 1,
-      "filter": {
-        "courses": [
-          "CRJU 426",
-          "CRJU 430",
-          "CRJU 554",
-          "CRJU 558",
-          "CRJU 563",
-          "CRJU 575",
-          "CRJU 577",
-          "CRJU 591",
-          "WGST 554"
-        ],
-        "ranges": [],
-        "outcomes": [],
-        "match": "any",
-        "bundle_companions": false,
-        "exclude_courses": [],
-        "exclude_ranges": []
-      }
+      "children": [
+        {
+          "id": "integrative-course",
+          "label": "Integrative course",
+          "component": "major",
+          "optional": false,
+          "co_satisfy": true,
+          "fallback": false,
+          "source_ids": [
+            "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e"
+          ],
+          "type": "count",
+          "n": 1,
+          "filter": {
+            "courses": [
+              "CRJU 426",
+              "CRJU 430",
+              "CRJU 554",
+              "CRJU 558",
+              "CRJU 563",
+              "CRJU 575",
+              "CRJU 577",
+              "CRJU 591",
+              "WGST 554"
+            ],
+            "ranges": [],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "integrative-program-page",
+          "label": "CRJU 551, which only the program page lists",
+          "optional": false,
+          "co_satisfy": true,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "integrative-other",
+              "label": "CRJU 551",
+              "optional": false,
+              "co_satisfy": true,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [
+                  "CRJU 551"
+                ],
+                "ranges": [],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            },
+            {
+              "id": "integrative-list",
+              "label": "Integrative list",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The program page and the Carolina Core page list different courses. Ask your advisor whether yours counts."
+            }
+          ]
+        }
+      ]
     }
   ],
   "gpa_rules": [
@@ -2175,7 +2231,7 @@
     }
   ],
   "trust": "ingested",
-  "trust_note": "Major maps name 9 of the 10 courses these requirements name, with the same minimum grade. Official sources differ on 3 points, still open. An advisor has to check 2 rules. No reviewer has confirmed every rule against two sources.",
+  "trust_note": "Major maps name 9 of the 10 courses these requirements name, with the same minimum grade. Official sources differ on 3 points, still open. An advisor has to check 3 rules. No reviewer has confirmed every rule against two sources.",
   "discrepancy_ids": [
     "criminology-criminal-justice-ba-course-39480e2c798041",
     "criminology-criminal-justice-ba-grade-ec83f58d179636",
