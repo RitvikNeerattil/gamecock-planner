@@ -1,0 +1,1031 @@
+{
+  "id": "middle-level-education-bs",
+  "year": "2023-2024",
+  "kind": "major",
+  "title": "Middle Level Education, B.S.",
+  "degree": "B.S.",
+  "college": "Education",
+  "total_hours": {
+    "min": 122.0,
+    "max": 122.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-c16b654940a596998de65610c1a9e2db1ebc94475a955e088c0c480e9bb3772c",
+        "source-28353aed87456124df62cafaf95dba2d37580c612496314715354597d2fa48c3",
+        "source-e178bc96b5090dabafca3af427c92c0441e96866e1b3d1449db57828b7d2795c",
+        "source-9b7949b0ebd3b5d24f283bc728a02a2ab73f4f5f796826b115935e70ca68cdab",
+        "source-325eb25ca886d5fd05b42dbcc6e472917b08daa6567138a61dd8ec2cf2ae87b9"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "engl-101",
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 101"
+        },
+        {
+          "id": "choose-a-course",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "math-122",
+              "label": "MATH 122",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 122"
+            },
+            {
+              "id": "math-141",
+              "label": "MATH 141",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 141"
+            }
+          ]
+        },
+        {
+          "id": "core-aiu",
+          "label": "Core AIU",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 3.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [],
+            "outcomes": [
+              "AIU"
+            ],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "core-ghs",
+          "label": "Core GHS",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 3.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [],
+            "outcomes": [
+              "GHS"
+            ],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "carolina-core-course",
+          "label": "Carolina Core course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it."
+        },
+        {
+          "id": "engl-102",
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 102"
+        },
+        {
+          "id": "stat-201",
+          "label": "STAT 201",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "STAT 201"
+        },
+        {
+          "id": "carolina-core-gss-req-4",
+          "label": "Carolina Core GSS Req.4",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it."
+        },
+        {
+          "id": "core-sci",
+          "label": "Core SCI",
+          "hours": {
+            "min": 7.0,
+            "max": 8.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 7.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [],
+            "outcomes": [
+              "SCI"
+            ],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "carolina-core-cms-vsr-requirement",
+          "label": "Carolina Core CMS/VSR Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it."
+        },
+        {
+          "id": "edml-499",
+          "label": "EDML 499",
+          "hours": {
+            "min": 12.0,
+            "max": 12.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EDML 499"
+        }
+      ]
+    },
+    {
+      "id": "program",
+      "label": "Program Requirements",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-c16b654940a596998de65610c1a9e2db1ebc94475a955e088c0c480e9bb3772c",
+        "source-28353aed87456124df62cafaf95dba2d37580c612496314715354597d2fa48c3",
+        "source-e178bc96b5090dabafca3af427c92c0441e96866e1b3d1449db57828b7d2795c",
+        "source-9b7949b0ebd3b5d24f283bc728a02a2ab73f4f5f796826b115935e70ca68cdab",
+        "source-325eb25ca886d5fd05b42dbcc6e472917b08daa6567138a61dd8ec2cf2ae87b9"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "additional-carolina-core-approved-sci",
+          "label": "Additional Carolina Core-Approved SCI",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it."
+        }
+      ]
+    },
+    {
+      "id": "major",
+      "label": "Major Requirements",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-c16b654940a596998de65610c1a9e2db1ebc94475a955e088c0c480e9bb3772c",
+        "source-28353aed87456124df62cafaf95dba2d37580c612496314715354597d2fa48c3",
+        "source-e178bc96b5090dabafca3af427c92c0441e96866e1b3d1449db57828b7d2795c",
+        "source-9b7949b0ebd3b5d24f283bc728a02a2ab73f4f5f796826b115935e70ca68cdab",
+        "source-325eb25ca886d5fd05b42dbcc6e472917b08daa6567138a61dd8ec2cf2ae87b9"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "edte-201",
+          "label": "EDTE 201",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EDTE 201"
+        },
+        {
+          "id": "edfi-300",
+          "label": "EDFI 300",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EDFI 300"
+        },
+        {
+          "id": "edpy-401",
+          "label": "EDPY 401",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EDPY 401"
+        },
+        {
+          "id": "edml-470",
+          "label": "EDML 470",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EDML 470"
+        },
+        {
+          "id": "edex-491",
+          "label": "EDEX 491",
+          "hours": {
+            "min": 2.0,
+            "max": 2.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EDEX 491"
+        },
+        {
+          "id": "edml-471",
+          "label": "EDML 471",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EDML 471"
+        },
+        {
+          "id": "edml-321",
+          "label": "EDML 321",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EDML 321"
+        },
+        {
+          "id": "edte-522",
+          "label": "EDTE 522",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EDTE 522"
+        },
+        {
+          "id": "edrm-423",
+          "label": "EDRM 423",
+          "hours": {
+            "min": 2.0,
+            "max": 2.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EDRM 423"
+        },
+        {
+          "id": "edml-584",
+          "label": "EDML 584",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EDML 584"
+        }
+      ]
+    },
+    {
+      "id": "choose-a-concentration",
+      "label": "Choose a concentration",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [],
+      "type": "any",
+      "n": 1,
+      "children": [
+        {
+          "id": "mathematics-and-english",
+          "label": "Mathematics and English",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "major.2",
+              "label": "Major Requirements",
+              "component": "major",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-c16b654940a596998de65610c1a9e2db1ebc94475a955e088c0c480e9bb3772c"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "english-content-course",
+                  "label": "English Content Course (6 courses)",
+                  "hours": {
+                    "min": 18.0,
+                    "max": 18.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it."
+                },
+                {
+                  "id": "mathematics-content-course",
+                  "label": "Mathematics Content Course (6 courses)",
+                  "hours": {
+                    "min": 18.0,
+                    "max": 20.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it."
+                },
+                {
+                  "id": "edml-498",
+                  "label": "EDML 498",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "B",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDML 498"
+                },
+                {
+                  "id": "edml-583",
+                  "label": "EDML 583",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDML 583"
+                },
+                {
+                  "id": "edml-573",
+                  "label": "EDML 573",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDML 573"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mathematics-science",
+          "label": "Mathematics/Science",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "major.3",
+              "label": "Major Requirements",
+              "component": "major",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-28353aed87456124df62cafaf95dba2d37580c612496314715354597d2fa48c3"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "mathematics-content-course.2",
+                  "label": "Mathematics Content Course (6 courses)",
+                  "hours": {
+                    "min": 18.0,
+                    "max": 20.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it."
+                },
+                {
+                  "id": "science-content-course",
+                  "label": "Science Content Course (6 courses)",
+                  "hours": {
+                    "min": 18.0,
+                    "max": 24.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it."
+                },
+                {
+                  "id": "edml-498.2",
+                  "label": "EDML 498",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "B",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDML 498"
+                },
+                {
+                  "id": "edml-583.2",
+                  "label": "EDML 583",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDML 583"
+                },
+                {
+                  "id": "edml-553",
+                  "label": "EDML 553",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDML 553"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mathematics-social-studies",
+          "label": "Mathematics/Social Studies",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "major.4",
+              "label": "Major Requirements",
+              "component": "major",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-e178bc96b5090dabafca3af427c92c0441e96866e1b3d1449db57828b7d2795c"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "social-studies-content-course",
+                  "label": "Social Studies Content Course (6 courses)",
+                  "hours": {
+                    "min": 18.0,
+                    "max": 18.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it."
+                },
+                {
+                  "id": "mathematics-content-course.3",
+                  "label": "Mathematics Content Course (6 courses)",
+                  "hours": {
+                    "min": 18.0,
+                    "max": 20.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it."
+                },
+                {
+                  "id": "edml-498.3",
+                  "label": "EDML 498",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "B",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDML 498"
+                },
+                {
+                  "id": "edml-583.3",
+                  "label": "EDML 583",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDML 583"
+                },
+                {
+                  "id": "edml-563",
+                  "label": "EDML 563",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDML 563"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "science-and-english",
+          "label": "Science and English",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "major.5",
+              "label": "Major Requirements",
+              "component": "major",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-9b7949b0ebd3b5d24f283bc728a02a2ab73f4f5f796826b115935e70ca68cdab"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "english-content-course.2",
+                  "label": "English Content Course (6 courses)",
+                  "hours": {
+                    "min": 18.0,
+                    "max": 18.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it."
+                },
+                {
+                  "id": "science-content-course.2",
+                  "label": "Science Content Course (6 courses)",
+                  "hours": {
+                    "min": 18.0,
+                    "max": 24.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it."
+                },
+                {
+                  "id": "edml-498.4",
+                  "label": "EDML 498",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "B",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDML 498"
+                },
+                {
+                  "id": "edml-553.2",
+                  "label": "EDML 553",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDML 553"
+                },
+                {
+                  "id": "edml-573.2",
+                  "label": "EDML 573",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDML 573"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "science-and-social-studies",
+          "label": "Science and Social Studies",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "major.6",
+              "label": "Major Requirements",
+              "component": "major",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-325eb25ca886d5fd05b42dbcc6e472917b08daa6567138a61dd8ec2cf2ae87b9"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "social-studies-content-course.2",
+                  "label": "Social Studies Content Course (6 courses)",
+                  "hours": {
+                    "min": 18.0,
+                    "max": 18.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it."
+                },
+                {
+                  "id": "science-content-course.3",
+                  "label": "Science Content Course (6 courses)",
+                  "hours": {
+                    "min": 18.0,
+                    "max": 24.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it."
+                },
+                {
+                  "id": "edml-598",
+                  "label": "EDML 598",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "B",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDML 598"
+                },
+                {
+                  "id": "edml-553.3",
+                  "label": "EDML 553",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDML 553"
+                },
+                {
+                  "id": "edml-563.2",
+                  "label": "EDML 563",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDML 563"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-rules",
+      "label": "Full rules for 2023-2024",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-c16b654940a596998de65610c1a9e2db1ebc94475a955e088c0c480e9bb3772c",
+        "source-28353aed87456124df62cafaf95dba2d37580c612496314715354597d2fa48c3",
+        "source-e178bc96b5090dabafca3af427c92c0441e96866e1b3d1449db57828b7d2795c",
+        "source-9b7949b0ebd3b5d24f283bc728a02a2ab73f4f5f796826b115935e70ca68cdab",
+        "source-325eb25ca886d5fd05b42dbcc6e472917b08daa6567138a61dd8ec2cf2ae87b9"
+      ],
+      "type": "manual",
+      "reason": "The 2023-2024 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.75,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-c16b654940a596998de65610c1a9e2db1ebc94475a955e088c0c480e9bb3772c",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2023-2024/2023_middle-ed-bs-math-engl_map.pdf",
+      "retrieved_at": "2026-12-29T17:35:52.333216Z",
+      "sha256": "addb153adf95720b1e2a18e650e2d40e39eb920d8c575b2bd2d2bd2efb4dcfc6"
+    },
+    {
+      "id": "source-28353aed87456124df62cafaf95dba2d37580c612496314715354597d2fa48c3",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2023-2024/2023_middle-ed-bs-math-sci_map.pdf",
+      "retrieved_at": "2026-12-29T17:35:53.475230Z",
+      "sha256": "a59ddde91a6aea1450e8161030488ac038c86eddae8ebb45dbf2ac6590c14587"
+    },
+    {
+      "id": "source-e178bc96b5090dabafca3af427c92c0441e96866e1b3d1449db57828b7d2795c",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2023-2024/2023_middle-ed-bs-math-ss_map.pdf",
+      "retrieved_at": "2026-12-29T17:35:54.615166Z",
+      "sha256": "b43c8bdc42f884b8d1b5d328ea17e2d95ed43392412dd588974184bf52178cae"
+    },
+    {
+      "id": "source-9b7949b0ebd3b5d24f283bc728a02a2ab73f4f5f796826b115935e70ca68cdab",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2023-2024/2023_middle-ed-bs-sci-engl_map.pdf",
+      "retrieved_at": "2026-12-29T17:35:55.751123Z",
+      "sha256": "1f0322fa5552dd831dea1bff421f20adc5092d119bfe3715925be6119722811b"
+    },
+    {
+      "id": "source-325eb25ca886d5fd05b42dbcc6e472917b08daa6567138a61dd8ec2cf2ae87b9",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2023-2024/2023_middle-ed-bs-sci-ss_map.pdf",
+      "retrieved_at": "2026-12-29T17:35:56.897578Z",
+      "sha256": "1305af665fecac14e8d8b16351219d4a0d1f5921709df924b7c515e6771a2363"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Read from one official source, the 2023-2024 major map. Course details, prerequisites and Carolina Core lists come from the current bulletin.",
+  "discrepancy_ids": []
+}

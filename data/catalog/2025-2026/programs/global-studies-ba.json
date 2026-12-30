@@ -1,0 +1,1026 @@
+{
+  "id": "global-studies-ba",
+  "year": "2025-2026",
+  "kind": "major",
+  "title": "Global Studies, B.A.",
+  "degree": "B.A.",
+  "college": "Arts and Sciences",
+  "total_hours": {
+    "min": 120.0,
+    "max": 120.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-93155ea517652fdd1f6fe97e24bf2ce07d84284d5bcf186504f2677bbc041e82"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "engl-101",
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 101"
+        },
+        {
+          "id": "core-arp",
+          "label": "Core ARP",
+          "hours": {
+            "min": 6.0,
+            "max": 8.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 6.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [],
+            "outcomes": [
+              "ARP"
+            ],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "foreign-language-or-other-carolina-core-req-4",
+          "label": "Foreign Language or other Carolina Core Req.4 (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 7.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it."
+        },
+        {
+          "id": "choose-a-course",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "anth-102",
+              "label": "ANTH 102",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ANTH 102"
+            },
+            {
+              "id": "geog-121",
+              "label": "GEOG 121",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "GEOG 121"
+            },
+            {
+              "id": "geog-210",
+              "label": "GEOG 210",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "GEOG 210"
+            },
+            {
+              "id": "ling-101",
+              "label": "LING 101",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "LING 101"
+            },
+            {
+              "id": "poli-101",
+              "label": "POLI 101",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "POLI 101"
+            },
+            {
+              "id": "relg-101",
+              "label": "RELG 101",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "RELG 101"
+            }
+          ]
+        },
+        {
+          "id": "carolina-core-course",
+          "label": "Carolina Core course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it."
+        },
+        {
+          "id": "engl-102",
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 102"
+        },
+        {
+          "id": "foreign-language-or-carolina-core-requirement",
+          "label": "Foreign Language or Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it."
+        },
+        {
+          "id": "carolina-core-requirement",
+          "label": "Carolina Core Requirement (3 courses)",
+          "hours": {
+            "min": 9.0,
+            "max": 11.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it."
+        },
+        {
+          "id": "carolina-core-requirement-or-elective",
+          "label": "Carolina Core Requirement or Elective (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it."
+        }
+      ]
+    },
+    {
+      "id": "college",
+      "label": "College Requirements",
+      "component": "college",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-93155ea517652fdd1f6fe97e24bf2ce07d84284d5bcf186504f2677bbc041e82"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "choose-a-course.2",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "anth-102.2",
+              "label": "ANTH 102",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ANTH 102"
+            },
+            {
+              "id": "geog-121.2",
+              "label": "GEOG 121",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "GEOG 121"
+            },
+            {
+              "id": "geog-210.2",
+              "label": "GEOG 210",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "GEOG 210"
+            },
+            {
+              "id": "ling-101.2",
+              "label": "LING 101",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "LING 101"
+            },
+            {
+              "id": "poli-101.2",
+              "label": "POLI 101",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "POLI 101"
+            },
+            {
+              "id": "relg-101.2",
+              "label": "RELG 101",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "RELG 101"
+            }
+          ]
+        },
+        {
+          "id": "history",
+          "label": "History",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it."
+        },
+        {
+          "id": "humanities-or-fine-arts",
+          "label": "Humanities or Fine Arts (3 courses)",
+          "hours": {
+            "min": 9.0,
+            "max": 9.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it."
+        }
+      ]
+    },
+    {
+      "id": "program",
+      "label": "Program Requirements",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-93155ea517652fdd1f6fe97e24bf2ce07d84284d5bcf186504f2677bbc041e82"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "minor-course-or-elective",
+          "label": "Minor Course or Elective (6 courses)",
+          "hours": {
+            "min": 18.0,
+            "max": 18.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it."
+        },
+        {
+          "id": "200-level-foreign-language",
+          "label": "200-Level Foreign Language (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it."
+        },
+        {
+          "id": "300-level-or-100-level-foreign-language",
+          "label": "300-Level or 100-Level Foreign Language (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it."
+        },
+        {
+          "id": "elective-or-100-level-of-2nd-foreign-language",
+          "label": "Elective or 100-Level of 2nd Foreign Language",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it."
+        },
+        {
+          "id": "free-electives",
+          "label": "Free electives",
+          "component": "elective",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "note": "Your college decides which electives it accepts.",
+          "type": "credits",
+          "required_hours": 4.0,
+          "fill_to_total": true,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "min_number": 101,
+                "max_number": 999
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "major",
+      "label": "Major Requirements",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-93155ea517652fdd1f6fe97e24bf2ce07d84284d5bcf186504f2677bbc041e82"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "global-studies-major-course",
+          "label": "Global Studies Major Course (8 courses)",
+          "hours": {
+            "min": 24.0,
+            "max": 24.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it."
+        }
+      ]
+    },
+    {
+      "id": "full-rules",
+      "label": "Full rules for 2025-2026",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-93155ea517652fdd1f6fe97e24bf2ce07d84284d5bcf186504f2677bbc041e82"
+      ],
+      "type": "manual",
+      "reason": "The 2025-2026 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.0,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [
+    {
+      "index": 1,
+      "items": [
+        {
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 101"
+          ],
+          "outcome": "CMW",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core ARP Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "outcome": "ARP",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Foreign Language or other Carolina Core Req.4",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "ANTH 102 or GEOG 121 or GEOG 210 or LING 101 or POLI 101 or RELG 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ANTH 102",
+            "GEOG 121",
+            "GEOG 210",
+            "LING 101",
+            "POLI 101",
+            "RELG 101"
+          ],
+          "outcome": "GSS",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "UNIV 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "UNIV 101"
+          ],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 2,
+      "items": [
+        {
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 102"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core ARP Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "outcome": "ARP",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Foreign Language or other Carolina Core Req.4",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "ANTH 102 or GEOG 121 or GEOG 210 or LING 101 or POLI 101 or RELG 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ANTH 102",
+            "GEOG 121",
+            "GEOG 210",
+            "LING 101",
+            "POLI 101",
+            "RELG 101"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "History",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 3,
+      "items": [
+        {
+          "label": "Global Studies Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Minor Course or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Foreign Language or Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Humanities or Fine Arts",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 4,
+      "items": [
+        {
+          "label": "200-Level Foreign Language",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Global Studies Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Minor Course or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 5,
+      "items": [
+        {
+          "label": "200-Level Foreign Language",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Global Studies Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Global Studies Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Minor Course or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 6,
+      "items": [
+        {
+          "label": "300-Level or 100-Level (2nd lang) Foreign Language",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Global Studies Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Minor Course or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Humanities or Fine Arts",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 7,
+      "items": [
+        {
+          "label": "300-Level or 100-Level (2nd lang) Foreign Language",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Global Studies Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Global Studies Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Minor Course or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Humanities or Fine Arts",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 8,
+      "items": [
+        {
+          "label": "Global Studies Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Minor Course or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective or 100-Level of 2nd Foreign Language",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 13.0,
+        "max": 13.0
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "source-93155ea517652fdd1f6fe97e24bf2ce07d84284d5bcf186504f2677bbc041e82",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2025-2026/2025_global-studies_map.pdf",
+      "retrieved_at": "2026-12-29T17:42:47.022796Z",
+      "sha256": "671a830c46690462bab32aef6b38ecfe9fa7c8f1aa3fa9e552d4efad2776113b"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Read from one official source, the 2025-2026 major map. Course details, prerequisites and Carolina Core lists come from the current bulletin.",
+  "discrepancy_ids": []
+}

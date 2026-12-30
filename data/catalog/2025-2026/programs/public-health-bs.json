@@ -1,0 +1,1187 @@
+{
+  "id": "public-health-bs",
+  "year": "2025-2026",
+  "kind": "major",
+  "title": "Public Health, B.S.",
+  "degree": "B.S.",
+  "college": "Public Health",
+  "total_hours": {
+    "min": 120.0,
+    "max": 120.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-bd136f41e659e0952c8c2e8afa54e9e25278718df8de3cb56be4730b629d3f10"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "engl-101",
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 101"
+        },
+        {
+          "id": "choose-a-course",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "math-122",
+              "label": "MATH 122",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 122"
+            },
+            {
+              "id": "math-141",
+              "label": "MATH 141",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 141"
+            }
+          ]
+        },
+        {
+          "id": "psyc-101",
+          "label": "PSYC 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "PSYC 101"
+        },
+        {
+          "id": "biol-101",
+          "label": "BIOL 101",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "BIOL 101"
+        },
+        {
+          "id": "engl-102",
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 102"
+        },
+        {
+          "id": "biol-102",
+          "label": "BIOL 102",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "BIOL 102"
+        },
+        {
+          "id": "carolina-core-requirement",
+          "label": "Carolina Core Requirement (2 courses)",
+          "hours": {
+            "min": 3.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it."
+        },
+        {
+          "id": "choose-a-course.2",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "stat-201",
+              "label": "STAT 201",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 201"
+            },
+            {
+              "id": "stat-205",
+              "label": "STAT 205",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 205"
+            }
+          ]
+        },
+        {
+          "id": "foreign-language-or-other-carolina-core-req-4",
+          "label": "Foreign language or other Carolina Core Req.4 (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 7.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it."
+        },
+        {
+          "id": "carolina-core-requirement-or-elective",
+          "label": "Carolina Core Requirement or Elective (3 courses)",
+          "hours": {
+            "min": 9.0,
+            "max": 9.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it."
+        },
+        {
+          "id": "pubh-498",
+          "label": "PUBH 498",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "PUBH 498"
+        }
+      ]
+    },
+    {
+      "id": "college",
+      "label": "College Requirements",
+      "component": "college",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-bd136f41e659e0952c8c2e8afa54e9e25278718df8de3cb56be4730b629d3f10"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "univ-101",
+          "label": "UNIV 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "UNIV 101"
+        },
+        {
+          "id": "socy-101",
+          "label": "SOCY 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "SOCY 101"
+        },
+        {
+          "id": "exsc-191",
+          "label": "EXSC 191",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EXSC 191"
+        },
+        {
+          "id": "pubh-302",
+          "label": "PUBH 302",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "PUBH 302"
+        },
+        {
+          "id": "epid-410",
+          "label": "EPID 410",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EPID 410"
+        }
+      ]
+    },
+    {
+      "id": "program",
+      "label": "Program Requirements",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-bd136f41e659e0952c8c2e8afa54e9e25278718df8de3cb56be4730b629d3f10"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "chem-111",
+          "label": "CHEM 111",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "CHEM 111"
+        },
+        {
+          "id": "chem-112",
+          "label": "CHEM 112",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "CHEM 112"
+        },
+        {
+          "id": "program-elective",
+          "label": "Program Elective (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 8.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it."
+        },
+        {
+          "id": "phys-201",
+          "label": "PHYS 201",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "PHYS 201"
+        },
+        {
+          "id": "natural-science-cognate",
+          "label": "Natural Science Cognate (3 courses)",
+          "hours": {
+            "min": 12.0,
+            "max": 12.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it."
+        }
+      ]
+    },
+    {
+      "id": "major",
+      "label": "Major Requirements",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-bd136f41e659e0952c8c2e8afa54e9e25278718df8de3cb56be4730b629d3f10"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "enhs-321",
+          "label": "ENHS 321",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENHS 321"
+        },
+        {
+          "id": "enhs-321-again",
+          "label": "ENHS 321, 1 more",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count."
+        },
+        {
+          "id": "hpeb-553",
+          "label": "HPEB 553",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "HPEB 553"
+        },
+        {
+          "id": "hspm-500",
+          "label": "HSPM 500",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "HSPM 500"
+        },
+        {
+          "id": "hpeb-300",
+          "label": "HPEB 300",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "HPEB 300"
+        },
+        {
+          "id": "hspm-412",
+          "label": "HSPM 412",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "HSPM 412"
+        },
+        {
+          "id": "choose-a-course.3",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "comd-500",
+              "label": "COMD 500",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "COMD 500"
+            },
+            {
+              "id": "exsc-410",
+              "label": "EXSC 410",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "EXSC 410"
+            }
+          ]
+        },
+        {
+          "id": "exsc-223",
+          "label": "EXSC 223",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EXSC 223"
+        },
+        {
+          "id": "hpeb-470",
+          "label": "HPEB 470",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "HPEB 470"
+        },
+        {
+          "id": "exsc-224",
+          "label": "EXSC 224",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EXSC 224"
+        }
+      ]
+    },
+    {
+      "id": "full-rules",
+      "label": "Full rules for 2025-2026",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-bd136f41e659e0952c8c2e8afa54e9e25278718df8de3cb56be4730b629d3f10"
+      ],
+      "type": "manual",
+      "reason": "The 2025-2026 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.0,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [
+    {
+      "index": 1,
+      "items": [
+        {
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 101"
+          ],
+          "outcome": "CMW",
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MATH 122 or MATH 141",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MATH 122",
+            "MATH 141"
+          ],
+          "outcome": "ARP",
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "PSYC 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PSYC 101"
+          ],
+          "outcome": "GSS",
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "BIOL 101",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "BIOL 101"
+          ],
+          "outcome": "SCI",
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "UNIV 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "UNIV 101"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 16.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 2,
+      "items": [
+        {
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 102"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "BIOL 102",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "BIOL 102"
+          ],
+          "outcome": "SCI",
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "CHEM 111",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "CHEM 111"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "SOCY 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "SOCY 101"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 17.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 3,
+      "items": [
+        {
+          "label": "EXSC 191",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "EXSC 191"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "PUBH 302",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PUBH 302"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "STAT 201 or STAT 205",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "STAT 201",
+            "STAT 205"
+          ],
+          "outcome": "ARP",
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "CHEM 112",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "CHEM 112"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Foreign language or other Carolina Core Req.4",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 16.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 4,
+      "items": [
+        {
+          "label": "Program Elective (300-level or above)",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "PHYS 201",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "PHYS 201"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Foreign language or other Carolina Core Req.4",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 16.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 5,
+      "items": [
+        {
+          "label": "ENHS 321",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENHS 321"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "EPID 410",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "EPID 410"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "HPEB 553",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "HPEB 553"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Program Elective (300-level or above)",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement (only if needed to meet Carolina Core requirements)",
+          "hours": {
+            "min": 0.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 12.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 6,
+      "items": [
+        {
+          "label": "ENHS 321",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENHS 321"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "HSPM 500",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "HSPM 500"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "HPEB 300",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "HPEB 300"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Natural Science Cognate",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 16.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 7,
+      "items": [
+        {
+          "label": "HSPM 412",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "HSPM 412"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "COMD 500 or EXSC 410",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "COMD 500",
+            "EXSC 410"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "EXSC 223",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "EXSC 223"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Natural Science Cognate",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 14.0,
+        "max": 14.0
+      }
+    },
+    {
+      "index": 8,
+      "items": [
+        {
+          "label": "HPEB 470",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "HPEB 470"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "PUBH 498",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PUBH 498"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "EXSC 224",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "EXSC 224"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Natural Science Cognate",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 14.0,
+        "max": 14.0
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "source-bd136f41e659e0952c8c2e8afa54e9e25278718df8de3cb56be4730b629d3f10",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2025-2026/2025_pubh-bs_map.pdf",
+      "retrieved_at": "2026-12-29T17:44:26.120500Z",
+      "sha256": "183d12f6f7355a86e2ff42c7c9b7c80d0af44b98f7eab0d4f61f2922d93debd8"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Read from one official source, the 2025-2026 major map. Course details, prerequisites and Carolina Core lists come from the current bulletin.",
+  "discrepancy_ids": []
+}

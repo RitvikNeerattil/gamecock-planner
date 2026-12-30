@@ -123,7 +123,22 @@ class _Builder:
 
     def nodes(self, slot: _Slot, printed: list[HourRange]) -> list[RequirementNode]:
         if slot.courses:
-            return [self._course(slot, hours) for hours in printed]
+            # Credit for one course usually counts once, so more slots than courses is a rule
+            # about repeating it, which the map does not explain.
+            once, again = printed[: len(slot.courses)], printed[len(slot.courses) :]
+            nodes = [self._course(slot, hours) for hours in once]
+            if again:
+                nodes.append(
+                    ManualNode(
+                        id=self.node_id(f"{slot.label} again"),
+                        label=f"{slot.label[:80]}, {len(again)} more",
+                        hours=_sum(again),
+                        min_grade=slot.grade,
+                        reason="The major map lists this course more than once. Ask your advisor "
+                        "how repeated semesters count.",
+                    )
+                )
+            return nodes
         hours = _sum(printed)
         if slot.elective:
             return [
