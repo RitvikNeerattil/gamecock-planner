@@ -506,3 +506,37 @@ class TestPathsOfUnequalHours:
         else:
             assert (first.type, first.label) == ("manual", "Concentrations")
             assert all(path.optional for path in root.children[1:])
+
+
+class TestPlacement:
+    """Language minors say what replaces the courses that a student placed out of."""
+
+    REFERENCE = Reference(hours={f"RUSS {n}": hours(3) for n in (201, 202, 280)})
+    CREDITS = (
+        "Students who place out of RUSS 201-202 can replace those 6 credits with 6 RUSS credits "
+        "at the 300-500 level."
+    )
+    COURSE = (
+        "Students who place out of the RUSS 280 requirement should replace it with another RUSS "
+        "course equal to or above their level of placement."
+    )
+
+    def major(self, rows, note):
+        body = page(f"## Major Requirements\n{rows}\n{note} |")
+        return parse_program(body, year="2026-2027", reference=self.REFERENCE)[0].requirements[0]
+
+    def test_credits_are_replaced_together(self):
+        major = self.major("RUSS 201 | 3\nRUSS 202 | 3\nRUSS 280 | 3", self.CREDITS)
+        assert shape(major) == (
+            "all(1 of (all(RUSS 201, RUSS 202) | 6h of [RUSS 300-599]), RUSS 280)"
+        )
+        assert [n.fallback for n in major.children[0].children] == [False, True]
+        assert "placed out of RUSS 201 and RUSS 202" in major.children[0].children[1].note
+
+    def test_a_course_is_replaced_by_a_higher_one(self):
+        major = self.major("RUSS 201 | 3\nRUSS 280 | 3", self.COURSE)
+        assert shape(major) == "all(RUSS 201, 1 of (all(RUSS 280) | 1 of [RUSS 281-999]))"
+
+    @pytest.mark.parametrize("rows", ["MATH 141 | 3", "RUSS 201 | 3\nRUSS 280 | 3"])
+    def test_a_rule_that_does_not_fit_the_courses_stays_with_the_advisor(self, rows):
+        assert shape(self.major(rows, self.CREDITS)).endswith("ask(Course substitution))")

@@ -256,6 +256,20 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
             }
           }
         },
@@ -275,6 +289,20 @@
           "places": {
             "n": 1,
             "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
               "courses": [],
               "ranges": [
                 {
@@ -443,9 +471,49 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it. See note 7 there.",
+          "reason": "The notes of the major map list the courses that fill this slot. See note 7 there.",
           "places": {
-            "n": 2
+            "n": 2,
+            "filter": {
+              "courses": [
+                "CSCE 102",
+                "CSCE 106",
+                "CSCE 145",
+                "CSCE 146",
+                "ENCP 201",
+                "ECIV 201",
+                "EMCH 201",
+                "ITEC 104",
+                "CSCE 104",
+                "ITEC 352"
+              ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [
+                "CSCE 102",
+                "CSCE 106",
+                "CSCE 145",
+                "CSCE 146",
+                "ENCP 201",
+                "ECIV 201",
+                "EMCH 201",
+                "ITEC 104",
+                "CSCE 104",
+                "ITEC 352"
+              ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
           }
         },
         {
@@ -474,9 +542,119 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it. See note 8 there.",
+          "reason": "The notes of the major map list the courses that fill this slot. See note 8 there.",
           "places": {
-            "n": 3
+            "n": 3,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "ASTR",
+                  "min_number": 101,
+                  "max_number": 599
+                },
+                {
+                  "subject": "BIOL",
+                  "min_number": 110,
+                  "max_number": 690
+                },
+                {
+                  "subject": "CHEM",
+                  "min_number": 101,
+                  "max_number": 659
+                },
+                {
+                  "subject": "ENVR",
+                  "min_number": 101,
+                  "max_number": 572
+                },
+                {
+                  "subject": "GEOL",
+                  "min_number": 101,
+                  "max_number": 699
+                },
+                {
+                  "subject": "MATH",
+                  "min_number": 151,
+                  "max_number": 599
+                },
+                {
+                  "subject": "MSCI",
+                  "min_number": 101,
+                  "max_number": 627
+                },
+                {
+                  "subject": "PHYS",
+                  "min_number": 101,
+                  "max_number": 599
+                },
+                {
+                  "subject": "STAT",
+                  "min_number": 506,
+                  "max_number": 650
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "ASTR",
+                  "min_number": 101,
+                  "max_number": 599
+                },
+                {
+                  "subject": "BIOL",
+                  "min_number": 110,
+                  "max_number": 690
+                },
+                {
+                  "subject": "CHEM",
+                  "min_number": 101,
+                  "max_number": 659
+                },
+                {
+                  "subject": "ENVR",
+                  "min_number": 101,
+                  "max_number": 572
+                },
+                {
+                  "subject": "GEOL",
+                  "min_number": 101,
+                  "max_number": 699
+                },
+                {
+                  "subject": "MATH",
+                  "min_number": 151,
+                  "max_number": 599
+                },
+                {
+                  "subject": "MSCI",
+                  "min_number": 101,
+                  "max_number": 627
+                },
+                {
+                  "subject": "PHYS",
+                  "min_number": 101,
+                  "max_number": 599
+                },
+                {
+                  "subject": "STAT",
+                  "min_number": 506,
+                  "max_number": 650
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
           }
         },
         {

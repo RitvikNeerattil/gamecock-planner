@@ -6,8 +6,8 @@ import { auditDegree } from "../api/client";
 import type { AppliedCourse, AuditNode, AuditStatus, ProgramAudit } from "../api/types";
 import { useRequest } from "../api/use-request";
 import {
-  advisorItems, hoursLeft, isDone, needsAdvisor, nodeKey, pickablePaths, readableWarning, sectionsOf,
-  sectionStatus, splitOptions, STATUS, withoutWrappers, type Section,
+  advisorItems, hoursLeft, isDone, keysInside, needsAdvisor, nodeKey, pickablePaths, readableWarning,
+  sectionsOf, sectionStatus, splitOptions, STATUS, withoutWrappers, type Section,
 } from "../domain/audit";
 import { formatHours, hoursText } from "../domain/courses";
 import { usePlanner } from "../planner-context";
@@ -63,7 +63,9 @@ function PathPicker({ node, programId }: { node: AuditNode; programId: string })
   if (!paths.length) return null;
   const siblings = node.children.map((child) => nodeKey(programId, child));
   const picked = siblings.find((key) => session.choices.includes(key)) ?? null;
-  const pick = (key: string | null) => dispatch({ type: "choice-made", siblings, key });
+  // A pick inside another option would contradict this one.
+  const pick = (key: string | null) =>
+    dispatch({ type: "choice-made", siblings: keysInside(node, programId), key });
   return (
     <Disclosure summary={picked ? "Change the option you picked" : "Pick the option you want"}>
       <fieldset className="picker">

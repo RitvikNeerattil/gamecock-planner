@@ -90,8 +90,8 @@
           }
         },
         {
-          "id": "carolina-core-ghs-course",
-          "label": "Carolina Core GHS course",
+          "id": "choose-a-course",
+          "label": "Choose a course",
           "hours": {
             "min": 3.0,
             "max": 3.0
@@ -100,22 +100,30 @@
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "manual",
-          "reason": "The major map suggests HIST 111 or HIST 112 for this slot.",
-          "places": {
-            "n": 1,
-            "filter": {
-              "courses": [],
-              "ranges": [],
-              "outcomes": [
-                "GHS"
-              ],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "hist-111",
+              "label": "HIST 111",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "HIST 111"
+            },
+            {
+              "id": "hist-112",
+              "label": "HIST 112",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "HIST 112"
             }
-          }
+          ]
         },
         {
           "id": "carolina-core-course",
@@ -133,6 +141,26 @@
           "places": {
             "n": 1,
             "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
               "courses": [],
               "ranges": [],
               "outcomes": [
@@ -170,7 +198,7 @@
           "course": "ENGL 102"
         },
         {
-          "id": "choose-a-course",
+          "id": "choose-a-course.2",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -234,16 +262,7 @@
               "courses": [],
               "ranges": [],
               "outcomes": [
-                "AIU",
-                "ARP",
-                "CMS",
-                "CMW",
-                "GFL",
-                "GHS",
-                "GSS",
-                "INF",
-                "SCI",
-                "VSR"
+                "SCI"
               ],
               "match": "any",
               "bundle_companions": false,
@@ -253,8 +272,8 @@
           }
         },
         {
-          "id": "carolina-core-gss-course",
-          "label": "Carolina Core GSS course",
+          "id": "choose-a-course.3",
+          "label": "Choose a course",
           "hours": {
             "min": 3.0,
             "max": 3.0
@@ -263,22 +282,50 @@
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "manual",
-          "reason": "The major map suggests GEOG 103 or GEOG 221 or POLI 101 or POLI 201 for this slot.",
-          "places": {
-            "n": 1,
-            "filter": {
-              "courses": [],
-              "ranges": [],
-              "outcomes": [
-                "GSS"
-              ],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "geog-103",
+              "label": "GEOG 103",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "GEOG 103"
+            },
+            {
+              "id": "geog-221",
+              "label": "GEOG 221",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "GEOG 221"
+            },
+            {
+              "id": "poli-101",
+              "label": "POLI 101",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "POLI 101"
+            },
+            {
+              "id": "poli-201",
+              "label": "POLI 201",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "POLI 201"
             }
-          }
+          ]
         },
         {
           "id": "carolina-core-cms-vsr-requirement",
@@ -296,6 +343,18 @@
           "places": {
             "n": 1,
             "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "CMS",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
               "courses": [],
               "ranges": [],
               "outcomes": [
@@ -386,7 +445,7 @@
           "course": "MATH 222"
         },
         {
-          "id": "choose-a-course.2",
+          "id": "choose-a-course.4",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -432,7 +491,7 @@
           ]
         },
         {
-          "id": "choose-a-course.3",
+          "id": "choose-a-course.5",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -481,7 +540,7 @@
           ]
         },
         {
-          "id": "choose-a-course.4",
+          "id": "choose-a-course.6",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -664,7 +723,7 @@
           "course": "EDEX 523"
         },
         {
-          "id": "choose-a-course.5",
+          "id": "choose-a-course.7",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -713,7 +772,7 @@
           ]
         },
         {
-          "id": "choose-a-course.6",
+          "id": "choose-a-course.8",
           "label": "Choose 2 courses",
           "hours": {
             "min": 6.0,

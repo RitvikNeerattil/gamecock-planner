@@ -1794,6 +1794,126 @@
                   "source_ids": [],
                   "type": "manual",
                   "reason": "The bulletin asks for more hours here than the courses it lists."
+                },
+                {
+                  "id": "choose-an-emphasis",
+                  "label": "Choose an emphasis",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "music-education-choral",
+                      "label": "Music Education - Choral",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "music-education-choral-rules",
+                          "label": "Courses of this emphasis",
+                          "hours": {
+                            "min": 0.0,
+                            "max": 0.0
+                          },
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [
+                            "source-f75bbf870f7d4d976ca209f175dd63f937aa4bb884e7bd089dab3cc5414e3e2b"
+                          ],
+                          "type": "manual",
+                          "reason": "This emphasis has a major map of its own. The bulletin does not say which of the courses here belong to it. Ask your advisor."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "music-education-instrumental-percussion",
+                      "label": "Music Education - Instrumental (Percussion)",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "music-education-instrumental-percussion-rules",
+                          "label": "Courses of this emphasis",
+                          "hours": {
+                            "min": 0.0,
+                            "max": 0.0
+                          },
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [
+                            "source-66785355ebe02d0b3691793f3d5530622e43e729ca395fdd46f42c3d14be9f16"
+                          ],
+                          "type": "manual",
+                          "reason": "This emphasis has a major map of its own. The bulletin does not say which of the courses here belong to it. Ask your advisor."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "music-education-instrumental-strings",
+                      "label": "Music Education - Instrumental (Strings)",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "music-education-instrumental-strings-rules",
+                          "label": "Courses of this emphasis",
+                          "hours": {
+                            "min": 0.0,
+                            "max": 0.0
+                          },
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [
+                            "source-87dc4deba65deebda80336a81dd945e7b479df1f0024db614dad7c6c6ce35ce2"
+                          ],
+                          "type": "manual",
+                          "reason": "This emphasis has a major map of its own. The bulletin does not say which of the courses here belong to it. Ask your advisor."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "music-education-instrumental-winds",
+                      "label": "Music Education - Instrumental (Winds)",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "music-education-instrumental-winds-rules",
+                          "label": "Courses of this emphasis",
+                          "hours": {
+                            "min": 0.0,
+                            "max": 0.0
+                          },
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [
+                            "source-fe653dd0f7b8328d57c145ef85d4299f781915e1111d059acfc8b5a1e567a43b"
+                          ],
+                          "type": "manual",
+                          "reason": "This emphasis has a major map of its own. The bulletin does not say which of the courses here belong to it. Ask your advisor."
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
@@ -4414,7 +4534,11 @@
             "max": 16.0
           }
         }
-      ]
+      ],
+      "total_hours": {
+        "min": 128.0,
+        "max": 128.0
+      }
     },
     {
       "node_ids": [
@@ -5161,7 +5285,3495 @@
             "max": 18.0
           }
         }
-      ]
+      ],
+      "total_hours": {
+        "min": 128.0,
+        "max": 128.0
+      }
+    },
+    {
+      "node_ids": [
+        "music-education-choral"
+      ],
+      "terms": [
+        {
+          "index": 1,
+          "items": [
+            {
+              "label": "ENGL 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 101"
+              ],
+              "outcome": "CMW",
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 125 or MUSC 129",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 125",
+                "MUSC 129"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 111A or MUSC 111Z",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 111A",
+                "MUSC 111Z"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 155 or MUED 165",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 155",
+                "MUED 165"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 117",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 117"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 100",
+              "hours": {
+                "min": 0.0,
+                "max": 0.0
+              },
+              "courses": [
+                "MUSC 100"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "MUSC 278",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 278"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Foreign Language or other Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 18.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 2,
+          "items": [
+            {
+              "label": "ENGL 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 102"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 125 or MUSC 129",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 125",
+                "MUSC 129"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 111A or MUSC 111Z",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 111A",
+                "MUSC 111Z"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 156 or MUED 166",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 156",
+                "MUED 166"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 115",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUSC 115"
+              ],
+              "outcome": "AIU",
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 118",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 118"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 100",
+              "hours": {
+                "min": 0.0,
+                "max": 0.0
+              },
+              "courses": [
+                "MUSC 100"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "MUSC 100L",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 100L"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Foreign Language or other Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 16.0
+          }
+        },
+        {
+          "index": 3,
+          "items": [
+            {
+              "label": "MUSC 125 or MUSC 129",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 125",
+                "MUSC 129"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 111A or MUSC 111Z",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 111A",
+                "MUSC 111Z"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 355 or MUED 265",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 355",
+                "MUED 265"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 215",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUSC 215"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 217",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 217"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 200",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 200"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 16.0
+          }
+        },
+        {
+          "index": 4,
+          "items": [
+            {
+              "label": "MUSC 353",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUSC 353"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 125 or MUSC 129",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 125",
+                "MUSC 129"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 111A or MUSC 111Z",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 111A",
+                "MUSC 111Z"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 356 or MUED 266",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 356",
+                "MUED 266"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 218",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 218"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "EDTE 201",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "EDTE 201"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Theory Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "MUSC 100A",
+              "hours": {
+                "min": 0.0,
+                "max": 0.0
+              },
+              "courses": [
+                "MUSC 100A"
+              ],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 18.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 5,
+          "items": [
+            {
+              "label": "MUSC 354",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUSC 354"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 125 or MUSC 129",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 125",
+                "MUSC 129"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 130A",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 130A"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 311A or MUSC 311Z",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 311A",
+                "MUSC 311Z"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 577",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 577"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 333",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 333"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 107",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 107"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 16.0
+          }
+        },
+        {
+          "index": 6,
+          "items": [
+            {
+              "label": "MUSC 445 or MUSC 544 or MUSC 546",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUSC 445",
+                "MUSC 544",
+                "MUSC 546"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 125 or MUSC 129",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 125",
+                "MUSC 129"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 311A or MUSC 311Z",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 311A",
+                "MUSC 311Z"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 335",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 335"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 335L",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 335L"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 465",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 465"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 465P",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 465P"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "EDPY 401",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "EDPY 401"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Theory Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 18.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 7,
+          "items": [
+            {
+              "label": "MUSC 125 or MUSC 129",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 125",
+                "MUSC 129"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 311A or MUSC 311Z",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 311A",
+                "MUSC 311Z"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 467",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUED 467"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 467P",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 467P"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 359",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 359"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "EDRD 500 or EDEX 581",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "EDRD 500",
+                "EDEX 581"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 18.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 8,
+          "items": [
+            {
+              "label": "MUED 477",
+              "hours": {
+                "min": 12.0,
+                "max": 12.0
+              },
+              "courses": [
+                "MUED 477"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 12.0,
+            "max": 12.0
+          }
+        }
+      ],
+      "total_hours": {
+        "min": 132.0,
+        "max": 132.0
+      }
+    },
+    {
+      "node_ids": [
+        "music-education-instrumental-percussion"
+      ],
+      "terms": [
+        {
+          "index": 1,
+          "items": [
+            {
+              "label": "ENGL 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 101"
+              ],
+              "outcome": "CMW",
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 123",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 123"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 111",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 111"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 155",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 155"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 165",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 165"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 117",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 117"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 100",
+              "hours": {
+                "min": 0.0,
+                "max": 0.0
+              },
+              "courses": [
+                "MUSC 100"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or other Carolina Core Req.4",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 2,
+          "items": [
+            {
+              "label": "ENGL 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 102"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 124",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 124"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 111",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 111"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 156",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 156"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 115",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUSC 115"
+              ],
+              "outcome": "AIU",
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 118",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 118"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 100",
+              "hours": {
+                "min": 0.0,
+                "max": 0.0
+              },
+              "courses": [
+                "MUSC 100"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "MUSC 100L",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 100L"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or other Carolina Core Req.4",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 16.0
+          }
+        },
+        {
+          "index": 3,
+          "items": [
+            {
+              "label": "MUSC 123",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 123"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 111",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 111"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 105A or MUED 105P or MUED 106A or MUED 106D",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 105A",
+                "MUED 105P",
+                "MUED 106A",
+                "MUED 106D"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 200",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 200"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "MUSC 215",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUSC 215"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 217",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 217"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "EDTE 201",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "EDTE 201"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 18.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 4,
+          "items": [
+            {
+              "label": "MUSC 353",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUSC 353"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 124",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 124"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 111",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 111"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 105A or MUED 105P or MUED 106A or MUED 106D",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 105A",
+                "MUED 105P",
+                "MUED 106A",
+                "MUED 106D"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Theory Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 218",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 218"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "EDPY 401",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "EDPY 401"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "MUSC 100A",
+              "hours": {
+                "min": 0.0,
+                "max": 0.0
+              },
+              "courses": [
+                "MUSC 100A"
+              ],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 5,
+          "items": [
+            {
+              "label": "MUSC 354",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUSC 354"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 124",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 124"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 311",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 311"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 333",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 333"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 105A or MUED 105P or MUED 106A or MUED 106D",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 105A",
+                "MUED 105P",
+                "MUED 106A",
+                "MUED 106D"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 551",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 551"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Theory Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 6,
+          "items": [
+            {
+              "label": "MUSC 445 or MUSC 544 or MUSC 546",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUSC 445",
+                "MUSC 544",
+                "MUSC 546"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 124",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 124"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 130A",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 130A"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 311",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 311"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 105A or MUED 105P or MUED 106A or MUED 106D",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 105A",
+                "MUED 105P",
+                "MUED 106A",
+                "MUED 106D"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 334",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 334"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 358",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 358"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 552",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 552"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 568",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 568"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 16.0
+          }
+        },
+        {
+          "index": 7,
+          "items": [
+            {
+              "label": "MUSC 124",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 124"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 311",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 311"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 105A or MUED 105P or MUED 106A or MUED 106D",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 105A",
+                "MUED 105P",
+                "MUED 106A",
+                "MUED 106D"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 360P",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 360P"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 465 or MUED 465P or MUED 454",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUED 465",
+                "MUED 465P",
+                "MUED 454"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "EDRD 500 or EDEX 581",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "EDRD 500",
+                "EDEX 581"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Advising option",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 8,
+          "items": [
+            {
+              "label": "MUED 477",
+              "hours": {
+                "min": 12.0,
+                "max": 12.0
+              },
+              "courses": [
+                "MUED 477"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 12.0,
+            "max": 12.0
+          }
+        }
+      ],
+      "total_hours": {
+        "min": 132.0,
+        "max": 132.0
+      }
+    },
+    {
+      "node_ids": [
+        "music-education-instrumental-strings"
+      ],
+      "terms": [
+        {
+          "index": 1,
+          "items": [
+            {
+              "label": "ENGL 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 101"
+              ],
+              "outcome": "CMW",
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 126",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 126"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 111",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 111"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 104",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 104"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 155",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 155"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 117",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 117"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 100",
+              "hours": {
+                "min": 0.0,
+                "max": 0.0
+              },
+              "courses": [
+                "MUSC 100"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or other Carolina Core Req.5",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 2,
+          "items": [
+            {
+              "label": "ENGL 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 102"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 126",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 126"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 111",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 111"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 104",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 104"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 156",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 156"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 200",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 200"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "MUSC 115",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUSC 115"
+              ],
+              "outcome": "AIU",
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 118",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 118"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 100",
+              "hours": {
+                "min": 0.0,
+                "max": 0.0
+              },
+              "courses": [
+                "MUSC 100"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "MUSC 100L",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 100L"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or other Carolina Core Req.5",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 18.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 3,
+          "items": [
+            {
+              "label": "MUSC 126",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 126"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 111",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 111"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 104",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 104"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 360",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 360"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 215",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUSC 215"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 217",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 217"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Advising option",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 4,
+          "items": [
+            {
+              "label": "MUSC 353",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUSC 353"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 126",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 126"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 111",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 111"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 101A",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 101A"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Theory Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 218",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 218"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "EDTE 201",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "EDTE 201"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "MUSC 100A",
+              "hours": {
+                "min": 0.0,
+                "max": 0.0
+              },
+              "courses": [
+                "MUSC 100A"
+              ],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 5,
+          "items": [
+            {
+              "label": "MUSC 354",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUSC 354"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 126",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 126"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 130A",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 130A"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 311",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 311"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 333",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 333"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 165",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 165"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 533",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 533"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 533P",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 533P"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 551",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 551"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 16.0
+          }
+        },
+        {
+          "index": 6,
+          "items": [
+            {
+              "label": "MUSC 445 or MUSC 544 or MUSC 546",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUSC 445",
+                "MUSC 544",
+                "MUSC 546"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 126",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 126"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 311",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 311"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 334",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 334"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 534",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 534"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 534P",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 534P"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "EDPY 401",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "EDPY 401"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Theory Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 7,
+          "items": [
+            {
+              "label": "MUSC 126",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 126"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 311",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 311"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 465 or MUED 465P or MUED 454",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUED 465",
+                "MUED 465P",
+                "MUED 454"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "EDRD 500 or EDEX 581",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "EDRD 500",
+                "EDEX 581"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 18.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 8,
+          "items": [
+            {
+              "label": "MUED 477",
+              "hours": {
+                "min": 12.0,
+                "max": 12.0
+              },
+              "courses": [
+                "MUED 477"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 12.0,
+            "max": 12.0
+          }
+        }
+      ],
+      "total_hours": {
+        "min": 132.0,
+        "max": 132.0
+      }
+    },
+    {
+      "node_ids": [
+        "music-education-instrumental-winds"
+      ],
+      "terms": [
+        {
+          "index": 1,
+          "items": [
+            {
+              "label": "ENGL 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 101"
+              ],
+              "outcome": "CMW",
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 123",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 123"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 111",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 111"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 155",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 155"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 165",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 165"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 117",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 117"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 100",
+              "hours": {
+                "min": 0.0,
+                "max": 0.0
+              },
+              "courses": [
+                "MUSC 100"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or other Carolina Core Req.t",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 2,
+          "items": [
+            {
+              "label": "ENGL 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 102"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 124 or MUSC 133",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 124",
+                "MUSC 133"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 111",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 111"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 156",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 156"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 115",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUSC 115"
+              ],
+              "outcome": "AIU",
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 118",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 118"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 100",
+              "hours": {
+                "min": 0.0,
+                "max": 0.0
+              },
+              "courses": [
+                "MUSC 100"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "MUSC 100L",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 100L"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or other Carolina Core Req.5",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 16.0
+          }
+        },
+        {
+          "index": 3,
+          "items": [
+            {
+              "label": "MUSC 123",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 123"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 111",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 111"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 105A or MUED 105P or MUED 106A or MUED 106D",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 105A",
+                "MUED 105P",
+                "MUED 106A",
+                "MUED 106D"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 200",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 200"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "MUSC 215",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUSC 215"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 217",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 217"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "EDTE 201",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "EDTE 201"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Advising option",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 18.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 4,
+          "items": [
+            {
+              "label": "MUSC 353",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUSC 353"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 124 or MUSC 133",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 124",
+                "MUSC 133"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 111",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 111"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 105A or MUED 105P or MUED 106A or MUED 106D",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 105A",
+                "MUED 105P",
+                "MUED 106A",
+                "MUED 106D"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Theory Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 218",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 218"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "EDPY 401",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "EDPY 401"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "MUSC 100A",
+              "hours": {
+                "min": 0.0,
+                "max": 0.0
+              },
+              "courses": [
+                "MUSC 100A"
+              ],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 5,
+          "items": [
+            {
+              "label": "MUSC 354",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUSC 354"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 124 or MUSC 133",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 124",
+                "MUSC 133"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 311",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 311"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 333",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 333"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 105A or MUED 105P or MUED 106A or MUED 106D",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 105A",
+                "MUED 105P",
+                "MUED 106A",
+                "MUED 106D"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 551",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 551"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Theory Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 6,
+          "items": [
+            {
+              "label": "MUSC 445 or MUSC 544 or MUSC 546",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUSC 445",
+                "MUSC 544",
+                "MUSC 546"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 124 or MUSC 133",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 124",
+                "MUSC 133"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 130A",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 130A"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 311",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 311"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 105A or MUED 105P or MUED 106A or MUED 106D",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUED 105A",
+                "MUED 105P",
+                "MUED 106A",
+                "MUED 106D"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 334",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 334"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 360",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 360"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 552",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 552"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 568",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 568"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 16.0
+          }
+        },
+        {
+          "index": 7,
+          "items": [
+            {
+              "label": "MUSC 124 or MUSC 133",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "MUSC 124",
+                "MUSC 133"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUSC 311",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUSC 311"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 465 or MUED 465P or MUED 454",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MUED 465",
+                "MUED 465P",
+                "MUED 454"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MUED 358",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "MUED 358"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "EDRD 500 or EDEX 581",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "EDRD 500",
+                "EDEX 581"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 8,
+          "items": [
+            {
+              "label": "MUED 477",
+              "hours": {
+                "min": 12.0,
+                "max": 12.0
+              },
+              "courses": [
+                "MUED 477"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 12.0,
+            "max": 12.0
+          }
+        }
+      ],
+      "total_hours": {
+        "min": 132.0,
+        "max": 132.0
+      }
     },
     {
       "node_ids": [
@@ -5893,7 +9505,11 @@
             "max": 16.0
           }
         }
-      ]
+      ],
+      "total_hours": {
+        "min": 128.0,
+        "max": 128.0
+      }
     },
     {
       "node_ids": [
@@ -6666,7 +10282,11 @@
             "max": 18.0
           }
         }
-      ]
+      ],
+      "total_hours": {
+        "min": 128.0,
+        "max": 128.0
+      }
     },
     {
       "node_ids": [
@@ -7419,7 +11039,11 @@
             "max": 18.0
           }
         }
-      ]
+      ],
+      "total_hours": {
+        "min": 128.0,
+        "max": 128.0
+      }
     },
     {
       "node_ids": [
@@ -8164,7 +11788,11 @@
             "max": 18.0
           }
         }
-      ]
+      ],
+      "total_hours": {
+        "min": 128.0,
+        "max": 128.0
+      }
     },
     {
       "node_ids": [
@@ -8911,7 +12539,11 @@
             "max": 18.0
           }
         }
-      ]
+      ],
+      "total_hours": {
+        "min": 128.0,
+        "max": 128.0
+      }
     },
     {
       "node_ids": [
@@ -9681,7 +13313,11 @@
             "max": 17.0
           }
         }
-      ]
+      ],
+      "total_hours": {
+        "min": 128.0,
+        "max": 128.0
+      }
     }
   ],
   "sources": [
@@ -9799,7 +13435,7 @@
     }
   ],
   "trust": "ingested",
-  "trust_note": "Major maps name 52 of the 73 courses these requirements name, with the same minimum grade. Official sources differ on 14 points, still open. An advisor has to check 73 rules. No reviewer has confirmed every rule against two sources.",
+  "trust_note": "Major maps name 52 of the 73 courses these requirements name, with the same minimum grade. Official sources differ on 14 points, still open. An advisor has to check 77 rules. No reviewer has confirmed every rule against two sources.",
   "discrepancy_ids": [
     "music-bm-course-4348660b79df43",
     "music-bm-grade-ec83f58d179636",

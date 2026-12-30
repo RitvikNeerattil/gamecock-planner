@@ -71,6 +71,26 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
             }
           }
         },
@@ -90,6 +110,26 @@
           "places": {
             "n": 1,
             "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
               "courses": [],
               "ranges": [],
               "outcomes": [
@@ -160,6 +200,26 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
             }
           }
         },
@@ -205,7 +265,7 @@
         },
         {
           "id": "advising-option-if-needed",
-          "label": "Advising option, if needed",
+          "label": "Advising option",
           "hours": {
             "min": 0.0,
             "max": 3.0
@@ -215,7 +275,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map lists this for students who still need it. Ask your advisor."
+          "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. See note 4 there. Ask your advisor."
         },
         {
           "id": "choose-a-course",
@@ -271,6 +331,20 @@
           "places": {
             "n": 1,
             "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
               "courses": [],
               "ranges": [
                 {
@@ -346,6 +420,20 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
             }
           }
         },
@@ -366,6 +454,20 @@
           "places": {
             "n": 2,
             "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
               "courses": [],
               "ranges": [
                 {

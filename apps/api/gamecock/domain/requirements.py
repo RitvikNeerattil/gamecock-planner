@@ -179,6 +179,11 @@ class Places(Model):
         default=None,
         description="Courses that could fill a place. None when the source gives no hint.",
     )
+    assume: CourseFilter | None = Field(
+        default=None,
+        description="Credit that a plan may assume to fill a place. None when only the student "
+        "or an advisor can say what fills it.",
+    )
 
 
 class ManualNode(NodeBase):

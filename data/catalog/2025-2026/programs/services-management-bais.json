@@ -97,6 +97,26 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
             }
           }
         },
@@ -134,6 +154,26 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
             }
           }
         },
@@ -153,6 +193,26 @@
           "places": {
             "n": 1,
             "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
               "courses": [],
               "ranges": [],
               "outcomes": [
@@ -217,6 +277,20 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
             }
           }
         },
@@ -232,7 +306,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map lists this for students who still need it. Ask your advisor."
+          "reason": "The major map lists this for students who still need it. See notes 3 and 5 there. Ask your advisor."
         },
         {
           "id": "hrsm-497",
@@ -321,9 +395,35 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it. See note 6 there.",
+          "reason": "The notes of the major map list the courses that fill this slot. See note 6 there.",
           "places": {
-            "n": 1
+            "n": 1,
+            "filter": {
+              "courses": [
+                "HRSM 201",
+                "HRSM 301",
+                "HTMT 344"
+              ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [
+                "HRSM 201",
+                "HRSM 301",
+                "HTMT 344"
+              ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
           }
         },
         {

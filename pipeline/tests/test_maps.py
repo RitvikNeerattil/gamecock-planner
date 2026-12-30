@@ -8,6 +8,8 @@ from pipeline.crosscheck import compare_integrative, compare_maps, confirmed_cou
 from pipeline.discover import MapLink
 from pipeline.maps import (
     NamedMap,
+    _listed_courses,
+    _note_lists,
     parse_bulletin_maps,
     parse_map_tables,
     parse_pdf_map,
@@ -59,7 +61,7 @@ class TestTables:
     @pytest.mark.parametrize(
         ("cell", "suggested"),
         [
-            ("Carolina Core GHS Course: HIST 111 or HIST 112", True),
+            ("Carolina Core GHS Course: HIST 111 or HIST 112", False),
             ("PSYC 101 Introduction to Psychology or Carolina Core Requirement5", True),
             ("UNIV 101 The Student in the Univ. (Elective)", True),
             ("PHIL 325 Engineering Ethics or any CC-VSR8", True),
@@ -346,3 +348,31 @@ class TestComparison:
 def test_the_model_is_strict_about_programs():
     program = parse_program(page(BODY, total="10"), year="2026-2027")[0]
     assert Program.model_validate(program.model_dump()) == program
+
+
+@pytest.mark.parametrize(
+    ("body", "courses", "ranges"),
+    [
+        ("CSCE 317 or any CSCE course 500 or higher.", ["CSCE 317"], [("CSCE", 500, 999)]),
+        ("MUSC 312, 316; MUSC 520-529", ["MUSC 312", "MUSC 316"], [("MUSC", 520, 529)]),
+        ("LING 300 or approved courses", None, None),
+        ("only one of LING 300 and LING 301", None, None),
+        ("300, 301", None, None),
+    ],
+)
+def test_a_note_is_a_list_only_when_it_says_nothing_else(body, courses, ranges):
+    found = _listed_courses(body)
+    if courses is None:
+        assert found is None
+    else:
+        assert list(found.courses) == courses
+        assert [(r.subject, r.min_number, r.max_number) for r in found.ranges] == ranges
+
+
+def test_lists_keep_the_number_of_their_note():
+    notes = (
+        "1. See your advisor. 2. Major Electives (6 hours): DEMO 317 or DEMO 500 or higher. "
+        "3. Theory (3 hours): one approved course."
+    )
+    (found,) = _note_lists(notes)
+    assert (found.mark, found.filter.courses) == ("2", ("DEMO 317",))

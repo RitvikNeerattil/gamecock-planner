@@ -96,6 +96,26 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
             }
           }
         },
@@ -130,6 +150,26 @@
           "places": {
             "n": 3,
             "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
               "courses": [],
               "ranges": [],
               "outcomes": [
@@ -235,6 +275,17 @@
           "places": {
             "n": 4,
             "filter": {
+              "courses": [
+                "MUSC 100"
+              ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
               "courses": [
                 "MUSC 100"
               ],
@@ -464,6 +515,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -501,12 +572,32 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
                 {
                   "id": "advising-option-if-needed",
-                  "label": "Advising option, if needed",
+                  "label": "Advising option",
                   "hours": {
                     "min": 0.0,
                     "max": 6.0
@@ -516,7 +607,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this for students who still need it. Ask your advisor."
+                  "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. See notes 7 and 10 there. Ask your advisor."
                 },
                 {
                   "id": "carolina-core-requirement-or-approved-elective",
@@ -534,6 +625,20 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -628,6 +733,17 @@
                   "places": {
                     "n": 3,
                     "filter": {
+                      "courses": [
+                        "MUSC 111"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [
                         "MUSC 111"
                       ],
@@ -779,6 +895,17 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [
+                        "MUSC 516"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -823,6 +950,17 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [
+                        "MUSC 311"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -853,6 +991,26 @@
                         {
                           "subject": "MUSC",
                           "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "HIST",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MUSC",
+                          "min_number": 300,
                           "max_number": 999
                         }
                       ],
@@ -1239,6 +1397,156 @@
                           "max_number": 199
                         }
                       ]
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "AFAM",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ARAB",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ARTE",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ARTH",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ARTS",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "CHIN",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "CLAS",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "CPLT",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "DANC",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ENGL",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "EURO",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "FAMS",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "FREN",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "GERM",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "GREK",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "HIST",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ITAL",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "JAPA",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "LATN",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MART",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MUSC",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "PHIL",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "PORT",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "RELG",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "RUSS",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "SPAN",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "SPCH",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "THEA",
+                          "min_number": 300,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -1435,6 +1743,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -1454,6 +1782,26 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [],
                       "outcomes": [
@@ -1503,12 +1851,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
                 {
                   "id": "advising-option-if-needed.2",
-                  "label": "Advising option, if needed",
+                  "label": "Advising option",
                   "hours": {
                     "min": 0.0,
                     "max": 3.0
@@ -1518,7 +1880,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this for students who still need it. Ask your advisor."
+                  "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. See notes 6 and 8 there. Ask your advisor."
                 }
               ]
             },
@@ -1599,6 +1961,17 @@
                   "places": {
                     "n": 3,
                     "filter": {
+                      "courses": [
+                        "MUSC 211"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [
                         "MUSC 211"
                       ],
@@ -1742,6 +2115,17 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [
+                        "MUSC 411"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -1849,6 +2233,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -1868,6 +2272,20 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -2000,6 +2418,18 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [
+                        "MUSC 125",
+                        "MUSC 129"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -2035,6 +2465,17 @@
                   "places": {
                     "n": 3,
                     "filter": {
+                      "courses": [
+                        "MUSC 111"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [
                         "MUSC 111"
                       ],
@@ -2314,6 +2755,17 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [
+                        "MUSC 311"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -2579,6 +3031,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -2610,6 +3082,20 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -2629,6 +3115,20 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -2690,6 +3190,17 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [
+                        "MUSC 123"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [
                         "MUSC 123"
                       ],
@@ -2795,6 +3306,18 @@
                   "places": {
                     "n": 2,
                     "filter": {
+                      "courses": [
+                        "MUSC 111",
+                        "MUSC 211"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [
                         "MUSC 111",
                         "MUSC 211"
@@ -2941,6 +3464,18 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [
+                        "MUSC 124",
+                        "MUSC 133"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -3067,6 +3602,18 @@
                   "places": {
                     "n": 3,
                     "filter": {
+                      "courses": [
+                        "MUED 105",
+                        "MUED 106"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [
                         "MUED 105",
                         "MUED 106"
@@ -3227,6 +3774,18 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [
+                        "MUSC 311",
+                        "MUSC 411"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -3322,6 +3881,19 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [
+                        "MUSC 123",
+                        "MUSC 124",
+                        "MUSC 133"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [
                         "MUSC 123",
                         "MUSC 124",
@@ -3512,6 +4084,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -3543,6 +4135,20 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -3562,6 +4168,20 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -3623,6 +4243,17 @@
                   "places": {
                     "n": 4,
                     "filter": {
+                      "courses": [
+                        "MUSC 126"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [
                         "MUSC 126"
                       ],
@@ -3738,6 +4369,18 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [
+                        "MUSC 111",
+                        "MUSC 211"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -3773,6 +4416,17 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [
+                        "MUED 104"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [
                         "MUED 104"
                       ],
@@ -3909,6 +4563,18 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [
+                        "MUED 104",
+                        "MUSC 101"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -3997,6 +4663,18 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [
+                        "MUSC 126",
+                        "MUSC 130V"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [
                         "MUSC 126",
                         "MUSC 130V"
@@ -4103,6 +4781,18 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [
+                        "MUSC 311",
+                        "MUSC 411"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [
                         "MUSC 311",
                         "MUSC 411"
@@ -4397,6 +5087,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -4428,6 +5138,20 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -4447,6 +5171,20 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -4508,6 +5246,17 @@
                   "places": {
                     "n": 2,
                     "filter": {
+                      "courses": [
+                        "MUSC 123"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [
                         "MUSC 123"
                       ],
@@ -4613,6 +5362,18 @@
                   "places": {
                     "n": 2,
                     "filter": {
+                      "courses": [
+                        "MUSC 111",
+                        "MUSC 211"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [
                         "MUSC 111",
                         "MUSC 211"
@@ -4759,6 +5520,18 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [
+                        "MUSC 124",
+                        "MUSC 133"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -4885,6 +5658,18 @@
                   "places": {
                     "n": 2,
                     "filter": {
+                      "courses": [
+                        "MUED 105",
+                        "MUED 106"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [
                         "MUED 105",
                         "MUED 106"
@@ -5045,6 +5830,18 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [
+                        "MUSC 311",
+                        "MUSC 411"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -5140,6 +5937,19 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [
+                        "MUSC 123",
+                        "MUSC 124",
+                        "MUSC 133"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [
                         "MUSC 123",
                         "MUSC 124",
@@ -5330,6 +6140,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -5367,12 +6197,32 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
                 {
                   "id": "advising-option-if-needed.3",
-                  "label": "Advising option, if needed",
+                  "label": "Advising option",
                   "hours": {
                     "min": 0.0,
                     "max": 3.0
@@ -5382,7 +6232,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this for students who still need it. Ask your advisor."
+                  "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. See notes 7 and 10 there. Ask your advisor."
                 },
                 {
                   "id": "carolina-core-requirement-or-approved-elective.6",
@@ -5400,6 +6250,20 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -5494,6 +6358,17 @@
                   "places": {
                     "n": 3,
                     "filter": {
+                      "courses": [
+                        "MUSC 211"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [
                         "MUSC 211"
                       ],
@@ -5615,6 +6490,17 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [
+                        "MUSC 411"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -5645,6 +6531,26 @@
                         {
                           "subject": "MUSC",
                           "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "HIST",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MUSC",
+                          "min_number": 300,
                           "max_number": 999
                         }
                       ],
@@ -6031,6 +6937,156 @@
                           "max_number": 199
                         }
                       ]
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "AFAM",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ARAB",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ARTE",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ARTH",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ARTS",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "CHIN",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "CLAS",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "CPLT",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "DANC",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ENGL",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "EURO",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "FAMS",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "FREN",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "GERM",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "GREK",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "HIST",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ITAL",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "JAPA",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "LATN",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MART",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MUSC",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "PHIL",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "PORT",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "RELG",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "RUSS",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "SPAN",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "SPCH",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "THEA",
+                          "min_number": 300,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -6111,6 +7167,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -6130,6 +7206,26 @@
                   "places": {
                     "n": 2,
                     "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [],
                       "outcomes": [
@@ -6179,12 +7275,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
                 {
                   "id": "advising-option-if-needed.4",
-                  "label": "Advising option, if needed",
+                  "label": "Advising option",
                   "hours": {
                     "min": 0.0,
                     "max": 3.0
@@ -6194,7 +7304,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this for students who still need it. Ask your advisor."
+                  "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. See notes 7 and 10 there. Ask your advisor."
                 }
               ]
             },
@@ -6275,6 +7385,17 @@
                   "places": {
                     "n": 3,
                     "filter": {
+                      "courses": [
+                        "MUSC 211"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [
                         "MUSC 211"
                       ],
@@ -6407,6 +7528,17 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [
+                        "MUSC 411"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -6488,6 +7620,21 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "MUSC",
+                          "min_number": 300,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 }
@@ -6550,6 +7697,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -6569,6 +7736,26 @@
                   "places": {
                     "n": 2,
                     "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [],
                       "outcomes": [
@@ -6618,12 +7805,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
                 {
                   "id": "advising-option-if-needed.5",
-                  "label": "Advising option, if needed",
+                  "label": "Advising option",
                   "hours": {
                     "min": 0.0,
                     "max": 3.0
@@ -6633,7 +7834,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this for students who still need it. Ask your advisor."
+                  "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. See notes 7 and 9 there. Ask your advisor."
                 }
               ]
             },
@@ -6723,6 +7924,17 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [
+                        "MUSC 211"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -6803,6 +8015,17 @@
                   "places": {
                     "n": 3,
                     "filter": {
+                      "courses": [
+                        "MUSC 411"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [
                         "MUSC 411"
                       ],
@@ -6971,6 +8194,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -6990,6 +8233,26 @@
                   "places": {
                     "n": 2,
                     "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [],
                       "outcomes": [
@@ -7039,12 +8302,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
                 {
                   "id": "advising-option-if-needed.6",
-                  "label": "Advising option, if needed",
+                  "label": "Advising option",
                   "hours": {
                     "min": 0.0,
                     "max": 3.0
@@ -7054,7 +8331,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this for students who still need it. Ask your advisor."
+                  "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. See notes 7 and 10 there. Ask your advisor."
                 }
               ]
             },
@@ -7135,6 +8412,17 @@
                   "places": {
                     "n": 3,
                     "filter": {
+                      "courses": [
+                        "MUSC 211"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [
                         "MUSC 211"
                       ],
@@ -7233,6 +8521,17 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [
+                        "MUSC 411"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -7258,6 +8557,21 @@
                         {
                           "subject": "MUSC",
                           "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "MUSC",
+                          "min_number": 300,
                           "max_number": 999
                         }
                       ],
@@ -7346,6 +8660,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -7365,6 +8699,26 @@
                   "places": {
                     "n": 2,
                     "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [],
                       "outcomes": [
@@ -7414,12 +8768,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
                 {
                   "id": "advising-option-if-needed.7",
-                  "label": "Advising option, if needed",
+                  "label": "Advising option",
                   "hours": {
                     "min": 0.0,
                     "max": 3.0
@@ -7429,7 +8797,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this for students who still need it. Ask your advisor."
+                  "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. See notes 7 and 12 there. Ask your advisor."
                 }
               ]
             },
@@ -7510,6 +8878,17 @@
                   "places": {
                     "n": 3,
                     "filter": {
+                      "courses": [
+                        "MUSC 111"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [
                         "MUSC 111"
                       ],
@@ -7632,6 +9011,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "HIST",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MUSC",
+                          "min_number": 300,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -7667,6 +9066,17 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [
+                        "MUSC 311"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [
                         "MUSC 311"
                       ],
@@ -8087,6 +9497,156 @@
                           "max_number": 199
                         }
                       ]
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "AFAM",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ARAB",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ARTE",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ARTH",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ARTS",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "CHIN",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "CLAS",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "CPLT",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "DANC",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ENGL",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "EURO",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "FAMS",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "FREN",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "GERM",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "GREK",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "HIST",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ITAL",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "JAPA",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "LATN",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MART",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MUSC",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "PHIL",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "PORT",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "RELG",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "RUSS",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "SPAN",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "SPCH",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "THEA",
+                          "min_number": 300,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },

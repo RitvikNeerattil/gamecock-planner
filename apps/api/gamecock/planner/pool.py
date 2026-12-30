@@ -114,12 +114,11 @@ def assumed(problem: Problem, new: Collection[str] = (), *, building: bool = Fal
                 fits = problem.reserved[rid] == slot.key
             else:
                 r = ledger.records[rid]
-                # Without a hint about the slot, only the student can say what fills it.
+                # Without a clear hint about the slot, only the student can say what fills it.
+                rule = n.places.filter if rid in new else n.places.assume
                 likely = (
-                    n.places.filter.matches(
-                        unit.codes, hours=unit.hours / SCALE, outcomes=unit.outcomes
-                    )
-                    if n.places.filter
+                    rule.matches(unit.codes, hours=unit.hours / SCALE, outcomes=unit.outcomes)
+                    if rule
                     else rid in new
                 )
                 fits = (

@@ -77,6 +77,26 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
             }
           }
         },
@@ -144,6 +164,26 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
             }
           }
         },
@@ -163,6 +203,26 @@
           "places": {
             "n": 3,
             "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
               "courses": [],
               "ranges": [],
               "outcomes": [
@@ -212,12 +272,26 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
             }
           }
         },
         {
           "id": "advising-option-if-needed",
-          "label": "Advising option, if needed",
+          "label": "Advising option",
           "hours": {
             "min": 0.0,
             "max": 3.0
@@ -227,7 +301,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map lists this for students who still need it. Ask your advisor."
+          "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. See notes 4 and 6 there. Ask your advisor."
         }
       ]
     },
@@ -279,6 +353,21 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "ARTH",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
             }
           }
         },
@@ -311,15 +400,30 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "HIST",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
             }
           }
         },
         {
           "id": "arth-course",
-          "label": "ARTH Course (2 courses)",
+          "label": "ARTH Course",
           "hours": {
-            "min": 6.0,
-            "max": 6.0
+            "min": 3.0,
+            "max": 3.0
           },
           "min_grade": "C",
           "optional": false,
@@ -329,8 +433,23 @@
           "type": "manual",
           "reason": "The major map names this slot but not the courses that fill it.",
           "places": {
-            "n": 2,
+            "n": 1,
             "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "ARTH",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
               "courses": [],
               "ranges": [
                 {
@@ -495,6 +614,189 @@
                 "PSYC 228",
                 "SOCY 220"
               ],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [
+                "AFAM 201",
+                "LASP 301",
+                "LASP 311",
+                "LASP 315",
+                "LASP 322",
+                "LASP 325",
+                "LASP 351",
+                "LASP 398",
+                "LASP 425",
+                "LASP 451",
+                "LING 101",
+                "LING 300",
+                "LING 340",
+                "LING 405",
+                "LING 442",
+                "LING 505",
+                "LING 540",
+                "LING 541",
+                "LING 542",
+                "LING 543",
+                "LING 545",
+                "LING 567",
+                "LING 570",
+                "LING 600",
+                "RELG 101",
+                "SOST 298",
+                "SOST 299",
+                "SOST 301",
+                "SOST 302",
+                "SOST 305",
+                "SOST 405",
+                "WGST 112",
+                "WGST 210",
+                "WGST 300",
+                "WGST 301",
+                "WGST 304",
+                "WGST 305",
+                "WGST 307",
+                "WGST 308",
+                "WGST 310",
+                "WGST 351",
+                "WGST 352",
+                "WGST 381",
+                "WGST 430",
+                "WGST 454",
+                "WGST 525",
+                "WGST 554",
+                "WGST 555"
+              ],
+              "ranges": [
+                {
+                  "subject": "ANTH",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "COLA",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CRJU",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CYBR",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ECON",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GEOG",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GLST",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "POLI",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PSYC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SOCY",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [
+                "ANTH 161",
+                "CRJU 202",
+                "CRJU 399",
+                "CRJU 494",
+                "CYBR 399",
+                "CYBR 498",
+                "CYBR 499",
+                "GEOG 105",
+                "GEOG 201",
+                "GEOG 202",
+                "GLST 107",
+                "GLST 220",
+                "GLST 308",
+                "GLST 369",
+                "GLST 370",
+                "GLST 378",
+                "GLST 401",
+                "GLST 490",
+                "PSYC 120",
+                "PSYC 220",
+                "PSYC 221",
+                "PSYC 226",
+                "PSYC 227",
+                "PSYC 228",
+                "SOCY 220"
+              ],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "arth-course.2",
+          "label": "ARTH Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "ARTH",
+                  "min_number": 500,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "ARTH",
+                  "min_number": 500,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
               "exclude_ranges": []
             }
           }
@@ -915,7 +1217,22 @@
                       "ranges": [
                         {
                           "subject": "ARTS",
-                          "min_number": 101,
+                          "min_number": 200,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "ARTS",
+                          "min_number": 300,
                           "max_number": 999
                         }
                       ],
@@ -1224,7 +1541,22 @@
                       "ranges": [
                         {
                           "subject": "ARTS",
-                          "min_number": 101,
+                          "min_number": 200,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "ARTS",
+                          "min_number": 300,
                           "max_number": 999
                         }
                       ],
@@ -1617,7 +1949,22 @@
                       "ranges": [
                         {
                           "subject": "ARTS",
-                          "min_number": 101,
+                          "min_number": 200,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "ARTS",
+                          "min_number": 300,
                           "max_number": 999
                         }
                       ],
@@ -2103,7 +2450,22 @@
                       "ranges": [
                         {
                           "subject": "ARTS",
-                          "min_number": 101,
+                          "min_number": 200,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "ARTS",
+                          "min_number": 300,
                           "max_number": 999
                         }
                       ],
@@ -2487,7 +2849,22 @@
                       "ranges": [
                         {
                           "subject": "ARTS",
-                          "min_number": 101,
+                          "min_number": 200,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "ARTS",
+                          "min_number": 300,
                           "max_number": 999
                         }
                       ],
@@ -2826,7 +3203,22 @@
                       "ranges": [
                         {
                           "subject": "ARTS",
-                          "min_number": 101,
+                          "min_number": 200,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "ARTS",
+                          "min_number": 300,
                           "max_number": 999
                         }
                       ],
@@ -3149,7 +3541,22 @@
                       "ranges": [
                         {
                           "subject": "ARTS",
-                          "min_number": 101,
+                          "min_number": 200,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "ARTS",
+                          "min_number": 300,
                           "max_number": 999
                         }
                       ],
@@ -3746,11 +4153,7 @@
             "max": 15.0
           }
         }
-      ],
-      "total_hours": {
-        "min": 120.0,
-        "max": 120.0
-      }
+      ]
     },
     {
       "node_ids": [
@@ -4276,11 +4679,7 @@
             "max": 15.0
           }
         }
-      ],
-      "total_hours": {
-        "min": 120.0,
-        "max": 120.0
-      }
+      ]
     },
     {
       "node_ids": [
@@ -4838,11 +5237,7 @@
             "max": 15.0
           }
         }
-      ],
-      "total_hours": {
-        "min": 120.0,
-        "max": 120.0
-      }
+      ]
     },
     {
       "node_ids": [
@@ -5375,11 +5770,7 @@
             "max": 15.0
           }
         }
-      ],
-      "total_hours": {
-        "min": 120.0,
-        "max": 120.0
-      }
+      ]
     },
     {
       "node_ids": [
@@ -5908,11 +6299,7 @@
             "max": 15.0
           }
         }
-      ],
-      "total_hours": {
-        "min": 120.0,
-        "max": 120.0
-      }
+      ]
     },
     {
       "node_ids": [
@@ -6442,11 +6829,7 @@
             "max": 15.0
           }
         }
-      ],
-      "total_hours": {
-        "min": 120.0,
-        "max": 120.0
-      }
+      ]
     },
     {
       "node_ids": [
@@ -6974,11 +7357,7 @@
             "max": 15.0
           }
         }
-      ],
-      "total_hours": {
-        "min": 120.0,
-        "max": 120.0
-      }
+      ]
     }
   ],
   "sources": [

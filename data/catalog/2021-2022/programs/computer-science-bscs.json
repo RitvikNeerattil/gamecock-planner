@@ -386,7 +386,7 @@
         },
         {
           "id": "core-gfl-if-needed",
-          "label": "Core GFL, if needed",
+          "label": "Core GFL",
           "hours": {
             "min": 0.0,
             "max": 6.0
@@ -396,7 +396,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map lists this for students who still need it. Ask your advisor."
+          "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. Ask your advisor."
         }
       ]
     },
@@ -559,9 +559,83 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it. See note 5 there.",
+          "reason": "The notes of the major map list the courses that fill this slot. See note 5 there.",
           "places": {
-            "n": 1
+            "n": 1,
+            "filter": {
+              "courses": [
+                "ANTH 161",
+                "ASTR 101",
+                "BIOL 101",
+                "BIOL 101L",
+                "BIOL 110",
+                "CHEM 111",
+                "CHEM 111L",
+                "CHEM 141",
+                "ENVR 101",
+                "ENVR 101L",
+                "ENVR 200",
+                "GEOG 201",
+                "GEOG 202",
+                "GEOL 101",
+                "GEOL 103",
+                "GEOL 201",
+                "GEOL 215",
+                "GEOL 215L",
+                "GEOL 302",
+                "MSCI 101",
+                "MSCI 102",
+                "MSCI 210",
+                "MSCI 210L",
+                "MSCI 215",
+                "MSCI 215L",
+                "PHYS 211",
+                "PHYS 211L"
+              ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [
+                "ANTH 161",
+                "ASTR 101",
+                "BIOL 101",
+                "BIOL 101L",
+                "BIOL 110",
+                "CHEM 111",
+                "CHEM 111L",
+                "CHEM 141",
+                "ENVR 101",
+                "ENVR 101L",
+                "ENVR 200",
+                "GEOG 201",
+                "GEOG 202",
+                "GEOL 101",
+                "GEOL 103",
+                "GEOL 201",
+                "GEOL 215",
+                "GEOL 215L",
+                "GEOL 302",
+                "MSCI 101",
+                "MSCI 102",
+                "MSCI 210",
+                "MSCI 210L",
+                "MSCI 215",
+                "MSCI 215L",
+                "PHYS 211",
+                "PHYS 211L"
+              ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
           }
         },
         {
@@ -777,15 +851,34 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it. See note 7 there.",
+          "reason": "The notes of the major map list the courses that fill this slot. See note 7 there.",
           "places": {
             "n": 3,
             "filter": {
-              "courses": [],
+              "courses": [
+                "CSCE 317"
+              ],
               "ranges": [
                 {
                   "subject": "CSCE",
-                  "min_number": 101,
+                  "min_number": 500,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [
+                "CSCE 317"
+              ],
+              "ranges": [
+                {
+                  "subject": "CSCE",
+                  "min_number": 500,
                   "max_number": 999
                 }
               ],

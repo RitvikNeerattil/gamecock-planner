@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { node, programAudit, record } from "../testing";
 import {
-  advisorItems, hoursLeft, pickablePaths, readableWarning, sectionsOf, sectionStatus, splitOptions,
+  advisorItems, hoursLeft, keysInside, pickablePaths, readableWarning, sectionsOf, sectionStatus, splitOptions,
   withoutWrappers,
 } from "./audit";
 
@@ -49,6 +49,12 @@ test("only whole paths can be picked, never single courses", () => {
   expect(ids(pickablePaths(paths))).toEqual(["a", "b"]);
   expect(pickablePaths({ ...paths, children: [path("a"), course] })).toEqual([]);
   expect(pickablePaths(path("a"))).toEqual([]);
+});
+
+test("changing a path also drops the picks inside the others", () => {
+  const inner = node("emphasis", { type: "any", children: [node("strings"), node("winds")] });
+  const paths = node("p", { type: "any", children: [node("a", { children: [inner] }), node("b")] });
+  expect(keysInside(paths, "x")).toEqual(["x/a", "x/emphasis", "x/strings", "x/winds", "x/b"]);
 });
 
 test("a wrapper keeps its name and takes the part's rule and id", () => {

@@ -167,6 +167,17 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "GHS"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
             }
           }
         },
@@ -195,6 +206,17 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "GSS"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
             }
           }
         },
@@ -214,6 +236,17 @@
           "places": {
             "n": 1,
             "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
               "courses": [],
               "ranges": [],
               "outcomes": [
@@ -266,7 +299,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map lists this for students who still need it. Ask your advisor."
+          "reason": "The major map lists this for students who still need it. See note 7 there. Ask your advisor."
         }
       ]
     },
@@ -330,9 +363,33 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it. See note 4 there.",
+          "reason": "The notes of the major map list the courses that fill this slot. See note 4 there.",
           "places": {
-            "n": 1
+            "n": 1,
+            "filter": {
+              "courses": [
+                "CSCE 145",
+                "CSCE 206"
+              ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [
+                "CSCE 145",
+                "CSCE 206"
+              ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
           }
         },
         {
@@ -476,18 +533,43 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it. See note 6 there.",
+          "reason": "The notes of the major map list the courses that fill this slot. See note 6 there.",
           "places": {
             "n": 1,
             "filter": {
-              "courses": [],
-              "ranges": [
-                {
-                  "subject": "CHEM",
-                  "min_number": 101,
-                  "max_number": 999
-                }
+              "courses": [
+                "CHEM 321L",
+                "CHEM 322L",
+                "CHEM 331L",
+                "CHEM 333L",
+                "CHEM 332L",
+                "CHEM 334L",
+                "CHEM 541L",
+                "CHEM 542L",
+                "CHEM 550L",
+                "CHEM 621L"
               ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [
+                "CHEM 321L",
+                "CHEM 322L",
+                "CHEM 331L",
+                "CHEM 333L",
+                "CHEM 332L",
+                "CHEM 334L",
+                "CHEM 541L",
+                "CHEM 542L",
+                "CHEM 550L",
+                "CHEM 621L"
+              ],
+              "ranges": [],
               "outcomes": [],
               "match": "any",
               "bundle_companions": false,
@@ -618,18 +700,59 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it. See note 9 there.",
+          "reason": "The notes of the major map list the courses that fill this slot. See note 9 there.",
           "places": {
             "n": 1,
             "filter": {
-              "courses": [],
-              "ranges": [
-                {
-                  "subject": "CHEM",
-                  "min_number": 101,
-                  "max_number": 999
-                }
+              "courses": [
+                "CHEM 321",
+                "CHEM 322",
+                "CHEM 511",
+                "CHEM 533",
+                "CHEM 541",
+                "CHEM 542",
+                "CHEM 545",
+                "CHEM 550",
+                "CHEM 555",
+                "CHEM 556",
+                "CHEM 621",
+                "CHEM 622",
+                "CHEM 623",
+                "CHEM 624",
+                "CHEM 633",
+                "CHEM 643",
+                "CHEM 644",
+                "CHEM 655"
               ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [
+                "CHEM 321",
+                "CHEM 322",
+                "CHEM 511",
+                "CHEM 533",
+                "CHEM 541",
+                "CHEM 542",
+                "CHEM 545",
+                "CHEM 550",
+                "CHEM 555",
+                "CHEM 556",
+                "CHEM 621",
+                "CHEM 622",
+                "CHEM 623",
+                "CHEM 624",
+                "CHEM 633",
+                "CHEM 643",
+                "CHEM 644",
+                "CHEM 655"
+              ],
+              "ranges": [],
               "outcomes": [],
               "match": "any",
               "bundle_companions": false,

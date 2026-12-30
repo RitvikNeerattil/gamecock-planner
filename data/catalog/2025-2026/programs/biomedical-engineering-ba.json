@@ -344,6 +344,20 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
             }
           }
         }
@@ -377,6 +391,20 @@
           "places": {
             "n": 1,
             "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
               "courses": [],
               "ranges": [
                 {
@@ -585,12 +613,26 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
             }
           }
         },
         {
           "id": "advising-option-if-needed",
-          "label": "Advising option, if needed",
+          "label": "Advising option",
           "hours": {
             "min": 0.0,
             "max": 3.0
@@ -600,7 +642,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map lists this for students who still need it. Ask your advisor."
+          "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. See note 7 there. Ask your advisor."
         }
       ]
     },
@@ -749,18 +791,65 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it. See note 6 there.",
+          "reason": "The notes of the major map list the courses that fill this slot. See note 6 there.",
           "places": {
             "n": 4,
             "filter": {
-              "courses": [],
-              "ranges": [
-                {
-                  "subject": "BMEN",
-                  "min_number": 101,
-                  "max_number": 999
-                }
+              "courses": [
+                "BMEN 212",
+                "BMEN 263",
+                "BMEN 290",
+                "BMEN 342",
+                "BMEN 346",
+                "BMEN 389",
+                "BMEN 392",
+                "BMEN 499",
+                "BMEN 532",
+                "BMEN 537",
+                "BMEN 546",
+                "BMEN 547",
+                "BMEN 548",
+                "BMEN 565",
+                "BMEN 572",
+                "BMEN 575",
+                "BMEN 589",
+                "ECHE 430",
+                "ELCT 391",
+                "EMCH 580",
+                "EXSC 335"
               ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [
+                "BMEN 212",
+                "BMEN 263",
+                "BMEN 290",
+                "BMEN 342",
+                "BMEN 346",
+                "BMEN 389",
+                "BMEN 392",
+                "BMEN 499",
+                "BMEN 532",
+                "BMEN 537",
+                "BMEN 546",
+                "BMEN 547",
+                "BMEN 548",
+                "BMEN 565",
+                "BMEN 572",
+                "BMEN 575",
+                "BMEN 589",
+                "ECHE 430",
+                "ELCT 391",
+                "EMCH 580",
+                "EXSC 335"
+              ],
+              "ranges": [],
               "outcomes": [],
               "match": "any",
               "bundle_companions": false,

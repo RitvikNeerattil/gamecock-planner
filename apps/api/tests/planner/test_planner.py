@@ -684,7 +684,8 @@ def test_residence_hours_inside_an_advisor_rule_are_an_open_question():
 
 def slot(key, n, **more):
     """A slot of a major map: a number of courses, and no word on which ones count."""
-    places = {"n": n, "filter": more.pop("filter", {"ranges": [{}]})}
+    fits = more.pop("filter", {"ranges": [{}]})
+    places = {"n": n, "filter": fits, "assume": more.pop("assume", fits)}
     hours = more.pop("hours", {"min": 3 * n, "max": 3 * n})
     made = node(key, "manual", reason="Ask.", places=places, hours=hours, **more)
     return made | {"label": "Cognate Course"}
@@ -932,3 +933,49 @@ def test_a_lab_the_map_does_not_print_goes_with_its_lecture():
     assert [t for t, codes in layout(r).items() if B in codes] == [
         t for t, codes in layout(r).items() if A in codes
     ]
+
+
+def test_the_courses_of_a_slot_need_its_hours_together():
+    # Two courses of three hours fill both places of a slot with seven hours, one hour short.
+    p = program(named("a", A), slot("cognate", 2, hours={"min": 7, "max": 8}), total=10)
+    request, catalog = ask([p], [course(A), course(B), course(C), course(D, 4)])
+
+    def checked(*codes):
+        chosen = [Placement(course=code, term="Fall 2027") for code in (A, *codes)]
+        prefs = request.preferences
+        sent = PlanCheckRequest(audit=request.audit, preferences=prefs, placements=chosen)
+        return check_plan(sent, catalog)
+
+    short = checked(B, C)
+    assert short.outcome == "needs_changes"
+    assert any("Cognate Course: 1 more hour in its 2 courses needed." in x for x in short.unmet)
+    assert (checked(B, D).outcome, checked(B, D).unmet) == ("conditional", ())
+
+
+def test_a_plan_makes_up_for_a_short_course_in_a_slot():
+    p = program(named("a", A), slot("cognate", 2, hours={"min": 7, "max": 8}), total=10)
+    r = build([p], [course(A), course(B)], [record(B)])
+    assert [i.hours for t in r.terms for i in t.items if i.requirement] == [4]
+    assert (r.outcome, r.unmet) == ("conditional", ())
+
+
+def test_credit_is_not_assumed_where_the_map_leaves_the_kind_open():
+    p = program(named("a", A), slot("science", 1, assume=None), total=6)
+    request, catalog = ask([p], [course(A), course(B)], [record(B)])
+    r = plan(request, catalog)
+    assert [i.requirement for t in r.terms for i in t.items if i.requirement] == ["main/science"]
+    assert not any("assumes" in line for line in r.open_items)
+
+
+def test_a_picked_concentration_stays_in_the_plan_when_the_major_only_offers_it():
+    rule = node("rules", "manual", reason="Ask.")
+    writing = node("writing", "all", children=[rule | {"label": "Rules of this concentration"}])
+    pick = node("pick", "any", n=1, children=[writing], optional=True)
+    p = program(named("a", A), pick)
+
+    def rules(**audit):
+        lines = build([p], [course(A)], audit=audit).open_items
+        return [line for line in lines if "Rules of this concentration" in line]
+
+    assert not rules()
+    assert rules(choices=("main/writing",))

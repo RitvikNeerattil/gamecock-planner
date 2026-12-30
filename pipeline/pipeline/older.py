@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from math import fsum
 from typing import get_args
@@ -31,16 +31,13 @@ from gamecock.domain.requirements import (
     RequirementNode,
     SubjectRange,
 )
+from ortools.sat.python import cp_model
 
 from pipeline.discover import MapLink, slug
 from pipeline.maps import MapRow, NamedMap, Substitute
 from pipeline.phrases import Reference
 
 _ONE_COURSE = 4
-_SAME_TERMS = (
-    "The map of this concentration names no course of its own. Its notes say what differs. "
-    "Ask your advisor."
-)
 _ORDER: tuple[Component, ...] = ("carolina_core", "college", "program", "major")
 _TITLES: dict[Component, str] = {
     "carolina_core": "Carolina Core",
@@ -48,6 +45,8 @@ _TITLES: dict[Component, str] = {
     "program": "Program Requirements",
     "major": "Major Requirements",
 }
+_CORE = re.compile(r"carolina core|\bcc\b", re.I)
+_UPPER = 300
 _ELECTIVE = re.compile(r"(?:approved |free |general |unrestricted )?electives?", re.I)
 # "Carolina Core AIU Requirement", but not "Foreign Language or other Carolina Core Requirement".
 _AREA = re.compile(r"(?:carolina core|cc)[ -]+[A-Z]{3}(?: (?:requirement|course))?\d*", re.I)
@@ -77,6 +76,12 @@ class _Slot:
     """Courses that the map asks for at once."""
     ideas: tuple[str, ...] = ()
     """Courses that the map only suggests."""
+    listed: CourseFilter | None = None
+    """The courses that a note of the map gives for this slot."""
+    area: CoreOutcome | None = None
+    level: int | None = None
+    spare: bool = False
+    """Only for students who still need the hours."""
     notes: tuple[str, ...] = field(default=(), compare=False)
 
 
@@ -99,6 +104,16 @@ class _Extra:
 
 
 _Slots = dict[_Slot, list[HourRange]]
+
+
+@dataclass(frozen=True)
+class _Row:
+    """One printed slot with named courses: it takes ``n`` of its options."""
+
+    slot: _Slot
+    index: int
+    options: tuple[tuple[str, ...], ...]
+    n: int
 
 
 # The marks of the notes under the map: "Requirement 3", "Req.4 or Elective", "Ensemble3 & 9".
@@ -126,15 +141,36 @@ _LISTED = {
 }
 
 
+def _places(slot: _Slot, n: int, reference: Reference) -> Places:
+    """Room for ``n`` courses, with what could fill it as far as the map tells. A plan may
+    assume that credit fills a slot only when the kind of course is beyond doubt."""
+    label, sure = slot.label, True
+    fillers = slot.listed or _fillers(slot, reference)
+    assume = fillers
+    if slot.listed or slot.courses or _OPEN.search(label) or _CORE.search(label):
+        pass
+    elif fillers and fillers.ranges and all(r.subject for r in fillers.ranges):
+        # "CSCE Major Elective" is not for the first courses of the subject.
+        if slot.component == "major" or re.search(r"\belectives?\b", label, re.I):
+            upper = tuple(
+                r.model_copy(update={"min_number": max(r.min_number, _UPPER)})
+                for r in fillers.ranges
+            )
+            assume = CourseFilter(ranges=upper)
+    elif slot.component == "carolina_core":
+        # "Life/Physical/Earth Science", with a note that asks for one of each.
+        sure = slot.area is not None and not slot.notes
+    return Places(n=n, filter=fillers, assume=assume if sure else None)
+
+
 def _fillers(slot: _Slot, reference: Reference) -> CourseFilter | None:
-    """The courses that could fill a slot, as far as its name tells."""
     if slot.courses:
         return CourseFilter(courses=slot.courses)
     label = slot.label
     if _OPEN.search(label):
         return CourseFilter(ranges=(SubjectRange(),))
     areas = get_args(CoreOutcome)
-    if re.search(r"carolina core|\bcc\b", label, re.I):
+    if _CORE.search(label):
         named = tuple(area for area in areas if re.search(rf"\b{area}\b", label))
         return CourseFilter(outcomes=named or areas)
     known = frozenset(reference.subjects.values())
@@ -152,23 +188,37 @@ def _fillers(slot: _Slot, reference: Reference) -> CourseFilter | None:
     if len(lists) == 1 and not subjects:
         return lists[0]
     if subjects:
-        named_subjects = tuple(SubjectRange(subject=s) for s in dict.fromkeys(subjects))
+        low = slot.level or SubjectRange().min_number
+        named_subjects = tuple(
+            SubjectRange(subject=s, min_number=low) for s in dict.fromkeys(subjects)
+        )
         return CourseFilter(ranges=named_subjects)
     if re.search(r"\blanguage", label, re.I):
         return CourseFilter(outcomes=("GFL",))
-    return CourseFilter(outcomes=areas) if slot.component == "carolina_core" else None
+    if slot.component != "carolina_core":
+        return None
+    return CourseFilter(outcomes=(slot.area,) if slot.area else areas)
 
 
-def _slot(item: MapItem, row: MapRow | None) -> _Slot:
+def _slot(item: MapItem, row: MapRow | None, lists: Mapping[str, CourseFilter]) -> _Slot:
     codes = row.requirement_codes if row else ()
     component, notes = map_component(codes), row.footnotes if row else ()
     label, ideas = _label(item.label), tuple[str, ...]()
+    found = [lists[mark] for mark in notes if mark in lists]
+    level = re.search(r"\b(\d00)-level (?:and|or) (?:above|higher)", item.label, re.I)
+    spare = (
+        re.search(r"if needed", item.label, re.I) is not None
+        or _CORE.search(label) is not None
+        or re.search(r"language|elective", label, re.I) is not None
+    )
     if item.courses:
         ideas = tuple(sorted(set(item.courses)))
         if not (row and row.suggested):
             together = row.together if row else ()
             name = " or ".join(ideas)
-            return _Slot(component, name, ideas, grade=item.min_grade, together=together)
+            return _Slot(
+                component, name, ideas, grade=item.min_grade, together=together, notes=notes
+            )
         # The course is one idea for the slot, so only the kind of slot is certain.
         # A language slot reads "Foreign Language or other Carolina Core Requirement".
         certain = item.outcome not in (None, "GFL") and all(c.startswith("CC") for c in codes)
@@ -181,16 +231,27 @@ def _slot(item: MapItem, row: MapRow | None) -> _Slot:
             return _Slot("carolina_core", f"Core {outcome}", outcome=outcome)
     if component == "program" and _ELECTIVE.fullmatch(label):
         return _Slot(component, "Electives", elective=True)
-    return _Slot(component, label[:80], grade=item.min_grade, ideas=ideas, notes=notes)
+    return _Slot(
+        component,
+        label[:80],
+        grade=item.min_grade,
+        ideas=ideas,
+        listed=found[0] if len(found) == 1 else None,
+        area=item.outcome if component == "carolina_core" else None,
+        level=int(level[1]) if level else None,
+        spare=spare,
+        notes=notes,
+    )
 
 
 def _slots(entry: NamedMap) -> _Slots:
     rows = {(row.term, row.item): row for row in entry.evidence.rows}
+    lists = {note.mark: note.filter for note in entry.evidence.lists}
     found: _Slots = defaultdict(list)
     for term in entry.evidence.terms:
         for index, item in enumerate(term.items, 1):
             row = rows.get((term.index, index))
-            found[_slot(item, row)].append(item.hours)
+            found[_slot(item, row, lists)].append(item.hours)
     return found
 
 
@@ -215,11 +276,10 @@ class _Builder:
     def __init__(self, reference: Reference, *, fill: bool = True) -> None:
         self.reference = reference
         self.fill = fill
-        # The slot that each course fills so far, by its choices. A course fills one slot.
-        self.filled: dict[str, tuple[str, ...]] = {}
+        self.placed: list[_Row] = []
         self.substitutes: tuple[Substitute, ...] = ()
         self.seen: dict[str, int] = defaultdict(int)
-        self.fresh: dict[_Slot, int] = {}
+        self.fresh: dict[_Slot, set[int]] = {}
 
     def node_id(self, label: str) -> str:
         base = slug(label)[:60].strip("-") or "rule"
@@ -236,16 +296,19 @@ class _Builder:
             # Credit for one course usually counts once, so more slots than courses is a rule
             # about repeating it, which the map does not explain. A map may print the same
             # course under two components.
-            once, again = printed[: self.fresh[slot]], printed[self.fresh[slot] :]
+            fresh = self.fresh[slot]
+            once = [hours for i, hours in enumerate(printed) if i in fresh]
+            again = [hours for i, hours in enumerate(printed) if i not in fresh]
             nodes = [self._course(slot, hours) for hours in once]
             if again:
+                more = sum(self._n(self._options(slot, hours), hours) for hours in again)
                 nodes.append(
                     ManualNode(
                         id=self.node_id(f"{slot.label} again"),
-                        label=f"{slot.label[:80]}, {len(again)} more",
+                        label=f"{slot.label[:80]}, {more} more",
                         hours=_sum(again),
                         min_grade=slot.grade,
-                        places=Places(n=len(again), filter=_fillers(slot, self.reference)),
+                        places=_places(slot, more, self.reference),
                         reason="The major map lists this course more than once. Ask your advisor "
                         "how repeated semesters count.",
                     )
@@ -274,43 +337,49 @@ class _Builder:
                 label=slot.label + many,
                 hours=hours,
                 min_grade=slot.grade,
-                places=Places(n=len(printed), filter=_fillers(slot, self.reference))
-                if hours.min
-                else None,
+                places=_places(slot, len(printed), self.reference) if hours.min else None,
                 reason=_reason(slot),
             )
         ]
 
-    def _fills(self, choices: tuple[str, ...], asked: set[str]) -> bool:
-        """Give a slot a course of its own, moving other slots to another choice if needed."""
-        for code in choices:
-            if code in asked:
-                continue
-            asked.add(code)
-            if code not in self.filled or self._fills(self.filled[code], asked):
-                self.filled[code] = choices
-                return True
-        return False
-
     def _place(self, slots: _Slots) -> None:
-        """Count the times each slot can have a course no other slot needs. The slots with the
-        fewest choices come first, so what repeats is the slot with the most."""
-        self.fresh = {}
-        placed: list[tuple[int, _Slot, list[HourRange]]] = []
+        """Find the printed slots that can each have courses of their own. The rest repeat a
+        course, which only an advisor can explain. Slots with few choices come first."""
+        rows: list[_Row] = []
         for slot, printed in slots.items():
-            sure = [h for h in printed if h.min or not h.max]
-            if slot.courses and sure:
-                placed.append((len(self._options(slot, sure[0])), slot, sure))
-        for _, slot, sure in sorted(placed, key=lambda one: one[0]):
-            options = self._options(slot, sure[0])
-            choices = tuple(option.courses[0] for option in options)
-            self.fresh[slot] = 0
-            for _ in sure:
-                before = dict(self.filled)
-                if not all(self._fills(choices, set()) for _ in range(self._n(options, sure[0]))):
-                    self.filled = before
-                    break
-                self.fresh[slot] += 1
+            sure = [h for h in printed if h.min or not h.max] if slot.courses else []
+            for index, hours in enumerate(sure):
+                options = self._options(slot, hours)
+                courses = tuple(option.courses for option in options)
+                rows.append(_Row(slot, index, courses, self._n(options, hours)))
+        rows.sort(key=lambda row: len(row.options))
+        model = cp_model.CpModel()
+        users: dict[str, list[cp_model.IntVar]] = defaultdict(list)
+        kept: list[cp_model.IntVar] = []
+        for row in (*self.placed, *rows):
+            keep = model.new_bool_var("")
+            taken = [model.new_bool_var("") for _ in row.options]
+            for option, var in zip(row.options, taken, strict=True):
+                for code in option:
+                    users[code].append(var)
+            model.add(sum(taken) == row.n * keep)
+            kept.append(keep)
+        for sharing in users.values():
+            model.add_at_most_one(sharing)
+        for keep in kept[: len(self.placed)]:
+            model.add(keep == 1)
+        most = len(kept)
+        model.maximize(sum((most + 1) * most * k - i * k for i, k in enumerate(kept)))
+        solver = cp_model.CpSolver()
+        solver.parameters.num_workers = 1
+        solver.parameters.random_seed = 1
+        if kept and solver.solve(model) != cp_model.OPTIMAL:
+            raise ValueError("The courses of a major map cannot be placed.")
+        self.fresh = {row.slot: set() for row in rows}
+        for row, keep in zip(rows, kept[len(self.placed) :], strict=True):
+            if solver.boolean_value(keep):
+                self.fresh[row.slot].add(row.index)
+                self.placed.append(row)
 
     def _n(self, options: Sequence[_Option], hours: HourRange) -> int:
         """ "EDEL 440, EDEL 450 or EDEL 460, 6 hours" is two of them when each has 3 hours."""
@@ -319,12 +388,19 @@ class _Builder:
         return min(len(options), max(1, int(hours.min // most))) if most else 1
 
     def _if_needed(self, slot: _Slot, printed: list[HourRange]) -> ManualNode:
+        reason = "The major map lists this for students who still need it."
+        if not slot.spare:
+            # Three weeks in the field are a must, with or without credit.
+            reason = (
+                "The major map prints this with as few as 0 hours. "
+                "It may still be required, so do not skip it."
+            )
         return ManualNode(
             id=self.node_id(f"{slot.label} if needed"),
-            label=f"{slot.label[:80]}, if needed",
+            label=f"{slot.label[:80]}, if needed" if slot.spare else slot.label[:80],
             hours=_sum(printed),
             min_grade=slot.grade,
-            reason="The major map lists this for students who still need it. Ask your advisor.",
+            reason=f"{reason}{_see(slot)} Ask your advisor.",
         )
 
     def extras(self, found: Iterable[_Extra], sources: tuple[str, ...]) -> list[ManualNode]:
@@ -350,14 +426,21 @@ class _Builder:
         options: list[_Option] = []
         for code in slot.courses:
             if code in groups:
-                options.append(_Option(groups[code]))
+                pair = groups[code]
+                full = sum(known[c].min for c in pair if c in known)
+                if len(pair) == 2 and labs.get(code, f"{code}L") == pair[1] and full > hours.min:
+                    # "BIOL 301 & BIOL 301L, 3-4 hours" leaves the lab open.
+                    options.append(_Option((code,), pair[1]))
+                else:
+                    options.append(_Option(pair))
             elif code not in attached:
                 lab = labs.get(code)
                 both = lab and code in known and lab in known and known[code].min + known[lab].min
                 if lab in slot.courses and both and hours.min >= both:
                     options.append(_Option((code, lab)))
                 else:
-                    options.append(_Option((code,), lab if both and hours.min >= both else None))
+                    named = lab in slot.courses or (both and hours.min >= both)
+                    options.append(_Option((code,), lab if named else None))
         return options
 
     def _course(self, slot: _Slot, hours: HourRange) -> RequirementNode:
@@ -444,12 +527,17 @@ def _reason(slot: _Slot) -> str:
     if slot.ideas:
         listed = " or ".join(slot.ideas[:5]) + (" or others" if len(slot.ideas) > 5 else "")
         text = f"The major map suggests {listed} for this slot."
+    elif slot.listed:
+        text = "The notes of the major map list the courses that fill this slot."
     else:
         text = "The major map names this slot but not the courses that fill it."
-    if slot.notes:
-        plural = "s" if len(slot.notes) > 1 else ""
-        text += f" See note{plural} {' and '.join(slot.notes[:3])} there."
-    return text
+    return text + _see(slot)
+
+
+def _see(slot: _Slot) -> str:
+    if not slot.notes:
+        return ""
+    return f" See note{'s' if len(slot.notes) > 1 else ''} {' and '.join(slot.notes[:3])} there."
 
 
 def _extras(entry: NamedMap) -> list[_Extra]:
@@ -486,6 +574,15 @@ def _extras(entry: NamedMap) -> list[_Extra]:
     return found
 
 
+def _same_terms(entry: NamedMap, maps: Sequence[NamedMap]) -> _Extra:
+    others = {c for other in maps if other is not entry for c in other.evidence.mentioned}
+    own = [c for c in entry.evidence.mentioned if c not in others]
+    reason = "The terms of this map name no course of their own. Its notes say what differs"
+    if own:
+        reason += f", such as {', '.join(own[:4])}"
+    return _Extra("Rules of this concentration", f"{reason}. Ask your advisor.", component="major")
+
+
 def older_program(
     identifier: str,
     link: MapLink,
@@ -512,14 +609,14 @@ def older_program(
     roots: list[RequirementNode] = [*build.blocks(shared, tuple(sources))]
     roots.extend(build.extras(everyone, tuple(sources)))
     if len(maps) > 1:
-        paths, everywhere = [], dict(build.filled)
+        paths, everywhere = [], list(build.placed)
         for entry, left, own in zip(maps, rest, extras, strict=True):
             own = [extra for extra in own if extra not in everyone]
             if not left and entry.title:
-                own.append(_Extra("Rules of this concentration", _SAME_TERMS, component="major"))
+                own.append(_same_terms(entry, maps))
             if not left and not own:
                 continue
-            build.filled = dict(everywhere)
+            build.placed = list(everywhere)
             cited = (entry.evidence.source.id,)
             paths.append(
                 AllNode(

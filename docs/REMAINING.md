@@ -10,7 +10,7 @@ Done in PR 16, after one review by Gemini and five by GPT:
 - Every major is compared with all of its major maps. The differences are in [DATA_DISCREPANCIES.md](DATA_DISCREPANCIES.md), and none of them has been resolved.
 - Unit tests for the page, phrase, map, matching and comparison code.
 - A Carolina Core course that a program requires by name can take part in an overlay.
-- A new student in each of the 209 programs gets an audit and a plan. Geological Sciences needs summer terms, and the plan says so. Most plans take a few seconds. The slowest, English, takes about 17 on a desktop computer.
+- A new student in each of the 209 programs gets an audit and a plan. Geological Sciences needs summer terms, and the plan says so. Most plans take a few seconds. The slowest, English, takes about 20 on a desktop computer.
 
 Seven earlier years, 2019-2020 to 2025-2026, are read from their major maps: 85 to 96 of the 99 majors a year. They have one source, so they can never be `verified`. The rest have no map for that year or one that cannot be read, listed in each year's `skipped.json`. Minors have no maps. Known limits of these years:
 
@@ -20,7 +20,8 @@ Seven earlier years, 2019-2020 to 2025-2026, are read from their major maps: 85 
 
 A plan follows the map of the concentration a student picks, in every year. Known limits:
 
-- Music Education in 2026-2027 has four maps for one choice in the bulletin, so none of them is used.
+- The bulletin does not say which Music Education courses belong to which emphasis, so the plan follows the map of the emphasis and leaves the courses to an advisor.
+- A few majors, such as International Business and Marine Science, have maps for concentrations that the bulletin does not list as a choice. Those students get the general map, or none.
 - An optional concentration without a map of its own follows the general map of the major.
 - Some Music plans list fewer hours than the degree, because the rest are advisor items such as lessons and ensembles that repeat.
 

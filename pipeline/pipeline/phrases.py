@@ -373,6 +373,46 @@ def sentences(raw: str) -> list[str]:
     return [s.strip() for s in re.split(r"(?<=[.!?;])\s+", clean) if s.strip()]
 
 
+@dataclass(frozen=True)
+class Placement:
+    """Courses a student may have placed out of, and what then stands in for them."""
+
+    subject: str
+    numbers: tuple[int, int]
+    instead: CourseFilter
+    hours: int | None = None
+    """Credits to replace. Without them, one course replaces one course."""
+
+
+_PLACED_CREDITS = re.compile(
+    r"students who place out of (?P<subject>[A-Z]{4}) (?P<low>\d{3})\s*[-\u2013]\s*(?P<high>\d{3}) "
+    r"can replace (?:those|these) (?P<hours>\d+) credits with (?P=hours) (?P=subject) credits "
+    r"at the (?P<first>\d)00\s*[-\u2013]\s*(?P<last>\d)00 level"
+)
+_PLACED_COURSE = re.compile(
+    r"students who place out of the (?P<subject>[A-Z]{4}) (?P<low>\d{3}) requirement should "
+    r"replace it with another (?P=subject) course equal to or above their level of placement"
+)
+
+
+def placement(sentence: str) -> Placement | None:
+    """What replaces a language course for students whose placement is above it."""
+    sentence = re.sub(r"\s+", " ", sentence)
+    sentence = re.sub(r"^students\b", "students", sentence, flags=re.I)
+    if match := _PLACED_CREDITS.match(sentence):
+        first, last = int(match["first"]) * 100, int(match["last"]) * 100 + 99
+        hours = int(match["hours"])
+        numbers = (int(match["low"]), int(match["high"]))
+    elif match := _PLACED_COURSE.match(sentence):
+        first, last, hours = int(match["low"]) + 1, 999, None
+        numbers = (first - 1, first - 1)
+    else:
+        return None
+    subject = match["subject"]
+    instead = SubjectRange(subject=subject, min_number=first, max_number=last)
+    return Placement(subject, numbers, CourseFilter(ranges=(instead,)), hours)
+
+
 Prose = Literal["nothing", "permission", "rule"]
 
 

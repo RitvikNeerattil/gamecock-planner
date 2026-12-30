@@ -6,6 +6,7 @@ import re
 from collections import defaultdict
 from collections.abc import Callable, Collection, Iterable, Iterator, Mapping
 from hashlib import sha256
+from itertools import count
 from typing import Literal
 
 from gamecock.domain.base import HourRange
@@ -26,11 +27,13 @@ from gamecock.domain.requirements import (
     CourseFilter,
     CourseNode,
     CreditsNode,
+    ManualNode,
     RequirementNode,
     iter_nodes,
     referenced_courses,
 )
 
+from pipeline.discover import slug
 from pipeline.maps import MapEvidence, NamedMap, planned_season, with_labs
 from pipeline.matching import pair_titles, title_words
 from pipeline.programs import ProgramEvidence
@@ -225,11 +228,10 @@ def map_paths(program: Program, maps: tuple[NamedMap, ...]) -> list[dict[str, st
     return taken
 
 
-def concentration_maps(
-    program: Program, maps: tuple[NamedMap, ...], *, own_totals: bool = False
-) -> tuple[ConcentrationMap, ...]:
-    """The maps that belong to one option each. When several maps fit an option, such as the
-    instruments of Music Education, none of them is for every student who picks it."""
+def _maps_by_option(
+    program: Program, maps: tuple[NamedMap, ...]
+) -> dict[tuple[str, ...], list[NamedMap]]:
+    """The maps with a title, under the options of the program that each is for."""
     found: dict[tuple[str, ...], list[NamedMap]] = defaultdict(list)
     for entry, path in zip(maps, map_paths(program, maps), strict=True):
         if not entry.title:
@@ -251,15 +253,68 @@ def concentration_maps(
             )
             if len(both) == choice.n:
                 found[both].append(entry)
-    return tuple(
-        ConcentrationMap(
-            node_ids=nodes,
-            terms=entries[0].evidence.terms,
-            # A map alone does not change a total that the bulletin prints.
-            total_hours=entries[0].evidence.summary.total if own_totals else None,
+    return found
+
+
+def with_emphases(
+    program: Program, maps: tuple[NamedMap, ...]
+) -> tuple[Program, tuple[ConcentrationMap, ...]]:
+    """The program with a map for each option. When several maps fit one, such as the
+    instruments of Music Education, the student also has to say which of them to follow."""
+    ids = {node.id for root in program.requirements for node in iter_nodes(root)}
+    emphases: dict[str, AnyNode] = {}
+    own: dict[tuple[str, ...], NamedMap] = {}
+
+    def fresh(label: str) -> str:
+        name = slug(label)
+        free = next(n for i in count(1) if (n := name if i == 1 else f"{name}.{i}") not in ids)
+        ids.add(free)
+        return free
+
+    for nodes, entries in _maps_by_option(program, maps).items():
+        if len(entries) == 1:
+            own[nodes] = entries[0]
+        elif len(nodes) == 1:
+            paths = []
+            for entry in entries:
+                rule = ManualNode(
+                    id=fresh(f"{entry.title} rules"),
+                    label="Courses of this emphasis",
+                    hours=HourRange(min=0, max=0),
+                    source_ids=(entry.evidence.source.id,),
+                    reason="This emphasis has a major map of its own. The bulletin does not say "
+                    "which of the courses here belong to it. Ask your advisor.",
+                )
+                path = AllNode(id=fresh(entry.title), label=entry.title, children=(rule,))
+                paths.append(path)
+                own[path.id,] = entry
+            emphases[nodes[0]] = AnyNode(
+                id=fresh("choose-an-emphasis"), label="Choose an emphasis", children=tuple(paths)
+            )
+
+    def read(node: RequirementNode) -> RequirementNode:
+        if not isinstance(node, AllNode | AnyNode):
+            return node
+        children = tuple(map(read, node.children))
+        if isinstance(node, AllNode) and node.id in emphases:
+            children = (*children, emphases[node.id])
+        return node.model_copy(update={"children": children})
+
+    if emphases:
+        program = program.model_copy(
+            update={"requirements": tuple(map(read, program.requirements))}
         )
-        for nodes, entries in found.items()
-        if len(entries) == 1
+    published = program.total_hours
+
+    def total(entry: NamedMap) -> HourRange | None:
+        """A map says which part of a printed range is its own. It does not change a total."""
+        printed = entry.evidence.summary.total
+        inside = printed and published.min <= printed.min <= printed.max <= published.max
+        return printed if inside and printed != published else None
+
+    return program, tuple(
+        ConcentrationMap(node_ids=nodes, terms=entry.evidence.terms, total_hours=total(entry))
+        for nodes, entry in own.items()
     )
 
 

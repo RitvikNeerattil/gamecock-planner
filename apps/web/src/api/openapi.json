@@ -2878,6 +2878,17 @@
         "additionalProperties": false,
         "description": "Room for courses that a source counts but does not name.",
         "properties": {
+          "assume": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CourseFilter"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Credit that a plan may assume to fill a place. None when only the student or an advisor can say what fills it."
+          },
           "filter": {
             "anyOf": [
               {

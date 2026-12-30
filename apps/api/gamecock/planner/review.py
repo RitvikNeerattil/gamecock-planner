@@ -397,11 +397,20 @@ class _Review:
         titles = {p.id: p.title for p in self.base.programs}
         for k in sorted(self.assignment.active):
             s = self.problem.slots[k]
-            left = s.places - len(self.assignment.selected.get(k, ()))
-            if s.places and not s.optional and left > 0:
+            if not s.places or s.optional:
+                continue
+            chosen = self.assignment.selected.get(k, ())
+            left = s.places - len(chosen)
+            short = s.demand - sum(unit.hours for unit in chosen)
+            if left > 0:
                 more = "1 more course" if left == 1 else f"{left} more courses"
-                self.unmet.append(f"{titles[s.program]}, {s.node.label}: {more} needed.")
-                self.hours_only = False
+            elif short > 0:
+                hours = f"{short / SCALE:g} more hour{'s' if short != SCALE else ''}"
+                more = f"{hours} in its {s.places} courses" if s.places > 1 else hours
+            else:
+                continue
+            self.unmet.append(f"{titles[s.program]}, {s.node.label}: {more} needed.")
+            self.hours_only = False
 
     def gaps(self, result: AuditResult) -> None:
         self.empty_places()
