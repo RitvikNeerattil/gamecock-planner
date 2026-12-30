@@ -124,7 +124,7 @@ def _item(
         courses=codes,
         outcome=outcomes[0] if len(outcomes) == 1 else None,
         critical=critical,
-        min_grade=match[0] if match else None,
+        min_grade=match[0].rstrip("0123456789") if match else None,
         seasons=restricted_seasons(raw + " " + notes),
     )
 
@@ -284,6 +284,13 @@ def _summary(table: Sequence[Sequence[str]]) -> MapSummary | None:
     )
 
 
+def _plans(table: Sequence[Sequence[str]]) -> bool:
+    """Whether a table holds terms or their rows, and not a list of courses to choose from."""
+    if any(_TERM.match(next(filter(None, row), "")) for row in table):
+        return True
+    return any((found := _cells(row)) and found.hours is not None for row in table)
+
+
 def parse_map_tables(
     tables: Iterable[Sequence[Sequence[str | None]]],
     source: SourceRef,
@@ -303,6 +310,8 @@ def parse_map_tables(
             continue
         if any(len(_SEMESTERS.findall(" ".join(row))) > 1 for row in clean):
             continue  # A second, shorter table for students who start in another course.
+        if terms and not _plans(clean):
+            continue
         for row in clean:
             filled = [cell for cell in row if cell]
             if not filled or _HEADER.search(" ".join(filled)):

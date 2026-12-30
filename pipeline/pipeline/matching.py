@@ -11,6 +11,7 @@ from pipeline.discover import MapLink, title_id
 # Maps whose printed title differs from the bulletin's own name for the same program.
 ALIASES: Mapping[str, str] = {
     "chemistry-bsc": "chemistry-bschem",
+    "cyber-intelligence-bs": "cyber-intelligence",
     "criminology-and-criminal-justice-ba": "criminology-criminal-justice-ba",
     "film-and-media-ba": "media-arts-ba",
     "nursing-rnto-bsn-bsn": "nursing-rn-bsn",
@@ -20,6 +21,8 @@ ALIASES: Mapping[str, str] = {
 _GENERAL = re.compile(
     r"(?:major with )?no concentration|general(?: geology| geography)?(?: concentration)?", re.I
 )
+# Plans for finishing in three years. They repeat the major map in another order.
+_ACCELERATED = re.compile(r"[_-](?:asp|3yr-?plan|accelerated)(?=[_.-])", re.I)
 _FILLER = frozenset(
     ["and", "in", "major", "concentration", "option", "ba", "bs", "bm", "bfa", "bsba"]
 )
@@ -55,6 +58,8 @@ def match_maps(entries: Iterable[MapLink], identifier: str) -> tuple[ProgramMap,
     """Every map of a program, the general one first."""
     found: list[ProgramMap] = []
     for entry in entries:
+        if _ACCELERATED.search(entry.url):
+            continue
         base, concentration = split_title(entry.title)
         degree = re.sub(r"(?<=\.[A-Z])$", ".", entry.degree or "")
         if note := re.fullmatch(r"((?:[A-Z]\.?)+)\s+(?:\((\w+)\)|(\w+))", degree):

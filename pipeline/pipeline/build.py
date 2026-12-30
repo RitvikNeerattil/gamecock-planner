@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import re
-from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from dataclasses import dataclass
@@ -22,13 +21,7 @@ from gamecock.domain.catalog import (
     SourceRef,
 )
 from gamecock.domain.requirements import (
-    AllNode,
-    AnyNode,
-    Component,
-    CourseNode,
     CreditsNode,
-    ManualNode,
-    RequirementNode,
     iter_nodes,
 )
 from pydantic import HttpUrl
@@ -50,7 +43,6 @@ from pipeline.discover import (
     REGULATIONS,
     UNDERGRAD,
     BulletinIndex,
-    MapLink,
     bulletin_index,
     bulletin_program_ids,
     map_index,
@@ -63,6 +55,7 @@ from pipeline.discover import (
 from pipeline.fetch import REPO_ROOT, Fetcher, Response
 from pipeline.maps import MapEvidence, NamedMap, parse_bulletin_maps, parse_pdf_map, with_labs
 from pipeline.matching import ProgramMap, match_maps
+from pipeline.older import older_program
 from pipeline.overrides import apply_overrides, load_overrides
 from pipeline.phrases import Reference
 from pipeline.policies import apply_major_policies, policy_sources
@@ -74,69 +67,6 @@ from pipeline.validate import inspect
 DATA_ROOT = REPO_ROOT / "data" / "catalog"
 SOURCES = REPO_ROOT / "pipeline" / "sources.toml"
 OVERRIDES = REPO_ROOT / "data" / "overrides"
-
-
-def _map_component(codes: tuple[str, ...]) -> Component:
-    if any(code == "CC" or code.startswith("CC-") for code in codes):
-        return "carolina_core"
-    if "MR" in codes:
-        return "major"
-    if "CR" in codes:
-        return "college"
-    return "program"
-
-
-def _historical_program(identifier: str, entry: MapLink, evidence: MapEvidence) -> Program:
-    groups: dict[Component, list[RequirementNode]] = defaultdict(list)
-    total = evidence.summary.total
-    if total is None:
-        raise ValueError(f"Missing official degree total for {entry.year}/{identifier}")
-    tags = {(row.term, row.item): row.requirement_codes for row in evidence.rows}
-    for term in evidence.terms:
-        for index, item in enumerate(term.items, 1):
-            category = _map_component(tags.get((term.index, index), ()))
-            key = f"map-{term.index}-{index}"
-            choices = tuple(
-                CourseNode(id=f"{key}-{number}", course=code, label=code, min_grade=item.min_grade)
-                for number, code in enumerate(item.courses, 1)
-            )
-            node: RequirementNode
-            if len(choices) == 1:
-                node = choices[0].model_copy(update={"hours": item.hours})
-            elif choices:
-                node = AnyNode(id=key, label=item.label, hours=item.hours, children=choices)
-            else:
-                node = ManualNode(
-                    id=key,
-                    label=item.label,
-                    hours=item.hours,
-                    reason="Advising map names a slot but gives no complete rule.",
-                )
-            groups[category].append(node)
-    roots = tuple(
-        AllNode(
-            id=component.replace("_", "-"),
-            label=component.replace("_", " ").title(),
-            component=component,
-            source_ids=(evidence.source.id,),
-            children=tuple(nodes),
-        )
-        for component, nodes in sorted(groups.items())
-    )
-    return Program(
-        id=identifier,
-        year=entry.year,
-        kind="major",
-        title=entry.title,
-        degree=entry.degree,
-        college=entry.college or "University of South Carolina",
-        total_hours=total,
-        major_map=evidence.terms,
-        requirements=roots,
-        sources=(evidence.source,),
-        trust="ingested",
-        trust_note="Requirements from one advising map; course metadata uses the current bulletin.",
-    )
 
 
 def _read_maps(fetcher: Fetcher, links: Sequence[ProgramMap]) -> dict[str, MapEvidence | str]:
@@ -555,10 +485,14 @@ def build(
         sources = [*course_sources, *core.sources, *regulation.sources, index_page.source()]
         findings: list[Discrepancy] = []
         skipped: list[Skipped] = []
-        links = {
-            identifier: match_maps(map_list.get(year, ()), identifier)
-            for identifier in sorted(set(identifiers))
-        }
+        links: dict[str, tuple[ProgramMap, ...]] = {}
+        for identifier in sorted(set(identifiers)):
+            try:
+                links[identifier] = match_maps(map_list.get(year, ()), identifier)
+            except ValueError as error:
+                if not everything:
+                    raise
+                skipped.append(Skipped(program_id=identifier, reason=_reason(error)))
         read = _read_maps(fetcher, [entry for group in links.values() for entry in group])
         context = _Context(
             year=year,
@@ -577,9 +511,9 @@ def build(
                     findings.extend(different)
                 else:
                     if not maps:
-                        raise ValueError("No major map of this year can be read.")
-                    program = _historical_program(identifier, group[0].link, maps[0].evidence)
-                    evidence = Evidence(program_id=identifier, advising_maps=maps[:1])
+                        raise ValueError(f"No major map for {year}.")
+                    program = _map_rules(older_program(identifier, group[0].link, maps), maps)
+                    evidence = Evidence(program_id=identifier, advising_maps=maps)
             except ValueError as error:
                 if not everything:
                     raise
