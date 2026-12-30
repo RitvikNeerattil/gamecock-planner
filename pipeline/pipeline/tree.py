@@ -38,6 +38,7 @@ from pipeline.phrases import (
     HANDLED,
     SHARING,
     WORDS,
+    Placement,
     Quantity,
     Reference,
     barred_courses,
@@ -45,6 +46,7 @@ from pipeline.phrases import (
     language_levels,
     must_include,
     onward,
+    placement,
     prose,
     row_rule,
     selection,
@@ -140,6 +142,7 @@ class Notes:
     rules: list[str] = field(default_factory=list)
     permissions: bool = False
     grade: MinGrade | None = None
+    placements: list[Placement] = field(default_factory=list)
 
 
 def short_label(value: str, default: str = "Published requirement") -> str:
@@ -261,6 +264,8 @@ class Tree:
         """The grade of the part being read, when a footnote asks more of it than of the rest."""
         self.part_courses: set[tuple[str, str, MinGrade]] = set()
         """Every course printed in such a part, also in a list an advisor has to read."""
+        self.placements: dict[str, Placement] = {}
+        """What replaces courses that a student placed out of, by the item that says so."""
         self.integrative: set[str] = set()
         """Courses the page itself lists for the Carolina Core integrative requirement."""
         self._seen_marks: set[str] = set()
@@ -299,6 +304,9 @@ class Tree:
                 continue
             if grade := grade_rule(sentence):
                 self.notes.grade = self.notes.grade if one_row else grade
+                continue
+            if swap := placement(sentence):
+                self.notes.placements.append(swap)
                 continue
             if self.kind == "minor" and (barred := barred_courses(sentence)):
                 self.barred.update(barred)
@@ -347,6 +355,14 @@ class Tree:
             self.manual(label, "The bulletin sets a condition here that an advisor must check.")
             for label in dict.fromkeys(notes.rules)
         ]
+        for swap in dict.fromkeys(notes.placements):
+            rule = self.manual(
+                "Course substitution",
+                "The bulletin says what replaces a course that you placed out of. "
+                "Ask your advisor.",
+            )
+            self.placements[rule.id] = swap
+            nodes.append(rule)
         self.conditions.update(node.id for node in nodes)
         if notes.permissions:
             allowed = self.manual(

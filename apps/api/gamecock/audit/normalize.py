@@ -12,6 +12,8 @@ from gamecock.domain.base import number_of
 from gamecock.domain.catalog import CarolinaCore, Course, Program, Regulations
 from gamecock.domain.grades import GRADE_POINTS, earns_credit, normalize_grade
 from gamecock.domain.requirements import (
+    AllNode,
+    AnyNode,
     CountNode,
     CourseNode,
     CreditsNode,
@@ -161,7 +163,24 @@ def select_programs(request: AuditRequest, available: Iterable[Program]) -> tupl
         raise AuditInputError("These programs cannot be combined. Choose another combination.")
     if len({r.id for r in request.records}) != len(request.records):
         raise AuditInputError("Each transcript record needs a unique ID.")
-    return tuple(_with_own_map(p, frozenset(request.choices)) for p in programs)
+    picked = frozenset(request.choices)
+    return tuple(_with_picks(_with_own_map(p, picked), picked) for p in programs)
+
+
+def _with_picks(program: Program, choices: frozenset[str]) -> Program:
+    """A concentration that a major only offers has to be finished once the student picks it."""
+
+    def read(node: RequirementNode) -> RequirementNode:
+        if not isinstance(node, AllNode | AnyNode):
+            return node
+        children = tuple(map(read, node.children))
+        wanted = isinstance(node, AnyNode) and any(
+            f"{program.id}/{child.id}" in choices for child in children
+        )
+        update = {"children": children, "optional": node.optional and not wanted}
+        return node.model_copy(update=update)
+
+    return program.model_copy(update={"requirements": tuple(map(read, program.requirements))})
 
 
 def _with_own_map(program: Program, choices: frozenset[str]) -> Program:

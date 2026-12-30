@@ -38,9 +38,9 @@ from pipeline.courses import parse_courses
 from pipeline.crosscheck import (
     compare_integrative,
     compare_maps,
-    concentration_maps,
     confirmed_courses,
     manual_rules,
+    with_emphases,
 )
 from pipeline.discover import (
     CORE,
@@ -94,9 +94,8 @@ def _read_map(response: Response, year: str) -> MapEvidence | str:
         return str(error)
 
 
-def _map_rules(program: Program, maps: tuple[NamedMap, ...], *, alone: bool = False) -> Program:
-    """GPA rules and the semester plan, when the maps print one for the whole major.
-    ``alone`` when the maps are the only source."""
+def _map_rules(program: Program, maps: tuple[NamedMap, ...]) -> Program:
+    """GPA rules and the semester plan, when the maps print one for the whole major."""
     sources = {entry.evidence.source.id: entry.evidence.source for entry in maps}
     rules = list(program.gpa_rules)
     minimums = {entry.evidence.summary.institutional_gpa for entry in maps} - {None}
@@ -119,9 +118,8 @@ def _map_rules(program: Program, maps: tuple[NamedMap, ...], *, alone: bool = Fa
             ),
         }
     )
-    program = program.model_copy(
-        update={"concentration_maps": concentration_maps(program, maps, own_totals=alone)}
-    )
+    program, own_maps = with_emphases(program, maps)
+    program = program.model_copy(update={"concentration_maps": own_maps})
     # Without a general map every student picks a concentration, and no one plan fits all.
     if maps[0].title:
         return program
@@ -523,7 +521,7 @@ def build(
                     if not maps:
                         raise ValueError(f"No major map for {year}.")
                     older = older_program(identifier, group[0].link, maps, context.reference)
-                    program = _map_rules(older, maps, alone=True)
+                    program = _map_rules(older, maps)
                     evidence = Evidence(program_id=identifier, advising_maps=maps)
             except ValueError as error:
                 if not everything:

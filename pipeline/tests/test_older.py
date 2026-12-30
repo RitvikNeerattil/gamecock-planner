@@ -7,9 +7,9 @@ from gamecock.domain.requirements import CourseFilter
 from helpers import hours, response, shape
 from test_maps import pdf_map
 
-from pipeline.crosscheck import concentration_maps
+from pipeline.crosscheck import with_emphases
 from pipeline.discover import MapLink
-from pipeline.maps import ProgressGrade, Substitute
+from pipeline.maps import NoteList, ProgressGrade, Substitute
 from pipeline.matching import match_maps
 from pipeline.older import older_program
 from pipeline.phrases import Reference
@@ -142,7 +142,10 @@ def test_a_slot_that_may_need_no_hours_is_kept_apart():
         (hours(3), True),
         (hours(0, 3), False),
     ]
-    assert shape(major) == "all(ask(DEMO 201, if needed), DEMO 100)"
+    assert shape(major) == "all(ask(DEMO 201), DEMO 100)"
+    # Three weeks in the field may carry no credit and still be a must.
+    assert "do not skip it" in major.children[0].reason
+    assert "for students who still need it" in core.children[1].reason
 
 
 def test_a_course_under_two_components_is_required_once():
@@ -333,11 +336,16 @@ def test_a_title_with_the_word_elective_is_still_a_course():
 
 
 def test_a_suggested_course_keeps_its_area_and_is_named():
-    row = ["Carolina Core GHS Course: HIST 111 or HIST 112", "3", "", "CC-GHS"]
+    row = ["Carolina Core Requirement (HIST 111)", "3", "", "CC-GHS"]
     slot = older(one(row)).requirements[0].children[0]
     assert slot.label == "Carolina Core GHS course"
     assert slot.places.filter == CourseFilter(outcomes=("GHS",))
-    assert "HIST 111 or HIST 112" in slot.reason
+    assert "HIST 111" in slot.reason
+
+
+def test_courses_named_after_an_area_are_the_choices():
+    row = ["Carolina Core GHS Course: HIST 111 or HIST 112", "3", "", "CC-GHS"]
+    assert shape(older(one(row)).requirements[0]) == "all(1 of (HIST 111 | HIST 112))"
 
 
 def test_a_slot_names_the_note_that_explains_it():
@@ -397,8 +405,79 @@ def test_a_picked_concentration_has_its_own_map_and_total():
         )
     )
     program = older_program("demo-studies-ba", link(), maps, REFERENCE)
-    assert [m.total_hours for m in concentration_maps(program, maps, own_totals=True)] == [
-        hours(6),
-        hours(9),
-    ]
-    assert [m.total_hours for m in concentration_maps(program, maps)] == [None, None]
+    assert [m.total_hours for m in with_emphases(program, maps)[1]] == [hours(6), hours(9)]
+    # A map does not change a total that the bulletin prints. It can only narrow a range.
+    fixed = program.model_copy(update={"total_hours": hours(8)})
+    assert [m.total_hours for m in with_emphases(fixed, maps)[1]] == [None, None]
+
+
+def test_several_maps_for_one_option_ask_for_the_emphasis():
+    # Seen in Music, B.M., where Music Education has a map for each group of instruments.
+    def paths(*names):
+        rows = [(["DEMO 201", "3", "", "MR"], n, f"{link().url}?{i}") for i, n in enumerate(names)]
+        return tuple(one(row, title=name, url=url) for row, name, url in rows)
+
+    options = older(
+        one(["DEMO 301", "3", "", "MR"], title="Clay Teaching"),
+        one(["DEMO 302", "3", "", "MR"], title="Paint", url=PAINT),
+    )
+    maps = paths("Clay Teaching - Wheel", "Clay Teaching - Hand", "Paint")
+    program, own = with_emphases(options, maps)
+    choice = next(root for root in program.requirements if root.type == "any")
+    clay, paint = choice.children
+    emphasis = clay.children[-1]
+    assert (emphasis.label, emphasis.n) == ("Choose an emphasis", 1)
+    names = [child.label for child in emphasis.children]
+    assert names == ["Clay Teaching - Wheel", "Clay Teaching - Hand"]
+    assert {shape(child) for child in emphasis.children} == {"all(ask(Courses of this emphasis))"}
+    assert "emphasis" not in shape(paint)
+    ids = [(child.id,) for child in emphasis.children]
+    assert sorted(m.node_ids for m in own) == sorted([*ids, (paint.id,)])
+
+
+def test_a_note_can_list_the_courses_of_its_slots():
+    upper = CourseFilter(courses=("DEMO 317",), ranges=({"subject": "DEMO", "min_number": 500},))
+    told = one(["DEMO Major Elective7", "3", "C", "MR"], ["DEMO Major Course", "3", "", "MR"])
+    lists = (NoteList(mark="7", filter=upper),)
+    evidence = told.evidence.model_copy(update={"lists": lists})
+    major = older(told.model_copy(update={"evidence": evidence})).requirements[0]
+    listed, plain = major.children
+    assert (listed.places.filter, listed.places.assume) == (upper, upper)
+    assert "See note 7 there." in listed.reason
+    # Without a list, a first-year course is allowed but never assumed.
+    assert plain.places.filter.ranges[0].min_number < 300
+    assert plain.places.assume.ranges[0].min_number == 300
+
+
+def test_nothing_is_assumed_for_a_core_slot_that_a_note_narrows():
+    def places(label):
+        row = [label, "3", "", "CC-SCI"]
+        return older(one(row)).requirements[0].children[0].places
+
+    # Seen in Elementary Education: one course each in life, physical and earth science.
+    noted, plain = places("Life/Physical/Earth Science4"), places("Life/Physical/Earth Science")
+    assert noted.filter.outcomes == plain.filter.outcomes == ("SCI",)
+    assert (noted.assume, plain.assume) == (None, plain.filter)
+
+
+def test_the_printed_lab_stays_when_the_hours_leave_it_open():
+    rows = ["PHYS 201 Motion & PHYS 201L", "3-4", "C", "MR"]
+    program = older_program("demo-studies-ba", link(), (one(rows),), LABS)
+    assert shape(program.requirements[0]) == "all(all(PHYS 201>=C, optional PHYS 201L>=C))"
+
+
+def test_slots_of_different_size_share_a_list():
+    known = Reference(hours={f"DEMO {n}": hours(3) for n in (440, 450, 460, 470)})
+
+    def major(*rows):
+        return older_program("demo-studies-ba", link(), (one(*rows),), known).requirements[0]
+
+    pool = "DEMO 440, DEMO 450, DEMO 460 or DEMO 470"
+    # Two courses, then one: three of the four.
+    assert [n.n for n in major([pool, "6", "", "MR"], [pool, "3", "", "MR"]).children] == [2, 1]
+    # Five courses do not fit in a list of four. The advisor explains the last slot.
+    kept = major([pool, "6", "", "MR"], [pool, "3", "", "MR"], [pool, "6", "", "MR"]).children
+    assert [n.type for n in kept].count("manual") == 1
+    # The lab of a pair is taken too.
+    twice = major(["DEMO 440 & DEMO 450", "6", "", "MR"], ["DEMO 450", "3", "", "MR"]).children
+    assert [n.type for n in twice].count("manual") == 1

@@ -7,7 +7,7 @@ from collections.abc import Iterator
 from typing import Literal
 
 from bs4 import Tag
-from gamecock.domain.base import HourRange, Model
+from gamecock.domain.base import HourRange, Model, number_of, subject_of
 from gamecock.domain.catalog import Program, ScopeRef, SharingRule, SourceRef
 from gamecock.domain.grades import MinGrade
 from gamecock.domain.requirements import (
@@ -16,6 +16,7 @@ from gamecock.domain.requirements import (
     Component,
     CountNode,
     CourseFilter,
+    CourseNode,
     CreditsNode,
     RequirementNode,
     referenced_courses,
@@ -25,7 +26,7 @@ from pipeline.discover import page_id, slug, soup, text
 from pipeline.facts import hour_range, mentioned_courses, printed_hours
 from pipeline.fetch import Response
 from pipeline.pages import BACKGROUND, Group, Row, footnotes, read_sections
-from pipeline.phrases import Reference, sentences
+from pipeline.phrases import Placement, Reference, sentences
 from pipeline.tree import (
     HISTORY_PATH,
     FootnoteReference,
@@ -124,6 +125,70 @@ def _replace_minor_core(tree: Tree, root: RequirementNode) -> RequirementNode:
             )
         )
     return root.model_copy(update={"children": tuple(alternatives)})
+
+
+def _after_placement(tree: Tree, nodes: tuple[RequirementNode, ...]) -> tuple[RequirementNode, ...]:
+    """Offer the published replacement beside the courses a student may have placed out of.
+    It stands in the block whose note prints it. Where that block does not list the courses
+    one by one, the note stays an item for an advisor."""
+    nodes = tuple(
+        node.model_copy(update={"children": _after_placement(tree, node.children)})
+        if isinstance(node, AllNode | AnyNode)
+        else node
+        for node in nodes
+    )
+    for note in nodes:
+        if swap := tree.placements.get(note.id):
+            others = tuple(node for node in nodes if node is not note)
+            nodes = _replace_placed(tree, others, swap) or nodes
+    return nodes
+
+
+def _replace_placed(
+    tree: Tree, nodes: tuple[RequirementNode, ...], swap: Placement
+) -> tuple[RequirementNode, ...] | None:
+    courses = tuple(
+        node
+        for node in nodes
+        if isinstance(node, CourseNode)
+        and subject_of(node.course) == swap.subject
+        and swap.numbers[0] <= (number_of(node.course) or 0) <= swap.numbers[1]
+    )
+    if not courses:
+        for index, node in enumerate(nodes):
+            if isinstance(node, AllNode) and (inside := _replace_placed(tree, node.children, swap)):
+                changed = node.model_copy(update={"children": inside})
+                return (*nodes[:index], changed, *nodes[index + 1 :])
+        return None
+    known = [tree.reference.hours.get(node.course) for node in courses]
+    if swap.hours and swap.hours != sum(hours.min if hours else 0 for hours in known):
+        return None
+    names = " and ".join(node.label for node in courses)
+    label, note = "Higher courses after placement", f"For students who placed out of {names}."
+    identifier = tree.node_id("after-placement")
+    higher: RequirementNode = CountNode(
+        id=identifier, label=label, note=note, fallback=True, n=len(courses), filter=swap.instead
+    )
+    if swap.hours:
+        higher = CreditsNode(
+            id=identifier,
+            label=label,
+            note=note,
+            fallback=True,
+            required_hours=swap.hours,
+            filter=swap.instead,
+        )
+    choice = AnyNode(
+        id=tree.node_id("placement"),
+        label=names,
+        children=(
+            AllNode(id=tree.node_id(f"take {names}"), label=names, children=courses),
+            higher,
+        ),
+    )
+    return tuple(
+        choice if node is courses[0] else node for node in nodes if node not in courses[1:]
+    )
 
 
 def _requirements(page: Tag) -> Tag | None:
@@ -377,6 +442,8 @@ def parse_program(
                 id=tree.node_id("prerequisites"), label="Prerequisites", children=tuple(required)
             )
         prerequisites = first.model_copy(update={"source_ids": (source.id,), "component": None})
+    if tree.placements:
+        roots = list(_after_placement(tree, tuple(roots)))
     if tree.barred:
         barred = tuple(sorted(tree.barred))
         roots = [_without(node, barred) for node in roots]

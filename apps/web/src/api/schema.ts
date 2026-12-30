@@ -1373,6 +1373,8 @@ export interface components {
          * @description Room for courses that a source counts but does not name.
          */
         Places: {
+            /** @description Credit that a plan may assume to fill a place. None when only the student or an advisor can say what fills it. */
+            assume?: components["schemas"]["CourseFilter"] | null;
             /** @description Courses that could fill a place. None when the source gives no hint. */
             filter?: components["schemas"]["CourseFilter"] | null;
             /** N */

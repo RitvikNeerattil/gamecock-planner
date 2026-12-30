@@ -12,6 +12,7 @@ from bs4 import Tag
 from gamecock.domain.base import CourseCode, HourRange, Model
 from gamecock.domain.catalog import Course, MapItem, MapTerm, Season, SourceRef
 from gamecock.domain.grades import MinGrade
+from gamecock.domain.requirements import CourseFilter, SubjectRange
 from pydantic import Field
 
 from pipeline.discover import YEAR, soup, text
@@ -53,6 +54,8 @@ _SUGGESTED = re.compile(
     re.I,
 )
 _KIND = re.compile(r"\belectives?\b|carolina core|\bCC-", re.I)
+# "Carolina Core GHS Course: HIST 111 or HIST 112" says which courses to take.
+_NAMED = re.compile(r"(?:carolina core|\bCC)[^:()]{0,30}:\s*$", re.I)
 _HEADER = re.compile(r"course subject|course title|^(?:critical|credit)\b|^notes$|^hours\b", re.I)
 
 
@@ -61,6 +64,8 @@ def _is_suggested(raw: str) -> bool:
     Topics (Directed Elective)" is a course whose title has the word."""
     first = COURSE.search(raw)
     before = raw[: first.start()] if first else raw
+    if first and _NAMED.search(before):
+        return _SUGGESTED.search(raw[first.start() :]) is not None
     return bool(_KIND.search(before) or _SUGGESTED.search(raw))
 
 
@@ -80,6 +85,11 @@ def _together(raw: str) -> tuple[tuple[str, ...], ...]:
         if match[4] and codes[-1][-1].isdigit():
             codes[-1] += "L"
         groups.append(tuple(dict.fromkeys(codes)))
+    held = {code for group in groups for code in group}
+    for code in dict.fromkeys(re.findall(r"& ([A-Z]{4} \d{3})L\b", raw)):
+        # The title may stand between a lecture and its lab.
+        if code not in held and re.search(rf"\b{code}\b(?!L)", raw):
+            groups.append((code, f"{code}L"))
     return tuple(groups)
 
 
@@ -134,6 +144,13 @@ class ProgressGrade(Model):
     grade: MinGrade
 
 
+class NoteList(Model):
+    """The courses that a numbered note gives for the slots marked with its number."""
+
+    mark: str
+    filter: CourseFilter
+
+
 class MapEvidence(Model):
     source: SourceRef
     terms: tuple[MapTerm, ...] = Field(min_length=1)
@@ -145,6 +162,7 @@ class MapEvidence(Model):
     parts: tuple[MapPart, ...] = ()
     substitutes: tuple[Substitute, ...] = ()
     progress_grades: tuple[ProgressGrade, ...] = ()
+    lists: tuple[NoteList, ...] = ()
 
 
 def _label(raw: str, codes: tuple[str, ...]) -> str:
@@ -378,6 +396,63 @@ def _substitutes(notes: str) -> tuple[Substitute, ...]:
     )
 
 
+_LIST = re.compile(r"[^:.]{3,70}?\s*\(\d+(?:\s*-\s*\d+)? (?:credit )?hours?\):\s*(.+)")
+_ENTRY = re.compile(
+    r"(?:any\s+)?(?:(?P<subject>[A-Z]{4})\s+)?(?:courses?,?\s+)?(?:numbered\s+)?"
+    r"(?P<first>\d{3})(?:\s*[-\u2013]\s*(?P<last>\d{3})|(?P<up>\s+(?:and|or)\s+(?:higher|above))"
+    r"|(?P<suffix>[A-Z]?))(?![\w-])"
+)
+_BETWEEN = re.compile(r"(?:\s*(?:[,;&]|\band\b|\bor\b)\s*)+")
+
+
+def _listed_courses(body: str) -> CourseFilter | None:
+    """``CSCE 317 or any CSCE course 500 or higher``. None when anything else is said."""
+    body = re.sub(r"\s*\((or \d{3}[A-Z]?)\)", r" \1", body.strip(" ."))
+    courses: list[str] = []
+    ranges: list[SubjectRange] = []
+    subject, at = None, 0
+    while entry := _ENTRY.match(body, at):
+        subject = entry["subject"] or subject
+        if subject is None:
+            return None
+        first = int(entry["first"])
+        if entry["up"]:
+            ranges.append(SubjectRange(subject=subject, min_number=first))
+        elif entry["last"]:
+            if int(entry["last"]) < first:
+                return None
+            last = int(entry["last"])
+            ranges.append(SubjectRange(subject=subject, min_number=first, max_number=last))
+        else:
+            courses.append(f"{subject} {entry['first']}{entry['suffix'] or ''}")
+        at = entry.end()
+        if at == len(body):
+            return CourseFilter(courses=tuple(dict.fromkeys(courses)), ranges=tuple(ranges))
+        if (gap := _BETWEEN.match(body, at)) is None:
+            return None
+        at = gap.end()
+    return None
+
+
+def _note_lists(notes: str) -> tuple[NoteList, ...]:
+    """Notes that hold a list of courses and nothing else. A note with a condition, such as
+    "only one of LING 300 and LING 301", stays with an advisor."""
+    marks: list[re.Match[str]] = []
+    # Notes count up from 1, which tells them from other numbers in the text.
+    while found := re.compile(rf"(?:^|\s)({len(marks) + 1})\. (?=[A-Z])").search(
+        notes, marks[-1].end() if marks else 0
+    ):
+        marks.append(found)
+    ends = [*(mark.start() for mark in marks[1:]), len(notes)]
+    lists: list[NoteList] = []
+    for mark, end in zip(marks, ends, strict=False):
+        note = notes[mark.end() : end].partition("Program Notes")[0].strip()
+        body = _LIST.fullmatch(note)
+        if body and (courses := _listed_courses(body[1])):
+            lists.append(NoteList(mark=mark[1], filter=courses))
+    return tuple(lists)
+
+
 def parse_map_tables(
     tables: Iterable[Sequence[Sequence[str | None]]],
     source: SourceRef,
@@ -489,6 +564,7 @@ def parse_pdf_map(response: Response, *, year: str) -> MapEvidence:
             update={
                 "mentioned": others,
                 "substitutes": _substitutes(notes),
+                "lists": _note_lists(notes),
                 "progress_grades": tuple(
                     ProgressGrade.model_validate({"course": code, "grade": grade})
                     for grade, code in grades

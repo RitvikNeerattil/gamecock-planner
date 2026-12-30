@@ -65,6 +65,7 @@ def shortfalls(model: Model) -> list[cp.IntVar]:
             if s.places:
                 filled = add_up(v for _, v in model.vars[k])
                 model.m.add(filled == s.places * model.active[k])
+                model.m.add(model.place_gaps[k] == 0)
             continue
         if not isinstance(s.node, AllNode | AnyNode):
             model.m.add(model.complete[k] >= model.active[k])
