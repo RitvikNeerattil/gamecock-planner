@@ -35,15 +35,17 @@ Gamecock Planner is a web app for undergraduates at the University of South Caro
 | Programs marked `verified` | 0. All are `ingested` | COVERAGE.md |
 | Differences found between official sources | 213, all open | [docs/DATA_DISCREPANCIES.md](docs/DATA_DISCREPANCIES.md) |
 | Audit accuracy | 15 of 15 audits, worked out by hand by a different model, matched | `apps/api/tests/audit/test_official_cases.py`. They cover Computer Science B.S.C.S., the Data Science minor and the Cybersecurity Operations minor |
-| Plans | 837 of 838 programs and years PLANFIX | A new student in each program with default settings, 2026-12-30 |
+| Plans | 830 of 838 programs across 8 years. The other 8 are Geological Sciences in each year, which needs a summer term | A new student in each program with default settings, which leave out summers, 2026-12-30 |
 | Plan time, 2026-2027 | median 4.0 s, 90th percentile 7.0 s, slowest 21.1 s | 209 programs on the computer below, several at once |
-PARSE
+| Transcript parsing | 200 of 200 invented transcripts and 1,142 of 1,142 course records read exactly | `python -m tools.transcripts.measure -n 200 --workers 2`, 2026-12-30 |
+| Transcript time | median 2.9 s, 95th percentile 4.3 s | The same run, with one new process for each PDF. An earlier run on the same computer, with 8 at once, took 0.5 s and 0.6 s |
 
 The computer: Windows 11, Python 3.14.3, 20 logical processors.
 
 Handle these with care:
 
 - "Audit accuracy" is 15 cases with invented students. It does not say how accurate the audit is for all 209 programs.
+- Parsing stops after 5 seconds. On 2026-12-30 the computer started processes slowly, and with 8 transcripts at once 40 and 53 of the 200 ran out of time. The code of the earlier, fast run was just as slow that day. The app parses at most two at a time.
 - The synthetic transcripts follow the general layout of Banner transcripts. The parser has not been tested on a real USC transcript, and the success rate does not carry over to one.
 
 ## How AI was used
@@ -51,7 +53,7 @@ Handle these with care:
 Claude (Opus 5.6) led the project. GPT (6.2 Sol, 6.3 Astra) and Gemini (Hydrogen) worked as separate agents through T3 Code. The owner set the goals, the rules and the priorities, and made the decisions that [ORCHESTRATION.md](ORCHESTRATION.md) credits to them.
 
 - Every pull request merged to `main` was reviewed by a different model from the one that wrote it. The one exception is the first commit, which held two Git settings files.
-- 17 pull requests were merged by 2026-12-30.
+- 16 pull requests were merged by 2026-12-30.
 - The plan gave each model a role: Claude architecture and reviews, Gemini specification, documents and critique, GPT implementation. In practice GPT and Gemini both ran into usage limits, so Claude wrote most of the later code and the other two reviewed it.
 - Reviews found real errors. Some examples:
   - Gemini's counterexamples showed twice that the audit's objective reported the wrong remaining hours. The third version was checked by exhaustive search.
