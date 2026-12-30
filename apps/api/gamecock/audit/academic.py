@@ -16,7 +16,10 @@ from gamecock.domain.student import CourseRecord
 def gpa(
     problem: Problem, assignment: Assignment, pid: str, rule: GpaRule
 ) -> tuple[GpaResult, tuple[str, ...]]:
-    """The result, and courses the published scope may cover that were left out of it."""
+    """The result, and courses the published scope may cover that were left out of it.
+
+    ``met`` is None when those courses could change the answer.
+    """
     data = problem.ledger
     scoped = set(rule.extra_courses)
     roots = {f"{pid}/{k}" for k in rule.node_ids}
@@ -47,23 +50,33 @@ def gpa(
         )
 
     left_out = set()
-    points = hours = 0.0
+    points = hours = lowest = highest = 0.0
     for r in data.records.values():
         if r.status not in ("completed", "no_credit") or not counts_in_gpa(r.grade or "", r.origin):
             continue
         if r.excluded_from_gpa and (rule.scope == "institutional" or rule.apply_forgiveness):
             continue
+        margin = r.hours * (GRADE_POINTS[normalize_grade(r.grade or "")] - rule.minimum)
         if rule.scope == "nodes" and not data.index.aliases(r.code).intersection(scoped):
             if possible(r):
                 left_out.add(r.code)
+                lowest += min(margin, 0)
+                highest += max(margin, 0)
             continue
+        lowest += margin
+        highest += margin
         hours += r.hours
         points += r.hours * GRADE_POINTS[normalize_grade(r.grade or "")]
+    met = None
+    if hours and round(lowest, 9) >= 0:
+        met = True
+    elif hours and round(highest, 9) < 0:
+        met = False
     result = GpaResult(
         label=rule.label,
         minimum=rule.minimum,
         actual=points / hours if hours else None,
-        met=points >= hours * rule.minimum if hours else None,
+        met=met,
     )
     return result, tuple(sorted(left_out))
 

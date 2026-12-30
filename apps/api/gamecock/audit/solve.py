@@ -44,7 +44,10 @@ class Model:
         self.named: list[cp.LinearExpr] = []
         self.gaps: dict[str, cp.LinearExpr] = {}
         self.policy_gaps: list[tuple[cp.IntVar, int, bool]] = []
-        self.total_gaps: list[cp.IntVar] = []
+        self.free_gaps: dict[str, cp.IntVar] = {}
+        self.block_gaps: dict[str, cp.IntVar] = {}
+        self.degree_gaps: list[cp.IntVar] = []
+        self.residency_gaps: list[cp.IntVar] = []
         self.pending: list[cp.LinearExpr] = []
         self.specific: list[cp.LinearExpr] = []
         self.substitutions: list[cp.LinearExpr] = []
@@ -65,7 +68,8 @@ class Model:
                 self.by_record[rid][k] = flag
                 if not s.optional:
                     if self.data.records[rid].status == "in_progress":
-                        self.pending.append(-flag)
+                        # Finished work belongs in the requirements, pending work in electives.
+                        self.pending.append(-(2 if s.specificity else 1) * flag)
                     # Free electives score nothing. Rewarding them would pack in as many
                     # short courses as fit, which is slow to prove and means nothing.
                     if s.specificity:
@@ -74,6 +78,9 @@ class Model:
             for s in self.slots.values():
                 if s.program == p.id:
                     self._node(s, p)
+            blocks = [s for s in self.slots.values() if s.program == p.id and s.block_minimum]
+            for s in sorted(blocks, key=lambda s: -len(s.ancestors)):
+                self._block(s)
             self._policies(p)
 
     def _used(self, vs: list[cp.IntVar]) -> cp.IntVar:
@@ -126,7 +133,11 @@ class Model:
             if len(prereqs) > 1:
                 self.m.add_at_most_one(prereqs)
             degree = [k for k in keys if not self.slots[k].prerequisite]
-            core = [k for k in degree if self.slots[k].component == "carolina_core"]
+            core = [
+                k
+                for k in vs
+                if self.slots[k].program == p.id and self.slots[k].component == "carolina_core"
+            ]
             for a, b in combinations(degree, 2):
                 ca, cb = self.slots[a].component, self.slots[b].component
                 if ca == cb == "carolina_core" and self._allows_overlay(rid, a, b):
@@ -171,9 +182,9 @@ class Model:
                     shared.append(self._reached(self._used(left) + self._used(right), 2))
             self.m.add(add_up(shared) <= rule.max_courses)
         all_credit = {k for k, s in self.slots.items() if s.program == p.id and not s.prerequisite}
-        self.total_gaps.append(self._positive(ticks(p.total_hours.min) - self._hours(all_credit)))
+        self.degree_gaps.append(self._positive(ticks(p.total_hours.min) - self._hours(all_credit)))
         if p.kind == "major" and (band := self.data.catalog.regulations.residency_for(p)):
-            self.total_gaps.append(
+            self.residency_gaps.append(
                 self._positive(ticks(band) - self._hours(all_credit, resident=True))
             )
         degree = {k for k in all_credit if not self.slots[k].reuse}
@@ -213,6 +224,23 @@ class Model:
             gap = self._positive(floor - covered, from_transfer - covered)
             self.policy_gaps.append((gap, denominator, p.kind == "major"))
 
+    def _block_hours(self, s: Slot) -> list[cp.IntVar]:
+        goal = s.block_minimum
+        return [self._reached(self._hours(self._inside(s)), goal)] if goal else []
+
+    def _inside(self, s: Slot) -> set[str]:
+        return {k for k, t in self.slots.items() if s.key in t.ancestors and not t.reuse}
+
+    def _block(self, s: Slot) -> None:
+        """A block's published hours can ask for more than its rules leave by themselves."""
+        inside = self._inside(s)
+        goal = s.block_minimum * self.active[s.key]
+        if not s.optional:
+            hours = self._hours(inside)
+            free = add_up(v for k, v in self.free_gaps.items() if k in inside)
+            gap = self._positive(goal - hours - self._remaining(inside) - free)
+            self.gaps[s.key] = self.block_gaps[s.key] = gap
+
     def _remaining(self, keys: set[str]) -> cp.LinearExpr:
         return add_up(v for k, v in self.gaps.items() if k in keys)
 
@@ -245,12 +273,13 @@ class Model:
         count = add_up(v for _, v in pairs)
         if isinstance(n, AnyNode):
             self._alternatives(s, n)
-            self.m.add(done == self._reached(add_up(self.complete[c] for c in s.children), n.n))
+            enough = self._reached(add_up(self.complete[c] for c in s.children), n.n)
+            self.m.add_min_equality(done, [enough, *self._block_hours(s)])
         elif isinstance(n, AllNode):
             for c in s.children:
                 self.m.add(self.active[c] == active)
             required = [self.complete[c] for c in s.children if not self.slots[c].node.optional]
-            self.m.add_min_equality(done, [active, *required])
+            self.m.add_min_equality(done, [active, *required, *self._block_hours(s)])
         elif isinstance(n, AttestNode):
             self.m.add(done == (active if k in self.data.request.attested else 0))
         elif isinstance(n, CourseNode | CountNode | CreditsNode):
@@ -281,7 +310,10 @@ class Model:
             if s.optional:
                 pass
             elif isinstance(n, CreditsNode):
-                if not n.fill_to_total:
+                if n.fill_to_total:
+                    unused = (1 - active) * 200 * SCALE
+                    self.free_gaps[k] = self._positive(demand - hours - unused)
+                else:
                     capped = self.m.new_int_var(0, max(s.demand, 200 * SCALE), "")
                     self.m.add_min_equality(capped, [hours, demand])
                     self.gaps[k] = s.demand * active - capped
@@ -300,7 +332,6 @@ class Model:
         solver = cp.CpSolver()
         solver.parameters.num_workers = 1
         solver.parameters.random_seed = 0
-        solver.parameters.max_deterministic_time = limit
         solver.parameters.absolute_gap_limit = 0.0
         # The stronger relaxation proves the hours levels far sooner on real programs.
         solver.parameters.linearization_level = 2
@@ -326,9 +357,15 @@ class Model:
             for i, value in enumerate(values):
                 self.m.add_hint(self.m.get_int_var_from_proto_index(i), value)
 
+        # One budget covers every level, so a hard request cannot spend it several times over.
+        spent = 0.0
+
         def fix(objective: cp.LinearExpr) -> None:
+            nonlocal spent
             self.m.maximize(objective)
+            solver.parameters.max_deterministic_time = max(limit - spent, 0.0)
             status = solver.solve(self.m)
+            spent += solver.deterministic_time
             if status in (cp.FEASIBLE, cp.UNKNOWN):
                 raise SearchLimit("Could not prove an optimal audit within the work limit.")
             if status != cp.OPTIMAL:
@@ -352,7 +389,9 @@ class Model:
         fix(-work(majors_only=False))
         if len({p.kind for p in self.data.programs}) > 1:
             fix(-work(majors_only=True))
-        fix(-add_up(self.total_gaps))
+        fix(-add_up(self.degree_gaps))
+        if self.residency_gaps:
+            fix(-add_up(self.residency_gaps))
         for terms in (self.substitutions, self.pending, self.specific):
             if terms and not work_only:
                 fix(add_up(terms))

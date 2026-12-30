@@ -39,6 +39,14 @@ class Slot:
         return not (self.reuse or self.prerequisite)
 
     @property
+    def block_minimum(self) -> int:
+        """Published hours of a group, which its own rules may not add up to."""
+        n = self.node
+        if isinstance(n, AllNode | AnyNode) and n.hours and not self.reuse:
+            return ticks(n.hours.min)
+        return 0
+
+    @property
     def specificity(self) -> int:
         if isinstance(self.node, CourseNode):
             return 3

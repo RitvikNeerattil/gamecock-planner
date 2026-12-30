@@ -99,16 +99,11 @@ class _Plan(Model):
                 continue
             if not isinstance(s.node, AllNode | AnyNode):
                 self.m.add(self.complete[k] >= self.active[k])
-            elif s.node.hours and not s.reuse and not open_ended(self.problem, k):
-                under = {
-                    c
-                    for c, t in self.slots.items()
-                    if k in t.ancestors and not t.reuse and not isinstance(t.node, AllNode)
-                }
-                goal = ticks(s.node.hours.min) * self.active[k]
-                self.shortfalls.append(self._positive(goal - self._hours(under)))
+            elif k in self.block_gaps and not open_ended(self.problem, k):
+                self.shortfalls.append(self.block_gaps[k])
         self.shortfalls.extend(gap for gap, _, _ in self.policy_gaps)
-        self.shortfalls.extend(self.total_gaps)
+        self.shortfalls.extend(self.degree_gaps)
+        self.shortfalls.extend(self.residency_gaps)
         if strict:
             for gap in self.shortfalls:
                 self.m.add(gap == 0)

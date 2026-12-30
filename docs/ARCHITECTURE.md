@@ -92,7 +92,7 @@ Matching courses to requirements is an assignment problem. CSCE 146 may fit thre
 
 **Hours.** A leaf has a demand. Applied hours are capped at the demand, so a surplus never shows as extra progress. A course is atomic: its hours go to one leaf, except where an overlay or a sharing rule allows a second use.
 
-**Overlays and totals.** Outcome matches and earned hours are separate. An overlay course satisfies two outcomes but adds its hours once to the Carolina Core total and once to the degree total.
+**Overlays and totals.** Outcome matches and earned hours are separate. An overlay course satisfies two outcomes but adds its hours once to the Carolina Core total and once to the degree total. A Core rule that adds no hours of its own, such as information literacy met by ENGL 102, still uses one of the two overlays.
 
 **`any` groups.** An active group has exactly `n` active children, an inactive one has none. An `optional` child can never be one of the `n`. Only active children contribute progress, and the group is complete when `n` active children are complete. A finished 3-hour branch therefore beats an unfinished 9-hour branch. If the group could be settled by an undecidable child (a `manual` node, or a grade such as S against a C minimum), the group is `needs_review`.
 
@@ -102,35 +102,37 @@ Matching courses to requirements is an assignment problem. CSCE 146 may fit thre
 
 **Objective**, solved one level at a time, fixing each optimum before the next:
 
-1. Most named courses in place: always-required leaves that name one course and hold it. Only that course can fill such a leaf, and it usually cannot be retaken, so using it elsewhere would make the degree impossible to finish.
+1. Most named courses in place: always-required leaves that name one course and hold it. Only that course can fill such a leaf, and it usually cannot be retaken, so using it elsewhere would make the program impossible to finish. This holds for a minor too: if a major has a choice and the minor names one course, the minor gets it, because the major still has another way to finish.
 2. Least structured work left, in hours:
    - A credit-hours leaf leaves its demand minus its applied hours. A named course or count leaf leaves the hours of each course still missing, so a filled place leaves nothing even when the course is short. An `all` group leaves the sum of its required children.
    - An active `any` group leaves the sum over its `n` active children. Undecidable children are active only when there are too few others.
+   - A group with published minimum hours adds its shortfall minus the work still left inside it, free electives included. Two short courses can fill a "take two" rule and still miss the block's six hours.
    - A threshold policy adds its shortfall minus the structured work still left in its own scope, and never less than zero. The scope is the Core for the Core minimum, and the major or minor for its residency share.
    - For a residency share `s`, the USC hours needed are the larger of `s × demand` and `s / (1 - s) × transfer hours applied`. The second term matters because each added USC hour also raises the total. With a share of one half, 6 transfer hours need 6 USC hours, not 3.
    - `fill_to_total` leaves are not counted here.
 3. Least structured work left in majors, when the student also has a minor. If one course could finish either, it finishes the degree.
-4. Least hours short of the degree total and of the degree's residency minimum. When both finished USC and transfer credit could fill the electives, enough USC credit is applied to show the residency the student really has.
-5. Fewest published substitutions.
-6. Fewest in-progress courses, so completed work is used first.
-7. The most specific leaves. Free electives score nothing: rewarding them would pack in as many short courses as fit, which means nothing to a student and is slow to prove.
-8. A tie-break over (record id, node id) in sorted order. Any answer here is equally good by every rule above, so it only has to be repeatable. It keeps the best answer found within a small deterministic limit, without a proof.
+4. Least hours short of the degree total.
+5. Least hours short of the degree's residency minimum. When both finished USC and transfer credit could fill the electives, enough USC credit is applied to show the residency the student really has. This is a level of its own, because one hour of each is not a fair trade: a short USC course would push out the transfer course that finishes the degree total.
+6. Fewest published substitutions.
+7. Least use of in-progress courses, counted double outside free electives. Finished work fills the requirements and pending work the electives.
+8. The most specific leaves. Free electives score nothing: rewarding them would pack in as many short courses as fit, which means nothing to a student and is slow to prove.
+9. A tie-break over (record id, node id) in sorted order. Any answer here is equally good by every rule above, so it only has to be repeatable. It keeps the best answer found within a small deterministic limit, without a proof.
 
 Counting completed obligations first looks natural but is wrong. It moves a course out of the leaf that names it to finish a bigger block, and the student is told more hours remain than do. Tests must cover: a named course against a larger block, a policy that competes with an overlay, transfer credit that would break a residency share, free electives against an `any` group, and an `any` group against named courses.
 
-**Determinism.** Inputs are sorted first. One worker, a fixed seed and a deterministic work limit, not a wall-clock limit. If a level from 1 to 7 reaches the limit without proof of optimality, the audit returns an error and not a possibly wrong answer.
+**Determinism.** Inputs are sorted first. One worker, a fixed seed and a deterministic work limit, not a wall-clock limit. One limit covers levels 1 to 8 together. If it is reached without proof of optimality, the audit returns an error and not a possibly wrong answer.
 
-**Retakes.** While a course with a grade below C is being retaken, the attempt in progress is counted instead of the old one, so its requirement shows as in progress. If both are finished, the better grade counts.
+**Retakes.** The best finished attempt counts. If a requirement could use the course and that grade is too low for it, an attempt in progress is counted instead, so the requirement shows as in progress. A D that is good enough keeps its credit while the course is retaken.
 
 **Speed.** The search starts from an easy solution (each named course in its place, nothing else applied), and each level starts from the answer before it. The LP relaxation is set to its strongest level. Without these, some real programs reached the limit.
 
-**Checks.** On small random catalogs, the first seven levels are compared with an exhaustive search that shares no code with the engine.
+**Checks.** On small random catalogs, levels 1 to 8 are compared with an exhaustive search that shares no code with the engine.
 
-**Program GPA** covers the courses named by the alternatives in use, plus the courses applied to them. The audit lists other attempts the published scope might cover and tells the student to ask.
+**Program GPA** covers the courses named by the alternatives in use, plus the courses applied to them. The audit lists other attempts the published scope might cover and tells the student to ask. If those attempts could change whether the minimum is met, the result is left open for an advisor.
 
 The solver only decides which course goes where. A separate evaluator walks the tree with that assignment and writes statuses and explanations. An independent checker then re-tests every policy, in tests and at runtime.
 
-Statuses: `complete`, `in_progress`, `partial`, `not_started`, `needs_review`.
+Statuses: `complete`, `in_progress`, `partial`, `not_started`, `needs_review`. A program is `needs_review` only when advisor decisions are all that is left. If work would remain even with every open question approved, it is `partial`.
 
 **Residency** has two parts: the overall share taken at the University, which we compute, and the rule that the *last* 25% is taken there, which depends on future terms and is always shown as an advisor item when transfer credit exists.
 

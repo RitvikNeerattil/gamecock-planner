@@ -1,6 +1,6 @@
 """Build the credit ledger independently of GPA attempts and requirement assignments."""
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from datetime import datetime
 from itertools import combinations
@@ -10,7 +10,21 @@ from gamecock.catalog.repository import Catalog as Snapshot
 from gamecock.courses import CourseIndex, term_key
 from gamecock.domain.base import number_of
 from gamecock.domain.catalog import CarolinaCore, Course, Program, Regulations
-from gamecock.domain.grades import GRADE_POINTS, earns_credit, meets_minimum, normalize_grade
+from gamecock.domain.grades import (
+    GRADE_POINTS,
+    MinGrade,
+    earns_credit,
+    meets_minimum,
+    normalize_grade,
+)
+from gamecock.domain.requirements import (
+    AllNode,
+    AnyNode,
+    CountNode,
+    CourseNode,
+    CreditsNode,
+    RequirementNode,
+)
 from gamecock.domain.student import AuditRequest, CourseRecord
 
 SCALE = 1000
@@ -90,14 +104,73 @@ def make_unit(index: CourseIndex, rid: str, code: str, hours: int, term: str | N
 
 
 def _priority(r: CourseRecord, retaking: set[str]) -> tuple[int, float, int, int, str]:
-    """Best finished attempt first. A grade below C waits behind an attempt in progress,
-    because the student is retaking the course to replace it."""
+    """Best finished attempt first, unless the student is retaking it for a better grade."""
     year, season = term_key(r.term) if r.term else (0, 0)
     grade = normalize_grade(r.grade or "").removeprefix("T")
     rank = 1 if r.status == "in_progress" else 0
     if not rank and r.id in retaking:
         rank = 2
     return rank, -GRADE_POINTS.get(grade, 0), -year, -season, r.id
+
+
+def _leaves(
+    node: RequirementNode, minimum: MinGrade | None = None
+) -> Iterator[tuple[RequirementNode, MinGrade | None]]:
+    minimum = node.min_grade or minimum
+    if isinstance(node, AllNode | AnyNode):
+        for child in node.children:
+            yield from _leaves(child, minimum)
+    else:
+        yield node, minimum
+
+
+def _retaking(
+    records: list[CourseRecord], programs: tuple[Program, ...], index: CourseIndex
+) -> set[str]:
+    """Finished attempts that an attempt in progress stands in for.
+
+    Only when some requirement could use the course and the best grade so far is too low for it.
+    Otherwise the finished attempt already does everything the new one could.
+    """
+    leaves = [
+        leaf
+        for p in programs
+        for root in (*((p.prerequisites,) if p.prerequisites else ()), *p.requirements)
+        for leaf in _leaves(root)
+    ]
+
+    def falls_short(r: CourseRecord) -> bool:
+        names = index.aliases(r.code)
+        outcomes = frozenset(c.outcome for x in index.equivalents(r.code) for c in x.core)
+        return any(
+            meets_minimum(r.grade or "", minimum, r.origin, r.term) is False
+            and (
+                (isinstance(n, CourseNode) and n.course in names)
+                or (
+                    isinstance(n, CountNode | CreditsNode)
+                    and n.filter.matches(names, hours=r.hours, outcomes=outcomes)
+                )
+            )
+            for n, minimum in leaves
+        )
+
+    current = {a for r in records if r.status == "in_progress" for a in index.aliases(r.code)}
+    attempts: dict[str, list[CourseRecord]] = {}
+    for r in records:
+        names = index.aliases(r.code)
+        if (
+            r.status == "completed"
+            and not r.superseded
+            and names & current
+            and not any(c.repeatable for c in index.equivalents(r.code))
+        ):
+            attempts.setdefault(min(names), []).append(r)
+    return {
+        r.id
+        for rows in attempts.values()
+        if falls_short(min(rows, key=lambda r: _priority(r, set())))
+        for r in rows
+    }
 
 
 def bundle(singles: dict[str, Unit]) -> tuple[Unit, ...]:
@@ -149,17 +222,7 @@ def normalize(request: AuditRequest, catalog: Catalog) -> Ledger:
     used: dict[str, int] = {}
     blocked: set[str] = set()
 
-    current = {
-        a for r in records.values() if r.status == "in_progress" for a in index.aliases(r.code)
-    }
-    retaking = {
-        r.id
-        for r in records.values()
-        if r.status == "completed"
-        and index.aliases(r.code) & current
-        and not any(c.repeatable for c in index.equivalents(r.code))
-        and meets_minimum(r.grade or "", "C", r.origin, r.term) is False
-    }
+    retaking = _retaking(list(records.values()), programs, index)
     for r in sorted(records.values(), key=lambda r: _priority(r, retaking)):
         courses = index.equivalents(r.code)
         names = index.aliases(r.code)
@@ -170,10 +233,10 @@ def normalize(request: AuditRequest, catalog: Catalog) -> Ledger:
             reason = "Superseded attempt"
         elif r.status not in ("completed", "in_progress"):
             reason = r.status.replace("_", " ").capitalize()
+        elif (number_of(r.code) or 999) <= catalog.regulations.max_remedial_number:
+            reason = "Below the degree credit level"
         elif not courses:
             reason = "Unknown catalog course. Check the course mapping"
-        elif (number_of(r.code) or 0) <= catalog.regulations.max_remedial_number:
-            reason = "Below the degree credit level"
         elif r.status == "completed" and not earns_credit(r.grade or "", r.origin, r.term):
             reason = "Grade earns no degree credit or needs confirmation"
         elif names & blocked or exclusive.intersection(used):
