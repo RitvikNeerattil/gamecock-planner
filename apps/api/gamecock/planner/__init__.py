@@ -6,7 +6,7 @@ from gamecock.domain.results import PlanResult
 from gamecock.domain.student import Placement, PlanCheckRequest, PlanRequest
 from gamecock.planner.pool import Builder, PlanInputError
 from gamecock.planner.review import DISCLAIMER, review
-from gamecock.planner.schedule import search
+from gamecock.planner.schedule import hours_add_up, search
 from gamecock.planner.terms import term_range
 
 __all__ = ["PlanInputError", "PlanViolation", "check_plan", "plan"]
@@ -40,23 +40,16 @@ def plan(request: PlanRequest, catalog: Catalog) -> PlanResult:
             else Placement(requirement=item.leaf, hours=item.hours / SCALE, term=term)
         )
     try:
-        result = review(request.audit, catalog, prefs, placements, frozenset(locked))
+        reviewed = review(request.audit, catalog, prefs, placements, frozenset(locked))
     except SearchLimit:
         return PlanResult(
             outcome="search_limit", data_updated_at=catalog.updated_at, disclaimer=DISCLAIMER
         )
+    result = reviewed.result
     if result.outcome == "needs_changes":
-        broken = any(t.problems or any(x.problems for x in t.items) for t in result.terms)
-        if broken or not found.relaxed:
+        if not (found.relaxed and reviewed.hours_only):
             raise PlanViolation("The proposed plan did not pass its review.")
-        # Published blocks that cannot add up are the advisor's question, not the plan's fault.
-        result = result.model_copy(
-            update={
-                "outcome": "conditional",
-                "open_items": (*result.open_items, *result.unmet),
-                "unmet": (),
-            }
-        )
+        result = reviewed.excused()
     if not found.fewest_terms:
         result = result.model_copy(
             update={
@@ -67,4 +60,12 @@ def plan(request: PlanRequest, catalog: Catalog) -> PlanResult:
 
 
 def check_plan(request: PlanCheckRequest, catalog: Catalog) -> PlanResult:
-    return review(request.audit, catalog, request.preferences, request.placements)
+    reviewed = review(request.audit, catalog, request.preferences, request.placements)
+    if reviewed.hours_only:
+        # The planner excuses hours that no plan could reach, so an edited plan is judged alike.
+        fresh = PlanRequest(audit=request.audit, preferences=request.preferences)
+        if not hours_add_up(
+            Builder(normalize(fresh.audit, catalog), fresh).build(), fresh.preferences
+        ):
+            return reviewed.excused()
+    return reviewed.result

@@ -321,3 +321,26 @@ def test_a_built_plan_passes_the_check_unchanged():
         catalog,
     )
     assert again == first
+
+
+def test_hours_no_plan_can_reach_are_excused_when_building_and_when_checking():
+    short = node("block", "all", children=[named("a", A)], hours={"min": 6, "max": 6})
+    request, catalog = ask([program(short, named("b", B), total=6)], [course(A), course(B)])
+    built = plan(request, catalog)
+    assert built.outcome == "conditional"
+    assert any("3 more hours" in x for x in built.open_items)
+
+    def check(*codes):
+        rows = [Placement(course=c, term="Fall 2027") for c in codes]
+        prefs = request.preferences
+        return check_plan(
+            PlanCheckRequest(audit=request.audit, preferences=prefs, placements=rows), catalog
+        )
+
+    assert (check(A, B).outcome, check(A, B).open_items) == ("conditional", built.open_items)
+    assert check(A).outcome == "needs_changes"
+
+    # When electives could reach the hours, the student still has something to add.
+    free = credits("free", 0, fill_to_total=True, component="elective")
+    request, catalog = ask([program(named("a", A), free, total=6)], [course(A), course(B)])
+    assert check(A).outcome == "needs_changes"

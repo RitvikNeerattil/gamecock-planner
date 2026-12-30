@@ -3,6 +3,7 @@
 from collections import Counter, defaultdict
 from math import isclose
 
+from gamecock.audit.evaluate import evaluate
 from gamecock.audit.normalize import SCALE, Ledger
 from gamecock.audit.problem import Assignment, Problem, Slot
 from gamecock.courses import term_key
@@ -34,6 +35,13 @@ class AuditViolation(RuntimeError):
 def _require(condition: bool, rule: str) -> None:
     if not condition:
         raise AuditViolation(rule)
+
+
+def _short(p: ProgramAudit) -> bool:
+    """Whether finished and current work leaves a requirement or an hours rule open."""
+    return any(
+        n.status not in ("complete", "in_progress") for n in p.requirements if not n.optional
+    ) or any(h.met is False and h.earned + h.in_progress < h.required for h in p.hours)
 
 
 def _ledger(data: Ledger) -> None:
@@ -87,6 +95,15 @@ class _Verifier:
         self.a = assignment
         self.warnings = result.warnings
         self.ids: dict[str, set[str]] = {}
+        # What advisor decisions alone would settle, shown by a second, equally checked audit.
+        self.best: dict[str, ProgramAudit] = {}
+        if assignment.best:
+            easier = problem.best_case()
+            ideal = evaluate(easier, assignment.best)
+            check(easier, assignment.best, ideal)
+            pairs = list(zip(result.programs, ideal.programs, strict=True))
+            if not any(_short(p) < _short(q) for p, q in pairs):
+                self.best = {q.program_id: q for _, q in pairs}
         self.nodes: dict[str, AuditNode] = {}
 
         def register(pid: str, n: AuditNode) -> None:
@@ -110,6 +127,7 @@ class _Verifier:
             _require(bool({new, old} & unused), "credit for two attempts")
             idle.add(new if new in unused else old)
         unused -= idle
+        self.credit = self.data.singles.keys() - idle
         _require([x.record_id for x in result.unused] == sorted(unused), "unused records")
         for rid in self.data.records.keys() - self.data.singles.keys() | idle:
             _require(
@@ -126,6 +144,29 @@ class _Verifier:
 
     def hours(self, ids: set[str]) -> float:
         return sum(self.data.singles[i].hours for i in ids) / SCALE
+
+    def minimum(self, s: Slot) -> float:
+        """A group's published hours, unless a rule accepted unread hides some of them."""
+        n = s.node
+        if s.reuse or not isinstance(n, AllNode | AnyNode) or not n.hours:
+            return 0
+        unread = any(
+            s.key in self.slots[k].ancestors
+            and isinstance(self.slots[k].node, ManualNode)
+            and not (self.slots[k].optional or self.slots[k].reuse)
+            for k in self.a.active
+        )
+        return 0 if unread and self.problem.approved else n.hours.min
+
+    def settled(self, pid: str) -> set[str]:
+        found = set[str]()
+        waiting = list(self.best[pid].requirements) if pid in self.best else []
+        while waiting:
+            n = waiting.pop()
+            waiting.extend(n.children)
+            if n.status in ("complete", "in_progress"):
+                found.add(f"{pid}/{n.id}")
+        return found
 
     def node(self, p: Program, s: Slot) -> None:
         key, n = s.key, s.node
@@ -158,7 +199,8 @@ class _Verifier:
             )
             _require(
                 r.status == "in_progress"
-                or meets_minimum(r.grade or "", s.minimum, r.origin, r.term) is True,
+                or meets_minimum(r.grade or "", s.minimum, r.origin, r.term)
+                in ((True, None) if self.problem.approved else (True,)),
                 "minimum grade",
             )
             _require(not x.counts_for_hours or not (s.reuse or s.prerequisite), "non-credit use")
@@ -215,8 +257,7 @@ class _Verifier:
                     for i in self.ids[k]
                 }
             )
-            if n.hours and not s.reuse:
-                complete = complete and hours >= n.hours.min
+            complete = complete and hours >= self.minimum(s)
         elif isinstance(n, CreditsNode):
             if n.fill_to_total:
                 others = {
@@ -227,21 +268,22 @@ class _Verifier:
                 }
                 demand = max(n.required_hours, round(p.total_hours.min - self.hours(others), 3))
                 for a in s.ancestors:
-                    if (group := self.slots[a].node.hours) and not s.reuse:
+                    if not s.reuse:
                         inside = {
                             i
                             for k, t in self.slots.items()
                             if a in t.ancestors and k != key and not t.reuse
                             for i in self.ids[k]
                         }
-                        demand = max(demand, round(group.min - self.hours(inside), 3))
+                        demand = max(
+                            demand, round(self.minimum(self.slots[a]) - self.hours(inside), 3)
+                        )
             complete = hours >= demand
             _require(
                 all(round(hours - u.hours / SCALE, 3) < demand for u in units), "surplus credit"
             )
         elif isinstance(n, ManualNode):
-            complete = False
-            _require(out.status == "needs_review", "manual decision")
+            complete = self.problem.approved
         elif isinstance(n, AttestNode):
             complete = key in self.data.request.attested
         else:
@@ -262,8 +304,11 @@ class _Verifier:
             and (out.status == "in_progress") == bool(active and complete and pending),
             "completion",
         )
-        if s.undecided and not complete:
-            _require(out.status == "needs_review", "undecidable grade")
+        decision = isinstance(n, ManualNode) or key in self.settled(p.id)
+        _require(
+            (out.status == "needs_review") == (decision and not (active and complete)),
+            "advisor decision",
+        )
         _require(
             out.used_fallback
             == bool(
@@ -401,7 +446,7 @@ class _Verifier:
                 "Last 25% in residence",
                 resident,
                 p.total_hours.min / 4,
-                any(self.data.records[i].origin == "transfer" for i in self.data.singles),
+                any(self.data.records[i].origin == "transfer" for i in self.credit),
             )
         part = [s for s in own if s.component == p.kind and not (s.prerequisite or s.reuse)]
         if part:
@@ -418,30 +463,10 @@ class _Verifier:
         self.status(p, result)
 
     def status(self, p: Program, result: ProgramAudit) -> None:
-        roots = [r for r in result.requirements if not r.optional]
-        satisfied = all(r.status in ("complete", "in_progress") for r in roots)
-        own = [s for s in self.slots.values() if s.program == p.id]
-        waiting = {i for s in own for u in s.undecided for i in u.ids}
-        waiting = waiting.difference(*(self.ids[s.key] for s in own if not s.prerequisite))
-        spare = self.hours(waiting)
-        spare_here = self.hours({i for i in waiting if self.data.records[i].origin == "usc"})
-        # Work that nobody has to decide about.
-        short = (
-            any(r.status in ("partial", "not_started") for r in roots)
-            or any(g.met is False for g in result.gpa)
-            or any(
-                h.met is False
-                and round(
-                    h.earned
-                    + h.in_progress
-                    + (spare_here if h.label.endswith("in residence") else spare),
-                    3,
-                )
-                < h.required
-                for h in result.hours
+        def current(r: ProgramAudit) -> bool:
+            return any(n.status == "in_progress" for n in r.requirements if not n.optional) or any(
+                h.met is False for h in r.hours
             )
-        )
-        applied = any(self.ids[s.key] for s in own)
 
         def reviews(n: AuditNode) -> int:
             if n.optional or n.status in ("complete", "in_progress"):
@@ -449,37 +474,31 @@ class _Verifier:
             below = sum(reviews(c) for c in n.children if f"{p.id}/{c.id}" in self.a.active)
             return max(below, int(n.status == "needs_review"))
 
+        best = self.best.get(p.id)
+        applied = any(self.ids[s.key] for s in self.slots.values() if s.program == p.id)
         doubts = (
-            sum(reviews(r) for r in roots)
+            sum(reviews(r) for r in result.requirements)
             + sum(h.met is None for h in result.hours)
             + sum(g.met is None and g.actual is not None for g in result.gpa)
         )
-        nothing_left = (
-            applied
-            and not short
-            and all(r.status != "in_progress" for r in roots)
-            and all(h.met is not False for h in result.hours)
-        )
-        if nothing_left:
-            doubts += sum(g.met is None and g.actual is None for g in result.gpa)
-        finished = nothing_left and not doubts and all(r.status == "complete" for r in roots)
-        _require(
-            (result.status == "complete") == (finished and all(g.met for g in result.gpa)),
-            "complete program",
-        )
+        advised = _short(result) and best is not None and not _short(best)
+        work_left = (_short(result) and not advised) or any(g.met is False for g in result.gpa)
+        if advised:
+            doubts = max(doubts, 1)
+        waiting = current(best if advised and best else result)
+        ungraded = sum(g.met is None and g.actual is None for g in result.gpa)
+        if applied and not work_left and not waiting:
+            doubts += ungraded
         _require(result.review_count == doubts, "review count")
-        if short:
-            _require(result.status == ("partial" if applied else "not_started"), "open program")
-        elif result.status == "needs_review":
-            _require(bool(result.review_count), "needless review")
-        elif result.status == "in_progress":
-            _require(satisfied and not doubts, "program in progress")
-        elif result.status == "not_started":
-            _require(not applied, "program not started")
+        if work_left:
+            expected = "partial" if applied else "not_started"
+        elif doubts:
+            expected = "needs_review"
+        elif ungraded and not applied:
+            expected = "not_started"
         else:
-            # A gap can also hide in a rule that waits for an advisor.
-            waits = any(r.status == "needs_review" for r in roots)
-            _require(result.status == "complete" or waits, "partial program")
+            expected = "in_progress" if waiting else "complete"
+        _require(result.status == expected, f"program status is not {expected}")
 
     def gpa(self, p: Program, result: ProgramAudit) -> None:
         warnings = self.warnings

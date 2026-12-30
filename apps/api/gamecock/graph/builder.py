@@ -99,7 +99,12 @@ def build(request: GraphRequest, catalog: Catalog) -> PrereqGraph:
             notes = []
             if standing == "unresolved":
                 status = "needs_review"
-                notes.append("Confirm your grade for this course.")
+                known = minimums.get(key) and any(r.status == "completed" for r in records)
+                notes.append(
+                    f"Confirm that your grade counts as {minimums[key]} or better."
+                    if known
+                    else "Confirm your grade for this course."
+                )
             else:
                 status = "complete" if standing == "confirmed" else "in_progress"
         if course is None:

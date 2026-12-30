@@ -433,6 +433,11 @@ def _start_on_the_map(plan: _Plan, values: list[int]) -> None:
     _keep(plan, hint)
 
 
+def hours_add_up(pool: Pool, prefs: PlanPreferences) -> bool:
+    """False only when it is proven that no set of courses reaches the published hours."""
+    return _solve(_Plan(pool, prefs, None).m, SEARCH_LIMIT).status != cp.INFEASIBLE
+
+
 def search(pool: Pool, prefs: PlanPreferences, terms: tuple[TermLabel, ...]) -> Outcome:
     # Which courses are needed at all? This bounds the number of terms from below.
     strict = True
