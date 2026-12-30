@@ -499,9 +499,9 @@ def search(
             need.m.minimize(need.effort())
             answer = _solve(need.m, SEARCH_LIMIT)
     if answer.status == cp.INFEASIBLE:
-        locks = blockers(pool, prefs, None, strict=False) if explain else ()
+        named = blockers(pool, prefs, None, strict=False) if explain else ()
         return Outcome(
-            "infeasible", blockers=locks or ("The published requirements themselves conflict",)
+            "infeasible", blockers=named or ("The published requirements themselves conflict",)
         )
     if not answer.found:
         return Outcome("search_limit")
@@ -567,7 +567,9 @@ def search(
         )
     if not proven:
         return Outcome("search_limit")
-    reasons: tuple[str, ...] = (f"Finish in {len(terms)} terms, from {terms[0]} to {terms[-1]}",)
+    reasons: tuple[str, ...] = (
+        f"Finish in {len(terms)} term{'s' * (len(terms) > 1)}, from {terms[0]} to {terms[-1]}",
+    )
     if strict and explain:
         reasons += blockers(pool, prefs, terms)
     return Outcome("infeasible", blockers=reasons)
