@@ -83,6 +83,8 @@ _CHOOSE = re.compile(
 
 
 _LISTED = re.compile(r"\b(?:following|below)\b|:$", re.I)
+_BANNED = re.compile(r"\b(?:cannot|(?:can|may|must|will|do|does) not)\b[^.]*:$", re.I)
+_PREAMBLE = re.compile(r"in order to\b", re.I)
 _OPTIONAL_PATH = re.compile(
     r"\b(?:students|majors) may (?:choose to complete|pursue|complete|elect to complete)\b", re.I
 )
@@ -922,6 +924,12 @@ class Tree:
         if amount is None and _EVERYTHING.search(entry.label):
             return None, index
         choice = amount is not None or _CHOOSE.search(entry.label) is not None
+        if _PREAMBLE.match(entry.label):
+            amount, choice = None, False
+        elif choice and isinstance(following, Row) and following.depth <= entry.depth:
+            # "Four courses from EMCH 300 and above" is complete without the rows after it.
+            ranged = counted_range(entry.label, self.reference.subjects) is not None
+            choice = not ranged or _LISTED.search(entry.label) is not None
         if amount is None and _OPTIONAL_PATH.search(entry.label):
             said = sentences(entry.label)
             offers = [s for s in said if _OPTIONAL_PATH.search(s)]
@@ -937,6 +945,18 @@ class Tree:
             options, end = self.take_options(entries, index, entry)
             if options:
                 return self.choose(group, entry, amount, options), end
+        if entry.hours and isinstance(following, Row) and following.depth > entry.depth:
+            options, end = self.take_options(entries, index, entry)
+            known = [self.reference.hours.get(code) for row in options for code in row.codes[:1]]
+            listed = sum(hours.min for hours in known if hours)
+            if _BANNED.search(entry.label):
+                return self.choose(group, entry, None, options), end
+            if entry.hours.min > 0 and listed > entry.hours.max:
+                # "Science elective, 4 hours" over a longer list: a choice in all but name.
+                for sentence in sentences(entry.label)[1:]:
+                    self.read_prose(sentence)
+                span = Quantity(int(entry.hours.min), int(entry.hours.max), courses=False)
+                return self.choose(group, entry, span, options), end
         if component == "carolina_core":
             if path := self.language_paths(entry.label, None):
                 self.language = path
@@ -1147,6 +1167,8 @@ class Tree:
                     children=tuple(children),
                 )
             ]
+        if versions := self.versions(children, options, hours):
+            return versions
         electives = [n for n in children if "major elective" in n.label.casefold()]
         swap = len(electives) == 1 and any(
             "in place of" in entry.label.casefold()
@@ -1183,6 +1205,53 @@ class Tree:
             children=tuple(needed),
         )
         return [choice if n is needed[0] else n for n in children if n not in needed[1:]]
+
+    def versions(
+        self,
+        children: list[RequirementNode],
+        options: list[AllNode],
+        hours: HourRange | None,
+    ) -> list[RequirementNode]:
+        """Concentrations that replace the general major, although the page says "optional".
+
+        The hours show it: a concentration prints about as many as the whole major, and both
+        together would exceed the most the major can take.
+        """
+        paths = [n for n in options if n.optional and n.hours]
+        general = [n for n in children if n not in options]
+        least = sum(self.demand(n)[0] for n in general)
+        if hours is None or not paths or len(paths) != len(options) or not least:
+            return []
+        shared = {n.course for g in general for n in iter_nodes(g) if isinstance(n, CourseNode)}
+
+        def replaces(path: AllNode, printed: HourRange) -> bool:
+            twice = sum(
+                self.demand(n)[0]
+                for n in path.children
+                if shared.intersection(referenced_courses(n))
+            )
+            return printed.min >= least and least + printed.min - twice > hours.max
+
+        if not all(replaces(path, path.hours) for path in paths if path.hours):
+            return []
+        whole = AllNode(
+            id=self.node_id("general-major"), label="General major", children=tuple(general)
+        )
+        return [
+            AnyNode(
+                id=self.node_id("choose-one"),
+                label="Choose one version",
+                children=(
+                    whole,
+                    *(
+                        n.model_copy(
+                            update={"optional": False, "label": n.label.removesuffix(" Optional")}
+                        )
+                        for n in paths
+                    ),
+                ),
+            )
+        ]
 
     @staticmethod
     def once(children: list[RequirementNode]) -> list[RequirementNode]:

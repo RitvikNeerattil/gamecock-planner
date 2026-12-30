@@ -269,6 +269,13 @@ class _Outline:
         same = above.row.level == row.level and not above.entries
         return same and above.row.hours is not None and _CHOICE.search(row.label) is not None
 
+    def filled(self) -> bool:
+        """Whether the rows of the open small band already make up the hours it prints."""
+        band = self.stack[-1]
+        printed = printed_hours(band.row.label) if band.row.level == 2 else None
+        amounts = [e.hours.min for e in band.entries if isinstance(e, Row) and e.hours]
+        return printed is not None and sum(amounts) >= printed.max
+
     def table(self, table: Tag) -> None:
         self.close(0)
         owner = self.stack[-1]
@@ -276,6 +283,8 @@ class _Outline:
             if row.total:
                 owner.totals.append(row)
             elif row.level is None:
+                if row.hours and not row.alternative and row.depth == 0 and self.filled():
+                    self.close(2)  # Nothing marks the end of such a band but its hours.
                 self.stack[-1].entries.append(row)
             elif self.continues(row):
                 # The band's hours are those of the choice, not of everything after it.

@@ -342,7 +342,11 @@ def _compare_totals(
     )
     for kind, label, first, values in checks:
         known = {value for value in values if value is not None}
-        if first and known and first not in known:
+        if not first or not known:
+            continue
+        # A map prints one plan, so its hours may be any part of the bulletin's range.
+        outside = any(value.min < first.min or value.max > first.max for value in known)
+        if outside or (kind == "total" and min(value.min for value in known) != first.min):
             record(
                 kind,
                 "summary:" + label,

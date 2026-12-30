@@ -63,9 +63,9 @@ class Catalog(Model):
     skipped: tuple[Skipped, ...] = ()
 
 
-def _dump(value: Model | tuple[Model, ...]) -> str:
+def _dump(value: Model | tuple[Model, ...], *, compact: bool = False) -> str:
     def fields(item: Model) -> dict[str, object]:
-        return item.model_dump(mode="json", exclude_none=True)
+        return item.model_dump(mode="json", exclude_none=True, exclude_defaults=compact)
 
     body = [fields(item) for item in value] if isinstance(value, tuple) else fields(value)
     return json.dumps(body, indent=2, ensure_ascii=False) + "\n"
@@ -96,7 +96,9 @@ def write_catalog(root: Path, catalog: Catalog) -> None:
         for evidence in catalog.evidence:
             records[f"evidence/{evidence.program_id}.json"] = evidence
         for name, value in records.items():
-            (staging / name).write_text(_dump(value), encoding="utf-8", newline="\n")
+            (staging / name).write_text(
+                _dump(value, compact=name.startswith("evidence/")), encoding="utf-8", newline="\n"
+            )
         old = Path(directory) / "previous"
         if target.exists():
             target.rename(old)

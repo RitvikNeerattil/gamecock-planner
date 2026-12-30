@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Iterator
+from collections import defaultdict
+from collections.abc import Container, Iterable, Iterator
 
 from gamecock.domain.base import HourRange
 from gamecock.domain.catalog import Course, Program, SourceRef
@@ -154,19 +155,35 @@ def _map_findings(target: str, evidence: MapEvidence) -> Iterator[Finding]:
             )
 
 
+def _missing_courses(programs: Iterable[Program], known: Container[str]) -> Iterator[Finding]:
+    """One finding per course: colleges share approved lists, so programs repeat each other."""
+    users: dict[str, list[Program]] = defaultdict(list)
+    for program in programs:
+        roots = (
+            *program.requirements,
+            *((program.prerequisites,) if program.prerequisites else ()),
+        )
+        for code in sorted({code for root in roots for code in referenced_courses(root)}):
+            if code not in known:
+                users[code].append(program)
+    for code, found in sorted(users.items()):
+        named = ", ".join(program.id for program in found[:3])
+        more = f" and {len(found) - 3} more" if len(found) > 3 else ""
+        yield Finding(
+            kind="dangling-course",
+            target=code,
+            detail=f"Listed in the requirements of {named}{more}, "
+            "but absent from the current bulletin.",
+            source_ids=tuple(sorted({program.sources[0].id for program in found[:3]})),
+        )
+
+
 def _program_findings(program: Program, courses: dict[str, Course]) -> Iterator[Finding]:
     roots = (*program.requirements, *((program.prerequisites,) if program.prerequisites else ()))
     for root in roots:
         for leaf, sources in iter_leaf_sources(root):
             if not sources:
                 raise ValueError(f"{program.id}/{leaf.id} has no source citation")
-        for code in sorted(set(referenced_courses(root)) - courses.keys()):
-            yield Finding(
-                kind="dangling-course",
-                target=f"{program.id}/{root.id}",
-                detail=f"Requirements reference {code}, absent from the current bulletin.",
-                source_ids=tuple(source.id for source in program.sources),
-            )
         for node in iter_nodes(root):
             if isinstance(node, ManualNode) and len(node.reason) > 160:
                 raise ValueError(f"Long rule prose in {program.id}/{node.id}")
@@ -266,6 +283,7 @@ def inspect(catalog: Catalog) -> tuple[Finding, ...]:
                 source_ids=tuple(sorted({by_url[str(courses[c].url)] for c in cycle})),
             )
         )
+    findings.extend(_missing_courses(catalog.programs, courses))
     for program in catalog.programs:
         _sources(program.sources, sources)
         findings.extend(_program_findings(program, courses))
@@ -297,15 +315,15 @@ def inspect(catalog: Catalog) -> tuple[Finding, ...]:
             named = {
                 code for term in major_map.terms for item in term.items for code in item.courses
             }
-            findings.extend(
-                Finding(
-                    kind="dangling-course",
-                    target=target,
-                    detail=f"Map names {code}, absent from the current bulletin.",
-                    source_ids=(major_map.source.id,),
+            if missing := sorted(named - courses.keys()):
+                findings.append(
+                    Finding(
+                        kind="dangling-course",
+                        target=target,
+                        detail=f"Map names {', '.join(missing)}, absent from the current bulletin.",
+                        source_ids=(major_map.source.id,),
+                    )
                 )
-                for code in sorted(named - courses.keys())
-            )
     core_codes = {entry.course for entry in catalog.core_details.foundational}
     core_codes.update(code for group in catalog.core.integrative for code in group.courses)
     core_codes.update(catalog.core.founding_documents)
