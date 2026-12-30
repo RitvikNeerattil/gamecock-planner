@@ -163,28 +163,43 @@ class PlannedItem(Model):
     label: str
     course: str | None = Field(default=None, description="None for a placeholder choice.")
     outcome: CoreOutcome | None = None
+    requirement: str | None = Field(
+        default=None, description="The node a placeholder stands for. None for a course."
+    )
     hours: Hours
     satisfies: tuple[str, ...] = Field(description="Requirement nodes as 'program-id/node-id'.")
-    options: tuple[str, ...] = ()
-    offering: Literal["matches", "unknown"] = "unknown"
+    options: tuple[str, ...] = Field(
+        default=(), description="Other courses that would fill the same place."
+    )
+    min_grade: MinGrade | None = Field(
+        default=None, description="Grade needed for the requirements and later courses it serves."
+    )
+    offering: Literal["matches", "conflict", "unknown"] = "unknown"
     prerequisites: PrereqStatus = "confirmed"
     locked: bool = False
+    problems: tuple[str, ...] = ()
 
 
 class PlannedTerm(Model):
     term: TermLabel
     hours: Hours
     items: tuple[PlannedItem, ...]
+    problems: tuple[str, ...] = ()
 
 
 class PlanResult(Model):
-    outcome: Literal["complete", "conditional", "infeasible", "search_limit"]
+    outcome: Literal["complete", "conditional", "needs_changes", "infeasible", "search_limit"] = (
+        Field(description="needs_changes is only returned for a plan the student edited.")
+    )
     terms: tuple[PlannedTerm, ...] = ()
     blockers: tuple[str, ...] = Field(
         default=(), description="Conflicting inputs, when infeasible."
     )
     open_items: tuple[str, ...] = Field(
         default=(), description="Placeholders, unknown prerequisites and advisor items."
+    )
+    unmet: tuple[str, ...] = Field(
+        default=(), description="Requirements the edited plan leaves unmet."
     )
     warnings: tuple[str, ...] = ()
     checks_meeting_times: Literal[False] = False

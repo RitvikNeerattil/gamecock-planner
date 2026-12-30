@@ -13,8 +13,15 @@ from gamecock.domain.requirements import (
     CourseNode,
     CreditsNode,
     ManualNode,
+    SubjectRange,
 )
 from gamecock.domain.results import AuditStatus
+
+
+def _numbers(r: SubjectRange) -> str:
+    if r.max_number == 999:
+        return f"{r.min_number} or higher"
+    return f"{r.min_number} to {r.max_number}" if r.max_number > r.min_number else f"{r.min_number}"
 
 
 def describe(f: CourseFilter) -> str:
@@ -25,11 +32,11 @@ def describe(f: CourseFilter) -> str:
         )
     if f.outcomes:
         groups.append(" or ".join(f.outcomes))
-    options = []
-    for r in f.ranges:
-        prefix = r.subject or "any subject at level"
-        end = " or higher" if r.max_number == 999 else f" to {r.max_number}"
-        options.append(f"{prefix} {r.min_number}{end}")
+    combined = f.match == "all" and f.outcomes and f.ranges and not f.courses
+    if combined and not any(r.subject for r in f.ranges):
+        numbers = " or ".join(_numbers(r) for r in f.ranges)
+        return f"{' or '.join(f.outcomes)} courses numbered {numbers}"
+    options = [f"{r.subject or 'any course numbered'} {_numbers(r)}" for r in f.ranges]
     if options:
         groups.append(" or ".join(options))
     return (" and " if f.match == "all" else " or ").join(groups)

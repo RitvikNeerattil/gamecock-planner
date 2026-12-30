@@ -52,7 +52,7 @@ async function forward(
     return new Response(upstream.body, { status: upstream.status, headers: responseHeaders });
   } catch {
     return Response.json(
-      { detail: "API unavailable" },
+      { detail: { code: "api-unavailable", message: "The planner service is not available." } },
       { status: 502, headers: { "Cache-Control": "no-store" } },
     );
   }
