@@ -1544,7 +1544,7 @@
               "course": "THEA 370"
             },
             {
-              "id": "course-options.3",
+              "id": "options-or-repeats",
               "label": "Course options",
               "hours": {
                 "min": 3.0,
@@ -1554,31 +1554,59 @@
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "credits",
-              "required_hours": 3.0,
-              "fill_to_total": false,
-              "filter": {
-                "courses": [
-                  "MUSC 130M"
-                ],
-                "ranges": [
-                  {
-                    "subject": "DANC",
-                    "min_number": 101,
-                    "max_number": 999
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "course-options.3",
+                  "label": "Course options",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
                   },
-                  {
-                    "subject": "THEA",
-                    "min_number": 101,
-                    "max_number": 999
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 3.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [
+                      {
+                        "subject": "DANC",
+                        "min_number": 101,
+                        "max_number": 999
+                      },
+                      {
+                        "subject": "THEA",
+                        "min_number": 101,
+                        "max_number": 999
+                      }
+                    ],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
                   }
-                ],
-                "outcomes": [],
-                "match": "any",
-                "bundle_companions": false,
-                "exclude_courses": [],
-                "exclude_ranges": []
-              }
+                },
+                {
+                  "id": "additional-semesters-of-musc-130m",
+                  "label": "Additional semesters of MUSC 130M",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin accepts more semesters of this course. An advisor counts them."
+                }
+              ]
             },
             {
               "id": "published-condition.2",

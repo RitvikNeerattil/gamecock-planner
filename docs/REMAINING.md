@@ -4,7 +4,7 @@ State on 2026-12-30. `main` holds M0 to M6 (catalog pipeline, transcript parser,
 
 ## M7, coverage
 
-Done on `feat/m7-coverage` (PR 16). Gemini and GPT each reviewed it once, their findings are fixed, and GPT's check of the fixes is open:
+Done on `feat/m7-coverage` (PR 16). Gemini reviewed it once and GPT twice. The findings so far are answered, and the next review is open:
 
 - 209 of the 216 programs in the 2026-2027 bulletin. [COVERAGE.md](../COVERAGE.md) lists the 7 left out: six certificates, which are out of scope, and Jewish Studies Minor, whose page prints no total.
 - Every major is compared with all of its major maps. The differences are in [DATA_DISCREPANCIES.md](DATA_DISCREPANCIES.md), and none of them has been resolved.

@@ -435,64 +435,40 @@
               }
             },
             {
-              "id": "course-options",
-              "label": "Course options",
+              "id": "named-core-course",
+              "label": "Named course for the Carolina Core",
               "component": "major",
               "min_grade": "C",
               "optional": false,
               "co_satisfy": true,
               "fallback": false,
               "source_ids": [],
-              "type": "any",
+              "type": "count",
               "n": 1,
-              "children": [
-                {
-                  "id": "choose-course",
-                  "label": "Choose a course",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "any",
-                  "n": 1,
-                  "children": [
-                    {
-                      "id": "arth-105",
-                      "label": "ARTH 105",
-                      "hours": {
-                        "min": 3.0,
-                        "max": 3.0
-                      },
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "course",
-                      "course": "ARTH 105"
-                    },
-                    {
-                      "id": "arth-106",
-                      "label": "ARTH 106",
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "course",
-                      "course": "ARTH 106"
-                    },
-                    {
-                      "id": "arth-107",
-                      "label": "ARTH 107",
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "course",
-                      "course": "ARTH 107"
-                    }
-                  ]
-                }
-              ]
+              "filter": {
+                "courses": [
+                  "ARTH 105",
+                  "ARTH 106",
+                  "ARTH 107"
+                ],
+                "ranges": [],
+                "outcomes": [
+                  "AIU",
+                  "ARP",
+                  "CMS",
+                  "CMW",
+                  "GFL",
+                  "GHS",
+                  "GSS",
+                  "INF",
+                  "SCI",
+                  "VSR"
+                ],
+                "match": "all",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
             }
           ]
         }
@@ -837,7 +813,6 @@
             "min": 9.0,
             "max": 9.0
           },
-          "min_grade": "C",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
@@ -1222,6 +1197,16 @@
                   }
                 ]
               }
+            },
+            {
+              "id": "limit-on-the-selection",
+              "label": "Limit on the selection",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin sets a condition here that an advisor must check."
             }
           ]
         }
@@ -2156,7 +2141,7 @@
     }
   ],
   "trust": "ingested",
-  "trust_note": "Major maps name 1 of the 1 courses these requirements name, with the same minimum grade. Official sources differ on 1 point, still open. An advisor has to check 1 rule. No reviewer has confirmed every rule against two sources.",
+  "trust_note": "Major maps name 1 of the 1 courses these requirements name, with the same minimum grade. Official sources differ on 1 point, still open. An advisor has to check 2 rules. No reviewer has confirmed every rule against two sources.",
   "discrepancy_ids": [
     "art-history-ba-term-edc8197bc1123a"
   ]

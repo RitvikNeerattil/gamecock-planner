@@ -435,78 +435,43 @@
               }
             },
             {
-              "id": "course-options",
-              "label": "Course options",
+              "id": "named-core-course",
+              "label": "Named course for the Carolina Core",
               "component": "major",
               "min_grade": "C",
               "optional": false,
               "co_satisfy": true,
               "fallback": false,
               "source_ids": [],
-              "type": "any",
+              "type": "count",
               "n": 1,
-              "children": [
-                {
-                  "id": "geog-103",
-                  "label": "GEOG 103",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "course",
-                  "course": "GEOG 103"
-                },
-                {
-                  "id": "geog-105",
-                  "label": "GEOG 105",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "course",
-                  "course": "GEOG 105"
-                },
-                {
-                  "id": "geog-121",
-                  "label": "GEOG 121",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "course",
-                  "course": "GEOG 121"
-                },
-                {
-                  "id": "geog-201",
-                  "label": "GEOG 201",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "course",
-                  "course": "GEOG 201"
-                },
-                {
-                  "id": "geog-202",
-                  "label": "GEOG 202",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "course",
-                  "course": "GEOG 202"
-                },
-                {
-                  "id": "geog-210",
-                  "label": "GEOG 210",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "course",
-                  "course": "GEOG 210"
-                }
-              ]
+              "filter": {
+                "courses": [
+                  "GEOG 103",
+                  "GEOG 105",
+                  "GEOG 121",
+                  "GEOG 201",
+                  "GEOG 202",
+                  "GEOG 210"
+                ],
+                "ranges": [],
+                "outcomes": [
+                  "AIU",
+                  "ARP",
+                  "CMS",
+                  "CMW",
+                  "GFL",
+                  "GHS",
+                  "GSS",
+                  "INF",
+                  "SCI",
+                  "VSR"
+                ],
+                "match": "all",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
             }
           ]
         }
