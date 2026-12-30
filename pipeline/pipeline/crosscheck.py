@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Callable, Iterable, Iterator, Mapping
+from collections.abc import Callable, Collection, Iterable, Iterator, Mapping
 from hashlib import sha256
 from typing import Literal
 
@@ -41,6 +41,26 @@ def discrepancy(
         detail=detail,
         status="open",
         source_ids=tuple(dict.fromkeys(source.id for source in sources)),
+    )
+
+
+def compare_integrative(
+    program: Program, evidence: ProgramEvidence, listed: Collection[str], core: SourceRef
+) -> tuple[Discrepancy, ...]:
+    """Integrative courses on the program page that the Carolina Core page leaves out."""
+    other = sorted(set(evidence.integrative).difference(listed)) if listed else []
+    if not other:
+        return ()
+    return (
+        discrepancy(
+            program,
+            "course",
+            "integrative",
+            "The program page lists a course for the Carolina Core integrative requirement "
+            f"that the Carolina Core page does not list for this program: {', '.join(other)}.",
+            evidence.source,
+            core,
+        ),
     )
 
 
@@ -107,7 +127,13 @@ def _open_choices(
 class _Bulletin:
     """What the bulletin's requirements say about a course or a Core area."""
 
-    def __init__(self, program: Program, courses: Mapping[str, Course]) -> None:
+    def __init__(
+        self,
+        program: Program,
+        courses: Mapping[str, Course],
+        part_grades: tuple[tuple[str, MinGrade], ...] = (),
+    ) -> None:
+        self.part_grades = part_grades
         roots = (
             *program.requirements,
             *((program.prerequisites,) if program.prerequisites else ()),
@@ -143,6 +169,7 @@ class _Bulletin:
     def grades(self, code: str) -> set[MinGrade | None]:
         """Minimum grades of every place the course can go. Empty when it has none."""
         named = {grade for same in self.same(code) for _, grade in self.facts.get(same, ())}
+        named |= {grade for same, grade in self.part_grades if same in self.same(code)}
         return named or set(self._open_grades(code))
 
     def core_grades(self, outcome: str) -> set[MinGrade | None]:
@@ -183,7 +210,7 @@ def compare_maps(
     findings: list[Discrepancy] = []
     pdfs = [entry.evidence for entry in maps]
     sources = (evidence.source, *(pdf.source for pdf in pdfs))
-    bulletin = _Bulletin(program, courses)
+    bulletin = _Bulletin(program, courses, evidence.part_grades)
 
     def record(kind: Kind, key: str, detail: str) -> None:
         findings.append(discrepancy(program, kind, key, detail, *sources))
@@ -330,13 +357,23 @@ def _compare_seasons(courses: Mapping[str, Course], mapped: _Placed, record: Rec
         listing = courses.get(code)
         if listing is None or not listing.seasons:
             continue
-        slots = [slot for items in mapped for slot in items.get(code, ())]
+        # Each map is a plan of its own, so one that fits does not excuse another.
+        plans = [items[code] for items in mapped if items.get(code)]
+        slots = [slot for plan in plans for slot in plan]
         seasons = "/".join(listing.seasons)
         for printed in sorted({item.seasons for _, item in slots if item.seasons}):
             if printed != listing.seasons:
                 offered.append(f"{code} ({seasons} against {'/'.join(printed)})")
-        if all(planned_season(term) not in listing.seasons for term, _ in slots):
-            placed.append(f"{code} ({seasons}, planned in {planned_season(slots[0][0])})")
+        misplaced = [
+            plan
+            for plan in plans
+            if all(planned_season(term) not in listing.seasons for term, _ in plan)
+        ]
+        if misplaced:
+            when = "/".join(sorted({planned_season(plan[0][0]) for plan in misplaced}))
+            placed.append(
+                f"{code} ({seasons}, planned in {when}{_share(len(misplaced), len(plans))})"
+            )
     if offered:
         record(
             "term",

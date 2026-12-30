@@ -42,7 +42,7 @@ from pipeline.corroborate import (
     read_corroborations,
 )
 from pipeline.courses import parse_courses
-from pipeline.crosscheck import compare_maps, confirmed_courses, manual_rules
+from pipeline.crosscheck import compare_integrative, compare_maps, confirmed_courses, manual_rules
 from pipeline.discover import (
     CORE,
     FOUNDING,
@@ -458,6 +458,7 @@ def _current_program(
     tabs = parse_bulletin_maps(page)
     printed_maps, printed_tabs = maps, tabs
     findings: list[Discrepancy] = []
+    findings.extend(compare_integrative(program, bulletin, integrative, core.sources[0]))
     if program.kind == "major":
         named = named_courses(page)
         maps = with_labs(maps, context.courses, named)

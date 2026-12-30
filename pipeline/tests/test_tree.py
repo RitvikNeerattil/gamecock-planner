@@ -205,7 +205,7 @@ class TestLimitsOfOneRow:
             ("Convocation (two semesters are required)", "MATH 141, ask(Condition on MATH 141)"),
             ("Ecology (cannot be used with CHEM 111)", "MATH 141, ask(Condition on MATH 141)"),
             ("Seminar (transfer students are not required to take this course)",
-             "MATH 141, optional ask(Approved alternatives)"),
+             "1 of (MATH 141 | ask(Transfer student))"),
             ("The Young Child (3-8 years)", "MATH 141"),
         ],
     )  # fmt: skip
@@ -313,3 +313,142 @@ def test_a_minor_total_without_its_prerequisites():
     assert program.total_hours == hours(15)
     # The heading is kept, so validation can report that the page prints two totals.
     assert [row.hours for row in evidence.published_hours if row.label == HEADING] == [hours(22)]
+
+
+LAB_CHOICE = "all(7h of [CC-SCI], 1 of [CC-SCI])"
+
+
+@pytest.mark.parametrize(
+    ("rows", "expected"),
+    [
+        (
+            # Seen in Communication: the list is only advice.
+            "# ARP - Analytical Reasoning (3 hours)\n"
+            "While any two CC-ARP courses fulfill this requirement, at least one course from the "
+            "following is recommended: | 3\n> MATH 141\n> STAT 509",
+            "all(all(3h of [CC-ARP]))",
+        ),
+        (
+            # Seen in Journalism: the hours alone would let two lectures pass.
+            "# SCI - Scientific Literacy (7 hours)\n"
+            "Select two of the following, including one laboratory course: | 7\n"
+            "> CC-SCI course(s)",
+            f"all(all({LAB_CHOICE}))",
+        ),
+    ],
+)
+def test_choices_in_a_core_area(rows, expected):
+    assert shapes(f"## 1. Carolina Core (31 hours)\n{rows}")[0].startswith(expected[:-1])
+
+
+def test_a_choice_for_the_core_does_not_fill_the_area_it_is_printed_under():
+    # Seen in Anthropology, Geography and Art History.
+    area = parse(
+        """
+        ## 1. Carolina Core (31 hours)
+        # VSR - Values, Ethics, and Social Responsibility
+        CC-VSR course(s) | 0-3
+        Choose 1 of the following to fulfill a Carolina Core Requirement: |
+        > ANTH 101
+        > ANTH 161
+        """
+    ).requirements[0]
+    values, choice = area.children[0].children[:2]
+    assert (shape(values), values.co_satisfy) == ("1 of [CC-VSR]", False)
+    assert shape(choice) == "1 of (ANTH 101 | ANTH 161)"
+    assert (choice.co_satisfy, choice.hours, choice.component) == (True, None, "major")
+
+
+def test_a_course_transfer_students_may_skip():
+    course = "<td>Seminar (transfer students are not required to take this course)</td>"
+    rows = table("## 2. College Requirements\nUNIV 101 | 0-3").replace("<td>Title</td>", course)
+    root = parse(rows).requirements[0]
+    assert shape(root) == "all(1 of (UNIV 101 | ask(Transfer student)))"
+    assert root.children[0].hours == hours(0, 3)
+    assert root.children[0].children[1].type == "attest"
+
+
+def test_hours_from_a_subject_or_more_semesters_of_one_course():
+    # Seen in the Musical Theatre concentration of Music.
+    rows = """
+        ## Major Requirements (6 hours)
+        > MATH 141 | 3
+        > Select 3 hours from any combination of the following: |
+        > Any STAT or MATH course(s) |
+        > Additional semesters of MUSC 130M |
+    """
+    assert shapes(rows) == ["all(MATH 141, 3h of [MUSC 130M, STAT 101-999, MATH 101-999])"]
+
+
+class TestGrades:
+    @pytest.mark.parametrize(
+        "sentence",
+        [
+            "All courses for a minor must be completed with a C or better.",
+            "All minor courses must be passed with a grade of C or better.",
+        ],
+    )
+    @pytest.mark.parametrize("before", ["", "An additional 3 hours must be completed. "])
+    def test_one_note_for_the_whole_minor(self, sentence, before):
+        # Seen in Mathematics and Marine Science, below or inside the last block.
+        body = f"## Required\nMATH 141 | 15\n## Additional\nMATH 142 | 3\n> {before}{sentence} |"
+        found = parse(body, title="Demo Minor", total="18").requirements
+        assert [root.min_grade for root in found] == ["C", "C"]
+        assert [shape(root).startswith("all(MATH 14") for root in found] == [True, True]
+
+    def test_the_text_beside_a_grade_is_kept(self):
+        rule = "No more than one of these courses may count. A grade of C or better is required."
+        assert shapes(f"## Major Requirements\n{rule} |\nMATH 141 | 3") == [
+            "all(MATH 141, ask(Limit on the selection))>=C"
+        ]
+
+    def test_a_language_exam_is_not_a_minimum_grade(self):
+        rule = "Proficiency means a minimum grade of C on the exit examination."
+        assert shapes(f"## Major Requirements\n{rule} |\nMATH 141 | 3")[0].endswith(")")
+
+    def test_a_higher_grade_for_one_concentration(self):
+        # Seen in Dance: "C or higher. (C+ or higher for ... Certification major courses)".
+        block = table(
+            """
+            ## Major Requirements (6 hours)
+            MATH 141 | 3
+            # General Concentration (3 hours)
+            MATH 142 | 3
+            # Teaching Certification Concentration (3 hours)
+            MATH 241 | 3
+            """
+        ).replace("Major Requirements (6 hours)", "Major Requirements (6 hours)<sup>1</sup>")
+        note = (
+            '<dl class="sc_footnotes"><dt><sup>1</sup></dt><dd><p>Must be passed with a grade of C '
+            "or higher. (C+ or higher for Teaching Certification major courses)</p></dd></dl>"
+        )
+        program, evidence = parse_program(page(block + note), year="2026-2027")
+        choice = next(n for n in program.requirements[0].children if n.type == "any")
+        assert program.requirements[0].min_grade == "C"
+        assert [path.min_grade for path in choice.children] == [None, "C+"]
+        assert evidence.part_grades == (("MATH 241", "C+"),)
+
+
+class TestPathsOfUnequalHours:
+    def body(self, block, *sizes):
+        codes = ("MATH 141", "MATH 142", "MATH 241", "MATH 300")
+        rows = [
+            f"# {name} Concentration ({size} hours)\n{code} | {size}"
+            for name, size, code in zip(
+                ("Data", "Theory", "Space", "Time"), sizes, codes, strict=False
+            )
+        ]
+        return f"## Major Requirements ({block} hours)\n" + "\n".join(rows)
+
+    @pytest.mark.parametrize(
+        ("block", "sizes", "needed"),
+        [("10-14", (5, 6, 7), 2), ("12", (12, 4, 4), None), ("9-10", (9, 10, 9), 1)],
+    )
+    def test_how_many_are_needed(self, block, sizes, needed):
+        root = parse(self.body(block, *sizes)).requirements[0]
+        first = root.children[0]
+        if needed:
+            assert (first.type, first.n, len(first.children)) == ("any", needed, len(sizes))
+        else:
+            assert (first.type, first.label) == ("manual", "Concentrations")
+            assert all(path.optional for path in root.children[1:])

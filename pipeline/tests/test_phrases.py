@@ -117,6 +117,12 @@ def test_sharing_sentences():
 def test_small_phrases():
     listed = "Students must include at least one of the following courses: ARTS 310, ARTS 311."
     assert must_include(listed) == (1, ("ARTS 310", "ARTS 311"))
+    # Seen in Criminology and Criminal Justice.
+    listed = (
+        "One of the following courses must be taken as part of the major in order to fulfill the "
+        "Carolina Core Integrative course requirement: CRJU 426, CRJU 430, or CRJU 551."
+    )
+    assert must_include(listed) == (1, ("CRJU 426", "CRJU 430", "CRJU 551"))
     assert language_levels("Proficiency in one foreign language at the 121 or 122 level") == (
         121,
         122,

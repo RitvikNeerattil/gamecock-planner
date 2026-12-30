@@ -35,6 +35,7 @@ from pipeline.tree import (
     component_of,
     grade_rule,
     short_label,
+    strictest,
 )
 
 _PREREQUISITE = re.compile(r"^(?:required\s+)?prerequisites?\b", re.I)
@@ -46,6 +47,10 @@ class ProgramEvidence(Model):
     published_hours: tuple[PublishedHours, ...] = ()
     advice_set_aside: int = 0
     """Printed sentences read as advice or background, which add no requirement."""
+    integrative: tuple[str, ...] = ()
+    """Courses the page itself lists for the Carolina Core integrative requirement."""
+    part_grades: tuple[tuple[str, MinGrade], ...] = ()
+    """Courses in a part of the program for which a footnote asks for a higher grade."""
 
 
 def _excluded_with(paragraphs: list[str]) -> tuple[str, ...]:
@@ -267,16 +272,21 @@ def parse_program(
     total = _published_total(headings, paragraphs, kind)
     tree = Tree(marks, kind=component, reference=reference, total=total)
     about = r"\bminor\b" if kind == "minor" else r"^all degree requirements\b"
-    everywhere = next(
-        (
-            grade
-            for printed in (*paragraphs, *(marks.values() if kind == "major" else ()))
-            if re.search(about, printed, re.I)
-            for sentence in sentences(printed)
-            if (grade := grade_rule(sentence))
-        ),
-        None,
-    )
+    said = [
+        sentence
+        for printed in (*paragraphs, *_loose_notes(outline, kind), *marks.values())
+        if re.search(about, printed, re.I)
+        for sentence in sentences(printed)
+    ]
+    if kind == "minor":
+        # The same rule may stand inside one block and still speak of the whole minor.
+        said.extend(
+            sentence
+            for row in outline.rows()
+            for sentence in sentences(row.label)
+            if re.search(r"\ball\b.*\bminor\b", sentence, re.I)
+        )
+    everywhere = next((grade for sentence in said if (grade := grade_rule(sentence))), None)
     required: list[RequirementNode] = []
     roots: list[RequirementNode] = []
     for block, grade in blocks:
@@ -305,8 +315,13 @@ def parse_program(
         raise ValueError(f"Missing published program total: {response.url}")
     tree.notes = Notes()
     for note in _loose_notes(outline, kind) if not whole else ():
-        if not grade_rule(note):
-            tree.read_prose(note)
+        for sentence in sentences(note):
+            if not grade_rule(sentence):
+                tree.read_prose(sentence)
+            elif not all(
+                strictest(r.min_grade, grade_rule(sentence)) == r.min_grade for r in roots
+            ):
+                tree.notes.rules.append("Minimum grade")
     roots.extend(note.model_copy(update={"component": component}) for note in tree.flush(Notes()))
     prerequisites: RequirementNode | None = None
     if required:
@@ -359,6 +374,9 @@ def parse_program(
                 co_satisfy=True,
                 source_ids=(integrative_source.id,),
                 filter=CourseFilter(courses=integrative),
+                note=f"The program page also lists {', '.join(other)}. Ask your advisor."
+                if (other := sorted(tree.integrative - set(integrative)))
+                else None,
             )
         )
     if not roots:
@@ -393,6 +411,8 @@ def parse_program(
         footnotes=tuple(tree.references),
         published_hours=tuple(tree.totals),
         advice_set_aside=tree.set_aside,
+        integrative=tuple(sorted(tree.integrative)),
+        part_grades=tuple(sorted(tree.part_courses)),
     )
 
 

@@ -58,8 +58,18 @@ _MIN_GRADE = re.compile(
     r"(?:grade of\s+(?:a\s+)?[\"\u201c\u2018']?([ABCD]\+?)[\"\u201d\u2019']?\s+or\s+"
     r"(?:better|higher|above)|"
     r"([ABCD]\+?)\s+or\s+(?:better|higher)\s+(?:grade|required)|"
-    r"minimum (?:grade|course grade) of (?:a\s+)?[\"\u201c\u2018']?([ABCD]\+?)(?![\w.]))",
+    r"minimum (?:grade|course grade) of (?:a\s+)?[\"\u201c\u2018']?([ABCD]\+?)(?![\w.])|"
+    r"\bwith an? ([ABCD]\+?)\s+or\s+(?:better|higher|above))",
     re.I,
+)
+# "(C+ or higher for Dance Education K-12 Certification major courses)": one part asks for more.
+_PART_GRADE = re.compile(
+    r"\(\s*([ABCD]\+?) or (?:higher|better) for ([^()]+?)(?: major)? courses?\s*\)", re.I
+)
+_EXEMPT = re.compile(r"\(transfer students are not required to take this course\)", re.I)
+_FOR_CORE = re.compile(r"\bto fulfill a carolina core requirement\b", re.I)
+_ANY_IN_AREA = re.compile(
+    r"\bany (?:one|two|three) (CC-[A-Z]{3}) courses? fulfills?\b.*\brecommended\b", re.I
 )
 # Tracks that a student may add but does not need, such as graduation with distinction.
 _EXTRA = re.compile(r"distinction|\bhonors\b|intensive major|exchange program", re.I)
@@ -148,9 +158,15 @@ def printed_grade(raw: str) -> MinGrade | None:
 
 def grade_rule(raw: str) -> MinGrade | None:
     """A minimum grade for a whole block. One that names courses is not about the block."""
-    if course_codes(raw) or re.search(r"\b(?:gpa|average|either|repeat\w*)\b", raw, re.I):
+    if course_codes(raw) or re.search(
+        r"\b(?:gpa|average|either|repeat\w*|proficiency)\b", raw, re.I
+    ):
         return None
-    return printed_grade(raw)
+    return printed_grade(_PART_GRADE.sub(" ", raw))
+
+
+def strictest(*grades: MinGrade | None) -> MinGrade | None:
+    return max((g for g in grades if g), key=GRADE_POINTS.__getitem__, default=None)
 
 
 def component_of(label: str, default: Component) -> Component:
@@ -233,6 +249,17 @@ class Tree:
         """Printed notes read as advice, which add no rule."""
         self.conditions: set[str] = set()
         """Items for conditions on other blocks, which ask for no hours themselves."""
+        self.part_grades = [
+            (name.casefold(), GRADE.validate_python(grade.upper()))
+            for raw in footnotes.values()
+            for grade, name in _PART_GRADE.findall(raw)
+        ]
+        self.part_grade: MinGrade | None = None
+        """The grade of the part being read, when a footnote asks more of it than of the rest."""
+        self.part_courses: set[tuple[str, MinGrade]] = set()
+        """Every course printed in such a part, also in a list an advisor has to read."""
+        self.integrative: set[str] = set()
+        """Courses the page itself lists for the Carolina Core integrative requirement."""
         self._seen_marks: set[str] = set()
         self._filled = False
 
@@ -245,12 +272,11 @@ class Tree:
         return identifier if count == 1 else f"{identifier}.{count}"
 
     def footnote_grade(self, row: Row) -> MinGrade | None:
-        grades = [grade_rule(self.footnotes.get(ref, "")) for ref in row.refs]
-        return max((g for g in grades if g), key=GRADE_POINTS.__getitem__, default=None)
+        return strictest(*(grade_rule(self.footnotes.get(ref, "")) for ref in row.refs))
 
     def grade(self, row: Row) -> MinGrade | None:
-        grades = (printed_grade(row.detail), self.footnote_grade(row))
-        return max((g for g in grades if g), key=GRADE_POINTS.__getitem__, default=None)
+        own = strictest(printed_grade(row.detail), self.footnote_grade(row))
+        return strictest(own, self.part_grade) if own else None
 
     def manual(self, label: str, reason: str, *, hours: HourRange | None = None) -> ManualNode:
         return ManualNode(id=self.node_id(label), label=label, reason=reason, hours=hours)
@@ -265,7 +291,7 @@ class Tree:
 
         The minimum grade in a footnote of ``one_row`` is not one for the block around it.
         """
-        for sentence in sentences(raw):
+        for sentence in sentences(_PART_GRADE.sub(" ", raw)):
             if HANDLED.search(sentence):
                 continue
             if grade := grade_rule(sentence):
@@ -332,6 +358,8 @@ class Tree:
         if found is None:
             return None
         amount, codes = found
+        if re.search(r"carolina core integrative", raw, re.I):
+            self.integrative.update(codes)
         return CountNode(
             id=self.node_id("must-include"),
             label="Courses the selection must include",
@@ -360,6 +388,21 @@ class Tree:
                 hours=row.hours,
                 min_grade=grade,
                 filter=CourseFilter(ranges=(later,), exclude_courses=exceptions),
+            )
+        if _EXEMPT.search(row.detail) and len(choices) == 1:
+            return AnyNode(
+                id=self.node_id(label + " or transfer"),
+                label=f"{label}, unless you entered as a transfer student",
+                hours=row.hours,
+                children=(
+                    *choices,
+                    AttestNode(
+                        id=self.node_id("transfer-student"),
+                        label="Transfer student",
+                        prompt="Did you enter the University as a transfer student? "
+                        f"Then {label} is not required.",
+                    ),
+                ),
             )
         asks = row_rule(row.detail)
         if asks == "rule":
@@ -771,6 +814,8 @@ class Tree:
         for entry in entries[start:]:
             if not isinstance(entry, Row):
                 break
+            if more := re.fullmatch(r"additional semesters? of (.+)", entry.label, re.I):
+                entry = replace(entry, codes=course_codes(more[1]))
             rows.append(entry)
         indented = [i for i, row in enumerate(rows) if row.depth > head.depth]
         # A rule with hours of its own beside a choice with hours is the next requirement.
@@ -800,6 +845,14 @@ class Tree:
     def choose(
         self, parent: Group, row: Row, amount: Quantity | None, options: list[Row]
     ) -> RequirementNode:
+        if (
+            (labs := _LABS.search(row.label))
+            and len(options) == 1
+            and re.fullmatch(r"CC-[A-Z]{3} courses?(?:\(s\))?", options[0].label)
+            and (core := self.core_rule(f"{options[0].label}, {labs[0]}", row.hours, parent))
+        ):
+            # "Two of the following, including one laboratory course", from one Core area.
+            return core
         conditioned = [r for r in options if "not taken as" in r.label.casefold()]
         plain = [r for r in options if r not in conditioned]
         if any(re.search(r"\bapprov", r.label, re.I) and not r.codes for r in plain):
@@ -980,8 +1033,13 @@ class Tree:
             return self.group(entry, component), index
         if not entry.label:
             return None, index
-        if printed := grade_rule(entry.label):
-            self.notes.grade = self.notes.grade or printed
+        said = sentences(entry.label)
+        if grades := [printed for s in said if (printed := grade_rule(s))]:
+            self.notes.grade = self.notes.grade or grades[0]
+            # What stands beside the grade describes the block, so only its conditions count.
+            for sentence in said:
+                if not grade_rule(sentence):
+                    self.read_prose(sentence)
             return None, index
         following = entries[index] if index < len(entries) else None
         if entry.codes:
@@ -1005,12 +1063,21 @@ class Tree:
             entry = replace(entry, label=" ".join(s for s in said if s not in offers))
             if not entry.label and not entry.hours:
                 return None, index
+        if (area := _ANY_IN_AREA.search(entry.label)) and following is not None:
+            # The courses listed below it are only a recommendation.
+            _, end = self.take_options(entries, index, entry)
+            return self.note_row(replace(entry, label=f"{area[1]} course(s)"), group), end
         if amount is not None and isinstance(following, Group) and _LISTED.search(entry.label):
             return self.among(entry, amount, group, index, component), len(entries)
         if choice and following is not None:
             options, end = self.take_options(entries, index, entry)
             if options:
-                return self.choose(group, entry, amount, options), end
+                chosen = self.choose(group, entry, amount, options)
+                if _FOR_CORE.search(entry.label):
+                    # The course fills some Core area above, not the one it is printed under.
+                    apart = {"co_satisfy": True, "hours": None, "component": self.kind}
+                    chosen = chosen.model_copy(update=apart)
+                return chosen, end
         if entry.hours and isinstance(following, Row) and following.depth > entry.depth:
             options, end = self.take_options(entries, index, entry)
             known = [self.reference.hours.get(code) for row in options for code in row.codes[:1]]
@@ -1154,6 +1221,11 @@ class Tree:
             )
             return self.collapsed(group, component, optional=optional)
         before, self.notes = self.notes, Notes()
+        outer = self.part_grade
+        part = [g for name, g in self.part_grades if name in row.label.casefold()]
+        self.part_grade = strictest(*part) or outer
+        if stricter := strictest(*part):
+            self.part_courses.update((c, stricter) for r in group.rows() for c in r.codes)
         label = short_label(row.label)
         children: list[RequirementNode]
         if (found := self.history(group, hours)) is not None:
@@ -1184,8 +1256,12 @@ class Tree:
         if not children:
             asks = re.search(r"\b(?:hours|credits)\b", prose_text, re.I)
             if (hours is None and not asks) or (hours is not None and hours.max == 0):
+                self.part_grade = outer
                 return None
             children.append(self.manual("Catalog rule", "Empty published requirement block."))
+        own = self.grade(row) or inside or grade or strictest(*part)
+        lowest = strictest(own, self.part_grade) if own else None
+        self.part_grade = outer
         areas = outcomes_in(row.label) if component == "carolina_core" else ()
         return AllNode(
             id=identifier,
@@ -1194,7 +1270,7 @@ class Tree:
             hours=hours,
             component=component,
             core_area=areas[0] if len(areas) == 1 else None,
-            min_grade=self.grade(row) or inside or grade,
+            min_grade=lowest,
             optional="optional" in row.label.casefold() or bool(extra),
         )
 
@@ -1285,9 +1361,16 @@ class Tree:
         if hours is not None and hours.min <= rest <= hours.max:
             # The other blocks already make up the hours, so the paths are extra.
             return [n.model_copy(update={"optional": True}) if n in needed else n for n in children]
-        least = min(self.demand(n)[0] for n in needed)
-        wanted = (hours.min - rest) / least if hours is not None and least else 1
-        amount = int(wanted) if wanted.is_integer() and 1 < wanted < len(needed) else 1
+        amount = self.paths_to_take(needed, rest, hours)
+        if amount is None:
+            return [
+                self.manual(
+                    "Concentrations",
+                    "The printed hours do not show how many of these paths a student takes.",
+                    hours=hours,
+                ),
+                *(n.model_copy(update={"optional": True}) if n in needed else n for n in children),
+            ]
         choice = AnyNode(
             id=self.node_id("choose-concentration"),
             label="Choose a concentration" if amount == 1 else "Choose concentrations",
@@ -1295,6 +1378,23 @@ class Tree:
             children=tuple(needed),
         )
         return [choice if n is needed[0] else n for n in children if n not in needed[1:]]
+
+    def paths_to_take(
+        self, paths: Sequence[RequirementNode], rest: float, hours: HourRange | None
+    ) -> int | None:
+        """How many paths fill the block, when its hours leave no doubt.
+
+        Paths may differ in hours, so the number holds only if any that many of them fit.
+        """
+        if hours is None:
+            return 1
+        sizes = sorted(self.demand(path)[0] for path in paths)
+        for amount in range(1, len(sizes)):
+            if rest + sum(sizes[:amount]) >= hours.min and (
+                rest + sum(sizes[-amount:]) <= hours.max
+            ):
+                return amount
+        return 1 if rest + sum(sizes[:2]) > hours.max else None
 
     def versions(
         self,

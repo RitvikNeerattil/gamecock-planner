@@ -31,7 +31,8 @@ SELECT = re.compile(
     rf"^(?:students\s+(?:must|may)\s+)?(?:select|choose|take|complete)?\s*(?:any\s+)?({_NUMBER})"
     rf"\s*(?:\(\d+\))?\s*(?:additional\s+|other\s+|more\s+)?({_MEASURE})?"
     r"(?:\s*\(\d+(?:\s*[-\u2013]\s*\d+)?\s*(?:credit\s*)?(?:hours?|credits?)\))?"
-    r"(?:\s*(?:from|of)(?:\s+(?:among\s+)?(?:the\s+)?(?:following|list below|courses below))?"
+    r"(?:\s*(?:from|of)(?:\s+any combination of)?"
+    r"(?:\s+(?:among\s+)?(?:the\s+)?(?:following|list below|courses below))?"
     r"(?:\s+(?:courses?|electives?|options?|list|sequences?|groups?))?)?\s*[:.]?$",
     re.I,
 )
@@ -68,6 +69,7 @@ _ADVICE = re.compile(
     r"@|\bpre-?requisites?\b(?!.*\b(?:grade|gpa)\b)|both core and elective requirements|"
     r"^[^\d]*\b(?:requires|following|consists of)[^\d]*:$|"
     r"\bas soon as possible\b|should contact|no (?:college-|other )?required courses|"
+    r"must complete designated required courses\b[^\d]*$|"
     r"must declare a primary instrument|expected to be present|most appropriate for study abroad",
     re.I,
 )
@@ -249,6 +251,12 @@ def selection(label: str, hours: HourRange | None = None) -> Quantity | None:
 def must_include(raw: str) -> tuple[int, tuple[str, ...]] | None:
     """``must include at least one of the following courses: A, B or C``."""
     match = re.search(
+        rf"(one) of the following courses must be taken\b[^:]*"
+        rf"\bCarolina Core Integrative course requirement\s*:\s*"
+        rf"((?:{COURSE_PATTERN}|[,\s]|\bor\b|\band\b)+)\.?\s*$",
+        raw,
+        re.I,
+    ) or re.search(
         rf"must include at least ({'|'.join(WORDS)})(?:\s+of the following)?"
         rf"(?:\s+Carolina Core Integrative)?(?:\s+courses?)?\s*:\s*"
         rf"((?:{COURSE_PATTERN}|[,\s]|\bor\b|\band\b)+)\.?\s*$",
@@ -294,6 +302,7 @@ def course_range(raw: str, subjects: Mapping[str, str]) -> CourseFilter | None:
             flags=re.I,
         )
     label = re.sub(r"\(\s*([A-Z]{4})\s*\)", r"\1", label)
+    label = re.sub(r"\b(course|elective)\(s\)", r"\1s", label, flags=re.I)
     low, high = 101, 999
     # "MUSC 130A - MUSC 130Z" is every section letter of one number.
     label = re.sub(r"\b([A-Z]{4}) (\d{3})A\s*-\s*\1 \2Z\b", r"\1 \2-\2", label)

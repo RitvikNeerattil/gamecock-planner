@@ -4,7 +4,7 @@ import pytest
 from gamecock.domain.catalog import Program
 from helpers import BULLETIN, course, hours, page, response, table
 
-from pipeline.crosscheck import compare_maps, confirmed_courses, manual_rules
+from pipeline.crosscheck import compare_integrative, compare_maps, confirmed_courses, manual_rules
 from pipeline.discover import MapLink
 from pipeline.maps import (
     NamedMap,
@@ -217,6 +217,41 @@ class TestComparison:
             "hours": "Credit hours in the bulletin and in the major map: "
             "MATH 141 (4 against 3 in 1 of 2 maps).",
         }
+
+    def test_each_map_is_judged_by_its_own_terms(self):
+        # A map that plans the course in the right term does not excuse one that does not.
+        courses = COURSES | {"MATH 241": course("MATH 241", 3, seasons=("spring",))}
+        early = pdf_map(
+            ["Semester One"], ["MATH 241", "3"], ["Semester Two"], ["MATH 141", "4"],
+            title="Data", url=PDF + "?2",
+        )  # fmt: skip
+        program, evidence = parse_program(page(BODY, total="10"), year="2026-2027")
+        good = pdf_map(*self.AGREES)
+        assert compare_maps(program, evidence, (good,), courses) == ()
+        found = compare_maps(program, evidence, (good, early), courses)
+        assert [item.detail for item in found] == [
+            "The major map plans a course in a term when the course list does not offer it: "
+            "MATH 241 (spring, planned in fall in 1 of 2 maps)."
+        ]
+
+    def test_a_grade_for_one_part_is_no_conflict(self):
+        program, evidence = parse_program(page(BODY, total="10"), year="2026-2027")
+        rows = [list(row) for row in self.AGREES]
+        rows[1][2] = "C+"
+        entry = pdf_map(*rows)
+        assert [f.kind for f in compare_maps(program, evidence, (entry,), COURSES)] == ["grade"]
+        known = evidence.model_copy(update={"part_grades": (("MATH 141", "C+"),)})
+        assert compare_maps(program, known, (entry,), COURSES) == ()
+
+    def test_integrative_courses_the_core_page_leaves_out(self):
+        program, evidence = parse_program(page(BODY, total="10"), year="2026-2027")
+        core = pdf_map(*self.AGREES).evidence.source
+        evidence = evidence.model_copy(update={"integrative": ("ARTS 310", "ARTS 311")})
+        assert compare_integrative(program, evidence, {"ARTS 310", "ARTS 311"}, core) == ()
+        assert compare_integrative(program, evidence, set(), core) == ()
+        (found,) = compare_integrative(program, evidence, {"ARTS 310"}, core)
+        assert (found.status, len(found.source_ids)) == ("open", 2)
+        assert found.detail.endswith("for this program: ARTS 311.")
 
     def test_a_required_course_is_missing_only_when_no_map_names_it(self):
         other = pdf_map(["Semester One"], ["MATH 141", "4"], title="Data", url=PDF + "?2")
