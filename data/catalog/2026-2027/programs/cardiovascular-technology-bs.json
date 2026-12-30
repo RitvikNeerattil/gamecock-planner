@@ -604,8 +604,8 @@
           "type": "all",
           "children": [
             {
-              "id": "csce-102",
-              "label": "CSCE 102",
+              "id": "csce-102-or-higher",
+              "label": "CSCE 102 or higher",
               "hours": {
                 "min": 3.0,
                 "max": 3.0
@@ -614,8 +614,23 @@
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "course",
-              "course": "CSCE 102"
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [
+                  {
+                    "subject": "CSCE",
+                    "min_number": 102,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
             }
           ]
         },
@@ -1432,6 +1447,16 @@
                   "source_ids": [],
                   "type": "manual",
                   "reason": "The bulletin asks for more hours here than the courses it lists."
+                },
+                {
+                  "id": "condition-on-cvtc-498",
+                  "label": "Condition on CVTC 498",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
                 }
               ]
             }
@@ -2104,7 +2129,7 @@
     }
   ],
   "trust": "ingested",
-  "trust_note": "Major maps name 27 of the 33 courses these requirements name, with the same minimum grade. Official sources differ on 1 point, still open. An advisor has to check 11 rules. No reviewer has confirmed every rule against two sources.",
+  "trust_note": "Major maps name 26 of the 32 courses these requirements name, with the same minimum grade. Official sources differ on 1 point, still open. An advisor has to check 12 rules. No reviewer has confirmed every rule against two sources.",
   "discrepancy_ids": [
     "cardiovascular-technology-bs-term-edc8197bc1123a"
   ]

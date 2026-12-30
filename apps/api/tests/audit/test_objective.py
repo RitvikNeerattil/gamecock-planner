@@ -320,6 +320,32 @@ def test_a_course_required_by_name_overlays_only_from_its_own_core_area():
     assert run() == (0, "partial")
 
 
+def test_an_overlay_needs_the_course_and_the_rule_to_agree():
+    def run(core, rule, **more):
+        p = program(
+            node("pick", "count", n=1, filter=rule, component="carolina_core", **more),
+            node("science", "count", n=1, filter={"outcomes": ["SCI"]}, component="carolina_core"),
+        )
+        r = audit(*setup([p], [record(A)], [course(A, core=core)])).programs[0]
+        return r.overlays_used, r.status
+
+    both = [
+        dict(outcome="AIU", effective_from="Fall 2020", overlay_with=["SCI"]),
+        dict(outcome="SCI", effective_from="Fall 2020"),
+    ]
+    assert run(both, {"outcomes": ["AIU"]}) == (1, "complete")
+    # A rule that asks for science is a second science course, whatever block it stands in.
+    assert run(both, {"outcomes": ["SCI"]}, core_area="AIU") == (0, "partial")
+    # The course may overlay science only if it carries science.
+    one = [dict(outcome="AIU", effective_from="Fall 2020", overlay_with=["SCI"])]
+    p = program(
+        named("written", A, component="carolina_core", core_area="AIU"),
+        named("science", A, component="carolina_core", core_area="SCI"),
+    )
+    r = audit(*setup([p], [record(A)], [course(A, core=one)])).programs[0]
+    assert (r.overlays_used, r.status) == (0, "partial")
+
+
 def test_a_retake_never_takes_away_finished_credit():
     # Neither requirement below can use the new attempt, so the D keeps its elective hours.
     free = credits("free", 0, fill_to_total=True, component="elective")

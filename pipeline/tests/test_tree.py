@@ -1,10 +1,12 @@
 """How one program page becomes a requirement tree. Every page here is made up."""
 
+from dataclasses import replace
+
 import pytest
 from helpers import hours, page, shape, table
 
 from pipeline.phrases import Reference
-from pipeline.programs import named_courses, parse_program
+from pipeline.programs import HEADING, named_courses, parse_program
 
 REFERENCE = Reference(
     subjects={"statistics": "STAT"},
@@ -178,3 +180,136 @@ def test_the_page_must_be_a_program_with_a_total():
 def test_named_courses_include_those_in_unread_rules():
     found = named_courses(page("## Major Requirements\nMATH 141 or 142 with approval | 3"))
     assert found == {"MATH 141", "MATH 142"}
+
+
+class TestLimitsOfOneRow:
+    """A rule printed beside one course is about that course, and it is never dropped."""
+
+    def test_a_grade_in_a_footnote_stays_with_its_row(self):
+        # Seen on seven engineering pages, where only ENGL 101 carries the mark.
+        rows = table("## Major Requirements\nMATH 141 | 3\nMATH 142 | 3").replace(
+            ">MATH 141</td>", ">MATH 141<sup>1</sup></td>"
+        )
+        notes = "<dl class='sc_footnotes'><dt>1</dt><dd>Must be passed with a grade of C or higher."
+        assert shapes(f"{rows}{notes}</dd></dl>") == ["all(MATH 141>=C, MATH 142)"]
+
+    def test_a_course_or_a_later_one(self):
+        rows = table("## Major Requirements\nSTAT 509 | 3").replace(
+            "<td>Title</td>", "<td>Statistics (or higher except STAT 511)</td>"
+        )
+        assert shapes(rows) == ["all(1 of [STAT 509-999, not STAT 511])"]
+
+    @pytest.mark.parametrize(
+        ("title", "expected"),
+        [
+            ("Convocation (two semesters are required)", "MATH 141, ask(Condition on MATH 141)"),
+            ("Ecology (cannot be used with CHEM 111)", "MATH 141, ask(Condition on MATH 141)"),
+            ("Seminar (transfer students are not required to take this course)",
+             "MATH 141, optional ask(Approved alternatives)"),
+            ("The Young Child (3-8 years)", "MATH 141"),
+        ],
+    )  # fmt: skip
+    def test_words_beside_a_course(self, title, expected):
+        rows = table("## Major Requirements\nMATH 141 | 3").replace("Title", title)
+        assert shapes(rows) == [f"all({expected})"]
+
+    def test_a_course_that_a_minor_does_not_accept(self):
+        rows = table("## Electives\nSTAT 500 or above | 15")
+        body = f"{rows}<p>STAT 509 may not be applied to the minor.</p>"
+        assert shapes(body, title="Demo Studies Minor", total="15") == [
+            "all(15h of [STAT 500-999, not STAT 509])"
+        ]
+
+
+def test_a_choice_does_not_take_a_rule_with_its_own_hours():
+    # Seen in Communication, which asks for two courses in Analytical Reasoning.
+    rows = """
+        ## Major Requirements
+        Select 3 hours of MATH 300 or above | 3
+        While any course is accepted, one of the following is recommended: | 3
+        > MATH 141
+        > MATH 142
+    """
+    (root,) = parse(rows).requirements
+    assert [child.hours for child in root.children] == [hours(3), hours(3)]
+
+
+def test_a_second_major_does_not_hide_the_courses_after_it():
+    # Seen in Management, whose Entrepreneurship concentration requires four courses.
+    rows = """
+        ## Major Requirements
+        # Data Concentration (18-21 hours)
+        > Second Major (15-18 hours): |
+        > MATH 141 |
+    """
+    assert shapes(rows) == ["all(all(ask(Second Major), MATH 141))"]
+
+
+def test_a_heading_core_rule_is_read_once():
+    # Seen in the education majors, which explain the language rule above the list.
+    body = """
+        <h3>1. Carolina Core Requirements (31-43 hours)</h3>
+        <h4>GFL - Global Citizenship: Foreign Language (0-6 hours)</h4>
+        <p>To meet the GFL requirement, students complete the Carolina Core approved courses in
+        Foreign Language (GFL) or achieve a score of 2 on a placement test.</p>
+        <ul><li>CC-GFL courses</li></ul>
+    """
+    reference = replace(REFERENCE, languages={110: ("FREN 110",)})
+    program = parse_program(page(body), year="2026-2027", reference=reference)[0]
+    assert shape(program.requirements[0]).count("Language placement") == 1
+
+
+def test_a_range_of_hours_can_fill_the_block():
+    rows = "MATH 141 | 3\nSelect 3-6 hours from the following: | 3-6\n> MATH 142\n> MATH 241"
+    (found,) = shapes(f"## Major Requirements (9 hours)\n{rows}")
+    assert "Hours not listed" not in found
+
+
+def test_places_for_specializations_are_not_choices():
+    heads = "".join(
+        f"<h4>{name} (6 hours)</h4>{content}"
+        for name, content in (
+            ("Specialization A", "<p>Any area below.</p>"),
+            ("Specialization B", "<p>Another area below.</p>"),
+            ("English Specialization", table("MATH 141 | 3\nMATH 142 | 3")),
+            ("Science Specialization", table("MATH 241 | 3\nMATH 300 | 3")),
+            ("History Specialization", table("MATH 344 | 3\nSTAT 509 | 3")),
+        )
+    )
+    body = f"<h2>4. Major Requirements (12 hours)</h2><h3>Concentrations (12 hours)</h3>{heads}"
+    assert shapes(body) == [
+        "all(all(2 of (all(MATH 141, MATH 142) | all(MATH 241, MATH 300) | "
+        "all(MATH 344, STAT 509))))"
+    ]
+
+
+def test_accelerated_paths_do_not_replace_a_major_of_ones_own():
+    # Seen in the Honors College degree that students design with an advisor.
+    body = f"""
+        <h3>4. Major Requirements (24-78 hours)</h3>
+        <p>Major courses typically show depth in two disciplines.</p>
+        <h4>Law Concentration (24-78 hours)</h4>{table("MATH 141 | 3")}
+        <h4>Medicine Concentration (24-78 hours)</h4>{table("MATH 142 | 3")}
+    """
+    (found,) = shapes(body)
+    assert found.startswith("all(ask(Major courses), optional all(")
+
+
+def test_a_minor_grade_beside_a_gpa_rule():
+    body = f"""<p>To enroll in the minor, students must have a minimum 2.75 GPA. Students must
+        complete courses with a grade of \u2018C\u2019 or higher.</p>
+        {table("## Core Courses" + chr(10) + "MATH 141 | 15")}"""
+    assert shapes(body, title="Demo Studies Minor", total="15")[0].endswith(">=C")
+
+
+def test_a_minor_total_without_its_prerequisites():
+    # Seen in Mathematical Biology: the main heading counts the prerequisites only.
+    body = f"""
+        <h3>Prerequisites</h3>{table("MATH 141 | 3")}
+        <h3>Courses for the Minor (15 Hours)</h3>{table("STAT 500 or above | 15")}
+    """
+    response_ = page(body, title="Demo Studies Minor", total="22")
+    program, evidence = parse_program(response_, year="2026-2027", reference=REFERENCE)
+    assert program.total_hours == hours(15)
+    # The heading is kept, so validation can report that the page prints two totals.
+    assert [row.hours for row in evidence.published_hours if row.label == HEADING] == [hours(22)]

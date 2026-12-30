@@ -237,12 +237,16 @@ def _map_rules(program: Program, maps: tuple[NamedMap, ...]) -> Program:
 
 
 def _trust_note(
-    program: Program, maps: tuple[NamedMap, ...], corroborated: bool, findings: int
+    program: Program,
+    maps: tuple[NamedMap, ...],
+    courses: Mapping[str, Course],
+    corroborated: bool,
+    findings: int,
 ) -> str:
     """Say what stands behind an imported program, and why it is not marked verified."""
     parts: list[str] = []
     if maps:
-        same, total = confirmed_courses(program, maps)
+        same, total = confirmed_courses(program, maps, courses)
         parts.append(
             f"Major maps name {same} of the {total} courses these requirements name, "
             "with the same minimum grade."
@@ -476,7 +480,7 @@ def _current_program(
             program, second, extra = corroborate(program, spec, context.fetcher)
             corroboration.append(second)
             findings.extend(extra)
-    note = _trust_note(program, maps, bool(corroboration), len(findings))
+    note = _trust_note(program, printed_maps, context.courses, bool(corroboration), len(findings))
     return (
         program.model_copy(update={"trust_note": note}),
         Evidence(

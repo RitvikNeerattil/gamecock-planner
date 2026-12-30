@@ -169,7 +169,10 @@ def rows(table: Tag) -> Iterable[Row]:
             and not re.search(r"\d{3}", label)
             and not _CHOICE.search(label)
         ):
-            level = 2
+            if re.match(r"second major\b", label, re.I):
+                hours = printed_hours(label)  # A requirement of its own, not a heading.
+            else:
+                level = 2
         yield Row(
             label=label,
             detail=detail,
@@ -273,7 +276,11 @@ class _Outline:
         """Whether the rows of the open small band already make up the hours it prints."""
         band = self.stack[-1]
         printed = printed_hours(band.row.label) if band.row.level == 2 else None
-        amounts = [e.hours.min for e in band.entries if isinstance(e, Row) and e.hours]
+        amounts = [
+            e.hours.min
+            for e in band.entries
+            if isinstance(e, Row) and e.hours and not e.alternative
+        ]
         return printed is not None and sum(amounts) >= printed.max
 
     def table(self, table: Tag) -> None:

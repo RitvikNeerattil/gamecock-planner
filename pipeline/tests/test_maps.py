@@ -184,7 +184,7 @@ class TestComparison:
         entry = pdf_map(*self.AGREES, summary=["10", "7", "0", "3"])
         assert self.compare(entry) == {}
         program = parse_program(page(BODY, total="10"), year="2026-2027")[0]
-        assert confirmed_courses(program, (entry,)) == (2, 2)
+        assert confirmed_courses(program, (entry,), COURSES) == (2, 2)
         assert manual_rules(program) == 0
         assert self.compare() == {}
 
@@ -206,9 +206,20 @@ class TestComparison:
             "hours": "Credit hours in the bulletin and in the major map: MATH 241 (3 against 4).",
         }
 
-    def test_a_difference_needs_every_concentration_to_show_it(self):
-        other = pdf_map(["Semester One"], ["MATH 141", "4", "C"], title="Data", url=PDF + "?2")
-        assert "grade" not in self.compare(pdf_map(*self.AGREES), other)
+    def test_a_difference_in_one_of_several_maps_is_not_hidden(self):
+        rows = (["Semester One"], ["MATH 141", "3", "C"], ["STAT 509", "3"])
+        found = self.compare(pdf_map(*self.AGREES), pdf_map(*rows, title="Data", url=PDF + "?2"))
+        assert found == {
+            "course": "Named in some of the major maps but not in the bulletin's requirements: "
+            "Data (STAT 509).",
+            "grade": "Minimum grade none in the bulletin's requirements and C in the major map: "
+            "MATH 141 (in 1 of 2 maps).",
+            "hours": "Credit hours in the bulletin and in the major map: "
+            "MATH 141 (4 against 3 in 1 of 2 maps).",
+        }
+
+    def test_a_required_course_is_missing_only_when_no_map_names_it(self):
+        other = pdf_map(["Semester One"], ["MATH 141", "4"], title="Data", url=PDF + "?2")
         assert "course" not in self.compare(pdf_map(*self.AGREES), other)
 
     @pytest.mark.parametrize(

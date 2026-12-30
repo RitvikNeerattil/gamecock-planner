@@ -40,6 +40,7 @@ grade. Minors have no major map."""
 
 def _coverage_rows(catalog: Catalog, kind: str) -> list[str]:
     evidence = {item.program_id: item for item in catalog.evidence}
+    courses = {course.code: course for course in catalog.courses}
     differences = Counter(item.program_id for item in catalog.discrepancies)
     major = kind == "major"
     lines = [
@@ -55,7 +56,7 @@ def _coverage_rows(catalog: Catalog, kind: str) -> list[str]:
         row = f"| {_markdown(program.title)} | {program.trust} | {manual_rules(program)} |"
         if major:
             maps = evidence[program.id].advising_maps if program.id in evidence else ()
-            same, total = confirmed_courses(program, maps)
+            same, total = confirmed_courses(program, maps, courses)
             named = f"{same} of {total}" if maps else "no map"
             row += f" {len(maps)} | {named} | {differences[program.id]} |"
         lines.append(row)
@@ -159,8 +160,9 @@ def discrepancy_text(catalogs: tuple[Catalog, ...]) -> str:
             *_differences(catalog, urls, plans=False),
             "### Semester plans that differ between sources",
             "",
-            "The bulletin prints its own copy of most major maps. These differences change when "
-            "a course is suggested, not whether it is required.",
+            "The bulletin prints its own copy of most major maps, and these are the places where "
+            "the two copies differ: another term, other term totals, or a course that only one "
+            "copy names. The requirements themselves are compared in the section above.",
             "",
             *_differences(catalog, urls, plans=True),
         ]

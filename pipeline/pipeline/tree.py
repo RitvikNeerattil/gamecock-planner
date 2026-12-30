@@ -39,10 +39,13 @@ from pipeline.phrases import (
     WORDS,
     Quantity,
     Reference,
+    barred_courses,
     counted_range,
     language_levels,
     must_include,
+    onward,
     prose,
+    row_rule,
     selection,
     sentences,
     shared_components,
@@ -52,9 +55,10 @@ from pipeline.phrases import (
 
 HISTORY_PATH = "/undergraduate/arts-sciences/history-requirement/"
 _MIN_GRADE = re.compile(
-    r"(?:grade of\s+(?:a\s+)?[\"\u201c]?([ABCD]\+?)[\"\u201d]?\s+or\s+(?:better|higher|above)|"
+    r"(?:grade of\s+(?:a\s+)?[\"\u201c\u2018']?([ABCD]\+?)[\"\u201d\u2019']?\s+or\s+"
+    r"(?:better|higher|above)|"
     r"([ABCD]\+?)\s+or\s+(?:better|higher)\s+(?:grade|required)|"
-    r"minimum (?:grade|course grade) of (?:a\s+)?[\"\u201c]?([ABCD]\+?)(?![\w.]))",
+    r"minimum (?:grade|course grade) of (?:a\s+)?[\"\u201c\u2018']?([ABCD]\+?)(?![\w.]))",
     re.I,
 )
 # Tracks that a student may add but does not need, such as graduation with distinction.
@@ -83,6 +87,7 @@ _CHOOSE = re.compile(
 
 
 _LISTED = re.compile(r"\b(?:following|below)\b|:$", re.I)
+_PLACE = re.compile(r"(?:specialization|concentration) [A-Z\d]", re.I)
 _BANNED = re.compile(r"\b(?:cannot|(?:can|may|must|will|do|does) not)\b[^.]*:$", re.I)
 _PREAMBLE = re.compile(r"in order to\b", re.I)
 _OPTIONAL_PATH = re.compile(
@@ -220,6 +225,8 @@ class Tree:
         self.notes = Notes()
         self.language: AnyNode | None = None
         self.sharing: set[Component] = set()
+        self.barred: set[str] = set()
+        """Courses that a minor does not accept anywhere."""
         self.cited: set[str] = set()
         """Paths of the reference lists that some requirement uses."""
         self.set_aside = 0
@@ -237,14 +244,13 @@ class Tree:
         self.ids[identifier] = count
         return identifier if count == 1 else f"{identifier}.{count}"
 
-    def grade(self, row: Row) -> MinGrade | None:
+    def footnote_grade(self, row: Row) -> MinGrade | None:
         grades = [grade_rule(self.footnotes.get(ref, "")) for ref in row.refs]
-        direct = printed_grade(row.detail)
-        return max(
-            (grade for grade in (direct, *grades) if grade),
-            key=GRADE_POINTS.__getitem__,
-            default=None,
-        )
+        return max((g for g in grades if g), key=GRADE_POINTS.__getitem__, default=None)
+
+    def grade(self, row: Row) -> MinGrade | None:
+        grades = (printed_grade(row.detail), self.footnote_grade(row))
+        return max((g for g in grades if g), key=GRADE_POINTS.__getitem__, default=None)
 
     def manual(self, label: str, reason: str, *, hours: HourRange | None = None) -> ManualNode:
         return ManualNode(id=self.node_id(label), label=label, reason=reason, hours=hours)
@@ -254,13 +260,19 @@ class Tree:
 
     # Prose
 
-    def read_prose(self, raw: str) -> None:
-        """File each sentence of a note under what it asks of the student."""
+    def read_prose(self, raw: str, *, one_row: bool = False) -> None:
+        """File each sentence of a note under what it asks of the student.
+
+        The minimum grade in a footnote of ``one_row`` is not one for the block around it.
+        """
         for sentence in sentences(raw):
             if HANDLED.search(sentence):
                 continue
             if grade := grade_rule(sentence):
-                self.notes.grade = grade
+                self.notes.grade = self.notes.grade if one_row else grade
+                continue
+            if self.kind == "minor" and (barred := barred_courses(sentence)):
+                self.barred.update(barred)
                 continue
             if SHARING.search(sentence):
                 found = shared_components(sentence, self.kind)
@@ -277,7 +289,9 @@ class Tree:
             else:
                 self.set_aside += 1
 
-    def footnote(self, row: Row, identifier: str) -> list[RequirementNode]:
+    def footnote(
+        self, row: Row, identifier: str, *, one_row: bool = False
+    ) -> list[RequirementNode]:
         """Conditions from the row's footnotes. Each footnote is handled once per program."""
         if row.refs:
             self.references.append(FootnoteReference(node_id=identifier, marks=row.refs))
@@ -294,7 +308,7 @@ class Tree:
             elif node := self.included(raw):
                 added.append(node)
             else:
-                self.read_prose(raw)
+                self.read_prose(raw, one_row=one_row)
         return added
 
     def flush(self, before: Notes) -> list[RequirementNode]:
@@ -335,6 +349,22 @@ class Tree:
             self.course(code, grade, co_satisfy=co_satisfy) for code in row.codes
         )
         label = " or ".join(row.codes)
+        exceptions = onward(row.detail)
+        if exceptions is not None and len(row.codes) == 1 and not row.also:
+            subject, number = row.codes[0].split()
+            later = SubjectRange(subject=subject, min_number=int(number[:3]))
+            return CountNode(
+                id=self.node_id(label + " or higher"),
+                label=f"{label} or higher",
+                n=1,
+                hours=row.hours,
+                min_grade=grade,
+                filter=CourseFilter(ranges=(later,), exclude_courses=exceptions),
+            )
+        asks = row_rule(row.detail)
+        if asks == "rule":
+            self.notes.rules.append(f"Condition on {label}")
+        self.notes.permissions = self.notes.permissions or asks == "permission"
         body: RequirementNode = (
             choices[0]
             if len(choices) == 1
@@ -664,7 +694,10 @@ class Tree:
                 hours=hours,
             )
         title_like = len(label.split()) <= 6 and not re.search(
-            r"\d|\b(?:must|may|only|not|no|cannot)\b", label, re.I
+            r"\d|\b(?:must|may|only|not|no|cannot|any|additional|select|choose|"
+            r"semesters?)\b",
+            label,
+            re.I,
         )
         if not title_like:
             self.read_prose(label)
@@ -693,7 +726,7 @@ class Tree:
                 return None
             if grade_rule(entry.label) or _OPTIONAL_PATH.search(entry.label):
                 continue
-            if outcomes_in(row.label):
+            if outcomes_in(row.label) and "CC-" not in entry.label:
                 continue  # Prose beside a Core rule explains it.
             if prose(entry.label) == "rule":
                 return None
@@ -740,7 +773,10 @@ class Tree:
                 break
             rows.append(entry)
         indented = [i for i, row in enumerate(rows) if row.depth > head.depth]
-        if indented and indented[0] <= 1:
+        # A rule with hours of its own beside a choice with hours is the next requirement.
+        first = rows[0] if rows else head
+        apart = not first.codes and first.hours is not None and head.hours is not None
+        if indented and (indented[0] == 0 or (indented[0] == 1 and not apart)):
             end = indented[0]
             while end < len(rows) and (rows[end].depth > head.depth or rows[end].alternative):
                 end += 1
@@ -832,10 +868,34 @@ class Tree:
 
     # Groups
 
+    @staticmethod
+    def regroup(entries: Sequence[Group | Row]) -> list[Group | Row]:
+        """Put a path back beside the others. One page prints its last specialization at the
+        level of the heading that holds them."""
+        result: list[Group | Row] = []
+        for entry in entries:
+            above = result[-1] if result else None
+            if (
+                isinstance(entry, Group)
+                and isinstance(above, Group)
+                and re.match(r"concentrations\b", above.row.label, re.I)
+                and re.search(r"\w specialization\b", entry.row.label, re.I)
+                and sum(
+                    isinstance(e, Group) and "specialization" in e.row.label.casefold()
+                    for e in above.entries
+                )
+                >= 2
+            ):
+                result[-1] = replace(above, entries=[*above.entries, entry])
+            else:
+                result.append(entry)
+        return result
+
     def children(
         self, group: Group, component: Component, *, option: bool = False
     ) -> list[RequirementNode]:
         nodes: list[RequirementNode] = []
+        group = replace(group, entries=self.regroup(group.entries))
         outer, self.language = self.language, None
         index = 0
         extra_paths = False
@@ -851,10 +911,16 @@ class Tree:
                 extra_paths = extra_paths or _OPTIONAL_PATH.search(entry.label) is not None
             elif extra_paths and node is not None and _PATHS.search(node.label):
                 node = node.model_copy(update={"optional": True})
+            if isinstance(entry, Row) and node is not None and not entry.codes:
+                node = node.model_copy(
+                    update={"min_grade": node.min_grade or self.footnote_grade(entry)}
+                )
             if node is not None:
                 nodes.append(node)
             if isinstance(entry, Row):
-                nodes.extend(self.footnote(entry, node.id if node else "note"))
+                nodes.extend(
+                    self.footnote(entry, node.id if node else "note", one_row=node is not None)
+                )
         if self.language:
             nodes.append(self.language)
         self.language = outer
@@ -1154,6 +1220,28 @@ class Tree:
             and _PATHS.search(n.label)
             and not re.fullmatch(r"\w+s", n.label)  # "Concentrations" holds the paths.
         ]
+        places = [n for n in options if _PLACE.fullmatch(n.label)]
+        if places and len(options) - len(places) > len(places):
+            # "Specialization A" and "Specialization B" are places for the named ones after them.
+            named = [n.model_copy(update={"optional": False}) for n in options if n not in places]
+            choice = AnyNode(
+                id=self.node_id("choose-concentration"),
+                label="Choose concentrations",
+                n=len(places),
+                children=tuple(named),
+            )
+            return [*(n for n in children if n not in options), choice]
+        spans = hours is not None and hours.min < hours.max
+        about = any(isinstance(entry, Row) and not entry.codes for entry in group.entries)
+        if options == children and spans and about and all(n.hours == hours for n in options):
+            # Every path prints the whole range of the major, and prose describes the major
+            # itself. So the paths are extra, and the student plans the major with an advisor.
+            return [
+                self.manual(
+                    "Major courses", "The student plans these courses with an advisor.", hours=hours
+                ),
+                *(n.model_copy(update={"optional": True}) for n in children),
+            ]
         blocks = [n for n in children if isinstance(n, AllNode) and n.hours and not n.optional]
         if (
             hours is not None
@@ -1314,6 +1402,12 @@ class Tree:
             ]
         parts = [self.demand(child) for child in children]
         total = sum(amount for amount, _ in parts)
+        # "Select 6-9 hours" can fill a gap by itself. The block's own hours still count.
+        room = sum(
+            child.hours.max - child.hours.min
+            for child in children
+            if isinstance(child, CreditsNode) and child.hours and not child.optional
+        )
         printed = max((r.hours.max for r in group.totals if r.hours), default=hours.max)
         if total > max(hours.max, printed):
             listed = [n for n in children if not n.co_satisfy and not n.optional]
@@ -1350,8 +1444,12 @@ class Tree:
             ]
         nested = any(isinstance(entry, Group) for entry in group.entries)
         # Program blocks fall short on paper, since electives or a minor fill the rest.
-        filled = component not in ("major", "minor") or any(child.optional for child in children)
-        if total < hours.min and all(known for _, known in parts) and not (nested and filled):
+        filled = component not in ("major", "minor")
+        if (
+            total + room < hours.min
+            and all(known for _, known in parts)
+            and not (nested and filled)
+        ):
             return [
                 *children,
                 self.manual(

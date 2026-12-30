@@ -77,19 +77,11 @@
             "outcomes": [],
             "match": "any",
             "bundle_companions": false,
-            "exclude_courses": [],
+            "exclude_courses": [
+              "SPAN 615"
+            ],
             "exclude_ranges": []
           }
-        },
-        {
-          "id": "limit-on-sharing-courses",
-          "label": "Limit on sharing courses",
-          "optional": false,
-          "co_satisfy": false,
-          "fallback": false,
-          "source_ids": [],
-          "type": "manual",
-          "reason": "The bulletin sets a condition here that an advisor must check."
         }
       ]
     },
@@ -132,7 +124,9 @@
             "outcomes": [],
             "match": "any",
             "bundle_companions": false,
-            "exclude_courses": [],
+            "exclude_courses": [
+              "SPAN 615"
+            ],
             "exclude_ranges": []
           }
         }
@@ -180,6 +174,6 @@
     }
   ],
   "trust": "ingested",
-  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 3 rules. No reviewer has confirmed every rule against two sources.",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 2 rules. No reviewer has confirmed every rule against two sources.",
   "discrepancy_ids": []
 }

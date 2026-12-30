@@ -49,7 +49,7 @@ _UPWARD = re.compile(
 )
 _LEVELS = re.compile(r"\b(\d)00[- ]levels?(?:\s*(?:,|and|or|&)\s*(\d)00[- ]levels?)?\b", re.I)
 _FILLER = re.compile(
-    r"\b(?:any|additional|other|courses?|class|classes|from|at|the|levels?|numbered|of|in|with|electives?|"
+    r"\b(?:any|additional|other|courses?(?:\(s\))?|class|classes|from|at|the|levels?|numbered|of|in|with|electives?|"
     r"undergraduate|upper|division|a|an|designators?|prefix|subject|offered|designated|or|and|"
     r"be|must|selected|taken|chosen|select|choose|take|complete|major|minor)\b|[.,;:()/&]",
     re.I,
@@ -171,6 +171,44 @@ def without_asides(label: str) -> tuple[str, tuple[str, ...]]:
         remarks.append(clause[0].strip(" ,:."))
         clean = clean[: clause.start()] + (":" if clean.endswith(":") else "")
     return clean, tuple(remarks)
+
+
+_BARRED = re.compile(
+    rf"((?:{COURSE_PATTERN}|[,\s]|\band\b|\bor\b)+)\s*(?:may|can|will) ?not (?:be )?"
+    r"(?:applied|apply|counted?|used)(?: for credit)? (?:to|toward|in) the minor\b"
+    r"(?: in [\w ]+)?\.?",
+    re.I,
+)
+
+
+def barred_courses(sentence: str) -> tuple[str, ...]:
+    """``SPAN 615 may not be applied to the minor.``"""
+    match = _BARRED.fullmatch(sentence.strip())
+    return course_codes(match[1]) if match else ()
+
+
+_ONWARD = re.compile(r"\((?:or|and) (?:equivalent or )?higher(?: except ([^)]+))?\)", re.I)
+
+
+def onward(detail: str) -> tuple[str, ...] | None:
+    """``Thermodynamics (or higher except ENCP 360)`` admits later courses of the subject.
+    Returns the exceptions, or nothing when the row is about one course."""
+    match = _ONWARD.search(detail)
+    return course_codes(match[1] or "") if match else None
+
+
+_TIMES = re.compile(rf"\b{_NUMBER}\s+(?:semesters?|times)\b", re.I)
+_REMARK = re.compile(r"\b(?:cannot|may not|must|only|not required|if needed)\b", re.I)
+
+
+def row_rule(detail: str) -> Prose:
+    """What the words beside a course ask for, such as ``(two semesters are required)``."""
+    if _TIMES.search(detail):
+        return "rule"
+    for remark in re.findall(r"\(([^)]*)\)?", detail):
+        if _REMARK.search(remark):
+            return "permission" if "not required" in remark else "rule"
+    return "nothing"
 
 
 # "Laboratory courses (select 2 hours):"
@@ -335,7 +373,9 @@ def prose(raw: str, total: float | None = None) -> Prose:
     """
     found: Prose = "nothing"
     for sentence in sentences(raw):
-        if re.search(r"\bgrade of\b.*\b(?:or|and) (?:higher|better|above)", sentence, re.I):
+        if re.search(
+            r"\bgrade of\b.*\b(?:or|and) (?:higher|better|above)", sentence, re.I
+        ) and not (course_codes(sentence) or re.search(r"\bgpa\b|\beither\b", sentence, re.I)):
             continue
         if re.search(r"\boverlay", sentence, re.I) or SHARING.search(sentence):
             continue

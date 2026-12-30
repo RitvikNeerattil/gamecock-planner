@@ -312,28 +312,14 @@
               }
             },
             {
-              "id": "catalog-rule",
-              "label": "Catalog rule",
-              "hours": {
-                "min": 3.0,
-                "max": 3.0
-              },
+              "id": "published-condition",
+              "label": "Published condition",
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
               "type": "manual",
-              "reason": "Published selection or condition requires advisor review."
-            },
-            {
-              "id": "hours-do-not-add-up",
-              "label": "Hours do not add up",
-              "optional": false,
-              "co_satisfy": false,
-              "fallback": false,
-              "source_ids": [],
-              "type": "manual",
-              "reason": "The courses listed here exceed the published hours of this block."
+              "reason": "The bulletin sets a condition here that an advisor must check."
             }
           ]
         },
@@ -417,18 +403,14 @@
               }
             },
             {
-              "id": "catalog-rule.2",
-              "label": "Catalog rule",
-              "hours": {
-                "min": 0.0,
-                "max": 3.0
-              },
+              "id": "published-condition.2",
+              "label": "Published condition",
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
               "type": "manual",
-              "reason": "Published selection or condition requires advisor review."
+              "reason": "The bulletin sets a condition here that an advisor must check."
             }
           ]
         },
@@ -543,7 +525,7 @@
           "reason": "Optional. See the bulletin for what it asks."
         },
         {
-          "id": "published-condition",
+          "id": "published-condition.3",
           "label": "Published condition",
           "optional": false,
           "co_satisfy": false,
@@ -679,7 +661,7 @@
               "type": "all",
               "children": [
                 {
-                  "id": "catalog-rule.3",
+                  "id": "catalog-rule",
                   "label": "Catalog rule",
                   "hours": {
                     "min": 3.0,
@@ -818,7 +800,7 @@
                   "reason": "The bulletin sets a condition here that an advisor must check."
                 },
                 {
-                  "id": "published-condition.2",
+                  "id": "published-condition.4",
                   "label": "Published condition",
                   "optional": false,
                   "co_satisfy": false,
@@ -844,7 +826,7 @@
               "type": "all",
               "children": [
                 {
-                  "id": "catalog-rule.4",
+                  "id": "catalog-rule.2",
                   "label": "Catalog rule",
                   "hours": {
                     "min": 0.0,
@@ -906,7 +888,7 @@
           "type": "all",
           "children": [
             {
-              "id": "catalog-rule.5",
+              "id": "catalog-rule.3",
               "label": "Catalog rule",
               "hours": {
                 "min": 0.0,
@@ -941,23 +923,47 @@
       "type": "all",
       "children": [
         {
-          "id": "choose-one",
-          "label": "Choose one version",
+          "id": "major-courses",
+          "label": "Major courses",
+          "hours": {
+            "min": 24.0,
+            "max": 78.0
+          },
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "any",
-          "n": 1,
+          "type": "manual",
+          "reason": "The student plans these courses with an advisor."
+        },
+        {
+          "id": "accelerated-pre-law-concentration",
+          "label": "Accelerated Pre-Law Concentration",
+          "component": "major",
+          "hours": {
+            "min": 24.0,
+            "max": 78.0
+          },
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
           "children": [
             {
-              "id": "accelerated-pre-law-concentration",
-              "label": "Accelerated Pre-Law Concentration",
+              "id": "course-options",
+              "label": "Course options",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "Choice count or filters require advisor review."
+            },
+            {
+              "id": "accelerated-pre-law-concentration-requirements",
+              "label": "Accelerated Pre-Law Concentration Requirements",
               "component": "major",
-              "hours": {
-                "min": 24.0,
-                "max": 78.0
-              },
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
@@ -965,124 +971,18 @@
               "type": "all",
               "children": [
                 {
-                  "id": "course-options",
-                  "label": "Course options",
+                  "id": "choose-course",
+                  "label": "Choose a course",
                   "optional": false,
                   "co_satisfy": false,
                   "fallback": false,
                   "source_ids": [],
-                  "type": "manual",
-                  "reason": "Choice count or filters require advisor review."
-                },
-                {
-                  "id": "accelerated-pre-law-concentration-requirements",
-                  "label": "Accelerated Pre-Law Concentration Requirements",
-                  "component": "major",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "all",
+                  "type": "any",
+                  "n": 1,
                   "children": [
                     {
-                      "id": "choose-course",
-                      "label": "Choose a course",
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "any",
-                      "n": 1,
-                      "children": [
-                        {
-                          "id": "engl-340",
-                          "label": "ENGL 340",
-                          "hours": {
-                            "min": 3.0,
-                            "max": 3.0
-                          },
-                          "optional": false,
-                          "co_satisfy": false,
-                          "fallback": false,
-                          "source_ids": [],
-                          "type": "course",
-                          "course": "ENGL 340"
-                        },
-                        {
-                          "id": "engl-363",
-                          "label": "ENGL 363",
-                          "optional": false,
-                          "co_satisfy": false,
-                          "fallback": false,
-                          "source_ids": [],
-                          "type": "course",
-                          "course": "ENGL 363"
-                        },
-                        {
-                          "id": "engl-455",
-                          "label": "ENGL 455",
-                          "optional": false,
-                          "co_satisfy": false,
-                          "fallback": false,
-                          "source_ids": [],
-                          "type": "course",
-                          "course": "ENGL 455"
-                        },
-                        {
-                          "id": "engl-460",
-                          "label": "ENGL 460",
-                          "optional": false,
-                          "co_satisfy": false,
-                          "fallback": false,
-                          "source_ids": [],
-                          "type": "course",
-                          "course": "ENGL 460"
-                        },
-                        {
-                          "id": "engl-462",
-                          "label": "ENGL 462",
-                          "optional": false,
-                          "co_satisfy": false,
-                          "fallback": false,
-                          "source_ids": [],
-                          "type": "course",
-                          "course": "ENGL 462"
-                        },
-                        {
-                          "id": "engl-463",
-                          "label": "ENGL 463",
-                          "optional": false,
-                          "co_satisfy": false,
-                          "fallback": false,
-                          "source_ids": [],
-                          "type": "course",
-                          "course": "ENGL 463"
-                        },
-                        {
-                          "id": "engl-467",
-                          "label": "ENGL 467",
-                          "optional": false,
-                          "co_satisfy": false,
-                          "fallback": false,
-                          "source_ids": [],
-                          "type": "course",
-                          "course": "ENGL 467"
-                        },
-                        {
-                          "id": "jour-542",
-                          "label": "JOUR 542",
-                          "optional": false,
-                          "co_satisfy": false,
-                          "fallback": false,
-                          "source_ids": [],
-                          "type": "course",
-                          "course": "JOUR 542"
-                        }
-                      ]
-                    },
-                    {
-                      "id": "engl-387",
-                      "label": "ENGL 387",
+                      "id": "engl-340",
+                      "label": "ENGL 340",
                       "hours": {
                         "min": 3.0,
                         "max": 3.0
@@ -1092,97 +992,161 @@
                       "fallback": false,
                       "source_ids": [],
                       "type": "course",
-                      "course": "ENGL 387"
+                      "course": "ENGL 340"
                     },
                     {
-                      "id": "phil-114",
-                      "label": "PHIL 114",
-                      "hours": {
-                        "min": 3.0,
-                        "max": 3.0
-                      },
+                      "id": "engl-363",
+                      "label": "ENGL 363",
                       "optional": false,
                       "co_satisfy": false,
                       "fallback": false,
                       "source_ids": [],
                       "type": "course",
-                      "course": "PHIL 114"
+                      "course": "ENGL 363"
                     },
                     {
-                      "id": "schc-290",
-                      "label": "SCHC 290",
-                      "hours": {
-                        "min": 3.0,
-                        "max": 3.0
-                      },
+                      "id": "engl-455",
+                      "label": "ENGL 455",
                       "optional": false,
                       "co_satisfy": false,
                       "fallback": false,
                       "source_ids": [],
                       "type": "course",
-                      "course": "SCHC 290"
+                      "course": "ENGL 455"
                     },
                     {
-                      "id": "choose-course.2",
-                      "label": "Choose a course",
+                      "id": "engl-460",
+                      "label": "ENGL 460",
                       "optional": false,
                       "co_satisfy": false,
                       "fallback": false,
                       "source_ids": [],
-                      "type": "any",
-                      "n": 1,
-                      "children": [
-                        {
-                          "id": "spch-230",
-                          "label": "SPCH 230",
-                          "hours": {
-                            "min": 3.0,
-                            "max": 3.0
-                          },
-                          "optional": false,
-                          "co_satisfy": false,
-                          "fallback": false,
-                          "source_ids": [],
-                          "type": "course",
-                          "course": "SPCH 230"
-                        },
-                        {
-                          "id": "spch-260",
-                          "label": "SPCH 260",
-                          "optional": false,
-                          "co_satisfy": false,
-                          "fallback": false,
-                          "source_ids": [],
-                          "type": "course",
-                          "course": "SPCH 260"
-                        }
-                      ]
+                      "type": "course",
+                      "course": "ENGL 460"
                     },
                     {
-                      "id": "published-condition.3",
-                      "label": "Published condition",
+                      "id": "engl-462",
+                      "label": "ENGL 462",
                       "optional": false,
                       "co_satisfy": false,
                       "fallback": false,
                       "source_ids": [],
-                      "type": "manual",
-                      "reason": "The bulletin sets a condition here that an advisor must check."
+                      "type": "course",
+                      "course": "ENGL 462"
+                    },
+                    {
+                      "id": "engl-463",
+                      "label": "ENGL 463",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ENGL 463"
+                    },
+                    {
+                      "id": "engl-467",
+                      "label": "ENGL 467",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ENGL 467"
+                    },
+                    {
+                      "id": "jour-542",
+                      "label": "JOUR 542",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "JOUR 542"
                     }
                   ]
                 },
                 {
-                  "id": "published-condition.4",
-                  "label": "Published condition",
+                  "id": "engl-387",
+                  "label": "ENGL 387",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
                   "optional": false,
                   "co_satisfy": false,
                   "fallback": false,
                   "source_ids": [],
-                  "type": "manual",
-                  "reason": "The bulletin sets a condition here that an advisor must check."
+                  "type": "course",
+                  "course": "ENGL 387"
                 },
                 {
-                  "id": "gpa-minimum",
-                  "label": "GPA minimum",
+                  "id": "phil-114",
+                  "label": "PHIL 114",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHIL 114"
+                },
+                {
+                  "id": "schc-290",
+                  "label": "SCHC 290",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "SCHC 290"
+                },
+                {
+                  "id": "choose-course.2",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "spch-230",
+                      "label": "SPCH 230",
+                      "hours": {
+                        "min": 3.0,
+                        "max": 3.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPCH 230"
+                    },
+                    {
+                      "id": "spch-260",
+                      "label": "SPCH 260",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SPCH 260"
+                    }
+                  ]
+                },
+                {
+                  "id": "published-condition.5",
+                  "label": "Published condition",
                   "optional": false,
                   "co_satisfy": false,
                   "fallback": false,
@@ -1193,13 +1157,45 @@
               ]
             },
             {
-              "id": "accelerated-pre-medicine-concentration",
-              "label": "Accelerated Pre-Medicine Concentration",
+              "id": "published-condition.6",
+              "label": "Published condition",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin sets a condition here that an advisor must check."
+            },
+            {
+              "id": "gpa-minimum",
+              "label": "GPA minimum",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin sets a condition here that an advisor must check."
+            }
+          ]
+        },
+        {
+          "id": "accelerated-pre-medicine-concentration",
+          "label": "Accelerated Pre-Medicine Concentration",
+          "component": "major",
+          "hours": {
+            "min": 24.0,
+            "max": 78.0
+          },
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "unique-features",
+              "label": "Unique Features",
               "component": "major",
-              "hours": {
-                "min": 24.0,
-                "max": 78.0
-              },
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
@@ -1207,327 +1203,14 @@
               "type": "all",
               "children": [
                 {
-                  "id": "unique-features",
-                  "label": "Unique Features",
-                  "component": "major",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "all",
-                  "children": [
-                    {
-                      "id": "gpa-minimum.2",
-                      "label": "GPA minimum",
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "manual",
-                      "reason": "The bulletin sets a condition here that an advisor must check."
-                    },
-                    {
-                      "id": "published-condition.5",
-                      "label": "Published condition",
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "manual",
-                      "reason": "The bulletin sets a condition here that an advisor must check."
-                    }
-                  ]
-                },
-                {
-                  "id": "accelerated-pre-medicine-concentration-requirements",
-                  "label": "Accelerated Pre-Medicine Concentration Requirements",
-                  "component": "major",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "all",
-                  "children": [
-                    {
-                      "id": "biol-101-and-biol-102",
-                      "label": "BIOL 101 and BIOL 102",
-                      "hours": {
-                        "min": 6.0,
-                        "max": 6.0
-                      },
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "all",
-                      "children": [
-                        {
-                          "id": "biol-101",
-                          "label": "BIOL 101",
-                          "optional": false,
-                          "co_satisfy": false,
-                          "fallback": false,
-                          "source_ids": [],
-                          "type": "course",
-                          "course": "BIOL 101"
-                        },
-                        {
-                          "id": "biol-102",
-                          "label": "BIOL 102",
-                          "optional": false,
-                          "co_satisfy": false,
-                          "fallback": false,
-                          "source_ids": [],
-                          "type": "course",
-                          "course": "BIOL 102"
-                        }
-                      ]
-                    },
-                    {
-                      "id": "choose-course.3",
-                      "label": "Choose a course",
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "any",
-                      "n": 1,
-                      "children": [
-                        {
-                          "id": "chem-111-and-chem-112",
-                          "label": "CHEM 111 and CHEM 112",
-                          "hours": {
-                            "min": 8.0,
-                            "max": 8.0
-                          },
-                          "optional": false,
-                          "co_satisfy": false,
-                          "fallback": false,
-                          "source_ids": [],
-                          "type": "all",
-                          "children": [
-                            {
-                              "id": "chem-111",
-                              "label": "CHEM 111",
-                              "optional": false,
-                              "co_satisfy": false,
-                              "fallback": false,
-                              "source_ids": [],
-                              "type": "course",
-                              "course": "CHEM 111"
-                            },
-                            {
-                              "id": "chem-112",
-                              "label": "CHEM 112",
-                              "optional": false,
-                              "co_satisfy": false,
-                              "fallback": false,
-                              "source_ids": [],
-                              "type": "course",
-                              "course": "CHEM 112"
-                            }
-                          ]
-                        },
-                        {
-                          "id": "chem-141-and-chem-142",
-                          "label": "CHEM 141 and CHEM 142",
-                          "optional": false,
-                          "co_satisfy": false,
-                          "fallback": false,
-                          "source_ids": [],
-                          "type": "all",
-                          "children": [
-                            {
-                              "id": "chem-141",
-                              "label": "CHEM 141",
-                              "optional": false,
-                              "co_satisfy": false,
-                              "fallback": false,
-                              "source_ids": [],
-                              "type": "course",
-                              "course": "CHEM 141"
-                            },
-                            {
-                              "id": "chem-142",
-                              "label": "CHEM 142",
-                              "optional": false,
-                              "co_satisfy": false,
-                              "fallback": false,
-                              "source_ids": [],
-                              "type": "course",
-                              "course": "CHEM 142"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "id": "choose-course.4",
-                      "label": "Choose a course",
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "any",
-                      "n": 1,
-                      "children": [
-                        {
-                          "id": "chem-333-and-chem-331l",
-                          "label": "CHEM 333 and CHEM 331L",
-                          "hours": {
-                            "min": 3.0,
-                            "max": 4.0
-                          },
-                          "optional": false,
-                          "co_satisfy": false,
-                          "fallback": false,
-                          "source_ids": [],
-                          "type": "all",
-                          "children": [
-                            {
-                              "id": "chem-333",
-                              "label": "CHEM 333",
-                              "optional": false,
-                              "co_satisfy": false,
-                              "fallback": false,
-                              "source_ids": [],
-                              "type": "course",
-                              "course": "CHEM 333"
-                            },
-                            {
-                              "id": "chem-331l",
-                              "label": "CHEM 331L",
-                              "optional": false,
-                              "co_satisfy": false,
-                              "fallback": false,
-                              "source_ids": [],
-                              "type": "course",
-                              "course": "CHEM 331L"
-                            }
-                          ]
-                        },
-                        {
-                          "id": "chem-333l",
-                          "label": "CHEM 333L",
-                          "optional": false,
-                          "co_satisfy": false,
-                          "fallback": false,
-                          "source_ids": [],
-                          "type": "course",
-                          "course": "CHEM 333L"
-                        }
-                      ]
-                    },
-                    {
-                      "id": "choose-course.5",
-                      "label": "Choose a course",
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "any",
-                      "n": 1,
-                      "children": [
-                        {
-                          "id": "chem-334-and-chem-332l",
-                          "label": "CHEM 334 and CHEM 332L",
-                          "hours": {
-                            "min": 3.0,
-                            "max": 4.0
-                          },
-                          "optional": false,
-                          "co_satisfy": false,
-                          "fallback": false,
-                          "source_ids": [],
-                          "type": "all",
-                          "children": [
-                            {
-                              "id": "chem-334",
-                              "label": "CHEM 334",
-                              "optional": false,
-                              "co_satisfy": false,
-                              "fallback": false,
-                              "source_ids": [],
-                              "type": "course",
-                              "course": "CHEM 334"
-                            },
-                            {
-                              "id": "chem-332l",
-                              "label": "CHEM 332L",
-                              "optional": false,
-                              "co_satisfy": false,
-                              "fallback": false,
-                              "source_ids": [],
-                              "type": "course",
-                              "course": "CHEM 332L"
-                            }
-                          ]
-                        },
-                        {
-                          "id": "chem-334l",
-                          "label": "CHEM 334L",
-                          "optional": false,
-                          "co_satisfy": false,
-                          "fallback": false,
-                          "source_ids": [],
-                          "type": "course",
-                          "course": "CHEM 334L"
-                        }
-                      ]
-                    },
-                    {
-                      "id": "psyc-101",
-                      "label": "PSYC 101",
-                      "hours": {
-                        "min": 3.0,
-                        "max": 3.0
-                      },
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "course",
-                      "course": "PSYC 101"
-                    },
-                    {
-                      "id": "socy-101",
-                      "label": "SOCY 101",
-                      "hours": {
-                        "min": 3.0,
-                        "max": 3.0
-                      },
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "course",
-                      "course": "SOCY 101"
-                    },
-                    {
-                      "id": "published-condition.6",
-                      "label": "Published condition",
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "manual",
-                      "reason": "The bulletin sets a condition here that an advisor must check."
-                    }
-                  ]
-                },
-                {
-                  "id": "hours-not-listed",
-                  "label": "Hours not listed",
-                  "hours": {
-                    "min": 2.0,
-                    "max": 56.0
-                  },
+                  "id": "gpa-minimum.2",
+                  "label": "GPA minimum",
                   "optional": false,
                   "co_satisfy": false,
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The bulletin asks for more hours here than the courses it lists."
+                  "reason": "The bulletin sets a condition here that an advisor must check."
                 },
                 {
                   "id": "published-condition.7",
@@ -1540,6 +1223,307 @@
                   "reason": "The bulletin sets a condition here that an advisor must check."
                 }
               ]
+            },
+            {
+              "id": "accelerated-pre-medicine-concentration-requirements",
+              "label": "Accelerated Pre-Medicine Concentration Requirements",
+              "component": "major",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "biol-101-and-biol-102",
+                  "label": "BIOL 101 and BIOL 102",
+                  "hours": {
+                    "min": 6.0,
+                    "max": 6.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "biol-101",
+                      "label": "BIOL 101",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "BIOL 101"
+                    },
+                    {
+                      "id": "biol-102",
+                      "label": "BIOL 102",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "BIOL 102"
+                    }
+                  ]
+                },
+                {
+                  "id": "choose-course.3",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "chem-111-and-chem-112",
+                      "label": "CHEM 111 and CHEM 112",
+                      "hours": {
+                        "min": 8.0,
+                        "max": 8.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "chem-111",
+                          "label": "CHEM 111",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "CHEM 111"
+                        },
+                        {
+                          "id": "chem-112",
+                          "label": "CHEM 112",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "CHEM 112"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "chem-141-and-chem-142",
+                      "label": "CHEM 141 and CHEM 142",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "chem-141",
+                          "label": "CHEM 141",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "CHEM 141"
+                        },
+                        {
+                          "id": "chem-142",
+                          "label": "CHEM 142",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "CHEM 142"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "choose-course.4",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "chem-333-and-chem-331l",
+                      "label": "CHEM 333 and CHEM 331L",
+                      "hours": {
+                        "min": 3.0,
+                        "max": 4.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "chem-333",
+                          "label": "CHEM 333",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "CHEM 333"
+                        },
+                        {
+                          "id": "chem-331l",
+                          "label": "CHEM 331L",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "CHEM 331L"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "chem-333l",
+                      "label": "CHEM 333L",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CHEM 333L"
+                    }
+                  ]
+                },
+                {
+                  "id": "choose-course.5",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "chem-334-and-chem-332l",
+                      "label": "CHEM 334 and CHEM 332L",
+                      "hours": {
+                        "min": 3.0,
+                        "max": 4.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "chem-334",
+                          "label": "CHEM 334",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "CHEM 334"
+                        },
+                        {
+                          "id": "chem-332l",
+                          "label": "CHEM 332L",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "CHEM 332L"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "chem-334l",
+                      "label": "CHEM 334L",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "CHEM 334L"
+                    }
+                  ]
+                },
+                {
+                  "id": "psyc-101",
+                  "label": "PSYC 101",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 101"
+                },
+                {
+                  "id": "socy-101",
+                  "label": "SOCY 101",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "SOCY 101"
+                },
+                {
+                  "id": "published-condition.8",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                }
+              ]
+            },
+            {
+              "id": "hours-not-listed",
+              "label": "Hours not listed",
+              "hours": {
+                "min": 2.0,
+                "max": 56.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin asks for more hours here than the courses it lists."
+            },
+            {
+              "id": "published-condition.9",
+              "label": "Published condition",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin sets a condition here that an advisor must check."
             }
           ]
         },
@@ -1569,7 +1553,7 @@
       "reason": "The bulletin sets a condition here that an advisor must check."
     },
     {
-      "id": "published-condition.8",
+      "id": "published-condition.10",
       "label": "Published condition",
       "component": "major",
       "optional": false,
@@ -1693,6 +1677,6 @@
     }
   ],
   "trust": "ingested",
-  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 22 rules. No reviewer has confirmed every rule against two sources.",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 13 rules. No reviewer has confirmed every rule against two sources.",
   "discrepancy_ids": []
 }

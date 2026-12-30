@@ -425,6 +425,22 @@ def with_labs(
         evidence = entry.evidence
         printed = {code for term in evidence.terms for item in term.items for code in item.courses}
         terms = tuple(_split_lab(term, courses, named, printed) for term in evidence.terms)
-        evidence = evidence.model_copy(update={"terms": terms})
+        rows = list(evidence.rows)
+        for before, after in zip(evidence.terms, terms, strict=True):
+            # A lab that came out of an idea for an elective is part of that idea.
+            for number, lab in enumerate(after.items[len(before.items) :], len(before.items) + 1):
+                lectures = [
+                    i
+                    for i, item in enumerate(before.items, 1)
+                    if len(item.courses) == 1
+                    and (listing := courses.get(item.courses[0]))
+                    and listing.companion in lab.courses
+                ]
+                rows += [
+                    row.model_copy(update={"item": number})
+                    for row in evidence.rows
+                    if row.term == before.index and row.item in lectures[:1]
+                ]
+        evidence = evidence.model_copy(update={"terms": terms, "rows": tuple(rows)})
         result.append(entry.model_copy(update={"evidence": evidence}))
     return tuple(result)

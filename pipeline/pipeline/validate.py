@@ -31,6 +31,7 @@ from gamecock.domain.requirements import (
 
 from pipeline.catalog import Catalog, Finding
 from pipeline.maps import MapEvidence
+from pipeline.programs import HEADING
 
 
 def has_unparsed(expr: PrereqExpr | None) -> bool:
@@ -293,6 +294,17 @@ def inspect(catalog: Catalog) -> tuple[Finding, ...]:
         program = programs[record.program_id]
         if record.bulletin:
             _sources((record.bulletin.source,), sources)
+            findings.extend(
+                Finding(
+                    kind="credit-total",
+                    target=program.id,
+                    source_ids=(record.bulletin.source.id,),
+                    detail=f"The page heading says {_format(row.hours)} credits; the minor's own "
+                    f"courses ask for {_format(program.total_hours)}, which the audit uses.",
+                )
+                for row in record.bulletin.published_hours
+                if row.label == HEADING
+            )
             if program.prerequisites and program.prerequisites.hours:
                 requirement = program.prerequisites.hours
                 for row in record.bulletin.published_hours:

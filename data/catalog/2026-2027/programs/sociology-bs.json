@@ -597,8 +597,8 @@
           "type": "all",
           "children": [
             {
-              "id": "stat-201",
-              "label": "STAT 201",
+              "id": "stat-201-or-higher",
+              "label": "STAT 201 or higher",
               "hours": {
                 "min": 3.0,
                 "max": 3.0
@@ -607,12 +607,27 @@
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "course",
-              "course": "STAT 201"
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [
+                  {
+                    "subject": "STAT",
+                    "min_number": 201,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
             },
             {
-              "id": "csce-102",
-              "label": "CSCE 102",
+              "id": "csce-102-or-higher",
+              "label": "CSCE 102 or higher",
               "hours": {
                 "min": 3.0,
                 "max": 3.0
@@ -621,8 +636,23 @@
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "course",
-              "course": "CSCE 102"
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [
+                  {
+                    "subject": "CSCE",
+                    "min_number": 102,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
             }
           ]
         },
@@ -1339,20 +1369,6 @@
                 "exclude_courses": [],
                 "exclude_ranges": []
               }
-            },
-            {
-              "id": "hours-not-listed",
-              "label": "Hours not listed",
-              "hours": {
-                "min": 2.0,
-                "max": 23.0
-              },
-              "optional": false,
-              "co_satisfy": false,
-              "fallback": false,
-              "source_ids": [],
-              "type": "manual",
-              "reason": "The bulletin asks for more hours here than the courses it lists."
             }
           ]
         }
@@ -2217,7 +2233,7 @@
     }
   ],
   "trust": "ingested",
-  "trust_note": "Major maps name 13 of the 13 courses these requirements name, with the same minimum grade. Official sources differ on 1 point, still open. An advisor has to check 2 rules. No reviewer has confirmed every rule against two sources.",
+  "trust_note": "Major maps name 11 of the 11 courses these requirements name, with the same minimum grade. Official sources differ on 1 point, still open. An advisor has to check 1 rule. No reviewer has confirmed every rule against two sources.",
   "discrepancy_ids": [
     "sociology-bs-term-edc8197bc1123a"
   ]

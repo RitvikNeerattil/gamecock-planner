@@ -56,10 +56,8 @@ def test_committed_catalogs_have_no_unrecorded_findings_and_full_provenance() ->
         findings = inspect(catalog)
         assert findings == catalog.findings
 
-        # Blocks add up to the published total, but for one page that counts its prerequisites.
-        assert {
-            item.target for item in findings if item.detail.startswith("Requirement blocks sum to")
-        } <= {"mathematical-biology-minor"}
+        # Blocks always add up to the published total.
+        assert not [x for x in findings if x.detail.startswith("Requirement blocks sum to")]
 
         manifest_sources = {source.id: source for source in catalog.manifest.sources}
         manifest_urls = {str(source.url): source for source in catalog.manifest.sources}

@@ -1181,7 +1181,6 @@
                 {
                   "id": "second-major",
                   "label": "Second Major",
-                  "component": "major",
                   "hours": {
                     "min": 15.0,
                     "max": 24.0
@@ -1191,21 +1190,57 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "Your advisor confirms the plan for this block."
+                  "reason": "Published selection or condition requires advisor review."
                 },
                 {
-                  "id": "hours-not-listed.2",
-                  "label": "Hours not listed",
-                  "hours": {
-                    "min": 12.0,
-                    "max": 21.0
-                  },
+                  "id": "mgmt-373.2",
+                  "label": "MGMT 373",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MGMT 373"
+                },
+                {
+                  "id": "mgmt-473",
+                  "label": "MGMT 473",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MGMT 473"
+                },
+                {
+                  "id": "mgmt-474",
+                  "label": "MGMT 474",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MGMT 474"
+                },
+                {
+                  "id": "mgmt-479",
+                  "label": "MGMT 479",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MGMT 479"
+                },
+                {
+                  "id": "published-condition.2",
+                  "label": "Published condition",
                   "optional": false,
                   "co_satisfy": false,
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The bulletin asks for more hours here than the courses it lists."
+                  "reason": "The bulletin sets a condition here that an advisor must check."
                 }
               ]
             },
@@ -1226,7 +1261,6 @@
                 {
                   "id": "second-major.2",
                   "label": "Second Major",
-                  "component": "major",
                   "hours": {
                     "min": 15.0,
                     "max": 24.0
@@ -1236,21 +1270,69 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "Your advisor confirms the plan for this block."
+                  "reason": "Published selection or condition requires advisor review."
                 },
                 {
-                  "id": "hours-not-listed.3",
-                  "label": "Hours not listed",
-                  "hours": {
-                    "min": 12.0,
-                    "max": 21.0
-                  },
+                  "id": "course-options.4",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 4,
+                  "children": [
+                    {
+                      "id": "mgmt-376.3",
+                      "label": "MGMT 376",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 376"
+                    },
+                    {
+                      "id": "mgmt-402.3",
+                      "label": "MGMT 402",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 402"
+                    },
+                    {
+                      "id": "mgmt-403.3",
+                      "label": "MGMT 403",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 403"
+                    },
+                    {
+                      "id": "mgmt-407.2",
+                      "label": "MGMT 407",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 407"
+                    }
+                  ]
+                },
+                {
+                  "id": "published-condition.3",
+                  "label": "Published condition",
                   "optional": false,
                   "co_satisfy": false,
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The bulletin asks for more hours here than the courses it lists."
+                  "reason": "The bulletin sets a condition here that an advisor must check."
                 }
               ]
             }
@@ -1281,7 +1363,7 @@
               "course": "MGSC 394"
             },
             {
-              "id": "course-options.4",
+              "id": "course-options.5",
               "label": "Course options",
               "optional": false,
               "co_satisfy": false,
@@ -1473,7 +1555,7 @@
               ]
             },
             {
-              "id": "published-condition.2",
+              "id": "published-condition.4",
               "label": "Published condition",
               "optional": false,
               "co_satisfy": false,
@@ -1509,7 +1591,7 @@
               "course": "MKTG 472"
             },
             {
-              "id": "course-options.5",
+              "id": "course-options.6",
               "label": "Course options",
               "hours": {
                 "min": 6.0,
@@ -1544,7 +1626,7 @@
               }
             },
             {
-              "id": "course-options.6",
+              "id": "course-options.7",
               "label": "Course options",
               "hours": {
                 "min": 0.0,
@@ -1574,25 +1656,11 @@
                 "exclude_courses": [],
                 "exclude_ranges": []
               }
-            },
-            {
-              "id": "hours-not-listed.4",
-              "label": "Hours not listed",
-              "hours": {
-                "min": 3.0,
-                "max": 3.0
-              },
-              "optional": false,
-              "co_satisfy": false,
-              "fallback": false,
-              "source_ids": [],
-              "type": "manual",
-              "reason": "The bulletin asks for more hours here than the courses it lists."
             }
           ]
         },
         {
-          "id": "published-condition.3",
+          "id": "published-condition.5",
           "label": "Published condition",
           "optional": false,
           "co_satisfy": false,
@@ -1729,7 +1797,7 @@
     }
   ],
   "trust": "ingested",
-  "trust_note": "Major maps name 29 of the 54 courses these requirements name, with the same minimum grade. Official sources differ on 3 points, still open. An advisor has to check 8 rules. No reviewer has confirmed every rule against two sources.",
+  "trust_note": "Major maps name 32 of the 57 courses these requirements name, with the same minimum grade. Official sources differ on 3 points, still open. An advisor has to check 8 rules. No reviewer has confirmed every rule against two sources.",
   "discrepancy_ids": [
     "management-bsba-hours-af43f62591b968",
     "management-bsba-hours-e80469df749ed0",

@@ -25,7 +25,7 @@ from pipeline.discover import page_id, slug, soup, text
 from pipeline.facts import hour_range, mentioned_courses, printed_hours
 from pipeline.fetch import Response
 from pipeline.pages import BACKGROUND, Group, Row, footnotes, read_sections
-from pipeline.phrases import Reference
+from pipeline.phrases import Reference, sentences
 from pipeline.tree import (
     HISTORY_PATH,
     FootnoteReference,
@@ -78,6 +78,18 @@ def _sharing(
             )
         )
     return tuple(rules)
+
+
+def _without(node: RequirementNode, codes: tuple[str, ...]) -> RequirementNode:
+    """The same rule, but its ranges no longer accept these courses."""
+    if isinstance(node, AllNode | AnyNode):
+        children = tuple(_without(child, codes) for child in node.children)
+        return node.model_copy(update={"children": children})
+    if isinstance(node, CountNode | CreditsNode) and node.filter.ranges:
+        left_out = tuple(sorted({*node.filter.exclude_courses, *codes}))
+        limited = node.filter.model_copy(update={"exclude_courses": left_out})
+        return node.model_copy(update={"filter": limited})
+    return node
 
 
 def _replace_minor_core(tree: Tree, root: RequirementNode) -> RequirementNode:
@@ -162,11 +174,23 @@ def _loose_notes(group: Group, kind: str) -> Iterator[str]:
             yield from _loose_notes(entry, kind)
 
 
+HEADING = "Page heading"
+
+
+def _heading_total(headings: list[str]) -> HourRange | None:
+    named = (h for h in headings if "requirements" in h.casefold())
+    return next(filter(None, map(printed_hours, named)), None)
+
+
 def _published_total(headings: list[str], notes: list[str], kind: str) -> HourRange | None:
     """The total a page prints. Minors that print none are summed from their parts later."""
-    for heading in headings:
-        if "requirements" in heading.casefold() and (found := printed_hours(heading)):
-            return found
+    # "Minor Requirements (22 Hours)" can be the sum of the prerequisites, which do not count
+    # toward the minor. The heading of the minor's own courses is then the one to follow.
+    own = (printed_hours(h) for h in headings if re.match(r"courses for the minor\b", h, re.I))
+    if kind == "minor" and (found := next(filter(None, own), None)):
+        return found
+    if found := _heading_total(headings):
+        return found
     if kind != "minor":
         return None
     for heading in headings:
@@ -247,7 +271,9 @@ def parse_program(
         (
             grade
             for printed in (*paragraphs, *(marks.values() if kind == "major" else ()))
-            if re.search(about, printed, re.I) and (grade := grade_rule(printed))
+            if re.search(about, printed, re.I)
+            for sentence in sentences(printed)
+            if (grade := grade_rule(sentence))
         ),
         None,
     )
@@ -290,6 +316,9 @@ def parse_program(
                 id=tree.node_id("prerequisites"), label="Prerequisites", children=tuple(required)
             )
         prerequisites = first.model_copy(update={"source_ids": (source.id,), "component": None})
+    if tree.barred:
+        barred = tuple(sorted(tree.barred))
+        roots = [_without(node, barred) for node in roots]
     if any("minor elective course may be substituted" in p.casefold() for p in paragraphs):
         roots = [_replace_minor_core(tree, node) for node in roots]
     if any(re.search(r"may petition\b.*substitut", row.label, re.I) for row in outline.rows()):
@@ -299,6 +328,9 @@ def parse_program(
             ).model_copy(update={"component": component, "optional": True})
         )
     tree.totals.extend(_summary(container, component))
+    heading = _heading_total([text(h) for h in container.select("h2")])
+    if kind == "minor" and heading and heading != total:
+        tree.totals.append(PublishedHours(label=HEADING, hours=heading))
     if (
         founding
         and founding_source

@@ -80,7 +80,33 @@
           "type": "all",
           "children": [
             {
-              "id": "course-options.2",
+              "id": "core-arp",
+              "label": "Core ARP",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "ARP"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            },
+            {
+              "id": "course-options",
               "label": "Course options",
               "hours": {
                 "min": 3.0,
@@ -90,24 +116,8 @@
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "any",
-              "n": 1,
-              "children": [
-                {
-                  "id": "course-options",
-                  "label": "Course options",
-                  "hours": {
-                    "min": 3.0,
-                    "max": 3.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "Choice count or filters require advisor review."
-                }
-              ]
+              "type": "manual",
+              "reason": "Choice count or filters require advisor review."
             }
           ]
         },
@@ -123,7 +133,7 @@
           "type": "all",
           "children": [
             {
-              "id": "course-options.3",
+              "id": "course-options.2",
               "label": "Course options",
               "hours": {
                 "min": 7.0,
@@ -579,7 +589,7 @@
               "course": "COMM 332"
             },
             {
-              "id": "course-options.4",
+              "id": "course-options.3",
               "label": "Course options",
               "hours": {
                 "min": 6.0,

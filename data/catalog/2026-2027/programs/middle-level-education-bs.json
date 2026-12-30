@@ -298,78 +298,6 @@
                   }
                 }
               ]
-            },
-            {
-              "id": "foreign-language-path.2",
-              "label": "Foreign language proficiency",
-              "hours": {
-                "min": 0.0,
-                "max": 6.0
-              },
-              "optional": false,
-              "co_satisfy": false,
-              "fallback": false,
-              "source_ids": [],
-              "type": "any",
-              "n": 1,
-              "children": [
-                {
-                  "id": "language-placement.2",
-                  "label": "Language placement",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "attest",
-                  "prompt": "Did a placement or exit test show the language level your program asks for?"
-                },
-                {
-                  "id": "language-course.2",
-                  "label": "Language course 110 or later",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "count",
-                  "n": 1,
-                  "filter": {
-                    "courses": [
-                      "ARAB 121",
-                      "ARAB 122",
-                      "CHIN 121",
-                      "CHIN 122",
-                      "FREN 110",
-                      "FREN 121",
-                      "FREN 122",
-                      "GERM 110",
-                      "GERM 121",
-                      "GERM 122",
-                      "GREK 121",
-                      "GREK 122",
-                      "ITAL 121",
-                      "ITAL 122",
-                      "JAPA 121",
-                      "JAPA 122",
-                      "LATN 110",
-                      "LATN 121",
-                      "LATN 122",
-                      "PORT 121",
-                      "PORT 122",
-                      "RUSS 121",
-                      "RUSS 122",
-                      "SPAN 110",
-                      "SPAN 121",
-                      "SPAN 122"
-                    ],
-                    "ranges": [],
-                    "outcomes": [],
-                    "match": "any",
-                    "bundle_companions": false,
-                    "exclude_courses": [],
-                    "exclude_ranges": []
-                  }
-                }
-              ]
             }
           ]
         },
@@ -1077,66 +1005,6 @@
               "type": "any",
               "n": 2,
               "children": [
-                {
-                  "id": "specialization-a",
-                  "label": "Specialization A",
-                  "component": "major",
-                  "hours": {
-                    "min": 18.0,
-                    "max": 23.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "all",
-                  "children": [
-                    {
-                      "id": "catalog-rule",
-                      "label": "Catalog rule",
-                      "hours": {
-                        "min": 18.0,
-                        "max": 23.0
-                      },
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "manual",
-                      "reason": "Published selection or condition requires advisor review."
-                    }
-                  ]
-                },
-                {
-                  "id": "specialization-b",
-                  "label": "Specialization B",
-                  "component": "major",
-                  "hours": {
-                    "min": 18.0,
-                    "max": 23.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "all",
-                  "children": [
-                    {
-                      "id": "catalog-rule.2",
-                      "label": "Catalog rule",
-                      "hours": {
-                        "min": 18.0,
-                        "max": 23.0
-                      },
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "manual",
-                      "reason": "Published selection or condition requires advisor review."
-                    }
-                  ]
-                },
                 {
                   "id": "english-specialization",
                   "label": "English Specialization",
@@ -2311,11 +2179,194 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "id": "science-specialization",
+                  "label": "Science Specialization",
+                  "component": "major",
+                  "hours": {
+                    "min": 18.0,
+                    "max": 23.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "all",
+                  "children": [
+                    {
+                      "id": "life-science",
+                      "label": "Life Science",
+                      "component": "major",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "course-options.9",
+                          "label": "Course options",
+                          "hours": {
+                            "min": 6.0,
+                            "max": 7.0
+                          },
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "credits",
+                          "required_hours": 6.0,
+                          "fill_to_total": false,
+                          "filter": {
+                            "courses": [
+                              "BIOL 110",
+                              "BIOL 206",
+                              "BIOL 243",
+                              "BIOL 270",
+                              "SMED 587"
+                            ],
+                            "ranges": [],
+                            "outcomes": [],
+                            "match": "any",
+                            "bundle_companions": false,
+                            "exclude_courses": [],
+                            "exclude_ranges": []
+                          }
+                        },
+                        {
+                          "id": "condition-on-biol-270",
+                          "label": "Condition on BIOL 270",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "manual",
+                          "reason": "The bulletin sets a condition here that an advisor must check."
+                        },
+                        {
+                          "id": "published-condition.2",
+                          "label": "Published condition",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "manual",
+                          "reason": "The bulletin sets a condition here that an advisor must check."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "physical-science",
+                      "label": "Physical Science",
+                      "component": "major",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "course-options.10",
+                          "label": "Course options",
+                          "hours": {
+                            "min": 6.0,
+                            "max": 8.0
+                          },
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "credits",
+                          "required_hours": 6.0,
+                          "fill_to_total": false,
+                          "filter": {
+                            "courses": [
+                              "CHEM 102",
+                              "CHEM 105",
+                              "CHEM 111",
+                              "PHYS 153",
+                              "PHYS 153L",
+                              "PHYS 155",
+                              "PHYS 201",
+                              "PHYS 201L",
+                              "PHYS 202",
+                              "PHYS 202L",
+                              "SMED 586"
+                            ],
+                            "ranges": [],
+                            "outcomes": [],
+                            "match": "any",
+                            "bundle_companions": false,
+                            "exclude_courses": [],
+                            "exclude_ranges": []
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "earth-science",
+                      "label": "Earth Science",
+                      "component": "major",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "course-options.11",
+                          "label": "Course options",
+                          "hours": {
+                            "min": 6.0,
+                            "max": 7.0
+                          },
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "credits",
+                          "required_hours": 6.0,
+                          "fill_to_total": false,
+                          "filter": {
+                            "courses": [
+                              "GEOG 201",
+                              "GEOG 202",
+                              "GEOL 101",
+                              "GEOL 103",
+                              "GEOL 110",
+                              "GEOL 205",
+                              "GEOL 215",
+                              "GEOL 302",
+                              "MSCI 210",
+                              "SMED 588"
+                            ],
+                            "ranges": [],
+                            "outcomes": [],
+                            "match": "any",
+                            "bundle_companions": false,
+                            "exclude_courses": [],
+                            "exclude_ranges": []
+                          }
+                        },
+                        {
+                          "id": "condition-on-geol-205",
+                          "label": "Condition on GEOL 205",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "manual",
+                          "reason": "The bulletin sets a condition here that an advisor must check."
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
             {
-              "id": "published-condition.2",
+              "id": "published-condition.3",
               "label": "Published condition",
               "optional": false,
               "co_satisfy": false,
@@ -2323,169 +2374,6 @@
               "source_ids": [],
               "type": "manual",
               "reason": "The bulletin sets a condition here that an advisor must check."
-            }
-          ]
-        },
-        {
-          "id": "science-specialization",
-          "label": "Science Specialization",
-          "component": "major",
-          "hours": {
-            "min": 18.0,
-            "max": 23.0
-          },
-          "optional": true,
-          "co_satisfy": false,
-          "fallback": false,
-          "source_ids": [],
-          "type": "all",
-          "children": [
-            {
-              "id": "life-science",
-              "label": "Life Science",
-              "component": "major",
-              "optional": false,
-              "co_satisfy": false,
-              "fallback": false,
-              "source_ids": [],
-              "type": "all",
-              "children": [
-                {
-                  "id": "course-options.9",
-                  "label": "Course options",
-                  "hours": {
-                    "min": 6.0,
-                    "max": 7.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "credits",
-                  "required_hours": 6.0,
-                  "fill_to_total": false,
-                  "filter": {
-                    "courses": [
-                      "BIOL 110",
-                      "BIOL 206",
-                      "BIOL 243",
-                      "BIOL 270",
-                      "SMED 587"
-                    ],
-                    "ranges": [],
-                    "outcomes": [],
-                    "match": "any",
-                    "bundle_companions": false,
-                    "exclude_courses": [],
-                    "exclude_ranges": []
-                  }
-                },
-                {
-                  "id": "published-condition.3",
-                  "label": "Published condition",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The bulletin sets a condition here that an advisor must check."
-                }
-              ]
-            },
-            {
-              "id": "physical-science",
-              "label": "Physical Science",
-              "component": "major",
-              "optional": false,
-              "co_satisfy": false,
-              "fallback": false,
-              "source_ids": [],
-              "type": "all",
-              "children": [
-                {
-                  "id": "course-options.10",
-                  "label": "Course options",
-                  "hours": {
-                    "min": 6.0,
-                    "max": 8.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "credits",
-                  "required_hours": 6.0,
-                  "fill_to_total": false,
-                  "filter": {
-                    "courses": [
-                      "CHEM 102",
-                      "CHEM 105",
-                      "CHEM 111",
-                      "PHYS 153",
-                      "PHYS 153L",
-                      "PHYS 155",
-                      "PHYS 201",
-                      "PHYS 201L",
-                      "PHYS 202",
-                      "PHYS 202L",
-                      "SMED 586"
-                    ],
-                    "ranges": [],
-                    "outcomes": [],
-                    "match": "any",
-                    "bundle_companions": false,
-                    "exclude_courses": [],
-                    "exclude_ranges": []
-                  }
-                }
-              ]
-            },
-            {
-              "id": "earth-science",
-              "label": "Earth Science",
-              "component": "major",
-              "optional": false,
-              "co_satisfy": false,
-              "fallback": false,
-              "source_ids": [],
-              "type": "all",
-              "children": [
-                {
-                  "id": "course-options.11",
-                  "label": "Course options",
-                  "hours": {
-                    "min": 6.0,
-                    "max": 7.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "credits",
-                  "required_hours": 6.0,
-                  "fill_to_total": false,
-                  "filter": {
-                    "courses": [
-                      "GEOG 201",
-                      "GEOG 202",
-                      "GEOL 101",
-                      "GEOL 103",
-                      "GEOL 110",
-                      "GEOL 205",
-                      "GEOL 215",
-                      "GEOL 302",
-                      "MSCI 210",
-                      "SMED 588"
-                    ],
-                    "ranges": [],
-                    "outcomes": [],
-                    "match": "any",
-                    "bundle_companions": false,
-                    "exclude_courses": [],
-                    "exclude_ranges": []
-                  }
-                }
-              ]
             }
           ]
         }
@@ -2671,8 +2559,9 @@
     }
   ],
   "trust": "ingested",
-  "trust_note": "Major maps name 18 of the 103 courses these requirements name, with the same minimum grade. Official sources differ on 3 points, still open. An advisor has to check 6 rules. No reviewer has confirmed every rule against two sources.",
+  "trust_note": "Major maps name 18 of the 103 courses these requirements name, with the same minimum grade. Official sources differ on 4 points, still open. An advisor has to check 7 rules. No reviewer has confirmed every rule against two sources.",
   "discrepancy_ids": [
+    "middle-level-education-bs-course-4348660b79df43",
     "middle-level-education-bs-grade-eb5ed5abf3fb56",
     "middle-level-education-bs-term-3376b704c32b78",
     "middle-level-education-bs-term-71d3d5bb6e1ad6"

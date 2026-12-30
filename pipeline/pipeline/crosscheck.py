@@ -22,7 +22,7 @@ from gamecock.domain.requirements import (
     referenced_courses,
 )
 
-from pipeline.maps import MapEvidence, NamedMap, planned_season
+from pipeline.maps import MapEvidence, NamedMap, planned_season, with_labs
 from pipeline.matching import pair_titles
 from pipeline.programs import ProgramEvidence
 
@@ -174,8 +174,9 @@ def compare_maps(
     """Differences between a program page and its major maps.
 
     A program with concentrations has one map for each, and the bulletin's own page covers
-    all of them. A difference counts only when every map shows it. ``named`` holds every
-    course the requirements page prints, also those in rules an advisor has to check.
+    all of them. So each map is compared by itself, and a course that the bulletin requires
+    is missing only when no map names it. ``named`` holds every course the requirements page
+    prints, also those in rules an advisor has to check.
     """
     if not maps:
         return ()
@@ -207,11 +208,25 @@ def compare_maps(
         }
         for pdf in pdfs
     ]
-    if extra := sorted(set.intersection(*unknown)):
+    everywhere = set.intersection(*unknown)
+    if everywhere:
         record(
             "course",
             "map-only",
-            f"Named in the major map but not in the bulletin's requirements: {_listing(extra)}.",
+            "Named in the major map but not in the bulletin's requirements: "
+            f"{_listing(sorted(everywhere))}.",
+        )
+    alone = [
+        f"{entry.title or 'general map'} ({_listing(sorted(codes - everywhere), room=110)})"
+        for entry, codes in zip(maps, unknown, strict=True)
+        if codes - everywhere
+    ]
+    if alone:
+        record(
+            "course",
+            "one-map-only",
+            "Named in some of the major maps but not in the bulletin's requirements: "
+            f"{_listing(alone, room=900)}.",
         )
     _compare_hours(bulletin, mapped, record)
     _compare_grades(bulletin, pdfs, record)
@@ -245,13 +260,23 @@ def _compare_hours(bulletin: _Bulletin, mapped: _Placed, record: Record) -> None
     different: list[str] = []
     for code in sorted(bulletin.facts.keys() & set().union(*mapped)):
         published = {hours for hours, _ in bulletin.facts[code] if hours is not None}
-        shown = {item.hours for items in mapped for _, item in items.get(code, ())}
-        if published and not any(
-            a.max >= b.min and a.min <= b.max for a in published for b in shown
-        ):
+        # A slot for a lecture and its lab together prints the hours of both.
+        pair = {bulletin.courses[code].companion} if code in bulletin.courses else set()
+        slots = [
+            {item.hours for _, item in items.get(code, ()) if not pair.intersection(item.courses)}
+            for items in mapped
+        ]
+        shown = [hours for hours in slots if hours]
+        other = [
+            hours
+            for hours in shown
+            if not any(a.max >= b.min and a.min <= b.max for a in published for b in hours)
+        ]
+        if published and other:
             different.append(
                 f"{code} ({'/'.join(sorted(map(_hours, published)))} "
-                f"against {'/'.join(sorted(map(_hours, shown)))})"
+                f"against {'/'.join(sorted(map(_hours, set().union(*other))))}"
+                f"{_share(len(other), len(shown))})"
             )
     if different:
         record(
@@ -261,25 +286,34 @@ def _compare_hours(bulletin: _Bulletin, mapped: _Placed, record: Record) -> None
         )
 
 
+def _share(different: int, total: int) -> str:
+    return "" if different == total else f" in {different} of {total} maps"
+
+
 def _compare_grades(bulletin: _Bulletin, pdfs: list[MapEvidence], record: Record) -> None:
     """Group the differences, because one rule usually explains many courses."""
-    shown: dict[str, set[MinGrade | None]] = defaultdict(set)
+    shown: dict[str, list[set[MinGrade | None]]] = defaultdict(list)
     expected: dict[str, set[MinGrade | None]] = {}
     for pdf in pdfs:
+        here: dict[str, set[MinGrade | None]] = defaultdict(set)
         for _, item in _slots(pdf):
             for code in item.courses:
-                shown[code].add(item.min_grade)
+                here[code].add(item.min_grade)
                 expected[code] = bulletin.grades(code)
             if not item.courses and item.outcome:
                 key = f"Carolina Core {item.outcome}"
-                shown[key].add(item.min_grade)
+                here[key].add(item.min_grade)
                 expected[key] = bulletin.core_grades(item.outcome)
+        for name, grades in here.items():
+            shown[name].append(grades)
     grouped: dict[tuple[str, str], list[str]] = defaultdict(list)
     for name in sorted(shown):
-        if expected[name] and not expected[name] & shown[name]:
+        other = [grades for grades in shown[name] if not expected[name] & grades]
+        if expected[name] and other:
             first = "/".join(sorted(grade or "none" for grade in expected[name]))
-            second = "/".join(sorted(grade or "none" for grade in shown[name]))
-            grouped[(first, second)].append(name)
+            second = "/".join(sorted(grade or "none" for grade in set().union(*other)))
+            share = _share(len(other), len(shown[name]))
+            grouped[(first, second)].append(f"{name} ({share.strip()})" if share else name)
     for (first, second), names in sorted(grouped.items()):
         record(
             "grade",
@@ -392,7 +426,9 @@ def _compare_plans(tab: MapEvidence, pdf: MapEvidence) -> str:
     return " ".join(parts)
 
 
-def confirmed_courses(program: Program, maps: tuple[NamedMap, ...]) -> tuple[int, int]:
+def confirmed_courses(
+    program: Program, maps: tuple[NamedMap, ...], courses: Mapping[str, Course]
+) -> tuple[int, int]:
     """How many courses the requirements name, and how many a major map names with the
     same minimum grade."""
     facts: dict[str, set[MinGrade | None]] = defaultdict(set)
@@ -400,7 +436,7 @@ def confirmed_courses(program: Program, maps: tuple[NamedMap, ...]) -> tuple[int
         for code, _, grade in explicit_courses(root):
             facts[code].add(grade)
     shown: dict[str, set[MinGrade | None]] = defaultdict(set)
-    for entry in maps:
+    for entry in with_labs(maps, courses, facts):
         for code, slots in _items(entry.evidence).items():
             shown[code].update(item.min_grade for _, item in slots)
     return sum(bool(shown.get(code, set()) & grades) for code, grades in facts.items()), len(facts)

@@ -282,78 +282,6 @@
                   }
                 }
               ]
-            },
-            {
-              "id": "foreign-language-path.2",
-              "label": "Foreign language proficiency",
-              "hours": {
-                "min": 0.0,
-                "max": 6.0
-              },
-              "optional": false,
-              "co_satisfy": false,
-              "fallback": false,
-              "source_ids": [],
-              "type": "any",
-              "n": 1,
-              "children": [
-                {
-                  "id": "language-placement.2",
-                  "label": "Language placement",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "attest",
-                  "prompt": "Did a placement or exit test show the language level your program asks for?"
-                },
-                {
-                  "id": "language-course.2",
-                  "label": "Language course 110 or later",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "count",
-                  "n": 1,
-                  "filter": {
-                    "courses": [
-                      "ARAB 121",
-                      "ARAB 122",
-                      "CHIN 121",
-                      "CHIN 122",
-                      "FREN 110",
-                      "FREN 121",
-                      "FREN 122",
-                      "GERM 110",
-                      "GERM 121",
-                      "GERM 122",
-                      "GREK 121",
-                      "GREK 122",
-                      "ITAL 121",
-                      "ITAL 122",
-                      "JAPA 121",
-                      "JAPA 122",
-                      "LATN 110",
-                      "LATN 121",
-                      "LATN 122",
-                      "PORT 121",
-                      "PORT 122",
-                      "RUSS 121",
-                      "RUSS 122",
-                      "SPAN 110",
-                      "SPAN 121",
-                      "SPAN 122"
-                    ],
-                    "ranges": [],
-                    "outcomes": [],
-                    "match": "any",
-                    "bundle_companions": false,
-                    "exclude_courses": [],
-                    "exclude_ranges": []
-                  }
-                }
-              ]
             }
           ]
         },
@@ -1128,66 +1056,6 @@
               "type": "any",
               "n": 2,
               "children": [
-                {
-                  "id": "specialization-a",
-                  "label": "Specialization A",
-                  "component": "major",
-                  "hours": {
-                    "min": 18.0,
-                    "max": 23.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "all",
-                  "children": [
-                    {
-                      "id": "catalog-rule",
-                      "label": "Catalog rule",
-                      "hours": {
-                        "min": 18.0,
-                        "max": 23.0
-                      },
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "manual",
-                      "reason": "Published selection or condition requires advisor review."
-                    }
-                  ]
-                },
-                {
-                  "id": "specialization-b",
-                  "label": "Specialization B",
-                  "component": "major",
-                  "hours": {
-                    "min": 18.0,
-                    "max": 23.0
-                  },
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "all",
-                  "children": [
-                    {
-                      "id": "catalog-rule.2",
-                      "label": "Catalog rule",
-                      "hours": {
-                        "min": 18.0,
-                        "max": 23.0
-                      },
-                      "optional": false,
-                      "co_satisfy": false,
-                      "fallback": false,
-                      "source_ids": [],
-                      "type": "manual",
-                      "reason": "Published selection or condition requires advisor review."
-                    }
-                  ]
-                },
                 {
                   "id": "english-specialization",
                   "label": "English Specialization",
@@ -2334,6 +2202,16 @@
                           ]
                         },
                         {
+                          "id": "condition-on-biol-270",
+                          "label": "Condition on BIOL 270",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "manual",
+                          "reason": "The bulletin sets a condition here that an advisor must check."
+                        },
+                        {
                           "id": "published-condition.3",
                           "label": "Published condition",
                           "optional": false,
@@ -2842,7 +2720,7 @@
     }
   ],
   "trust": "ingested",
-  "trust_note": "Major maps name 15 of the 121 courses these requirements name, with the same minimum grade. Official sources differ on 1 point, still open. An advisor has to check 9 rules. No reviewer has confirmed every rule against two sources.",
+  "trust_note": "Major maps name 15 of the 121 courses these requirements name, with the same minimum grade. Official sources differ on 1 point, still open. An advisor has to check 8 rules. No reviewer has confirmed every rule against two sources.",
   "discrepancy_ids": [
     "middle-level-education-ba-grade-eb5ed5abf3fb56"
   ]
