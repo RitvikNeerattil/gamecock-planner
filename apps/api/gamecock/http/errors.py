@@ -1,3 +1,5 @@
+from typing import Any
+
 from pydantic import BaseModel
 from starlette.responses import JSONResponse
 
@@ -9,6 +11,19 @@ class ErrorMessage(BaseModel):
 
 class ErrorDetail(BaseModel):
     detail: ErrorMessage
+
+
+def errors(*statuses: int) -> dict[int | str, dict[str, Any]]:
+    """The ``responses`` of a route. 429 and 503 can say how long to wait."""
+    wait = {
+        "description": "Seconds to wait. Absent when waiting does not help.",
+        "schema": {"type": "integer"},
+    }
+    return {
+        status: {"model": ErrorDetail}
+        | ({"headers": {"Retry-After": wait}} if status in (429, 503) else {})
+        for status in statuses
+    }
 
 
 def error_response(

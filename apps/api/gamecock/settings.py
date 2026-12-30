@@ -10,11 +10,24 @@ from sqlalchemy import URL, make_url
 DEFAULT_CATALOG_DIR = Path(__file__).resolve().parents[3] / "data" / "catalog"
 
 
+def _count(name: str, default: int, *, least: int) -> int:
+    text = os.environ.get(name, "").strip()
+    if not text:
+        return default
+    if not text.isdecimal() or int(text) < least:
+        raise ValueError(f"{name} must be a whole number of at least {least}")
+    return int(text)
+
+
 @dataclass(frozen=True)
 class Settings:
     database_url: URL
     catalog_dir: Path = DEFAULT_CATALOG_DIR
     cors_origins: tuple[str, ...] = ()
+    # How many entries at the end of X-Forwarded-For our own proxies added. 0: use the socket.
+    forwarded_hops: int = 0
+    # Audits and plans computed at the same time. Each uses one processor.
+    solvers: int = 2
 
     @classmethod
     def from_env(cls) -> Settings:
@@ -43,4 +56,10 @@ class Settings:
             ):
                 raise ValueError("CORS_ORIGINS must contain exact HTTP(S) origins")
 
-        return cls(url, Path(os.environ.get("CATALOG_DIR", DEFAULT_CATALOG_DIR)), origins)
+        return cls(
+            url,
+            Path(os.environ.get("CATALOG_DIR", DEFAULT_CATALOG_DIR)),
+            origins,
+            _count("FORWARDED_HOPS", 0, least=0),
+            _count("SOLVERS", os.process_cpu_count() or 1, least=1),
+        )

@@ -1,6 +1,6 @@
 """Run the API on the catalog files, for local work on a machine without Postgres.
 
-    python -m uvicorn tools.dev_api:app --port 8000
+    python -m uvicorn tools.dev_api:app --port 8000 --no-access-log --no-proxy-headers
 
 Only the catalog comes from files. The routes, limits and error handling are the real ones.
 ``/healthz`` still asks the database, so it does not answer "ok" here.
