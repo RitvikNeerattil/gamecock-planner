@@ -170,7 +170,7 @@ export const OUTCOME: Record<PlanResult["outcome"], OutcomeLook> = {
   },
   infeasible: {
     tone: "error", icon: "warning", title: "No plan fits these settings",
-    text: "These cannot all be true at once:",
+    text: "This is what stands in the way:",
   },
   search_limit: {
     tone: "review", icon: "hourglass", title: "We ran out of time before finding a plan",
