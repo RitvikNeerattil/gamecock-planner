@@ -106,3 +106,15 @@ test("warnings name the course instead of the record id", () => {
     .toBe("CSCE 145, Fall 2025: Superseded attempt. No degree credit applied.");
   expect(readableWarning(text, [])).toBe(text);
 });
+
+test("an undecided GPA is an advisor item once an advisor can settle it", () => {
+  const rule = { label: "Program GPA", minimum: 2, met: null };
+  const labels = (status: "partial" | "needs_review", actual: number | null) =>
+    advisorItems(programAudit({ status, gpa: [{ ...rule, actual }] }), []);
+  expect(labels("partial", null)).toEqual([]);
+  expect(labels("partial", 1.95)).toEqual([{
+    label: "Program GPA",
+    text: "Ask which courses count toward it. Without them it is 1.95. The minimum is 2.00.",
+  }]);
+  expect(labels("needs_review", null)[0]!.text).toContain("None of your graded courses");
+});

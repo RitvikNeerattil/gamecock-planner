@@ -6,7 +6,7 @@ import { auditDegree } from "../api/client";
 import type { AppliedCourse, AuditNode, AuditStatus, ProgramAudit } from "../api/types";
 import { useRequest } from "../api/use-request";
 import {
-  advisorItems, hoursLeft, isDone, nodeKey, pickablePaths, readableWarning, sectionsOf,
+  advisorItems, hoursLeft, isDone, needsAdvisor, nodeKey, pickablePaths, readableWarning, sectionsOf,
   sectionStatus, splitOptions, STATUS, withoutWrappers, type Section,
 } from "../domain/audit";
 import { formatHours, hoursText } from "../domain/courses";
@@ -287,7 +287,7 @@ function Rules({ program }: { program: ProgramAudit }) {
                 <td className="number">{rule.actual?.toFixed(2) ?? "–"}</td>
                 <td className="number">{rule.minimum.toFixed(2)}</td>
                 <td>
-                  {rule.met === null
+                  {rule.met === null && !needsAdvisor(rule, program)
                     ? <Badge tone="plain" icon="info">No grades yet</Badge>
                     : <RuleStatus met={rule.met} />}
                 </td>

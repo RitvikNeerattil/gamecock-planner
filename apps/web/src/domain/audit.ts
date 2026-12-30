@@ -147,6 +147,16 @@ export function sectionStatus(section: Section): AuditStatus {
   return has("in_progress") ? "in_progress" : "complete";
 }
 
+/**
+ * An undecided GPA rule is a question for an advisor when some course may or may not count, or
+ * when nothing else is left to take. Before that it only means there are no grades yet.
+ */
+export function needsAdvisor(
+  rule: ProgramAudit["gpa"][number], program: Pick<ProgramAudit, "status">,
+): boolean {
+  return rule.met === null && (rule.actual !== null || program.status === "needs_review");
+}
+
 export interface AdvisorItem {
   label: string;
   text: string;
@@ -188,6 +198,16 @@ export function advisorItems(program: ProgramAudit, choices: readonly string[]):
         text: `Ask whether you meet this rule. It needs ${rule.required} hours, and we cannot decide it from your courses.`,
       });
     }
+  }
+  for (const rule of program.gpa) {
+    if (!needsAdvisor(rule, program)) continue;
+    const needed = `The minimum is ${rule.minimum.toFixed(2)}.`;
+    items.push({
+      label: rule.label,
+      text: rule.actual === null
+        ? `None of your graded courses counts toward it. Ask whether you meet it. ${needed}`
+        : `Ask which courses count toward it. Without them it is ${rule.actual.toFixed(2)}. ${needed}`,
+    });
   }
   return items;
 }
