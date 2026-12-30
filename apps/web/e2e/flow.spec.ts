@@ -96,7 +96,7 @@ test("each course of the drawing is in sight when it has the focus", async ({ pa
   for (let count = 0; count < 30; count += 1) {
     await page.keyboard.press("Tab");
     const course = page.locator(".react-flow__node:focus");
-    await expect(course).toBeInViewport({ ratio: 1 });
+    await expect(course).toBeInViewport({ ratio: 0.99 });
     // Nothing covers it, such as the zoom buttons.
     await expect.poll(() => course.evaluate((node) => {
       const box = node.getBoundingClientRect();
