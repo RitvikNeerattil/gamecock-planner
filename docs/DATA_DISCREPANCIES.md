@@ -286,7 +286,7 @@ The bulletin prints its own copy of most major maps, and these are the places wh
 
 #### Cardiovascular Technology, B.S.
 
-- Term, open. The bulletin's own map differs from the major map. Only in the major map: PUBH 678. Other term totals: term 6 (13 against 49). ([source 1](https://academicbulletins.sc.edu/undergraduate/arts-sciences/cardiovascular-technology/cardiovascular-technology-bs/), [source 2](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_cvt_map.pdf))
+- Term, open. The bulletin's own map differs from the major map. Only in the major map: PUBH 678. ([source 1](https://academicbulletins.sc.edu/undergraduate/arts-sciences/cardiovascular-technology/cardiovascular-technology-bs/), [source 2](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_cvt_map.pdf))
 
 #### Chemistry, B.S.C
 
@@ -606,8 +606,7 @@ The bulletin prints its own copy of most major maps, and these are the places wh
 - **art-studio-bfa: Printmaking** · credit-total. Term 6 slots sum to 14–15 credits; published subtotal is 13. ([source 1](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_arts-bfa-printmaking_map.pdf))
 - **art-studio-bfa: Printmaking** · credit-total. Term 7 slots sum to 16 credits; published subtotal is 14. ([source 1](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_arts-bfa-printmaking_map.pdf))
 - **art-studio-bfa: Sculpture** · credit-total. Term 7 slots sum to 16–17 credits; published subtotal is 13. ([source 1](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_arts-bfa-sculpture_map.pdf))
-- **cardiovascular-technology-bs** · credit-total. Map terms sum to 135–137 credits; published total is 126. ([source 1](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_cvt_map.pdf))
-- **cardiovascular-technology-bs** · credit-total. Term 6 slots sum to 13 credits; published subtotal is 49. ([source 1](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_cvt_map.pdf))
+- **cardiovascular-technology-bs** · credit-total. Map terms sum to 99–101 credits; published total is 126. ([source 1](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_cvt_map.pdf))
 - **chemistry-bschem** · credit-total. Map terms sum to 121–131 credits; published total is 120. ([source 1](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_chem-bsc_map.pdf))
 - **data-science-minor** · credit-total. Prerequisite heading says 3–4 credits; table total says 3. ([source 1](https://academicbulletins.sc.edu/undergraduate/engineering-computing/computer-science-engineering/data-science-minor/))
 - **exercise-science-bs/biol-102-and-biol-102l** · credit-total. Parsed range 4 credits; published range 3 credits. ([source 1](https://academicbulletins.sc.edu/undergraduate/public-health/exercise-science/exercise-science-bs/))
@@ -760,28 +759,28 @@ The bulletin prints its own copy of most major maps, and these are the places wh
 
 ## 2025-2026
 
-Read from the major maps alone, so no two sources can be compared. Validation findings: 113 credit-total, 139 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2025-2026/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
+Read from the major maps alone, so no two sources can be compared. Validation findings: 112 credit-total, 139 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2025-2026/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
 
 ## 2024-2025
 
-Read from the major maps alone, so no two sources can be compared. Validation findings: 181 credit-total, 152 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2024-2025/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
+Read from the major maps alone, so no two sources can be compared. Validation findings: 180 credit-total, 152 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2024-2025/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
 
 ## 2023-2024
 
-Read from the major maps alone, so no two sources can be compared. Validation findings: 171 credit-total, 199 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2023-2024/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
+Read from the major maps alone, so no two sources can be compared. Validation findings: 170 credit-total, 199 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2023-2024/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
 
 ## 2022-2023
 
-Read from the major maps alone, so no two sources can be compared. Validation findings: 167 credit-total, 221 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2022-2023/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
+Read from the major maps alone, so no two sources can be compared. Validation findings: 166 credit-total, 221 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2022-2023/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
 
 ## 2021-2022
 
-Read from the major maps alone, so no two sources can be compared. Validation findings: 170 credit-total, 251 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2021-2022/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
+Read from the major maps alone, so no two sources can be compared. Validation findings: 169 credit-total, 251 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2021-2022/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
 
 ## 2020-2021
 
-Read from the major maps alone, so no two sources can be compared. Validation findings: 178 credit-total, 261 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2020-2021/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
+Read from the major maps alone, so no two sources can be compared. Validation findings: 177 credit-total, 261 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2020-2021/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
 
 ## 2019-2020
 
-Read from the major maps alone, so no two sources can be compared. Validation findings: 223 credit-total, 257 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2019-2020/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
+Read from the major maps alone, so no two sources can be compared. Validation findings: 222 credit-total, 257 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2019-2020/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.

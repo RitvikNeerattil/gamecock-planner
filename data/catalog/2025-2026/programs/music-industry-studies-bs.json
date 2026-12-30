@@ -338,21 +338,7 @@
           "type": "manual",
           "reason": "The major map names this slot but not the courses that fill it.",
           "places": {
-            "n": 4,
-            "filter": {
-              "courses": [],
-              "ranges": [
-                {
-                  "min_number": 101,
-                  "max_number": 999
-                }
-              ],
-              "outcomes": [],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
-            }
+            "n": 4
           }
         },
         {
@@ -477,6 +463,7 @@
               "courses": [],
               "ranges": [
                 {
+                  "subject": "MUSC",
                   "min_number": 101,
                   "max_number": 999
                 }
@@ -673,21 +660,7 @@
           "type": "manual",
           "reason": "The major map names this slot but not the courses that fill it.",
           "places": {
-            "n": 3,
-            "filter": {
-              "courses": [],
-              "ranges": [
-                {
-                  "min_number": 101,
-                  "max_number": 999
-                }
-              ],
-              "outcomes": [],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
-            }
+            "n": 3
           }
         },
         {
@@ -870,6 +843,7 @@
                       "courses": [],
                       "ranges": [
                         {
+                          "subject": "MUSC",
                           "min_number": 101,
                           "max_number": 999
                         }
@@ -989,8 +963,8 @@
                   "course": "MUSC 366"
                 },
                 {
-                  "id": "musc-498.2",
-                  "label": "MUSC 498",
+                  "id": "musc-498-again",
+                  "label": "MUSC 498, 1 more",
                   "hours": {
                     "min": 3.0,
                     "max": 3.0
@@ -1000,8 +974,22 @@
                   "co_satisfy": false,
                   "fallback": false,
                   "source_ids": [],
-                  "type": "course",
-                  "course": "MUSC 498"
+                  "type": "manual",
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [
+                        "MUSC 498"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 },
                 {
                   "id": "musc-567",

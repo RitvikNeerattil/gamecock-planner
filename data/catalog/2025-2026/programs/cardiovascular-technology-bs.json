@@ -382,6 +382,7 @@
               "courses": [],
               "ranges": [
                 {
+                  "subject": "HIST",
                   "min_number": 101,
                   "max_number": 999
                 }
@@ -602,7 +603,7 @@
           "note": "Your college decides which electives it accepts.",
           "type": "credits",
           "required_hours": 1.0,
-          "fill_to_total": true,
+          "fill_to_total": false,
           "filter": {
             "courses": [],
             "ranges": [
@@ -784,6 +785,12 @@
               "courses": [],
               "ranges": [
                 {
+                  "subject": "CHEM",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "BIOL",
                   "min_number": 101,
                   "max_number": 999
                 }
@@ -833,6 +840,23 @@
           ]
         }
       ]
+    },
+    {
+      "id": "hours-not-listed",
+      "label": "Hours not listed",
+      "component": "program",
+      "hours": {
+        "min": 26.0,
+        "max": 26.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-8f9f7bfabf4abf53910dfa7fd2e8f5f75c6fdb1fd7752b633717c7619f281909"
+      ],
+      "type": "manual",
+      "reason": "The degree needs more hours than the terms of the major map list. Ask your advisor what they are."
     },
     {
       "id": "full-rules",

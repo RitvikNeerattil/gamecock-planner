@@ -28,7 +28,7 @@ Source data retrieved through 2026-12-29.
 - 155 fully structured corequisites and 17 with unresolved clauses.
 - 289 foundational Carolina Core courses, 97 integrative program entries, and 10 Founding Documents courses.
 - 209 of 216 bulletin programs ingested (7 not yet ingested).
-- 213 cross-source differences and 164 catalog validation findings.
+- 213 cross-source differences and 163 catalog validation findings.
 
 ### Majors
 
@@ -261,7 +261,7 @@ Source data retrieved through 2026-12-29.
 | Project Leadership and Management, Certificate | Certificates are not degree programs or minors |
 | Strategic Thinking and Communications, Certificate | Certificates are not degree programs or minors |
 
-- 44 credit total findings.
+- 43 credit total findings.
 - 118 dangling course findings.
 - 2 prerequisite cycle findings.
 
@@ -272,7 +272,7 @@ Source data retrieved through 2026-12-29.
 - 96 of the 99 majors of the current bulletin, read from their maps.
 - Not read: 2 (No major map for 2025-2026).
 - Not read: 1 (Term 7 is printed twice).
-- 254 catalog validation findings.
+- 253 catalog validation findings.
 
 ### Majors
 
@@ -293,7 +293,7 @@ Source data retrieved through 2026-12-29.
 | Biomedical Engineering, B.S. | ingested | 3 | 1 | 37 of 37 | 0 |
 | Broadcast Journalism, B.A.J.M.C. | ingested | 12 | 1 | 20 of 20 | 0 |
 | Business Economics, B.S.B.A. | ingested | 9 | 1 | 23 of 23 | 0 |
-| Cardiovascular Technology, B.S. | ingested | 8 | 1 | 30 of 30 | 0 |
+| Cardiovascular Technology, B.S. | ingested | 9 | 1 | 30 of 30 | 0 |
 | Chemical Engineering, B.S.E. | ingested | 8 | 1 | 36 of 36 | 0 |
 | Chemistry, B.S. | ingested | 12 | 1 | 25 of 25 | 0 |
 | Chemistry, B.S.C. | ingested | 11 | 1 | 33 of 33 | 0 |
@@ -334,7 +334,7 @@ Source data retrieved through 2026-12-29.
 | Languages, Literatures & Cultures, B.A. | ingested | 113 | 15 | 103 of 103 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 18 | 3 | 32 of 32 | 0 |
-| Marine Science, B.S. | ingested | 44 | 6 | 39 of 39 | 0 |
+| Marine Science, B.S. | ingested | 45 | 6 | 39 of 39 | 0 |
 | Marketing, B.S.B.A. | ingested | 15 | 3 | 24 of 24 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 13 | 1 | 19 of 19 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 14 of 14 | 0 |
@@ -344,10 +344,10 @@ Source data retrieved through 2026-12-29.
 | Middle Level Education, B.S. | ingested | 14 | 5 | 22 of 22 | 0 |
 | Music, B.A. | ingested | 19 | 2 | 30 of 30 | 0 |
 | Music, B.M. | ingested | 132 | 12 | 106 of 106 | 0 |
-| Music Industry Studies, B.S. | ingested | 15 | 4 | 35 of 35 | 0 |
+| Music Industry Studies, B.S. | ingested | 16 | 4 | 35 of 35 | 0 |
 | Neuroscience, B.S. | ingested | 11 | 1 | 23 of 23 | 0 |
 | Nursing-Generic, B.S.N. | ingested | 4 | 1 | 34 of 34 | 0 |
-| Nursing (R.N. to B.S.N.), B.S.N. | ingested | 1 | 1 | 9 of 9 | 0 |
+| Nursing (R.N. to B.S.N.), B.S.N. | ingested | 2 | 1 | 9 of 9 | 0 |
 | Operations and Supply Chain, B.S.B.A. | ingested | 9 | 1 | 23 of 23 | 0 |
 | Organizational Leadership, B.A. | ingested | 9 | 1 | 14 of 14 | 0 |
 | Pharmaceutical Sciences, B.S. | ingested | 4 | 1 | 51 of 51 | 0 |
@@ -381,7 +381,7 @@ Source data retrieved through 2026-12-29.
 
 - 96 of the 99 majors of the current bulletin, read from their maps.
 - Not read: 3 (No major map for 2024-2025).
-- 335 catalog validation findings.
+- 334 catalog validation findings.
 
 ### Majors
 
@@ -403,7 +403,7 @@ Source data retrieved through 2026-12-29.
 | Biomedical Engineering, B.S. | ingested | 3 | 1 | 37 of 37 | 0 |
 | Broadcast Journalism, B.A.J.M.C. | ingested | 14 | 2 | 20 of 20 | 0 |
 | Business Economics, B.S.B.A. | ingested | 9 | 1 | 22 of 22 | 0 |
-| Cardiovascular Technology, B.S. | ingested | 8 | 1 | 30 of 30 | 0 |
+| Cardiovascular Technology, B.S. | ingested | 9 | 1 | 30 of 30 | 0 |
 | Chemical Engineering, B.S.E. | ingested | 8 | 1 | 36 of 36 | 0 |
 | Chemistry, B.S. | ingested | 13 | 1 | 24 of 24 | 0 |
 | Chemistry, B.S.C. | ingested | 12 | 1 | 31 of 31 | 0 |
@@ -456,7 +456,7 @@ Source data retrieved through 2026-12-29.
 | Music Industry Studies, B.S. | ingested | 11 | 1 | 32 of 32 | 0 |
 | Neuroscience, B.S. | ingested | 11 | 1 | 22 of 22 | 0 |
 | Nursing-Generic, B.S.N. | ingested | 4 | 1 | 34 of 34 | 0 |
-| Nursing (R.N. to B.S.N.), B.S.N. | ingested | 2 | 1 | 9 of 9 | 0 |
+| Nursing (R.N. to B.S.N.), B.S.N. | ingested | 3 | 1 | 9 of 9 | 0 |
 | Operations and Supply Chain, B.S.B.A. | ingested | 9 | 1 | 22 of 22 | 0 |
 | Organizational Leadership, B.A. | ingested | 9 | 1 | 14 of 14 | 0 |
 | Pharmaceutical Sciences, B.S. | ingested | 4 | 1 | 48 of 48 | 0 |
@@ -490,7 +490,7 @@ Source data retrieved through 2026-12-29.
 
 - 90 of the 99 majors of the current bulletin, read from their maps.
 - Not read: 9 (No major map for 2023-2024).
-- 372 catalog validation findings.
+- 371 catalog validation findings.
 
 ### Majors
 
@@ -510,7 +510,7 @@ Source data retrieved through 2026-12-29.
 | Biomedical Engineering, B.S. | ingested | 4 | 1 | 41 of 41 | 0 |
 | Broadcast Journalism, B.A.J.M.C. | ingested | 15 | 2 | 16 of 16 | 0 |
 | Business Economics, B.S.B.A. | ingested | 9 | 1 | 22 of 22 | 0 |
-| Cardiovascular Technology, B.S. | ingested | 8 | 1 | 30 of 30 | 0 |
+| Cardiovascular Technology, B.S. | ingested | 9 | 1 | 30 of 30 | 0 |
 | Chemical Engineering, B.S.E. | ingested | 12 | 1 | 36 of 36 | 0 |
 | Chemistry, B.S. | ingested | 13 | 1 | 24 of 24 | 0 |
 | Chemistry, B.S.C. | ingested | 12 | 1 | 31 of 31 | 0 |
@@ -556,11 +556,11 @@ Source data retrieved through 2026-12-29.
 | Middle Level Education, B.A. | ingested | 14 | 5 | 18 of 18 | 0 |
 | Middle Level Education, B.S. | ingested | 14 | 5 | 22 of 22 | 0 |
 | Music, B.A. | ingested | 18 | 2 | 29 of 29 | 0 |
-| Music, B.M. | ingested | 110 | 11 | 96 of 96 | 0 |
+| Music, B.M. | ingested | 111 | 11 | 96 of 96 | 0 |
 | Music Industry Studies, B.S. | ingested | 10 | 1 | 30 of 30 | 0 |
 | Neuroscience, B.S. | ingested | 11 | 1 | 22 of 22 | 0 |
 | Nursing-Generic, B.S.N. | ingested | 4 | 1 | 33 of 33 | 0 |
-| Nursing (R.N. to B.S.N.), B.S.N. | ingested | 2 | 1 | 9 of 9 | 0 |
+| Nursing (R.N. to B.S.N.), B.S.N. | ingested | 3 | 1 | 9 of 9 | 0 |
 | Operations and Supply Chain, B.S.B.A. | ingested | 9 | 1 | 22 of 22 | 0 |
 | Organizational Leadership, B.A. | ingested | 9 | 1 | 14 of 14 | 0 |
 | Pharmaceutical Sciences, B.S. | ingested | 4 | 1 | 44 of 44 | 0 |
@@ -593,7 +593,7 @@ Source data retrieved through 2026-12-29.
 
 - 89 of the 99 majors of the current bulletin, read from their maps.
 - Not read: 10 (No major map for 2022-2023).
-- 390 catalog validation findings.
+- 389 catalog validation findings.
 
 ### Majors
 
@@ -663,7 +663,7 @@ Source data retrieved through 2026-12-29.
 | Music Industry Studies, B.S. | ingested | 10 | 1 | 30 of 30 | 0 |
 | Neuroscience, B.S. | ingested | 11 | 1 | 22 of 22 | 0 |
 | Nursing-Generic, B.S.N. | ingested | 4 | 1 | 33 of 33 | 0 |
-| Nursing (R.N. to B.S.N.), B.S.N. | ingested | 2 | 1 | 9 of 9 | 0 |
+| Nursing (R.N. to B.S.N.), B.S.N. | ingested | 3 | 1 | 9 of 9 | 0 |
 | Operations and Supply Chain, B.S.B.A. | ingested | 9 | 1 | 22 of 22 | 0 |
 | Organizational Leadership, B.A. | ingested | 9 | 1 | 14 of 14 | 0 |
 | Pharmaceutical Sciences, B.S. | ingested | 4 | 1 | 43 of 43 | 0 |
@@ -695,7 +695,7 @@ Source data retrieved through 2026-12-29.
 
 - 88 of the 99 majors of the current bulletin, read from their maps.
 - Not read: 11 (No major map for 2021-2022).
-- 423 catalog validation findings.
+- 422 catalog validation findings.
 
 ### Majors
 
@@ -765,7 +765,7 @@ Source data retrieved through 2026-12-29.
 | Music, B.M. | ingested | 99 | 11 | 94 of 94 | 0 |
 | Music Industry Studies, B.S. | ingested | 10 | 1 | 29 of 29 | 0 |
 | Nursing-Generic, B.S.N. | ingested | 4 | 1 | 33 of 33 | 0 |
-| Nursing (R.N. to B.S.N.), B.S.N. | ingested | 2 | 1 | 9 of 9 | 0 |
+| Nursing (R.N. to B.S.N.), B.S.N. | ingested | 3 | 1 | 9 of 9 | 0 |
 | Operations and Supply Chain, B.S.B.A. | ingested | 7 | 1 | 29 of 29 | 0 |
 | Organizational Leadership, B.A. | ingested | 9 | 1 | 14 of 14 | 0 |
 | Pharmaceutical Sciences, B.S. | ingested | 4 | 1 | 43 of 43 | 0 |
@@ -796,7 +796,7 @@ Source data retrieved through 2026-12-29.
 
 - 85 of the 99 majors of the current bulletin, read from their maps.
 - Not read: 14 (No major map for 2020-2021).
-- 441 catalog validation findings.
+- 440 catalog validation findings.
 
 ### Majors
 
@@ -863,7 +863,7 @@ Source data retrieved through 2026-12-29.
 | Music, B.A. | ingested | 16 | 1 | 20 of 20 | 0 |
 | Music, B.M. | ingested | 99 | 11 | 94 of 94 | 0 |
 | Nursing-Generic, B.S.N. | ingested | 4 | 1 | 31 of 31 | 0 |
-| Nursing (R.N. to B.S.N.), B.S.N. | ingested | 2 | 1 | 9 of 9 | 0 |
+| Nursing (R.N. to B.S.N.), B.S.N. | ingested | 3 | 1 | 9 of 9 | 0 |
 | Operations and Supply Chain, B.S.B.A. | ingested | 8 | 1 | 22 of 22 | 0 |
 | Organizational Leadership, B.A. | ingested | 9 | 1 | 14 of 14 | 0 |
 | Pharmaceutical Sciences, B.S. | ingested | 4 | 1 | 43 of 43 | 0 |
@@ -894,7 +894,7 @@ Source data retrieved through 2026-12-29.
 
 - 85 of the 99 majors of the current bulletin, read from their maps.
 - Not read: 14 (No major map for 2019-2020).
-- 482 catalog validation findings.
+- 481 catalog validation findings.
 
 ### Majors
 
@@ -961,7 +961,7 @@ Source data retrieved through 2026-12-29.
 | Music, B.A. | ingested | 16 | 1 | 20 of 20 | 0 |
 | Music, B.M. | ingested | 99 | 11 | 94 of 94 | 0 |
 | Nursing-Generic, B.S.N. | ingested | 4 | 1 | 31 of 31 | 0 |
-| Nursing (R.N. to B.S.N.), B.S.N. | ingested | 2 | 1 | 9 of 9 | 0 |
+| Nursing (R.N. to B.S.N.), B.S.N. | ingested | 3 | 1 | 9 of 9 | 0 |
 | Operations and Supply Chain, B.S.B.A. | ingested | 7 | 1 | 25 of 25 | 0 |
 | Organizational Leadership, B.A. | ingested | 9 | 1 | 14 of 14 | 0 |
 | Pharmaceutical Sciences, B.S. | ingested | 4 | 1 | 43 of 43 | 0 |
