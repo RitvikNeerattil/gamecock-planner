@@ -159,6 +159,9 @@ class ConcentrationMap(Model):
 
     node_ids: tuple[str, ...] = Field(min_length=1)
     terms: tuple[MapTerm, ...] = Field(min_length=1)
+    total_hours: HourRange | None = Field(
+        default=None, description="The degree total for these students, when it is their own."
+    )
 
 
 class Program(Model):

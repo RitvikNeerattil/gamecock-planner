@@ -40,6 +40,7 @@ from gamecock.planner.pool import (
     PlanInputError,
     all_conflicts,
     assumed,
+    least_hours,
     may_choose,
     may_retake,
     offered,
@@ -328,6 +329,8 @@ class _Review:
                 self.problems[i].append("This requirement does not need another course.")
             if isinstance(node, CourseNode) and self.index.equivalents(node.course):
                 self.problems[i].append(f"This is not a choice. Plan {node.course} itself.")
+            if hours < least_hours(node):
+                self.problems[i].append(f"This choice needs at least {least_hours(node)} hours.")
             wanted = describe(node.filter) if isinstance(node, CountNode | CreditsNode) else ""
             label = node.label if not wanted or wanted in node.label else f"{node.label}: {wanted}"
             self.open.append(f"Choose {hours:g} hour{'s' if hours != 1 else ''} for {label}.")
@@ -389,7 +392,19 @@ class _Review:
             )
         return sum(waiting.values())
 
+    def empty_places(self) -> None:
+        """Slots of the official map that the plan leaves open."""
+        titles = {p.id: p.title for p in self.base.programs}
+        for k in sorted(self.assignment.active):
+            s = self.problem.slots[k]
+            left = s.places - len(self.assignment.selected.get(k, ()))
+            if s.places and not s.optional and left > 0:
+                more = "1 more course" if left == 1 else f"{left} more courses"
+                self.unmet.append(f"{titles[s.program]}, {s.node.label}: {more} needed.")
+                self.hours_only = False
+
     def gaps(self, result: AuditResult) -> None:
+        self.empty_places()
         for p in result.programs:
 
             def visit(n: AuditNode, p_id: str, title: str) -> bool:

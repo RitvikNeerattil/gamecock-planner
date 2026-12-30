@@ -83,6 +83,13 @@ class Pool:
         return self.base.index
 
 
+def least_hours(node: RequirementNode) -> int:
+    """The fewest hours one choice for a slot may have."""
+    if not isinstance(node, ManualNode) or not node.places or not node.hours:
+        return 1
+    return max(1, int(node.hours.min // node.places.n))
+
+
 def assumed(problem: Problem, new: Collection[str] = (), *, building: bool = False) -> None:
     """Let a grade that cannot be decided fill its place, and credit fill a slot that a source
     counts but does not explain. The student is asked to confirm both. While a plan is
@@ -99,22 +106,26 @@ def assumed(problem: Problem, new: Collection[str] = (), *, building: bool = Fal
         slot.places = n.places.n
         held = 0 if building else sum(key == slot.key for key in problem.reserved.values())
         # A lab by itself does not fill a place for a course of three hours.
-        least, most = (
-            (int(h // n.places.n) for h in (n.hours.min, n.hours.max)) if n.hours else (3, 3)
-        )
-        whole = max(1, least, min(PLACEHOLDER_HOURS, most)) * SCALE
+        most = int(n.hours.max // n.places.n) if n.hours else PLACEHOLDER_HOURS
+        whole = max(least_hours(n), min(PLACEHOLDER_HOURS, most)) * SCALE
         slot.assumable = max(0, slot.places - held)
         for rid, unit in ledger.singles.items():
             if rid in problem.reserved:
                 fits = problem.reserved[rid] == slot.key
             else:
                 r = ledger.records[rid]
-                likely = n.places.filter is not None and n.places.filter.matches(
-                    unit.codes, hours=unit.hours / SCALE, outcomes=unit.outcomes
+                # Without a hint about the slot, only the student can say what fills it.
+                likely = (
+                    n.places.filter.matches(
+                        unit.codes, hours=unit.hours / SCALE, outcomes=unit.outcomes
+                    )
+                    if n.places.filter
+                    else rid in new
                 )
                 fits = (
                     unit.hours >= whole
-                    and (likely and rid not in new if building else likely or rid in new)
+                    and likely
+                    and not (building and rid in new)
                     and ledger.fits_level(unit, n)
                     and (
                         r.status == "in_progress"
@@ -367,7 +378,15 @@ class Builder:
                     f"{lock.course} cannot be planned. It is not in this catalog, or it earns "
                     "no new credit. Unlock it and try again."
                 )
-        for slot in slots:
+        # An optional lab may be what a block needs to reach its published hours.
+        keys = {s.key for s in slots if s.block_minimum}
+        spare = [
+            s
+            for s in self.problem.slots.values()
+            if isinstance(s.node, CourseNode) and s.node.optional and s.ancestors[-1:]
+            if s.ancestors[-1] in keys
+        ]
+        for slot in (*slots, *spare):
             for code in _named(slot):
                 self.add_course(code)
         for unit in tuple(self.base.singles.values()):
@@ -429,6 +448,11 @@ class Builder:
                         f"{slot.node.course} is a required course, not a choice. Lock the course."
                     )
                 hours = ticks(lock.hours) if lock.hours is not None else PLACEHOLDER_HOURS * SCALE
+                if hours < least_hours(slot.node) * SCALE:
+                    raise PlanInputError(
+                        f"A locked choice for {slot.node.label} needs at least "
+                        f"{least_hours(slot.node)} hours."
+                    )
 
                 def free(hours: int = hours, key: str = slot.key) -> Item | None:
                     return next(
@@ -478,6 +502,12 @@ def _aim(pool: Pool) -> None:
                         found[rid] = t.index
                         if not names:
                             break
+    # A map may print a lecture and its lab as one course. Then the lab goes with the lecture.
+    placed = {left[rid].course: k for rid, k in found.items()}
+    for rid, item in left.items():
+        course = pool.index.courses.get(item.course or "")
+        if rid not in found and course and course.companion in placed:
+            found[rid] = placed[course.companion]
     if found:
         first = min(found.values())
         pool.targets = {rid: k - first for rid, k in found.items()}

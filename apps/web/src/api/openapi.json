@@ -801,6 +801,45 @@
         "title": "ChoiceOption",
         "type": "object"
       },
+      "ConcentrationMap": {
+        "additionalProperties": false,
+        "description": "The major map of the students who picked these options.",
+        "properties": {
+          "node_ids": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Node Ids",
+            "type": "array"
+          },
+          "terms": {
+            "items": {
+              "$ref": "#/components/schemas/MapTerm"
+            },
+            "minItems": 1,
+            "title": "Terms",
+            "type": "array"
+          },
+          "total_hours": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HourRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The degree total for these students, when it is their own."
+          }
+        },
+        "required": [
+          "node_ids",
+          "terms"
+        ],
+        "title": "ConcentrationMap",
+        "type": "object"
+      },
       "CoreCredit": {
         "additionalProperties": false,
         "properties": {
@@ -3463,6 +3502,14 @@
             "title": "College",
             "type": "string"
           },
+          "concentration_maps": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ConcentrationMap"
+            },
+            "title": "Concentration Maps",
+            "type": "array"
+          },
           "degree": {
             "anyOf": [
               {
@@ -3515,6 +3562,7 @@
           },
           "major_map": {
             "default": [],
+            "description": "The map for the whole major. Empty when there is none.",
             "items": {
               "$ref": "#/components/schemas/MapTerm"
             },

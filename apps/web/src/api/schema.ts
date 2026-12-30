@@ -528,6 +528,18 @@ export interface components {
              */
             ref: string;
         };
+        /**
+         * ConcentrationMap
+         * @description The major map of the students who picked these options.
+         */
+        ConcentrationMap: {
+            /** Node Ids */
+            node_ids: string[];
+            /** Terms */
+            terms: components["schemas"]["MapTerm"][];
+            /** @description The degree total for these students, when it is their own. */
+            total_hours?: components["schemas"]["HourRange"] | null;
+        };
         /** CoreCredit */
         CoreCredit: {
             /** Effective From */
@@ -1630,6 +1642,11 @@ export interface components {
         Program: {
             /** College */
             college: string;
+            /**
+             * Concentration Maps
+             * @default []
+             */
+            concentration_maps: components["schemas"]["ConcentrationMap"][];
             /** Degree */
             degree?: string | null;
             /**
@@ -1657,6 +1674,7 @@ export interface components {
             kind: "major" | "minor";
             /**
              * Major Map
+             * @description The map for the whole major. Empty when there is none.
              * @default []
              */
             major_map: components["schemas"]["MapTerm"][];

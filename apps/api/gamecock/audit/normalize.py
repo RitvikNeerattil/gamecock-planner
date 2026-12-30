@@ -165,7 +165,7 @@ def select_programs(request: AuditRequest, available: Iterable[Program]) -> tupl
 
 
 def _with_own_map(program: Program, choices: frozenset[str]) -> Program:
-    """The program with the map of the concentration the student picked, if it has one."""
+    """The program with the map and total of the concentration the student picked, if any."""
     own = [
         entry
         for entry in program.concentration_maps
@@ -174,7 +174,11 @@ def _with_own_map(program: Program, choices: frozenset[str]) -> Program:
     if not own:
         return program
     closest = max(own, key=lambda entry: len(entry.node_ids))
-    return program.model_copy(update={"major_map": closest.terms})
+    own_map = {
+        "major_map": closest.terms,
+        "total_hours": closest.total_hours or program.total_hours,
+    }
+    return program.model_copy(update=own_map)
 
 
 def names(node: RequirementNode) -> tuple[str, ...]:

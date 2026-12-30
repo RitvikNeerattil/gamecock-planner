@@ -84,7 +84,7 @@ def plan(request: PlanRequest, catalog: Catalog) -> PlanResult:
         retry = _find(settled, catalog) if labels else found
         # One concentration that cannot be planned says nothing about the others.
         if retry.kind == "found":
-            found, picked = retry, labels
+            found, picked, request = retry, labels, settled
     if found.kind != "found":
         return PlanResult(
             outcome="infeasible" if found.kind == "infeasible" else "search_limit",

@@ -812,3 +812,123 @@ def test_nothing_is_offered_for_an_option_the_student_did_not_pick():
     request, catalog = ask([p], [course(x) for x in (A, B, D)], audit=picked)
     base = normalize(request.audit, catalog)
     assert {i.course for i in Builder(base, request).build().items.values()} == {B, D}
+
+
+def test_an_edited_plan_must_fill_every_slot_of_the_map():
+    free = credits("free", 3, fill_to_total=True, component="elective")
+    four = {"min": 4, "max": 4}
+    named_only = {"courses": [B]}
+    programs = [program(slot("cognate", 1, hours=four, filter=named_only), free, total=8)]
+    courses = [course(B, 4), course(C, 4)]
+    elective = Placement(requirement="main/free", hours=4, term=FALL)
+
+    def outcome(*placements):
+        return checked(programs, courses, *placements)
+
+    good = outcome(Placement(requirement="main/cognate", hours=4, term=FALL), elective)
+    assert good.outcome == "conditional"
+    assert outcome(Placement(course=B, term=FALL), elective).outcome == "conditional"
+
+    # A course outside the published list, or no choice at all, leaves the slot open.
+    for others in (Placement(course=C, term=FALL), elective):
+        left = outcome(others, elective)
+        assert left.outcome == "needs_changes"
+        assert any("Cognate Course: 1 more course needed" in x for x in left.unmet)
+
+    # Other electives cannot make up for a choice that is too short.
+    short = outcome(
+        Placement(requirement="main/cognate", hours=1, term=FALL),
+        Placement(requirement="main/free", hours=7, term=FALL),
+    )
+    assert short.outcome == "needs_changes"
+    problems = [x for t in short.terms for i in t.items for x in i.problems]
+    assert problems == ["This choice needs at least 4 hours."]
+
+
+def test_a_locked_choice_that_is_too_short_is_refused():
+    p = program(slot("cognate", 1, hours={"min": 4, "max": 4}), total=4)
+    lock = Placement(requirement="main/cognate", hours=1, term="Fall 2027")
+    with pytest.raises(PlanInputError, match="at least 4 hours"):
+        build([p], None, locked=[lock])
+
+
+def test_a_plan_is_reviewed_for_the_concentration_it_names(monkeypatch):
+    paths = [
+        node("path-a", "all", children=[slot("seminar", 1, filter={"courses": [C]})]),
+        node("path-b", "all", children=[named("b", B)]),
+    ]
+    p = program(node("pick", "any", n=1, children=paths), named("d", D), total=6)
+    real, seen, tries = planner.review, [], []
+
+    def find(request, catalog):
+        tries.append(request)
+        return schedule.Outcome("search_limit") if len(tries) == 1 else found(request, catalog)
+
+    found = planner._find
+    monkeypatch.setattr(planner, "_find", find)
+    monkeypatch.setattr(planner, "review", lambda a, *rest: seen.append(a) or real(a, *rest))
+    r = build([p], [course(x) for x in (B, C, D)], [record(B)])
+    assert r.warnings[0].startswith("This plan follows path-b.")
+    assert seen[0].choices == ("main/path-b",)
+
+
+def test_the_plan_follows_the_map_and_total_of_the_picked_concentration():
+    def term(index, *codes):
+        size = {"min": 3, "max": 3}
+        items = [dict(label=c, hours=size, courses=[c]) for c in codes]
+        return dict(index=index, items=items)
+
+    paths = [
+        node("clay", "all", children=[named("b", B)]),
+        node("paint", "all", children=[named("c", C)]),
+    ]
+    p = program(
+        named("a", A),
+        node("pick", "any", n=1, children=paths),
+        credits("free", 0, fill_to_total=True, component="elective"),
+        total=6,
+        major_map=[term(1, A), term(2, B, C)],
+        concentration_maps=[
+            dict(
+                node_ids=["paint"],
+                terms=[term(1, C), term(2, A)],
+                total_hours={"min": 9, "max": 9},
+            )
+        ],
+    )
+    clay = build([p], None, max_hours=3, audit={"choices": ("main/clay",)})
+    assert layout(clay) == {"Fall 2027": [A], "Spring 2028": [B]}
+    paint = build([p], None, max_hours=3, audit={"choices": ("main/paint",)})
+    assert [layout(paint)[t] for t in ("Fall 2027", "Spring 2028")] == [[C], [A]]
+    assert sum(t.hours for t in paint.terms) == 9
+
+
+def test_an_optional_lab_is_planned_when_the_block_needs_its_hours():
+    lab = named("lab", B) | {"optional": True}
+    size = {"min": 4, "max": 4}
+    p = program(node("both", "all", children=[named("a", A), lab], hours=size), total=4)
+    courses = [course(A), course(B, 1)]
+    r = build([p], courses)
+    assert layout(r) == {"Fall 2027": [A, B]}
+    assert r.outcome == "complete"
+    # In a year when the lecture had four hours, the lab was part of it.
+    assert build([p], courses, [record(A).model_copy(update={"hours": 4})]).terms == ()
+    assert layout(build([p], courses, [record(A)])) == {"Fall 2027": [B]}
+
+
+def test_a_lab_the_map_does_not_print_goes_with_its_lecture():
+    def term(index, code):
+        return dict(
+            index=index, items=[dict(label=code, hours={"min": 3, "max": 3}, courses=[code])]
+        )
+
+    p = program(
+        *(named(c.lower().replace(" ", "-"), c) for c in (A, B, C, D)),
+        total=12,
+        major_map=[term(1, C), term(2, A), term(3, D)],
+    )
+    courses = [course(A, companion=B), course(B, companion=A), course(C), course(D)]
+    r = build([p], courses, max_hours=9)
+    assert [t for t, codes in layout(r).items() if B in codes] == [
+        t for t, codes in layout(r).items() if A in codes
+    ]
