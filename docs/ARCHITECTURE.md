@@ -112,7 +112,7 @@ Matching courses to requirements is an assignment problem. CSCE 146 may fit thre
    - `fill_to_total` leaves are not counted here. Such a leaf takes what is still needed for the degree total, or for the published hours of a group around it.
 3. Least structured work left in majors, when the student also has a minor. If one course could finish either, it finishes the degree, so a minor never undoes a finished major.
 4. Least hours short: of the degree total, plus the free electives still to take. The second part matters when a group's published hours ask for more free electives than the degree total does.
-5. Least hours short of the degree's residency minimum, or of a quarter of the degree when that is more and no transfer credit counts. When both finished USC and transfer credit could fill the electives, enough USC credit is applied to show the residency the student really has. This is a level of its own, because one hour of each is not a fair trade: a short USC course would push out the transfer course that finishes the degree total.
+5. Least hours short of the degree's residency minimum, or of a quarter of the degree when that is more. When both finished USC and transfer credit could fill the electives, enough USC credit is applied to show the residency the student really has. This is a level of its own, because one hour of each is not a fair trade: a short USC course would push out the transfer course that finishes the degree total.
 6. Fewest published substitutions.
 7. Least use of in-progress courses, counted double outside free electives. Finished work fills the requirements and pending work the electives.
 8. The most specific leaves. Free electives score nothing: rewarding them would pack in as many short courses as fit, which means nothing to a student and is slow to prove.
@@ -134,7 +134,7 @@ The solver only decides which course goes where. A separate evaluator walks the 
 
 Statuses: `complete`, `in_progress`, `partial`, `not_started`, `needs_review`. A rule or program is `needs_review` only when advisor decisions are all that is left. If work would remain even with every open question approved, it is `partial` or `not_started`. This is proved, not estimated: when a question is open, the audit is solved a second time with every such grade accepted and every `manual` rule met, and a rule needs review when that best case settles it. Rules cannot be judged one by one, because one course may be wanted in two places. A program that is finished today stays finished in the best case. A group's published hours are not enforced in the best case when a `manual` rule inside it was accepted, because nobody knows its hours.
 
-**Residency** has two parts: the overall share taken at the University, which we compute, and the rule that the *last* 25% is taken there, which depends on future terms and is always shown as an advisor item when transfer credit exists.
+**Residency** has two parts: the overall share taken at the University, which we compute, and the rule that the *last* 25% is taken there, which depends on the order of terms. That rule cannot hold with less than a quarter of the degree in USC credit, so fewer hours are work left. With enough hours it is an advisor item when transfer credit exists.
 
 ## Prerequisite evaluation
 

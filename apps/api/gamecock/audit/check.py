@@ -425,6 +425,7 @@ class _Verifier:
             _require(len(rows) == 1, "missing policy")
             h = rows[0]
             earned = {i for i in ids if self.data.records[i].status == "completed"}
+            unknown = unknown and round(h.earned + h.in_progress, 3) >= required
             _require(
                 h.required == required
                 and h.earned == self.hours(earned)

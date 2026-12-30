@@ -214,13 +214,15 @@ class _Report:
             earned = (
                 self.total({i for i in ids if self.data.records[i].status == "completed"}) / SCALE
             )
-            pending = self.total(ids) / SCALE - earned
+            pending = round(self.total(ids) / SCALE - earned, 3)
+            # Too few hours is too few, whatever an advisor could still confirm.
+            unknown = unknown and round(earned + pending, 3) >= goal
             results.append(
                 HoursResult(
                     label=label,
                     required=goal,
                     earned=earned,
-                    in_progress=round(pending, 3),
+                    in_progress=pending,
                     met=None if unknown else earned >= goal,
                 )
             )

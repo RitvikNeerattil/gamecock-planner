@@ -203,11 +203,12 @@ class _Model:
         gaps = [self.degree_gaps[-1]]
         self.goals[p.id] = rules, gaps
         if p.kind == "major":
-            here = 4 * self._hours(all_credit, resident=True)
-            band = 4 * ticks(self.data.catalog.regulations.residency_for(p) or 0)
-            # The last quarter is known to be resident only when no transfer credit counts.
-            quarter = (1 - self._transferred()) * ticks(p.total_hours.min)
-            self.residency_gaps.append(self._positive(band - here, quarter - here))
+            # Taking the last quarter here means that at least a quarter is taken here.
+            band = ticks(self.data.catalog.regulations.residency_for(p) or 0)
+            floor = max(4 * band, ticks(p.total_hours.min))
+            self.residency_gaps.append(
+                self._positive(floor - 4 * self._hours(all_credit, resident=True))
+            )
         degree = {k for k in all_credit if not self.slots[k].reuse}
         core = {k for k in degree if self.slots[k].component == "carolina_core"}
         if core:
@@ -246,29 +247,6 @@ class _Model:
             self.policy_gaps.append((gap, denominator, p.kind == "major"))
         gaps += [gap for gap, _, _ in self.policy_gaps[before[0] :]]
         gaps += self.residency_gaps[before[1] :]
-
-    def _transferred(self) -> cp.IntVar | int:
-        """Whether any transfer credit counts. A replaced attempt does not."""
-        replaced = {old: new for new, old in self.data.retakes.items()}
-        some: list[cp.LinearExpr] = []
-        for rid in self.data.singles:
-            if self.data.records[rid].origin != "transfer":
-                continue
-            if rid in self.data.retakes:
-                some.append(self._applied(rid))
-            elif rid in replaced:
-                some.append(1 - self._applied(replaced[rid]))
-            else:
-                return 1
-        if not some:
-            return 0
-        result = self.m.new_bool_var("")
-        self.m.add_max_equality(result, some)
-        return result
-
-    def _applied(self, rid: str) -> cp.LinearExpr:
-        flags = list(self.by_record[rid].values()) if rid in self.by_record else []
-        return self._used(flags) + 0 if flags else cp.LinearExpr.sum([])
 
     def _goal(self, s: Slot) -> cp.LinearExpr:
         """Published hours of an active group, unless a rule inside has hours nobody knows."""
