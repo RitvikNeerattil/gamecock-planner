@@ -9,6 +9,10 @@ Changes that have been merged to `main`, by milestone. Nothing has been released
 - M7: 209 of the 216 programs of the 2026-2027 bulletin, each major compared with its major maps.
 - Plans for every program: a new student in any of the 209 programs gets a plan, and the slowest plans take about half as long.
 
+### Request limits (2026-12-30)
+
+- A limit on requests per client and on how many audits and plans run at once, with a clear message in the web app when either is reached.
+
 ### M6: Semester plans (2026-12-30)
 
 - Planner that extends the audit model, so a plan is built and checked with the same rules. It follows the official major map where there is one, and respects prerequisites, seasons and the student's course load.
