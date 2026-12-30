@@ -26,18 +26,103 @@
       "type": "all",
       "children": [
         {
-          "id": "course-list",
-          "label": "Course list",
+          "id": "russ-201",
+          "label": "RUSS 201",
           "hours": {
-            "min": 18.0,
-            "max": 18.0
+            "min": 3.0,
+            "max": 3.0
           },
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "manual",
-          "reason": "The listed courses exceed the published hours, so an advisor must confirm which are needed."
+          "type": "course",
+          "course": "RUSS 201"
+        },
+        {
+          "id": "russ-202",
+          "label": "RUSS 202",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "RUSS 202"
+        },
+        {
+          "id": "russ-280",
+          "label": "RUSS 280",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "RUSS 280"
+        },
+        {
+          "id": "course-options",
+          "label": "Course options",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 6.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [
+              "RUSS 330",
+              "RUSS 498"
+            ],
+            "ranges": [],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "subject-electives",
+          "label": "Subject electives",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 3.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "subject": "RUSS",
+                "min_number": 300,
+                "max_number": 599
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
         },
         {
           "id": "approved-alternatives",
@@ -68,6 +153,6 @@
     }
   ],
   "trust": "ingested",
-  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 1 rule. No reviewer has confirmed every rule against two sources.",
+  "trust_note": "The bulletin page is the only official source we could read. No reviewer has confirmed every rule against two sources.",
   "discrepancy_ids": []
 }

@@ -62,7 +62,7 @@ Source data retrieved through 2026-12-29.
 | Criminology and Criminal Justice, B.A. | ingested | 3 | 1 | 9 of 10 | 3 |
 | Cyber Intelligence, B.S. | ingested | 2 | 0 | no map | 0 |
 | Cyber Policy and Ethics, B.S. | ingested | 4 | 1 | 15 of 143 | 1 |
-| Dance, B.A. | ingested | 16 | 2 | 10 of 22 | 3 |
+| Dance, B.A. | ingested | 17 | 2 | 10 of 22 | 3 |
 | Data Analytics, B.S. | ingested | 5 | 1 | 17 of 22 | 2 |
 | Data Science, B.S. | ingested | 2 | 1 | 25 of 27 | 2 |
 | Early Childhood Education, B.A. | ingested | 3 | 1 | 37 of 38 | 2 |
@@ -234,7 +234,7 @@ Source data retrieved through 2026-12-29.
 | Retailing Minor | ingested | 0 |
 | Risk Management and Insurance Minor | ingested | 0 |
 | Slavic, East-Central European and Eurasian Studies Minor | ingested | 1 |
-| Russian Minor | ingested | 1 |
+| Russian Minor | ingested | 0 |
 | Social Media and Mass Communications Minor | ingested | 1 |
 | Social Work Minor | ingested | 1 |
 | Sociology Minor | ingested | 1 |
@@ -453,7 +453,7 @@ Source data retrieved through 2026-12-29.
 | Middle Level Education, B.S. | ingested | 14 | 5 | 22 of 22 | 0 |
 | Music, B.A. | ingested | 19 | 2 | 28 of 28 | 0 |
 | Music, B.M. | ingested | 122 | 11 | 103 of 103 | 0 |
-| Music Industry Studies, B.S. | ingested | 11 | 1 | 32 of 32 | 0 |
+| Music Industry Studies, B.S. | ingested | 12 | 1 | 32 of 32 | 0 |
 | Neuroscience, B.S. | ingested | 15 | 1 | 27 of 28 | 0 |
 | Nursing-Generic, B.S.N. | ingested | 4 | 1 | 37 of 37 | 0 |
 | Nursing (R.N. to B.S.N.), B.S.N. | ingested | 3 | 1 | 9 of 9 | 0 |
@@ -659,7 +659,7 @@ Source data retrieved through 2026-12-29.
 | Middle Level Education, B.A. | ingested | 8 | 3 | 18 of 18 | 0 |
 | Middle Level Education, B.S. | ingested | 18 | 5 | 21 of 21 | 0 |
 | Music, B.A. | ingested | 18 | 2 | 29 of 29 | 0 |
-| Music, B.M. | ingested | 110 | 11 | 96 of 96 | 0 |
+| Music, B.M. | ingested | 111 | 11 | 96 of 96 | 0 |
 | Music Industry Studies, B.S. | ingested | 10 | 1 | 30 of 30 | 0 |
 | Neuroscience, B.S. | ingested | 15 | 1 | 27 of 28 | 0 |
 | Nursing-Generic, B.S.N. | ingested | 4 | 1 | 36 of 36 | 0 |
@@ -762,7 +762,7 @@ Source data retrieved through 2026-12-29.
 | Middle Level Education, B.A. | ingested | 14 | 5 | 18 of 18 | 0 |
 | Middle Level Education, B.S. | ingested | 14 | 5 | 21 of 21 | 0 |
 | Music, B.A. | ingested | 17 | 2 | 30 of 30 | 0 |
-| Music, B.M. | ingested | 99 | 11 | 94 of 94 | 0 |
+| Music, B.M. | ingested | 103 | 11 | 94 of 94 | 0 |
 | Music Industry Studies, B.S. | ingested | 10 | 1 | 29 of 29 | 0 |
 | Nursing-Generic, B.S.N. | ingested | 4 | 1 | 36 of 36 | 0 |
 | Nursing (R.N. to B.S.N.), B.S.N. | ingested | 3 | 1 | 9 of 9 | 0 |
@@ -861,7 +861,7 @@ Source data retrieved through 2026-12-29.
 | Middle Level Education, B.A. | ingested | 14 | 5 | 18 of 18 | 0 |
 | Middle Level Education, B.S. | ingested | 14 | 5 | 21 of 21 | 0 |
 | Music, B.A. | ingested | 16 | 1 | 20 of 20 | 0 |
-| Music, B.M. | ingested | 99 | 11 | 94 of 94 | 0 |
+| Music, B.M. | ingested | 103 | 11 | 94 of 94 | 0 |
 | Nursing-Generic, B.S.N. | ingested | 4 | 1 | 34 of 34 | 0 |
 | Nursing (R.N. to B.S.N.), B.S.N. | ingested | 3 | 1 | 9 of 9 | 0 |
 | Operations and Supply Chain, B.S.B.A. | ingested | 8 | 1 | 22 of 22 | 0 |
@@ -959,7 +959,7 @@ Source data retrieved through 2026-12-29.
 | Middle Level Education, B.A. | ingested | 14 | 5 | 18 of 18 | 0 |
 | Middle Level Education, B.S. | ingested | 14 | 5 | 21 of 21 | 0 |
 | Music, B.A. | ingested | 16 | 1 | 20 of 20 | 0 |
-| Music, B.M. | ingested | 99 | 11 | 94 of 94 | 0 |
+| Music, B.M. | ingested | 103 | 11 | 94 of 94 | 0 |
 | Nursing-Generic, B.S.N. | ingested | 4 | 1 | 34 of 34 | 0 |
 | Nursing (R.N. to B.S.N.), B.S.N. | ingested | 3 | 1 | 9 of 9 | 0 |
 | Operations and Supply Chain, B.S.B.A. | ingested | 7 | 1 | 25 of 25 | 0 |
