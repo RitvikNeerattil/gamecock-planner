@@ -40,10 +40,14 @@ def _course(data: Ledger, rid: str, counts: bool) -> AppliedCourse:
     )
 
 
+def _uses(n: AuditNode) -> bool:
+    return bool(n.applied) or any(map(_uses, n.children))
+
+
 def _met(p: ProgramAudit) -> bool:
     """Whether finished and current work covers every requirement and every hours rule."""
     return all(n.status in _SATISFIED for n in p.requirements if not n.optional) and all(
-        h.met is not False or h.earned + h.in_progress >= h.required for h in p.hours
+        h.met is not False or round(h.earned + h.in_progress, 3) >= h.required for h in p.hours
     )
 
 
@@ -93,7 +97,7 @@ class _Report:
             for i in self.ids[k]
         }
         needs = [s.demand, ticks(self.p.total_hours.min) - self.total(others)]
-        for a in s.ancestors:
+        for a in () if s.reuse else s.ancestors:
             inside = {i for k in self.inside(a) if k != s.key for i in self.ids[k]}
             needs.append(self.block_minimum(self.slots[a]) - self.total(inside))
         return max(needs)
@@ -210,13 +214,15 @@ class _Report:
             earned = (
                 self.total({i for i in ids if self.data.records[i].status == "completed"}) / SCALE
             )
-            pending = self.total(ids) / SCALE - earned
+            pending = round(self.total(ids) / SCALE - earned, 3)
+            # Too few hours is too few, whatever an advisor could still confirm.
+            unknown = unknown and round(earned + pending, 3) >= goal
             results.append(
                 HoursResult(
                     label=label,
                     required=goal,
                     earned=earned,
-                    in_progress=round(pending, 3),
+                    in_progress=pending,
                     met=None if unknown else earned >= goal,
                 )
             )
@@ -328,7 +334,8 @@ class _Report:
             pending = pending or any(h.met is False for h in done.hours)
             # With no grades to come, a GPA without graded courses is a question too.
             ungraded = [g.label for g in grades if g.met is None and g.actual is None]
-            if ungraded and started and not pending:
+            taken = started or any(map(_uses, done.requirements))
+            if ungraded and taken and not pending:
                 count += len(ungraded)
                 self.warnings.append(
                     f"{p.title}: No graded courses count toward {' or '.join(ungraded)}. "
@@ -336,7 +343,7 @@ class _Report:
                 )
             if count:
                 status = "needs_review"
-            elif ungraded and not started:
+            elif ungraded and not taken:
                 status = "not_started"
             else:
                 status = "in_progress" if pending else "complete"
@@ -349,10 +356,6 @@ def evaluate(problem: Problem, assignment: Assignment) -> AuditResult:
     if assignment.best:
         ideal = evaluate(problem.best_case(), assignment.best)
         best = {p.program_id: p for p in ideal.programs}
-        now = [_Report(problem, assignment, p, [], None).build() for p in data.programs]
-        if any(_met(p) and not _met(best[p.program_id]) for p in now):
-            # That best case finishes one program by undoing another, so it promises nothing.
-            best = {}
     warnings = list(data.warnings)
     forgiven = {
         min(data.index.aliases(r.code)) for r in data.records.values() if r.excluded_from_gpa
