@@ -169,7 +169,7 @@
         },
         {
           "id": "core-cms-if-needed",
-          "label": "Core CMS, if needed",
+          "label": "Core CMS",
           "hours": {
             "min": 0.0,
             "max": 3.0
@@ -179,7 +179,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map lists this for students who still need it. Ask your advisor."
+          "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. Ask your advisor."
         },
         {
           "id": "core-gss",
@@ -249,7 +249,7 @@
         },
         {
           "id": "core-gfl-if-needed",
-          "label": "Core GFL, if needed",
+          "label": "Core GFL",
           "hours": {
             "min": 0.0,
             "max": 6.0
@@ -259,7 +259,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map lists this for students who still need it. Ask your advisor."
+          "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. Ask your advisor."
         },
         {
           "id": "core-aiu",
@@ -353,6 +353,20 @@
           "places": {
             "n": 1,
             "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
               "courses": [],
               "ranges": [
                 {
@@ -640,9 +654,83 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it. See note 5 there.",
+          "reason": "The notes of the major map list the courses that fill this slot. See note 5 there.",
           "places": {
-            "n": 3
+            "n": 3,
+            "filter": {
+              "courses": [
+                "BIOL 110"
+              ],
+              "ranges": [
+                {
+                  "subject": "BIOL",
+                  "min_number": 301,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CHEM",
+                  "min_number": 112,
+                  "max_number": 999
+                },
+                {
+                  "subject": "MATH",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PHYS",
+                  "min_number": 212,
+                  "max_number": 999
+                },
+                {
+                  "subject": "STAT",
+                  "min_number": 506,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [
+                "BIOL 110"
+              ],
+              "ranges": [
+                {
+                  "subject": "BIOL",
+                  "min_number": 301,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CHEM",
+                  "min_number": 112,
+                  "max_number": 999
+                },
+                {
+                  "subject": "MATH",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PHYS",
+                  "min_number": 212,
+                  "max_number": 999
+                },
+                {
+                  "subject": "STAT",
+                  "min_number": 506,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
           }
         },
         {
@@ -657,15 +745,44 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it. See note 6 there.",
+          "reason": "The notes of the major map list the courses that fill this slot. See note 6 there.",
           "places": {
             "n": 2,
             "filter": {
-              "courses": [],
+              "courses": [
+                "EMCH 308",
+                "EMCH 330",
+                "EMCH 332",
+                "EMCH 441",
+                "EMCH 460",
+                "EMCH 497"
+              ],
               "ranges": [
                 {
                   "subject": "EMCH",
-                  "min_number": 101,
+                  "min_number": 500,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [
+                "EMCH 308",
+                "EMCH 330",
+                "EMCH 332",
+                "EMCH 441",
+                "EMCH 460",
+                "EMCH 497"
+              ],
+              "ranges": [
+                {
+                  "subject": "EMCH",
+                  "min_number": 500,
                   "max_number": 999
                 }
               ],

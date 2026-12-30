@@ -221,7 +221,7 @@
         },
         {
           "id": "core-cms-if-needed",
-          "label": "Core CMS, if needed",
+          "label": "Core CMS",
           "hours": {
             "min": 0.0,
             "max": 3.0
@@ -231,11 +231,11 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map lists this for students who still need it. Ask your advisor."
+          "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. Ask your advisor."
         },
         {
           "id": "core-gfl-if-needed",
-          "label": "Core GFL, if needed",
+          "label": "Core GFL",
           "hours": {
             "min": 0.0,
             "max": 6.0
@@ -245,7 +245,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map lists this for students who still need it. Ask your advisor."
+          "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. Ask your advisor."
         },
         {
           "id": "core-ghs",
@@ -594,18 +594,73 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it. See note 5 there.",
+          "reason": "The notes of the major map list the courses that fill this slot. See note 5 there.",
           "places": {
             "n": 3,
             "filter": {
-              "courses": [],
-              "ranges": [
-                {
-                  "subject": "AESP",
-                  "min_number": 101,
-                  "max_number": 999
-                }
+              "courses": [
+                "AESP 460",
+                "AESP 543",
+                "ELCT 221",
+                "ELCT 222",
+                "ELCT 321",
+                "ELCT 331",
+                "ELCT 361",
+                "ELCT 371",
+                "ELCT 531",
+                "ELCT 562",
+                "ELCT 564",
+                "ELCT 572",
+                "EMCH 332",
+                "EMCH 354",
+                "EMCH 377",
+                "EMCH 516",
+                "EMCH 530",
+                "EMCH 532",
+                "EMCH 535",
+                "EMCH 544",
+                "EMCH 554",
+                "EMCH 560",
+                "EMCH 578",
+                "EMCH 585",
+                "EMCH 592"
               ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [
+                "AESP 460",
+                "AESP 543",
+                "ELCT 221",
+                "ELCT 222",
+                "ELCT 321",
+                "ELCT 331",
+                "ELCT 361",
+                "ELCT 371",
+                "ELCT 531",
+                "ELCT 562",
+                "ELCT 564",
+                "ELCT 572",
+                "EMCH 332",
+                "EMCH 354",
+                "EMCH 377",
+                "EMCH 516",
+                "EMCH 530",
+                "EMCH 532",
+                "EMCH 535",
+                "EMCH 544",
+                "EMCH 554",
+                "EMCH 560",
+                "EMCH 578",
+                "EMCH 585",
+                "EMCH 592"
+              ],
+              "ranges": [],
               "outcomes": [],
               "match": "any",
               "bundle_companions": false,

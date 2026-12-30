@@ -243,7 +243,7 @@
         },
         {
           "id": "core-cms-if-needed",
-          "label": "Core CMS, if needed",
+          "label": "Core CMS",
           "hours": {
             "min": 0.0,
             "max": 3.0
@@ -253,7 +253,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map lists this for students who still need it. Ask your advisor."
+          "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. Ask your advisor."
         },
         {
           "id": "eciv-470",
@@ -271,7 +271,7 @@
         },
         {
           "id": "core-gfl-if-needed",
-          "label": "Core GFL, if needed",
+          "label": "Core GFL",
           "hours": {
             "min": 0.0,
             "max": 6.0
@@ -281,7 +281,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map lists this for students who still need it. Ask your advisor."
+          "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. Ask your advisor."
         }
       ]
     },
@@ -419,9 +419,35 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it. See note 5 there.",
+          "reason": "The notes of the major map list the courses that fill this slot. See note 5 there.",
           "places": {
-            "n": 1
+            "n": 1,
+            "filter": {
+              "courses": [
+                "MATH 241",
+                "MATH 300",
+                "MATH 344"
+              ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [
+                "MATH 241",
+                "MATH 300",
+                "MATH 344"
+              ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
           }
         },
         {
@@ -474,9 +500,45 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it. See note 6 there.",
+          "reason": "The notes of the major map list the courses that fill this slot. See note 6 there.",
           "places": {
-            "n": 1
+            "n": 1,
+            "filter": {
+              "courses": [
+                "BIOL 110",
+                "BIOL 270",
+                "ENVR 101",
+                "ENVR 321",
+                "GEOL 101",
+                "GEOL 103",
+                "MSCI 210",
+                "MSCI 215"
+              ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [
+                "BIOL 110",
+                "BIOL 270",
+                "ENVR 101",
+                "ENVR 321",
+                "GEOL 101",
+                "GEOL 103",
+                "MSCI 210",
+                "MSCI 215"
+              ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
           }
         },
         {
@@ -632,18 +694,33 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it. See note 8 there.",
+          "reason": "The notes of the major map list the courses that fill this slot. See note 8 there.",
           "places": {
             "n": 2,
             "filter": {
-              "courses": [],
-              "ranges": [
-                {
-                  "subject": "ECIV",
-                  "min_number": 101,
-                  "max_number": 999
-                }
+              "courses": [
+                "ECIV 303L",
+                "ECIV 330L",
+                "ECIV 340L",
+                "ECIV 350L",
+                "ECIV 362L"
               ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [
+                "ECIV 303L",
+                "ECIV 330L",
+                "ECIV 340L",
+                "ECIV 350L",
+                "ECIV 362L"
+              ],
+              "ranges": [],
               "outcomes": [],
               "match": "any",
               "bundle_companions": false,
@@ -673,6 +750,21 @@
                 {
                   "subject": "ECIV",
                   "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "ECIV",
+                  "min_number": 300,
                   "max_number": 999
                 }
               ],

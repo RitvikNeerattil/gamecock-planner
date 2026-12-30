@@ -90,7 +90,7 @@ Source data retrieved through 2026-12-29.
 | International Business, B.S.B.A. | ingested | 6 | 7 | 21 of 52 | 4 |
 | International Studies, B.A. | ingested | 1 | 1 | 0 of 0 | 2 |
 | Journalism, B.A.J.M.C. | ingested | 3 | 1 | 23 of 51 | 1 |
-| Languages, Literatures and Cultures, B.A. | ingested | 29 | 15 | 54 of 113 | 17 |
+| Languages, Literatures and Cultures, B.A. | ingested | 28 | 15 | 54 of 113 | 17 |
 | Liberal Studies, B.A. | ingested | 3 | 1 | 7 of 8 | 1 |
 | Management, B.S.B.A. | ingested | 8 | 3 | 32 of 57 | 3 |
 | Marine Science, B.S. | ingested | 10 | 6 | 40 of 74 | 9 |
@@ -102,7 +102,7 @@ Source data retrieved through 2026-12-29.
 | Middle Level Education, B.A. | ingested | 8 | 5 | 15 of 121 | 1 |
 | Middle Level Education, B.S. | ingested | 7 | 5 | 18 of 103 | 4 |
 | Music, B.A. | ingested | 6 | 2 | 21 of 23 | 5 |
-| Music, B.M. | ingested | 73 | 12 | 52 of 73 | 14 |
+| Music, B.M. | ingested | 77 | 12 | 52 of 73 | 14 |
 | Music Industry Studies, B.S. | ingested | 7 | 4 | 32 of 40 | 5 |
 | Neuroscience, B.S. | ingested | 10 | 1 | 23 of 31 | 4 |
 | Nursing-Generic, B.S.N. | ingested | 4 | 1 | 33 of 33 | 1 |
@@ -239,7 +239,7 @@ Source data retrieved through 2026-12-29.
 | Social Work Minor | ingested | 1 |
 | Sociology Minor | ingested | 1 |
 | Southern Studies Minor | ingested | 1 |
-| Spanish Minor | ingested | 2 |
+| Spanish Minor | ingested | 1 |
 | Speech Communication Minor | ingested | 1 |
 | Sport and Entertainment Management Minor | ingested | 2 |
 | Sports Media Minor | ingested | 4 |
@@ -284,9 +284,9 @@ Source data retrieved through 2026-12-29.
 | Anthropology, B.A. | ingested | 11 | 1 | 5 of 5 | 0 |
 | Applied Sport Psychology & Counseling, B.S. | ingested | 6 | 1 | 25 of 25 | 0 |
 | Art Education, B.F.A. | ingested | 7 | 1 | 21 of 21 | 0 |
-| Art History, B.A. | ingested | 14 | 1 | 6 of 6 | 0 |
+| Art History, B.A. | ingested | 15 | 1 | 6 of 6 | 0 |
 | Art Studio, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
-| Art Studio, B.F.A. | ingested | 36 | 7 | 43 of 43 | 0 |
+| Art Studio, B.F.A. | ingested | 37 | 7 | 43 of 43 | 0 |
 | Biochemistry and Molecular Biology, B.S. | ingested | 11 | 2 | 43 of 47 | 0 |
 | Biological Sciences, B.S. | ingested | 12 | 1 | 19 of 22 | 0 |
 | Biomedical Engineering, B.A. | ingested | 7 | 1 | 30 of 30 | 0 |
@@ -311,7 +311,7 @@ Source data retrieved through 2026-12-29.
 | Economics, B.A. | ingested | 12 | 1 | 10 of 10 | 0 |
 | Economics, B.S. | ingested | 11 | 1 | 11 of 11 | 0 |
 | Electrical Engineering, B.S.E. | ingested | 4 | 1 | 34 of 34 | 0 |
-| Elementary Education, B.A. | ingested | 8 | 1 | 32 of 32 | 0 |
+| Elementary Education, B.A. | ingested | 6 | 1 | 38 of 38 | 0 |
 | English, B.A. | ingested | 23 | 4 | 8 of 8 | 0 |
 | Environmental Science, B.S. | ingested | 17 | 4 | 28 of 37 | 0 |
 | Environmental Studies, B.A. | ingested | 10 | 1 | 5 of 5 | 0 |
@@ -319,8 +319,8 @@ Source data retrieved through 2026-12-29.
 | Psychology, B.A. | ingested | 13 | 1 | 12 of 17 | 0 |
 | Psychology, B.S. | ingested | 13 | 1 | 20 of 25 | 0 |
 | Finance, B.S.B.A. | ingested | 9 | 1 | 23 of 23 | 0 |
-| Geography, B.A. | ingested | 12 | 1 | 14 of 14 | 0 |
-| Geography, B.S. | ingested | 23 | 3 | 22 of 22 | 0 |
+| Geography, B.A. | ingested | 13 | 1 | 14 of 14 | 0 |
+| Geography, B.S. | ingested | 25 | 3 | 22 of 22 | 0 |
 | Geological Sciences, B.S. | ingested | 15 | 4 | 54 of 61 | 0 |
 | Global Studies, B.A. | ingested | 13 | 1 | 8 of 8 | 0 |
 | History, B.A. | ingested | 12 | 1 | 6 of 6 | 0 |
@@ -330,13 +330,13 @@ Source data retrieved through 2026-12-29.
 | Integrated Information Technology, B.S. | ingested | 4 | 1 | 43 of 43 | 0 |
 | International Business, B.S.B.A. | ingested | 78 | 7 | 25 of 25 | 0 |
 | International Studies, B.A. | ingested | 11 | 1 | 8 of 8 | 0 |
-| Journalism, B.A.J.M.C. | ingested | 12 | 1 | 21 of 22 | 0 |
-| Languages, Literatures & Cultures, B.A. | ingested | 114 | 15 | 102 of 102 | 0 |
+| Journalism, B.A.J.M.C. | ingested | 13 | 1 | 21 of 22 | 0 |
+| Languages, Literatures & Cultures, B.A. | ingested | 116 | 15 | 102 of 102 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 18 | 3 | 32 of 32 | 0 |
-| Marine Science, B.S. | ingested | 46 | 6 | 43 of 45 | 0 |
+| Marine Science, B.S. | ingested | 47 | 6 | 44 of 46 | 0 |
 | Marketing, B.S.B.A. | ingested | 15 | 3 | 24 of 24 | 0 |
-| Mass Communications, B.A.J.M.C. | ingested | 14 | 1 | 19 of 19 | 0 |
+| Mass Communications, B.A.J.M.C. | ingested | 15 | 1 | 19 of 19 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 14 of 14 | 0 |
 | Mechanical Engineering, B.S.E. | ingested | 6 | 1 | 41 of 41 | 0 |
 | Media Arts, B.A. | ingested | 13 | 2 | 8 of 8 | 0 |
@@ -359,18 +359,18 @@ Source data retrieved through 2026-12-29.
 | Public Health, B.S. | ingested | 8 | 1 | 34 of 35 | 0 |
 | Public Relations, B.A.J.M.C. | ingested | 12 | 1 | 21 of 21 | 0 |
 | Real Estate, B.S.B.A. | ingested | 9 | 1 | 23 of 23 | 0 |
-| Religious Studies, B.A. | ingested | 12 | 1 | 6 of 6 | 0 |
+| Religious Studies, B.A. | ingested | 14 | 1 | 6 of 6 | 0 |
 | Retailing, B.S. | ingested | 8 | 2 | 30 of 30 | 0 |
 | Risk Management and Insurance, B.S.B.A. | ingested | 9 | 1 | 22 of 22 | 0 |
 | Services Management, B.A.I.S. (HRSM) | ingested | 8 | 1 | 3 of 3 | 0 |
 | Social Work, B.S.W. | ingested | 11 | 1 | 21 of 21 | 0 |
-| Sociology, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
-| Sociology, B.S. | ingested | 12 | 1 | 15 of 15 | 0 |
+| Sociology, B.A. | ingested | 13 | 1 | 7 of 7 | 0 |
+| Sociology, B.S. | ingested | 13 | 1 | 15 of 15 | 0 |
 | Special Education, B.A. | ingested | 4 | 1 | 22 of 22 | 0 |
 | Sport and Entertainment Management, B.S. | ingested | 11 | 4 | 41 of 41 | 0 |
 | Sports Media, B.A. | ingested | 12 | 1 | 15 of 15 | 0 |
 | Statistics, B.S. | ingested | 9 | 2 | 29 of 29 | 0 |
-| Theatre, B.A. | ingested | 17 | 3 | 35 of 35 | 0 |
+| Theatre, B.A. | ingested | 18 | 3 | 35 of 35 | 0 |
 | Tourism Management, B.S. | ingested | 7 | 1 | 29 of 29 | 0 |
 | Visual Communications, B.A.J.M.C. | ingested | 12 | 1 | 21 of 21 | 0 |
 | Women's and Gender Studies, B.A. | ingested | 13 | 1 | 8 of 8 | 0 |
@@ -394,9 +394,9 @@ Source data retrieved through 2026-12-29.
 | Anthropology, B.A. | ingested | 11 | 1 | 5 of 5 | 0 |
 | Applied Sport Psychology & Counseling, B.S. | ingested | 6 | 1 | 25 of 25 | 0 |
 | Art Education, B.F.A. | ingested | 7 | 1 | 21 of 21 | 0 |
-| Art History, B.A. | ingested | 14 | 1 | 6 of 6 | 0 |
+| Art History, B.A. | ingested | 15 | 1 | 6 of 6 | 0 |
 | Art Studio, B.A. | ingested | 12 | 1 | 9 of 9 | 0 |
-| Art Studio, B.F.A. | ingested | 23 | 7 | 68 of 68 | 0 |
+| Art Studio, B.F.A. | ingested | 24 | 7 | 68 of 68 | 0 |
 | Biochemistry and Molecular Biology, B.S. | ingested | 9 | 1 | 39 of 43 | 0 |
 | Biological Sciences, B.S. | ingested | 12 | 1 | 19 of 22 | 0 |
 | Biomedical Engineering, B.A. | ingested | 6 | 1 | 30 of 30 | 0 |
@@ -420,7 +420,7 @@ Source data retrieved through 2026-12-29.
 | Economics, B.A. | ingested | 11 | 1 | 10 of 10 | 0 |
 | Economics, B.S. | ingested | 11 | 1 | 11 of 11 | 0 |
 | Electrical Engineering, B.S.E. | ingested | 4 | 1 | 34 of 34 | 0 |
-| Elementary Education, B.A. | ingested | 8 | 1 | 32 of 32 | 0 |
+| Elementary Education, B.A. | ingested | 6 | 1 | 38 of 38 | 0 |
 | English, B.A. | ingested | 17 | 3 | 8 of 8 | 0 |
 | Environmental Science, B.S. | ingested | 8 | 1 | 35 of 43 | 0 |
 | Environmental Studies, B.A. | ingested | 10 | 1 | 5 of 5 | 0 |
@@ -428,8 +428,8 @@ Source data retrieved through 2026-12-29.
 | Psychology, B.A. | ingested | 13 | 1 | 12 of 17 | 0 |
 | Psychology, B.S. | ingested | 13 | 1 | 20 of 25 | 0 |
 | Finance, B.S.B.A. | ingested | 9 | 1 | 22 of 22 | 0 |
-| Geography, B.A. | ingested | 12 | 1 | 14 of 14 | 0 |
-| Geography, B.S. | ingested | 22 | 3 | 22 of 22 | 0 |
+| Geography, B.A. | ingested | 13 | 1 | 14 of 14 | 0 |
+| Geography, B.S. | ingested | 24 | 3 | 22 of 22 | 0 |
 | Geological Sciences, B.S. | ingested | 12 | 4 | 52 of 59 | 0 |
 | Global Studies, B.A. | ingested | 13 | 1 | 8 of 8 | 0 |
 | History, B.A. | ingested | 12 | 1 | 6 of 6 | 0 |
@@ -440,10 +440,10 @@ Source data retrieved through 2026-12-29.
 | International Business, B.S.B.A. | ingested | 76 | 7 | 24 of 24 | 0 |
 | International Studies, B.A. | ingested | 11 | 1 | 8 of 8 | 0 |
 | Journalism, B.A.J.M.C. | ingested | 15 | 2 | 21 of 22 | 0 |
-| Languages, Literatures & Cultures, B.A. | ingested | 114 | 15 | 102 of 102 | 0 |
+| Languages, Literatures & Cultures, B.A. | ingested | 116 | 15 | 102 of 102 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 15 | 2 | 30 of 30 | 0 |
-| Marine Science, B.S. | ingested | 41 | 6 | 43 of 45 | 0 |
+| Marine Science, B.S. | ingested | 42 | 6 | 44 of 46 | 0 |
 | Marketing, B.S.B.A. | ingested | 15 | 3 | 23 of 23 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 15 | 1 | 19 of 19 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
@@ -473,13 +473,13 @@ Source data retrieved through 2026-12-29.
 | Risk Management and Insurance, B.S.B.A. | ingested | 9 | 1 | 21 of 21 | 0 |
 | Services Management, B.A.I.S. (HRSM) | ingested | 7 | 1 | 5 of 5 | 0 |
 | Social Work, B.S.W. | ingested | 11 | 1 | 21 of 21 | 0 |
-| Sociology, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
-| Sociology, B.S. | ingested | 12 | 1 | 14 of 14 | 0 |
+| Sociology, B.A. | ingested | 13 | 1 | 7 of 7 | 0 |
+| Sociology, B.S. | ingested | 13 | 1 | 14 of 14 | 0 |
 | Special Education, B.A. | ingested | 4 | 1 | 22 of 22 | 0 |
 | Sport and Entertainment Management, B.S. | ingested | 7 | 4 | 40 of 40 | 0 |
 | Sports Media, B.A. | ingested | 13 | 1 | 15 of 15 | 0 |
 | Statistics, B.S. | ingested | 12 | 2 | 28 of 28 | 0 |
-| Theatre, B.A. | ingested | 17 | 3 | 35 of 35 | 0 |
+| Theatre, B.A. | ingested | 18 | 3 | 35 of 35 | 0 |
 | Tourism Management, B.S. | ingested | 6 | 1 | 30 of 30 | 0 |
 | Visual Communications, B.A.J.M.C. | ingested | 15 | 2 | 22 of 22 | 0 |
 | Women's and Gender Studies, B.A. | ingested | 13 | 1 | 8 of 8 | 0 |
@@ -502,9 +502,9 @@ Source data retrieved through 2026-12-29.
 | African American Studies, B.A. | ingested | 14 | 1 | 6 of 6 | 0 |
 | Anthropology, B.A. | ingested | 11 | 1 | 5 of 5 | 0 |
 | Art Education, B.F.A. | ingested | 7 | 1 | 21 of 21 | 0 |
-| Art History, B.A. | ingested | 14 | 1 | 6 of 6 | 0 |
+| Art History, B.A. | ingested | 15 | 1 | 6 of 6 | 0 |
 | Art Studio, B.A. | ingested | 12 | 1 | 9 of 9 | 0 |
-| Art Studio, B.F.A. | ingested | 23 | 7 | 68 of 68 | 0 |
+| Art Studio, B.F.A. | ingested | 24 | 7 | 68 of 68 | 0 |
 | Biochemistry and Molecular Biology, B.S. | ingested | 9 | 1 | 39 of 43 | 0 |
 | Biological Sciences, B.S. | ingested | 12 | 1 | 19 of 22 | 0 |
 | Biomedical Engineering, B.S. | ingested | 6 | 1 | 41 of 41 | 0 |
@@ -525,7 +525,7 @@ Source data retrieved through 2026-12-29.
 | Economics, B.A. | ingested | 11 | 1 | 10 of 10 | 0 |
 | Economics, B.S. | ingested | 11 | 1 | 11 of 11 | 0 |
 | Electrical Engineering, B.S.E. | ingested | 4 | 1 | 34 of 34 | 0 |
-| Elementary Education, B.A. | ingested | 7 | 1 | 35 of 35 | 0 |
+| Elementary Education, B.A. | ingested | 5 | 1 | 41 of 41 | 0 |
 | English, B.A. | ingested | 17 | 3 | 8 of 8 | 0 |
 | Environmental Science, B.S. | ingested | 8 | 1 | 35 of 43 | 0 |
 | Environmental Studies, B.A. | ingested | 10 | 1 | 5 of 5 | 0 |
@@ -533,8 +533,8 @@ Source data retrieved through 2026-12-29.
 | Psychology, B.A. | ingested | 13 | 1 | 12 of 17 | 0 |
 | Psychology, B.S. | ingested | 13 | 1 | 20 of 25 | 0 |
 | Finance, B.S.B.A. | ingested | 9 | 1 | 22 of 22 | 0 |
-| Geography, B.A. | ingested | 12 | 1 | 14 of 14 | 0 |
-| Geography, B.S. | ingested | 22 | 3 | 22 of 22 | 0 |
+| Geography, B.A. | ingested | 13 | 1 | 14 of 14 | 0 |
+| Geography, B.S. | ingested | 24 | 3 | 22 of 22 | 0 |
 | Geological Sciences, B.S. | ingested | 14 | 3 | 35 of 42 | 0 |
 | Global Studies, B.A. | ingested | 13 | 1 | 8 of 8 | 0 |
 | History, B.A. | ingested | 12 | 1 | 6 of 6 | 0 |
@@ -544,10 +544,10 @@ Source data retrieved through 2026-12-29.
 | International Business, B.S.B.A. | ingested | 89 | 8 | 24 of 24 | 0 |
 | International Studies, B.A. | ingested | 11 | 1 | 8 of 8 | 0 |
 | Journalism, B.A.J.M.C. | ingested | 16 | 2 | 17 of 18 | 0 |
-| Languages, Literatures & Cultures, B.A. | ingested | 114 | 15 | 98 of 98 | 0 |
+| Languages, Literatures & Cultures, B.A. | ingested | 116 | 15 | 98 of 98 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 15 | 2 | 30 of 30 | 0 |
-| Marine Science, B.S. | ingested | 41 | 6 | 43 of 45 | 0 |
+| Marine Science, B.S. | ingested | 42 | 6 | 44 of 46 | 0 |
 | Marketing, B.S.B.A. | ingested | 15 | 3 | 23 of 23 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 16 | 1 | 11 of 11 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
@@ -577,12 +577,12 @@ Source data retrieved through 2026-12-29.
 | Risk Management and Insurance, B.S.B.A. | ingested | 9 | 1 | 21 of 21 | 0 |
 | Services Management, B.A.I.S. (HRSM) | ingested | 7 | 1 | 5 of 5 | 0 |
 | Social Work, B.S.W. | ingested | 11 | 1 | 21 of 21 | 0 |
-| Sociology, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
-| Sociology, B.S. | ingested | 12 | 1 | 14 of 14 | 0 |
+| Sociology, B.A. | ingested | 13 | 1 | 7 of 7 | 0 |
+| Sociology, B.S. | ingested | 13 | 1 | 14 of 14 | 0 |
 | Special Education, B.A. | ingested | 4 | 1 | 22 of 22 | 0 |
 | Sport and Entertainment Management, B.S. | ingested | 7 | 4 | 40 of 40 | 0 |
 | Statistics, B.S. | ingested | 12 | 2 | 30 of 30 | 0 |
-| Theatre, B.A. | ingested | 17 | 3 | 35 of 35 | 0 |
+| Theatre, B.A. | ingested | 18 | 3 | 35 of 35 | 0 |
 | Tourism Management, B.S. | ingested | 6 | 1 | 30 of 30 | 0 |
 | Visual Communications, B.A.J.M.C. | ingested | 16 | 2 | 18 of 18 | 0 |
 | Women's and Gender Studies, B.A. | ingested | 13 | 1 | 8 of 8 | 0 |
@@ -605,9 +605,9 @@ Source data retrieved through 2026-12-29.
 | African American Studies, B.A. | ingested | 14 | 1 | 6 of 6 | 0 |
 | Anthropology, B.A. | ingested | 11 | 1 | 5 of 5 | 0 |
 | Art Education, B.F.A. | ingested | 7 | 1 | 21 of 21 | 0 |
-| Art History, B.A. | ingested | 14 | 1 | 6 of 6 | 0 |
+| Art History, B.A. | ingested | 15 | 1 | 6 of 6 | 0 |
 | Art Studio, B.A. | ingested | 12 | 1 | 9 of 9 | 0 |
-| Art Studio, B.F.A. | ingested | 17 | 7 | 68 of 68 | 0 |
+| Art Studio, B.F.A. | ingested | 18 | 7 | 68 of 68 | 0 |
 | Biochemistry and Molecular Biology, B.S. | ingested | 9 | 1 | 39 of 43 | 0 |
 | Biological Sciences, B.S. | ingested | 12 | 1 | 19 of 22 | 0 |
 | Biomedical Engineering, B.S. | ingested | 6 | 1 | 41 of 41 | 0 |
@@ -622,13 +622,13 @@ Source data retrieved through 2026-12-29.
 | Computer Information Systems, B.S. | ingested | 5 | 1 | 36 of 36 | 0 |
 | Computer Science, B.S.C.S. | ingested | 6 | 1 | 38 of 38 | 0 |
 | Criminology and Criminal Justice, B.A. | ingested | 13 | 1 | 14 of 14 | 0 |
-| Cyber Intelligence, B.S. | ingested | 8 | 1 | 37 of 38 | 0 |
+| Cyber Intelligence, B.S. | ingested | 9 | 1 | 37 of 38 | 0 |
 | Dance, B.A. | ingested | 22 | 2 | 19 of 19 | 0 |
 | Early Childhood Education, B.A. | ingested | 6 | 1 | 38 of 39 | 0 |
 | Economics, B.A. | ingested | 11 | 1 | 10 of 10 | 0 |
 | Economics, B.S. | ingested | 11 | 1 | 11 of 11 | 0 |
 | Electrical Engineering, B.S.E. | ingested | 4 | 1 | 34 of 34 | 0 |
-| Elementary Education, B.A. | ingested | 7 | 1 | 33 of 33 | 0 |
+| Elementary Education, B.A. | ingested | 5 | 1 | 39 of 39 | 0 |
 | English, B.A. | ingested | 14 | 3 | 8 of 8 | 0 |
 | Environmental Science, B.S. | ingested | 8 | 1 | 35 of 43 | 0 |
 | Environmental Studies, B.A. | ingested | 10 | 1 | 5 of 5 | 0 |
@@ -636,8 +636,8 @@ Source data retrieved through 2026-12-29.
 | Psychology, B.A. | ingested | 13 | 1 | 12 of 17 | 0 |
 | Psychology, B.S. | ingested | 13 | 1 | 19 of 24 | 0 |
 | Finance, B.S.B.A. | ingested | 9 | 1 | 22 of 22 | 0 |
-| Geography, B.A. | ingested | 12 | 1 | 14 of 14 | 0 |
-| Geography, B.S. | ingested | 22 | 3 | 22 of 22 | 0 |
+| Geography, B.A. | ingested | 13 | 1 | 14 of 14 | 0 |
+| Geography, B.S. | ingested | 24 | 3 | 22 of 22 | 0 |
 | Geological Sciences, B.S. | ingested | 14 | 4 | 43 of 50 | 0 |
 | Global Studies, B.A. | ingested | 14 | 2 | 11 of 11 | 0 |
 | History, B.A. | ingested | 12 | 1 | 6 of 6 | 0 |
@@ -650,7 +650,7 @@ Source data retrieved through 2026-12-29.
 | Languages, Literatures & Cultures, B.A. | ingested | 96 | 13 | 85 of 85 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 15 | 2 | 30 of 30 | 0 |
-| Marine Science, B.S. | ingested | 41 | 6 | 43 of 45 | 0 |
+| Marine Science, B.S. | ingested | 42 | 6 | 44 of 46 | 0 |
 | Marketing, B.S.B.A. | ingested | 9 | 1 | 22 of 22 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 16 | 1 | 11 of 11 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
@@ -680,11 +680,11 @@ Source data retrieved through 2026-12-29.
 | Risk Management and Insurance, B.S.B.A. | ingested | 9 | 1 | 21 of 21 | 0 |
 | Services Management, B.A.I.S. (HRSM) | ingested | 7 | 1 | 5 of 5 | 0 |
 | Social Work, B.S.W. | ingested | 11 | 1 | 21 of 21 | 0 |
-| Sociology, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
-| Sociology, B.S. | ingested | 12 | 1 | 14 of 14 | 0 |
+| Sociology, B.A. | ingested | 13 | 1 | 7 of 7 | 0 |
+| Sociology, B.S. | ingested | 13 | 1 | 14 of 14 | 0 |
 | Sport and Entertainment Management, B.S. | ingested | 7 | 4 | 40 of 40 | 0 |
 | Statistics, B.S. | ingested | 12 | 2 | 28 of 28 | 0 |
-| Theatre, B.A. | ingested | 17 | 3 | 35 of 35 | 0 |
+| Theatre, B.A. | ingested | 18 | 3 | 35 of 35 | 0 |
 | Tourism Management, B.S. | ingested | 6 | 1 | 30 of 30 | 0 |
 | Visual Communications, B.A.J.M.C. | ingested | 16 | 2 | 18 of 18 | 0 |
 | Women's and Gender Studies, B.A. | ingested | 13 | 1 | 8 of 8 | 0 |
@@ -707,11 +707,11 @@ Source data retrieved through 2026-12-29.
 | African American Studies, B.A. | ingested | 14 | 1 | 6 of 6 | 0 |
 | Anthropology, B.A. | ingested | 11 | 1 | 5 of 5 | 0 |
 | Art Education, B.F.A. | ingested | 7 | 1 | 21 of 21 | 0 |
-| Art History, B.A. | ingested | 14 | 1 | 6 of 6 | 0 |
+| Art History, B.A. | ingested | 15 | 1 | 6 of 6 | 0 |
 | Art Studio, B.A. | ingested | 12 | 1 | 9 of 9 | 0 |
-| Art Studio, B.F.A. | ingested | 17 | 7 | 64 of 64 | 0 |
+| Art Studio, B.F.A. | ingested | 18 | 7 | 64 of 64 | 0 |
 | Biochemistry and Molecular Biology, B.S. | ingested | 9 | 1 | 39 of 43 | 0 |
-| Biological Sciences, B.S. | ingested | 14 | 1 | 20 of 24 | 0 |
+| Biological Sciences, B.S. | ingested | 15 | 1 | 20 of 24 | 0 |
 | Biomedical Engineering, B.S. | ingested | 6 | 1 | 41 of 41 | 0 |
 | Broadcast Journalism, B.A.J.M.C. | ingested | 16 | 2 | 16 of 17 | 0 |
 | Business Economics, B.S.B.A. | ingested | 8 | 1 | 22 of 22 | 0 |
@@ -724,13 +724,13 @@ Source data retrieved through 2026-12-29.
 | Computer Information Systems, B.S. | ingested | 5 | 1 | 36 of 36 | 0 |
 | Computer Science, B.S.C.S. | ingested | 6 | 1 | 38 of 38 | 0 |
 | Criminology and Criminal Justice, B.A. | ingested | 12 | 1 | 23 of 23 | 0 |
-| Cyber Intelligence, B.S. | ingested | 8 | 1 | 37 of 38 | 0 |
+| Cyber Intelligence, B.S. | ingested | 9 | 1 | 37 of 38 | 0 |
 | Dance, B.A. | ingested | 20 | 2 | 22 of 22 | 0 |
-| Early Childhood Education, B.A. | ingested | 7 | 1 | 38 of 40 | 0 |
+| Early Childhood Education, B.A. | ingested | 5 | 1 | 42 of 44 | 0 |
 | Economics, B.A. | ingested | 12 | 1 | 10 of 10 | 0 |
 | Economics, B.S. | ingested | 12 | 1 | 11 of 11 | 0 |
 | Electrical Engineering, B.S.E. | ingested | 4 | 1 | 38 of 38 | 0 |
-| Elementary Education, B.A. | ingested | 7 | 1 | 32 of 32 | 0 |
+| Elementary Education, B.A. | ingested | 5 | 1 | 36 of 36 | 0 |
 | English, B.A. | ingested | 12 | 2 | 4 of 4 | 0 |
 | Environmental Science, B.S. | ingested | 8 | 1 | 33 of 37 | 0 |
 | Environmental Studies, B.A. | ingested | 10 | 1 | 5 of 5 | 0 |
@@ -738,22 +738,22 @@ Source data retrieved through 2026-12-29.
 | Psychology, B.A. | ingested | 14 | 1 | 6 of 6 | 0 |
 | Psychology, B.S. | ingested | 14 | 1 | 13 of 13 | 0 |
 | Finance, B.S.B.A. | ingested | 8 | 1 | 22 of 22 | 0 |
-| Geography, B.A. | ingested | 12 | 1 | 14 of 14 | 0 |
-| Geography, B.S. | ingested | 22 | 3 | 22 of 22 | 0 |
+| Geography, B.A. | ingested | 13 | 1 | 14 of 14 | 0 |
+| Geography, B.S. | ingested | 24 | 3 | 22 of 22 | 0 |
 | Geological Sciences, B.S. | ingested | 17 | 4 | 41 of 48 | 0 |
 | Global Studies, B.A. | ingested | 14 | 2 | 11 of 11 | 0 |
 | History, B.A. | ingested | 12 | 1 | 6 of 6 | 0 |
 | Hospitality Management, B.S. | ingested | 8 | 2 | 25 of 25 | 0 |
 | Information Science, B.S. | ingested | 9 | 1 | 16 of 16 | 0 |
 | Integrated Information Technology, B.S. | ingested | 5 | 1 | 41 of 41 | 0 |
-| Interdisciplinary Studies, BarSc. | ingested | 15 | 1 | 5 of 5 | 0 |
-| International Business, B.S.B.A. | ingested | 62 | 7 | 31 of 31 | 0 |
+| Interdisciplinary Studies, BarSc. | ingested | 16 | 1 | 5 of 5 | 0 |
+| International Business, B.S.B.A. | ingested | 73 | 7 | 31 of 31 | 0 |
 | International Studies, B.A. | ingested | 11 | 1 | 8 of 8 | 0 |
 | Journalism, B.A.J.M.C. | ingested | 16 | 2 | 16 of 17 | 0 |
 | Languages, Literatures & Cultures, B.A. | ingested | 96 | 13 | 86 of 86 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 12 | 2 | 30 of 30 | 0 |
-| Marine Science, B.S. | ingested | 41 | 6 | 41 of 43 | 0 |
+| Marine Science, B.S. | ingested | 42 | 6 | 42 of 44 | 0 |
 | Marketing, B.S.B.A. | ingested | 8 | 1 | 22 of 22 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 16 | 1 | 10 of 10 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
@@ -781,11 +781,11 @@ Source data retrieved through 2026-12-29.
 | Retailing, B.S. | ingested | 8 | 2 | 30 of 30 | 0 |
 | Risk Management and Insurance, B.S.B.A. | ingested | 8 | 1 | 21 of 21 | 0 |
 | Social Work, B.S.W. | ingested | 12 | 1 | 21 of 21 | 0 |
-| Sociology, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
-| Sociology, B.S. | ingested | 12 | 1 | 14 of 14 | 0 |
+| Sociology, B.A. | ingested | 13 | 1 | 7 of 7 | 0 |
+| Sociology, B.S. | ingested | 13 | 1 | 14 of 14 | 0 |
 | Sport and Entertainment Management, B.S. | ingested | 7 | 4 | 40 of 40 | 0 |
 | Statistics, B.S. | ingested | 12 | 2 | 27 of 27 | 0 |
-| Theatre, B.A. | ingested | 14 | 1 | 15 of 15 | 0 |
+| Theatre, B.A. | ingested | 15 | 1 | 15 of 15 | 0 |
 | Tourism Management, B.S. | ingested | 6 | 1 | 29 of 29 | 0 |
 | Visual Communications, B.A.J.M.C. | ingested | 16 | 2 | 17 of 17 | 0 |
 | Women's and Gender Studies, B.A. | ingested | 13 | 1 | 8 of 8 | 0 |
@@ -808,11 +808,11 @@ Source data retrieved through 2026-12-29.
 | African American Studies, B.A. | ingested | 14 | 1 | 6 of 6 | 0 |
 | Anthropology, B.A. | ingested | 11 | 1 | 5 of 5 | 0 |
 | Art Education, B.F.A. | ingested | 7 | 1 | 21 of 21 | 0 |
-| Art History, B.A. | ingested | 14 | 1 | 6 of 6 | 0 |
+| Art History, B.A. | ingested | 15 | 1 | 6 of 6 | 0 |
 | Art Studio, B.A. | ingested | 12 | 1 | 9 of 9 | 0 |
-| Art Studio, B.F.A. | ingested | 17 | 7 | 64 of 64 | 0 |
+| Art Studio, B.F.A. | ingested | 18 | 7 | 64 of 64 | 0 |
 | Biochemistry and Molecular Biology, B.S. | ingested | 9 | 1 | 43 of 45 | 0 |
-| Biological Sciences, B.S. | ingested | 14 | 1 | 22 of 24 | 0 |
+| Biological Sciences, B.S. | ingested | 15 | 1 | 22 of 24 | 0 |
 | Biomedical Engineering, B.S. | ingested | 6 | 1 | 41 of 41 | 0 |
 | Broadcast Journalism, B.A.J.M.C. | ingested | 16 | 2 | 17 of 17 | 0 |
 | Business Economics, B.S.B.A. | ingested | 8 | 1 | 22 of 22 | 0 |
@@ -826,11 +826,11 @@ Source data retrieved through 2026-12-29.
 | Computer Science, B.S.C.S. | ingested | 6 | 1 | 37 of 37 | 0 |
 | Criminology and Criminal Justice, B.A. | ingested | 12 | 1 | 19 of 19 | 0 |
 | Dance, B.A. | ingested | 20 | 2 | 22 of 22 | 0 |
-| Early Childhood Education, B.A. | ingested | 7 | 1 | 38 of 40 | 0 |
+| Early Childhood Education, B.A. | ingested | 5 | 1 | 42 of 44 | 0 |
 | Economics, B.A. | ingested | 12 | 1 | 10 of 10 | 0 |
 | Economics, B.S. | ingested | 12 | 1 | 11 of 11 | 0 |
 | Electrical Engineering, B.S.E. | ingested | 4 | 1 | 38 of 38 | 0 |
-| Elementary Education, B.A. | ingested | 7 | 1 | 32 of 32 | 0 |
+| Elementary Education, B.A. | ingested | 5 | 1 | 36 of 36 | 0 |
 | English, B.A. | ingested | 12 | 2 | 4 of 4 | 0 |
 | Environmental Science, B.S. | ingested | 8 | 1 | 33 of 37 | 0 |
 | Environmental Studies, B.A. | ingested | 10 | 1 | 5 of 5 | 0 |
@@ -838,8 +838,8 @@ Source data retrieved through 2026-12-29.
 | Psychology, B.A. | ingested | 14 | 1 | 6 of 6 | 0 |
 | Psychology, B.S. | ingested | 14 | 1 | 13 of 13 | 0 |
 | Finance, B.S.B.A. | ingested | 8 | 1 | 22 of 22 | 0 |
-| Geography, B.A. | ingested | 12 | 1 | 14 of 14 | 0 |
-| Geography, B.S. | ingested | 23 | 3 | 22 of 22 | 0 |
+| Geography, B.A. | ingested | 13 | 1 | 14 of 14 | 0 |
+| Geography, B.S. | ingested | 25 | 3 | 22 of 22 | 0 |
 | Geological Sciences, B.S. | ingested | 14 | 3 | 33 of 40 | 0 |
 | Global Studies, B.A. | ingested | 14 | 2 | 11 of 11 | 0 |
 | History, B.A. | ingested | 12 | 1 | 6 of 6 | 0 |
@@ -847,12 +847,12 @@ Source data retrieved through 2026-12-29.
 | Information Science, B.S. | ingested | 10 | 1 | 16 of 16 | 0 |
 | Integrated Information Technology, B.S. | ingested | 5 | 1 | 37 of 37 | 0 |
 | Interdisciplinary Studies, BarSc. | ingested | 14 | 1 | 7 of 7 | 0 |
-| International Business, B.S.B.A. | ingested | 61 | 7 | 35 of 35 | 0 |
+| International Business, B.S.B.A. | ingested | 71 | 7 | 35 of 35 | 0 |
 | International Studies, B.A. | ingested | 12 | 1 | 14 of 14 | 0 |
 | Journalism, B.A.J.M.C. | ingested | 16 | 2 | 17 of 17 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 12 | 2 | 30 of 30 | 0 |
-| Marine Science, B.S. | ingested | 36 | 6 | 41 of 43 | 0 |
+| Marine Science, B.S. | ingested | 37 | 6 | 42 of 44 | 0 |
 | Marketing, B.S.B.A. | ingested | 8 | 1 | 22 of 22 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 16 | 1 | 10 of 10 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
@@ -879,11 +879,11 @@ Source data retrieved through 2026-12-29.
 | Retailing, B.S. | ingested | 8 | 2 | 30 of 30 | 0 |
 | Risk Management and Insurance, B.S.B.A. | ingested | 8 | 1 | 21 of 21 | 0 |
 | Social Work, B.S.W. | ingested | 12 | 1 | 21 of 21 | 0 |
-| Sociology, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
-| Sociology, B.S. | ingested | 12 | 1 | 14 of 14 | 0 |
+| Sociology, B.A. | ingested | 13 | 1 | 7 of 7 | 0 |
+| Sociology, B.S. | ingested | 13 | 1 | 14 of 14 | 0 |
 | Sport and Entertainment Management, B.S. | ingested | 7 | 4 | 41 of 41 | 0 |
 | Statistics, B.S. | ingested | 12 | 2 | 27 of 27 | 0 |
-| Theatre, B.A. | ingested | 14 | 1 | 15 of 15 | 0 |
+| Theatre, B.A. | ingested | 15 | 1 | 15 of 15 | 0 |
 | Tourism Management, B.S. | ingested | 6 | 1 | 28 of 28 | 0 |
 | Visual Communications, B.A.J.M.C. | ingested | 16 | 2 | 17 of 17 | 0 |
 | Women's and Gender Studies, B.A. | ingested | 13 | 1 | 8 of 8 | 0 |
@@ -906,11 +906,11 @@ Source data retrieved through 2026-12-29.
 | African American Studies, B.A. | ingested | 14 | 1 | 6 of 6 | 0 |
 | Anthropology, B.A. | ingested | 11 | 1 | 5 of 5 | 0 |
 | Art Education, B.F.A. | ingested | 7 | 1 | 21 of 21 | 0 |
-| Art History, B.A. | ingested | 14 | 1 | 6 of 6 | 0 |
+| Art History, B.A. | ingested | 15 | 1 | 6 of 6 | 0 |
 | Art Studio, B.A. | ingested | 12 | 1 | 9 of 9 | 0 |
-| Art Studio, B.F.A. | ingested | 17 | 7 | 72 of 72 | 0 |
+| Art Studio, B.F.A. | ingested | 18 | 7 | 72 of 72 | 0 |
 | Biochemistry and Molecular Biology, B.S. | ingested | 9 | 1 | 43 of 45 | 0 |
-| Biological Sciences, B.S. | ingested | 14 | 1 | 22 of 24 | 0 |
+| Biological Sciences, B.S. | ingested | 15 | 1 | 22 of 24 | 0 |
 | Biomedical Engineering, B.S. | ingested | 6 | 1 | 41 of 41 | 0 |
 | Broadcast Journalism, B.A.J.M.C. | ingested | 14 | 1 | 17 of 17 | 0 |
 | Business Economics, B.S.B.A. | ingested | 8 | 1 | 22 of 22 | 0 |
@@ -924,11 +924,11 @@ Source data retrieved through 2026-12-29.
 | Computer Science, B.S.C.S. | ingested | 6 | 1 | 36 of 36 | 0 |
 | Criminology and Criminal Justice, B.A. | ingested | 12 | 1 | 19 of 19 | 0 |
 | Dance, B.A. | ingested | 20 | 2 | 22 of 22 | 0 |
-| Early Childhood Education, B.A. | ingested | 7 | 1 | 38 of 40 | 0 |
+| Early Childhood Education, B.A. | ingested | 5 | 1 | 42 of 44 | 0 |
 | Economics, B.A. | ingested | 12 | 1 | 10 of 10 | 0 |
 | Economics, B.S. | ingested | 12 | 1 | 11 of 11 | 0 |
 | Electrical Engineering, B.S.E. | ingested | 4 | 1 | 38 of 38 | 0 |
-| Elementary Education, B.A. | ingested | 7 | 1 | 32 of 32 | 0 |
+| Elementary Education, B.A. | ingested | 5 | 1 | 36 of 36 | 0 |
 | English, B.A. | ingested | 12 | 2 | 4 of 4 | 0 |
 | Environmental Science, B.S. | ingested | 8 | 1 | 33 of 37 | 0 |
 | Environmental Studies, B.A. | ingested | 9 | 1 | 25 of 28 | 0 |
@@ -936,8 +936,8 @@ Source data retrieved through 2026-12-29.
 | Experimental Psychology, B.A. | ingested | 14 | 1 | 6 of 6 | 0 |
 | Experimental Psychology, B.S. | ingested | 14 | 1 | 13 of 13 | 0 |
 | Finance, B.S.B.A. | ingested | 8 | 1 | 22 of 22 | 0 |
-| Geography, B.A. | ingested | 12 | 1 | 14 of 14 | 0 |
-| Geography, B.S. | ingested | 23 | 3 | 22 of 22 | 0 |
+| Geography, B.A. | ingested | 13 | 1 | 14 of 14 | 0 |
+| Geography, B.S. | ingested | 25 | 3 | 22 of 22 | 0 |
 | Geological Sciences, B.S. | ingested | 16 | 4 | 33 of 40 | 0 |
 | Global Studies, B.A. | ingested | 14 | 2 | 11 of 11 | 0 |
 | History, B.A. | ingested | 12 | 1 | 6 of 6 | 0 |
@@ -945,12 +945,12 @@ Source data retrieved through 2026-12-29.
 | Information Science, B.S. | ingested | 10 | 1 | 15 of 15 | 0 |
 | Integrated Information Technology, B.S. | ingested | 5 | 1 | 35 of 35 | 0 |
 | Interdisciplinary Studies, BarSc. | ingested | 14 | 1 | 7 of 7 | 0 |
-| International Business, B.S.B.A. | ingested | 61 | 7 | 35 of 35 | 0 |
+| International Business, B.S.B.A. | ingested | 71 | 7 | 35 of 35 | 0 |
 | International Studies, B.A. | ingested | 12 | 1 | 14 of 14 | 0 |
 | Journalism, B.A.J.M.C. | ingested | 14 | 1 | 17 of 17 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 12 | 2 | 30 of 30 | 0 |
-| Marine Science, B.S. | ingested | 34 | 6 | 44 of 46 | 0 |
+| Marine Science, B.S. | ingested | 34 | 6 | 45 of 47 | 0 |
 | Marketing, B.S.B.A. | ingested | 8 | 1 | 22 of 22 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 16 | 1 | 10 of 10 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
@@ -977,11 +977,11 @@ Source data retrieved through 2026-12-29.
 | Retailing, B.S. | ingested | 8 | 2 | 30 of 30 | 0 |
 | Risk Management and Insurance, B.S.B.A. | ingested | 8 | 1 | 21 of 21 | 0 |
 | Social Work, B.S.W. | ingested | 12 | 1 | 22 of 22 | 0 |
-| Sociology, B.A. | ingested | 12 | 1 | 7 of 7 | 0 |
-| Sociology, B.S. | ingested | 12 | 1 | 14 of 14 | 0 |
+| Sociology, B.A. | ingested | 13 | 1 | 7 of 7 | 0 |
+| Sociology, B.S. | ingested | 13 | 1 | 14 of 14 | 0 |
 | Sport and Entertainment Management, B.S. | ingested | 7 | 4 | 41 of 41 | 0 |
 | Statistics, B.S. | ingested | 12 | 2 | 27 of 27 | 0 |
-| Theatre, B.A. | ingested | 14 | 1 | 15 of 15 | 0 |
+| Theatre, B.A. | ingested | 15 | 1 | 15 of 15 | 0 |
 | Tourism Management, B.S. | ingested | 6 | 1 | 28 of 28 | 0 |
 | Visual Communications, B.A.J.M.C. | ingested | 14 | 1 | 17 of 17 | 0 |
 | Women's and Gender Studies, B.A. | ingested | 13 | 1 | 8 of 8 | 0 |

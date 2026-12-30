@@ -168,6 +168,26 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
             }
           }
         },
@@ -420,6 +440,20 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
             }
           }
         }
@@ -519,6 +553,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -556,6 +610,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -575,6 +649,20 @@
                   "places": {
                     "n": 2,
                     "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -779,6 +867,17 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "GFL"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -810,6 +909,20 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -825,7 +938,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this for students who still need it. Ask your advisor."
+                  "reason": "The major map lists this for students who still need it. See notes 5 and 8 there. Ask your advisor."
                 }
               ]
             },
@@ -896,21 +1009,6 @@
                   }
                 },
                 {
-                  "id": "course-in-second-major-if-needed",
-                  "label": "Course in Second Major, if needed",
-                  "hours": {
-                    "min": 0.0,
-                    "max": 3.0
-                  },
-                  "min_grade": "C",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map lists this for students who still need it. Ask your advisor."
-                },
-                {
                   "id": "ib-functional-course",
                   "label": "IB Functional Course",
                   "hours": {
@@ -927,6 +1025,21 @@
                   "places": {
                     "n": 1
                   }
+                },
+                {
+                  "id": "course-in-second-major-if-needed",
+                  "label": "Course in Second Major, if needed",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map lists this for students who still need it. See note 10 there. Ask your advisor."
                 }
               ]
             }
@@ -982,6 +1095,21 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "CHIN",
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -1001,6 +1129,26 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [],
                       "outcomes": [
@@ -1056,6 +1204,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -1071,7 +1239,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this for students who still need it. Ask your advisor."
+                  "reason": "The major map lists this for students who still need it. See note 5 there. Ask your advisor."
                 }
               ]
             },
@@ -1175,6 +1343,21 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "CHIN",
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -1194,6 +1377,20 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -1238,6 +1435,21 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "CHIN",
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -1253,7 +1465,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this for students who still need it. Ask your advisor."
+                  "reason": "The major map lists this for students who still need it. See note 4 there. Ask your advisor."
                 }
               ]
             },
@@ -1286,21 +1498,6 @@
                   "places": {
                     "n": 1
                   }
-                },
-                {
-                  "id": "course-in-second-major-if-needed.2",
-                  "label": "Course in Second Major, if needed",
-                  "hours": {
-                    "min": 0.0,
-                    "max": 3.0
-                  },
-                  "min_grade": "C",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 },
                 {
                   "id": "ib-functional",
@@ -1355,6 +1552,21 @@
                   "places": {
                     "n": 1
                   }
+                },
+                {
+                  "id": "course-in-second-major-if-needed.2",
+                  "label": "Course in Second Major, if needed",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map lists this for students who still need it. See note 9 there. Ask your advisor."
                 }
               ]
             }
@@ -1397,6 +1609,26 @@
                   "places": {
                     "n": 3,
                     "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [],
                       "outcomes": [
@@ -1553,7 +1785,22 @@
                       "ranges": [
                         {
                           "subject": "FREN",
-                          "min_number": 101,
+                          "min_number": 300,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "FREN",
+                          "min_number": 300,
                           "max_number": 999
                         }
                       ],
@@ -1673,7 +1920,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this for students who still need it. Ask your advisor."
+                  "reason": "The major map lists this for students who still need it. See notes 9 and 10 there. Ask your advisor."
                 },
                 {
                   "id": "ib-functional-course.2",
@@ -1780,6 +2027,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -1817,6 +2084,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -1836,6 +2123,20 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -1995,6 +2296,17 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "GFL"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -2010,7 +2322,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this for students who still need it. Ask your advisor."
+                  "reason": "The major map lists this for students who still need it. See note 5 there. Ask your advisor."
                 },
                 {
                   "id": "foreign-language-or-elective.2",
@@ -2040,6 +2352,20 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 }
@@ -2057,21 +2383,6 @@
               ],
               "type": "all",
               "children": [
-                {
-                  "id": "course-in-second-major-if-needed.3",
-                  "label": "Course in Second Major, if needed",
-                  "hours": {
-                    "min": 0.0,
-                    "max": 3.0
-                  },
-                  "min_grade": "C",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map lists this for students who still need it. Ask your advisor."
-                },
                 {
                   "id": "ib-functional.2",
                   "label": "IB Functional",
@@ -2125,6 +2436,21 @@
                   "places": {
                     "n": 1
                   }
+                },
+                {
+                  "id": "course-in-second-major-if-needed.3",
+                  "label": "Course in Second Major, if needed",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map lists this for students who still need it. See note 8 there. Ask your advisor."
                 }
               ]
             }
@@ -2213,6 +2539,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -2250,6 +2596,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -2269,6 +2635,20 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -2428,6 +2808,17 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "GFL"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -2443,7 +2834,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this for students who still need it. Ask your advisor."
+                  "reason": "The major map lists this for students who still need it. See note 4 there. Ask your advisor."
                 },
                 {
                   "id": "foreign-language-or-elective.3",
@@ -2461,6 +2852,20 @@
                   "places": {
                     "n": 2,
                     "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -2510,7 +2915,7 @@
                 },
                 {
                   "id": "course-in-second-major-if-needed.4",
-                  "label": "Course in Second Major, if needed",
+                  "label": "Course in Second Major",
                   "hours": {
                     "min": 0.0,
                     "max": 3.0
@@ -2521,7 +2926,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this for students who still need it. Ask your advisor."
+                  "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. See note 7 there. Ask your advisor."
                 },
                 {
                   "id": "ib-regional-course.4",
@@ -2613,6 +3018,21 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "ARAB",
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -2650,6 +3070,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -2669,6 +3109,26 @@
                   "places": {
                     "n": 2,
                     "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [],
                       "outcomes": [
@@ -2743,6 +3203,20 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -2860,6 +3334,21 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "ARAB",
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -2875,7 +3364,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this for students who still need it. Ask your advisor."
+                  "reason": "The major map lists this for students who still need it. See note 4 there. Ask your advisor."
                 },
                 {
                   "id": "arabic-language.3",
@@ -2893,6 +3382,21 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "ARAB",
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -2942,6 +3446,24 @@
                   }
                 },
                 {
+                  "id": "ib-thematic-course.6",
+                  "label": "IB Thematic Course",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it. See note 8 there.",
+                  "places": {
+                    "n": 1
+                  }
+                },
+                {
                   "id": "course-in-second-major.2",
                   "label": "Course in Second Major",
                   "hours": {
@@ -2970,25 +3492,21 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
-                  }
-                },
-                {
-                  "id": "ib-thematic-course.6",
-                  "label": "IB Thematic Course",
-                  "hours": {
-                    "min": 3.0,
-                    "max": 3.0
-                  },
-                  "min_grade": "C",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it. See note 8 there.",
-                  "places": {
-                    "n": 1
                   }
                 }
               ]
@@ -3050,6 +3568,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "PORT",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "SPAN",
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -3069,6 +3607,26 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [],
                       "outcomes": [
@@ -3124,6 +3682,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -3143,6 +3721,26 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [],
                       "outcomes": [
@@ -3362,6 +3960,26 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "PORT",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "SPAN",
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     }
                   }
                 },
@@ -3377,7 +3995,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map lists this for students who still need it. Ask your advisor."
+                  "reason": "The major map lists this for students who still need it. See note 5 there. Ask your advisor."
                 },
                 {
                   "id": "portuguese-or-spanish-language-or-elective",
@@ -3395,6 +4013,20 @@
                   "places": {
                     "n": 1,
                     "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -3443,38 +4075,6 @@
                   }
                 },
                 {
-                  "id": "course-in-second-major.3",
-                  "label": "Course in Second Major",
-                  "hours": {
-                    "min": 3.0,
-                    "max": 3.0
-                  },
-                  "min_grade": "C",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it. See note 9 there.",
-                  "places": {
-                    "n": 1,
-                    "filter": {
-                      "courses": [],
-                      "ranges": [
-                        {
-                          "min_number": 101,
-                          "max_number": 999
-                        }
-                      ],
-                      "outcomes": [],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    }
-                  }
-                },
-                {
                   "id": "ib-functional-course.5",
                   "label": "IB Functional course (2 courses)",
                   "hours": {
@@ -3508,6 +4108,52 @@
                   "reason": "The major map names this slot but not the courses that fill it. See note 8 there.",
                   "places": {
                     "n": 1
+                  }
+                },
+                {
+                  "id": "course-in-second-major.3",
+                  "label": "Course in Second Major",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it. See note 9 there.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
                   }
                 }
               ]
@@ -4716,11 +5362,7 @@
             "max": 15.0
           }
         }
-      ],
-      "total_hours": {
-        "min": 122.0,
-        "max": 122.0
-      }
+      ]
     },
     {
       "node_ids": [
@@ -5298,11 +5940,7 @@
             "max": 15.0
           }
         }
-      ],
-      "total_hours": {
-        "min": 122.0,
-        "max": 122.0
-      }
+      ]
     },
     {
       "node_ids": [
@@ -5898,11 +6536,7 @@
             "max": 19.0
           }
         }
-      ],
-      "total_hours": {
-        "min": 122.0,
-        "max": 122.0
-      }
+      ]
     },
     {
       "node_ids": [
@@ -6498,11 +7132,7 @@
             "max": 18.0
           }
         }
-      ],
-      "total_hours": {
-        "min": 122.0,
-        "max": 122.0
-      }
+      ]
     },
     {
       "node_ids": [
@@ -7085,11 +7715,7 @@
             "max": 16.0
           }
         }
-      ],
-      "total_hours": {
-        "min": 122.0,
-        "max": 122.0
-      }
+      ]
     },
     {
       "node_ids": [
@@ -7679,11 +8305,7 @@
             "max": 16.0
           }
         }
-      ],
-      "total_hours": {
-        "min": 122.0,
-        "max": 122.0
-      }
+      ]
     }
   ],
   "sources": [

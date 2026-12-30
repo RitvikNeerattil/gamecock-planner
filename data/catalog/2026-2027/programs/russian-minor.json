@@ -26,32 +26,82 @@
       "type": "all",
       "children": [
         {
-          "id": "russ-201",
-          "label": "RUSS 201",
-          "hours": {
-            "min": 3.0,
-            "max": 3.0
-          },
+          "id": "placement",
+          "label": "RUSS 201 and RUSS 202",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "RUSS 201"
-        },
-        {
-          "id": "russ-202",
-          "label": "RUSS 202",
-          "hours": {
-            "min": 3.0,
-            "max": 3.0
-          },
-          "optional": false,
-          "co_satisfy": false,
-          "fallback": false,
-          "source_ids": [],
-          "type": "course",
-          "course": "RUSS 202"
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "take-russ-201-and-russ-202",
+              "label": "RUSS 201 and RUSS 202",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "russ-201",
+                  "label": "RUSS 201",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "RUSS 201"
+                },
+                {
+                  "id": "russ-202",
+                  "label": "RUSS 202",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "RUSS 202"
+                }
+              ]
+            },
+            {
+              "id": "after-placement",
+              "label": "Higher courses after placement",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": true,
+              "source_ids": [],
+              "note": "For students who placed out of RUSS 201 and RUSS 202.",
+              "type": "credits",
+              "required_hours": 6.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [
+                  {
+                    "subject": "RUSS",
+                    "min_number": 300,
+                    "max_number": 599
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
         },
         {
           "id": "russ-280",
