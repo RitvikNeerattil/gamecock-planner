@@ -61,7 +61,11 @@ class Entry:
 class Search:
     """Every feasible assignment, scored on every objective level except the tie-break."""
 
-    def __init__(self, programs, records, courses, core, regs, attested=(), choices=()):
+    def __init__(
+        self, programs, records, courses, core, regs, attested=(), choices=(), approved=False
+    ):
+        # The best case: every open grade and every rule nobody can read is accepted.
+        self.approved = approved
         self.programs = [p.model_dump(mode="json", exclude_none=True) for p in programs]
         self.records = {r.id: r for r in records}
         self.courses = {c.code: c for c in courses}
@@ -113,14 +117,14 @@ class Search:
         """None for a pass that does not say whether it reaches a C."""
         if r.status == "in_progress" or leaf.minimum is None:
             return True
-        return {"A": True, "TA": True, "D": False, "S": None}[r.grade]
+        return {"A": True, "TA": True, "D": False, "S": self.approved or None}[r.grade]
 
     def accepts(self, leaf, r):
         return self.selects(leaf, r) and self.grade_ok(leaf, r) is True
 
     def undecidable(self, e):
         if e.type == "manual":
-            return True
+            return not self.approved
         if e.type == "attest":
             return e.key not in self.attested
         if e.group:
@@ -215,6 +219,36 @@ class Search:
         )
         return sum(parts[: s["n"]] if e.type == "any" else parts, ZERO)
 
+    def published(self, group, active):
+        """A group's hours. An accepted rule inside it may hide some, so nothing is known."""
+        hidden = self.approved and any(
+            group.key in self.entries[k].above
+            and self.entries[k].type == "manual"
+            and not (self.entries[k].optional or self.entries[k].reuse)
+            for k in active
+        )
+        return 0 if hidden else group.spec["hours"]["min"]
+
+    def finished(self, active, chosen):
+        """Whether nothing is left to take in any program."""
+        score = self.score(active, chosen)
+        if score is None or any(score[1:5]):
+            return False
+        for k in active:
+            e = self.entries[k]
+            if e.type == "attest" and not e.optional and k not in self.attested:
+                return False
+        for p in self.programs:
+            used = {i for i, keys in chosen.items() if any(self.counts(p, k) for k in keys)}
+            away = any(r.origin == "transfer" for r in self.records.values())
+            here = self.hours({i for i in used if self.records[i].origin == "usc"})
+            if p["kind"] == "major" and not away and here < Fraction(p["total_hours"]["min"]) / 4:
+                return False
+        return True
+
+    def counts(self, p, key):
+        return self.entries[key].pid == p["id"] and not self.entries[key].prereq
+
     def score(self, active, chosen):
         """None when infeasible. ``chosen`` maps a record to the leaves it fills."""
         ids = {leaf.key: set() for leaf in self.leaves}
@@ -247,7 +281,7 @@ class Search:
                             if "hours" in self.entries[a].spec:
                                 near = [x for x in own if a in x.above and x is not leaf]
                                 inside = set().union(*(ids[x.key] for x in near if not x.reuse))
-                                minimum = self.entries[a].spec["hours"]["min"]
+                                minimum = self.published(self.entries[a], active)
                                 need = max(need, minimum - self.hours(inside))
                     if any(self.hours(got) - self.hours({i}) >= need for i in got):
                         return None
@@ -283,8 +317,9 @@ class Search:
                 inside = {x.key for x in everything if e.key in x.above and not x.reuse}
                 got = set().union(*(ids[k] for k in inside & ids.keys()), set())
                 rest = sum((v for k, v in (left | free).items() if k in inside), ZERO)
-                left[e.key] = max(ZERO, e.spec["hours"]["min"] - self.hours(got) - rest)
+                left[e.key] = max(ZERO, self.published(e, active) - self.hours(got) - rest)
             work += sum(left.values(), ZERO)
+            short += sum(free.values(), ZERO)
 
             def scope(component, everything=everything, left=left):
                 keys = [x.key for x in everything if x.degree and x.component == component]
@@ -359,15 +394,17 @@ class Search:
             len(list(self.uses(r))) for r in self.records.values()
         )
 
-    def best(self):
+    def layouts(self):
         options = [list(self.uses(r)) for r in self.records.values()]
-        return max(
-            score
-            for active in self.activations()
-            for picks in product(*options)
-            if (score := self.score(active, dict(zip(self.records, picks, strict=True))))
-            is not None
-        )
+        for active in self.activations():
+            for picks in product(*options):
+                yield active, dict(zip(self.records, picks, strict=True))
+
+    def best(self):
+        return max(score for x in self.layouts() if (score := self.score(*x)) is not None)
+
+    def can_finish(self):
+        return any(self.finished(*x) for x in self.layouts())
 
 
 @st.composite
@@ -539,7 +576,8 @@ def test_solver_matches_exhaustive_search(case):
     picked = {"attested": attested, "choices": choices}
     problem = Problem(normalize(*setup(programs, records, courses, core=core, regs=regs, **picked)))
     solution = solve(problem)
-    check(problem, solution, evaluate(problem, solution))
+    result = evaluate(problem, solution)
+    check(problem, solution, result)
 
     chosen = {r.id: set() for r in records}
     for k, units in solution.selected.items():
@@ -550,3 +588,9 @@ def test_solver_matches_exhaustive_search(case):
     assert all(frozenset(keys) in options[i] for i, keys in chosen.items())
     assert solution.active in search.activations()
     assert search.score(solution.active, chosen) == search.best()
+
+    # "Only an advisor decision is left" must be true, and must not be missed.
+    ideal = Search(programs, records, courses, core, regs, attested, choices, approved=True)
+    if ideal.size() <= 20_000:
+        no_work = all(p.status not in ("partial", "not_started") for p in result.programs)
+        assert no_work == ideal.can_finish()
