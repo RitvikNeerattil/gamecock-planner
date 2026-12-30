@@ -95,7 +95,7 @@ thead th { color: var(--muted); font-size: 0.875rem; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-a .icon { margin-left: 0.25em; font-size: 0.8em; }
+a .icon { font-size: 0.8em; }
 
 .code { font-family: var(--mono); font-size: 0.9375em; font-weight: 600; white-space: nowrap; }
 .muted { color: var(--muted); font-size: 0.875rem; font-weight: 400; }
@@ -499,7 +499,7 @@ main > [aria-busy] { display: grid; gap: 2.5rem; }
 
 .react-flow__edge-path { stroke: var(--border); stroke-width: 1.5; }
 .edge-either .react-flow__edge-path { stroke-dasharray: 2 4; stroke-linecap: round; }
-.edge-coreq .react-flow__edge-path { stroke-dasharray: 9 5; }
+.edge-same-term .react-flow__edge-path { stroke-dasharray: 9 5; }
 .edge-near .react-flow__edge-path { stroke: var(--accent); stroke-width: 2.5; }
 .react-flow__edge-text { fill: var(--text); font-size: 0.75rem; font-weight: 600; }
 .react-flow__edge-textbg { fill: var(--surface); }
@@ -512,7 +512,7 @@ main > [aria-busy] { display: grid; gap: 2.5rem; }
 .legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; padding-top: 0.5rem; color: var(--muted); font-size: 0.875rem; }
 .line { display: inline-block; width: 2rem; margin-right: 0.5rem; vertical-align: middle; border-top: 2px solid var(--border); }
 .line-either { border-top-style: dotted; }
-.line-coreq { border-top-style: dashed; }
+.line-same-term { border-top-style: dashed; }
 
 .graph-table tbody th { font-weight: 400; }
 .graph-table .selected { background: var(--progress-bg); }

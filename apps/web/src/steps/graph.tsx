@@ -319,7 +319,7 @@ export function GraphStep() {
                   <ul className="legend" aria-label="Lines in the graph">
                     <li><i className="line" aria-hidden="true" />Needed first</li>
                     <li><i className="line line-either" aria-hidden="true" />One of several is enough</li>
-                    <li><i className="line line-coreq" aria-hidden="true" />Corequisite, same term is fine</li>
+                    <li><i className="line line-same-term" aria-hidden="true" />Same term is fine</li>
                     <li>“+1 rule” marks a rule without a line, shown in the course details</li>
                   </ul>
                 </>

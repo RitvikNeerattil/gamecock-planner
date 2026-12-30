@@ -33,8 +33,11 @@ function CourseBox({ data: { course } }: NodeProps<CourseNode>) {
 
 const nodeTypes = { course: CourseBox };
 
-/** Large enough to read. The whole degree does not fit at this size, so "fit view" is one click. */
-const READABLE = { x: 16, y: 16, zoom: 0.85 };
+/**
+ * Large enough to read. The whole degree does not fit at this size, so "fit view" is one click.
+ * The left margin keeps the first column clear of the zoom buttons.
+ */
+const READABLE = { x: 72, y: 16, zoom: 0.85 };
 
 /** Bring the selected course into the middle, also when it was picked from the details. */
 function FollowSelection({ at }: { at: { x: number; y: number } | undefined }) {
@@ -84,18 +87,19 @@ export default function GraphCanvas({ graph, courses, selected, onSelect }: {
       .map((edge): Edge => {
         const near = edge.source === selected || edge.target === selected;
         const either = alternatives.get(key(edge))! > 1;
+        // Short, to fit between two columns. The line style shows the rest.
         const label = [
           edge.kind === "corequisite" && "Corequisite",
-          either && "one of several",
           edge.min_grade && `${edge.min_grade} or better`,
-          edge.concurrent && edge.kind === "prerequisite" && "same term allowed",
+          edge.concurrent && edge.kind === "prerequisite" && "same term",
         ].filter(Boolean).join(", ");
         return {
           id: `${edge.kind}/${edge.group}/${edge.source}/${edge.target}`,
           source: edge.source,
           target: edge.target,
           className: [
-            edge.kind === "corequisite" ? "edge-coreq" : either ? "edge-either" : "",
+            either ? "edge-either"
+              : edge.kind === "corequisite" || edge.concurrent ? "edge-same-term" : "",
             chain && !(chain.has(edge.source) && chain.has(edge.target)) ? "dimmed" : "",
             near ? "edge-near" : "",
           ].filter(Boolean).join(" "),
