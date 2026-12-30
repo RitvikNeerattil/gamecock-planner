@@ -7,7 +7,7 @@ only proposes a plan. ``review.py`` audits it again before anyone sees it.
 import math
 import re
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import pairwise
 
 from ortools.sat.python import cp_model as cp
@@ -33,7 +33,7 @@ MENTION = re.compile(r"\b[A-Z]{4} \d{3}[A-Z]{0,2}\b")
 SUMMER_ONLY = "is offered only in summer, and this plan has no summer terms"
 SOLVED = (cp.OPTIMAL, cp.FEASIBLE)
 SEARCH_LIMIT = 4.0
-POLISH_LIMIT = 2.0
+POLISH_LIMIT = 1.0
 AUDIT_LIMIT = 5.0
 # Weights that keep the parts of `effort` strictly in order.
 HOUR_TICK = 10**6
@@ -381,6 +381,8 @@ class Answer:
     values: list[int]
     objective: float = 0.0
     bound: float = 0.0
+    gap: int = 0
+    """How far from the best answer the search was allowed to stop."""
 
     @property
     def found(self) -> bool:
@@ -389,7 +391,7 @@ class Answer:
     @property
     def least(self) -> int:
         """A whole number that no answer is below. The solver reports large ones inexactly."""
-        if self.status == cp.OPTIMAL:
+        if self.status == cp.OPTIMAL and not self.gap:
             return round(self.objective)
         return max(0, math.floor(self.bound)) if self.found else 0
 
@@ -403,32 +405,39 @@ def _solver(limit: float, seed: int = 0) -> cp.CpSolver:
     return solver
 
 
-def _solve(model: cp.CpModel, limit: float) -> Answer:
-    """A search that is usually quick can stall on one seed, and which one differs between
+def _solve(model: cp.CpModel, limit: float, *, gap: int = 0) -> Answer:
+    """``gap`` accepts any answer that is provably within it of the best one.
+
+    A search that is usually quick can stall on one seed, and which one differs between
     machines. So a short try is followed by longer ones that start elsewhere. The seeds are
     fixed, so the same request still gets the same plan."""
     best = Answer(cp.UNKNOWN, [])
     for seed, share in enumerate((0.15, 0.25, 0.6)):
         solver = _solver(limit * share, seed)
+        solver.parameters.absolute_gap_limit = gap
         status = solver.solve(model)
         if status in SOLVED:
             answer = Answer(
                 status,
                 list(solver.response_proto.solution),
                 solver.objective_value,
-                solver.best_objective_bound,
+                max(solver.best_objective_bound, best.bound),
+                gap,
             )
             if not best.found or answer.objective < best.objective:
                 best = answer
+            else:
+                best = replace(best, bound=answer.bound)
+            _hint(model, best.values)
         if status in (cp.OPTIMAL, cp.INFEASIBLE):
             return best if best.found else Answer(status, [])
     return best
 
 
-def _keep(plan: _Plan, values: list[int]) -> None:
-    plan.m.clear_hints()  # type: ignore[no-untyped-call]
+def _hint(model: cp.CpModel, values: list[int]) -> None:
+    model.clear_hints()  # type: ignore[no-untyped-call]
     for i, value in enumerate(values):
-        plan.m.add_hint(plan.m.get_int_var_from_proto_index(i), value)
+        model.add_hint(model.get_int_var_from_proto_index(i), value)
 
 
 def _read(plan: _Plan, values: list[int], terms: tuple[TermLabel, ...]) -> Placed:
@@ -480,7 +489,7 @@ def _start_on_the_map(plan: _Plan, values: list[int]) -> None:
         if values[row[-1].index]:
             for t, var in enumerate(row):
                 hint[var.index] = int(t >= k)
-    _keep(plan, hint)
+    _hint(plan.m, hint)
 
 
 def least_short(pool: Pool, prefs: PlanPreferences) -> int:
@@ -511,6 +520,7 @@ def finished(problem: Problem) -> Assignment | None:
     if not answer.found:
         return None
     model.m.add(gaps <= round(answer.objective))
+    model.m.clear_hints()  # type: ignore[no-untyped-call]
     return model.optimize(AUDIT_LIMIT, work_only=True)
 
 
@@ -521,7 +531,8 @@ def search(
     strict = True
     need = _Plan(pool, prefs, None)
     need.m.minimize(need.effort())
-    answer = _solve(need.m, SEARCH_LIMIT)
+    # Only the hours matter here. The choice between equal hours is made with the terms.
+    answer = _solve(need.m, SEARCH_LIMIT, gap=HOUR_TICK - 1)
     if answer.status == cp.INFEASIBLE:
         # Published block hours that do not add up are reported, not treated as impossible.
         strict = False
@@ -531,7 +542,7 @@ def search(
         if answer.found:
             need.m.add(add_up(need.shortfalls) <= round(answer.objective))
             need.m.minimize(need.effort())
-            answer = _solve(need.m, SEARCH_LIMIT)
+            answer = _solve(need.m, SEARCH_LIMIT, gap=HOUR_TICK - 1)
     if answer.status == cp.INFEASIBLE:
         named = blockers(pool, prefs, None, short=None) if explain else ()
         return Outcome(
@@ -545,19 +556,23 @@ def search(
     substituted = round(answer.objective) // SUBSTITUTION
     chosen = {rid: answer.values[v.index] for rid, v in need.taken.items()}
 
-    hours = least % SUBSTITUTION // HOUR_TICK
-    if pool.substitutes == "added" or answer.status != cp.OPTIMAL:
-        # Then the fewest hours are not part of what was just proven.
-        _keep(need, answer.values)
-        need.m.minimize(need.total())
-        hours = _solve(need.m, SEARCH_LIMIT).least
     locks = [terms.index(i.lock.term) + 1 for i in pool.items.values() if i.lock]
     records = tuple(pool.base.records.values())
-    count, room = 0, 0
-    while count < len(terms) and (room < hours or count < max(locks, default=0)):
-        limit = limit_for(terms[count], prefs) * SCALE
-        room += max(0, limit - current_load(records, terms[count]))
-        count += 1
+
+    def terms_for(hours: int) -> int:
+        count, room = 0, 0
+        while count < len(terms) and (room < hours or count < max(locks, default=0)):
+            limit = limit_for(terms[count], prefs) * SCALE
+            room += max(0, limit - current_load(records, terms[count]))
+            count += 1
+        return count
+
+    # Without substitutions, the least effort also proves the fewest hours.
+    count = terms_for(0 if substituted or pool.substitutes == "added" else least // HOUR_TICK)
+    if count < terms_for(sum(need.pool.items[r].load for r, x in chosen.items() if x)):
+        _hint(need.m, answer.values)
+        need.m.minimize(need.total())
+        count = max(count, terms_for(_solve(need.m, SEARCH_LIMIT).least))
     proven = True
     for used in range(max(count, 1), len(terms) + 1):
         plan = _Plan(pool, prefs, terms[:used], strict=strict)
@@ -573,13 +588,17 @@ def search(
         effort = plan.effort()
         plan.m.add(effort >= least)
         plan.m.minimize(effort)
-        answer = _solve(plan.m, SEARCH_LIMIT)
+        answer = _solve(plan.m, SEARCH_LIMIT, gap=HOUR_TICK - 1)
         if answer.status == cp.INFEASIBLE:
             continue
         if not answer.found:
             proven = False
             continue
         # The plan is valid from here on. The rest makes it better within a small limit.
+        if answer.status == cp.OPTIMAL:
+            better = _solve(plan.m, POLISH_LIMIT)
+            if better.found and better.objective <= answer.objective:
+                answer = better
         values = answer.values
         plan.m.add(effort <= round(answer.objective))
         for goal in (plan.out_of_order, plan.distance, plan.peak):
@@ -587,7 +606,7 @@ def search(
             if goal == plan.distance:
                 _start_on_the_map(plan, values)
             else:
-                _keep(plan, values)
+                _hint(plan.m, values)
             plan.m.minimize(expression)
             answer = _solve(plan.m, POLISH_LIMIT)
             if answer.found:
