@@ -46,7 +46,6 @@ class Model:
         # Always-required named courses of the majors, or of the minors when there is no major.
         self.named: list[cp.LinearExpr] = []
         self.gaps: dict[str, cp.LinearExpr] = {}
-        self.place_gaps: dict[str, cp.IntVar] = {}
         self.policy_gaps: list[tuple[cp.IntVar, int, bool]] = []
         self.free_gaps: dict[str, cp.IntVar] = {}
         self.block_gaps: dict[str, cp.IntVar] = {}
@@ -366,12 +365,7 @@ class Model:
                 self.m.add(count <= s.places)
                 real = [v for unit, v in pairs if self.problem.reserved.keys().isdisjoint(unit.ids)]
                 self.m.add(add_up(real) <= s.assumable)
-                # Two courses of three hours fill two places, but not seven hours.
-                hours = add_up(unit.hours * v for unit, v in pairs)
-                self.gaps[k] = self.place_gaps[k] = self._positive(
-                    s.demand // s.places * (s.places * active - count),
-                    s.demand * active - hours,
-                )
+                self.gaps[k] = s.demand // s.places * (s.places * active - count)
         if n.fallback:
             self.substitutions.append(-active)
 

@@ -65,7 +65,9 @@ def shortfalls(model: Model) -> list[cp.IntVar]:
             if s.places:
                 filled = add_up(v for _, v in model.vars[k])
                 model.m.add(filled == s.places * model.active[k])
-                model.m.add(model.place_gaps[k] == 0)
+                # Two courses of three hours fill two places, but not seven hours.
+                hours = add_up(unit.hours * v for unit, v in model.vars[k])
+                model.m.add(hours >= s.demand * model.active[k])
             continue
         if not isinstance(s.node, AllNode | AnyNode):
             model.m.add(model.complete[k] >= model.active[k])
@@ -447,9 +449,14 @@ def _hint(model: cp.CpModel, values: list[int]) -> None:
 def _read(plan: _Plan, values: list[int], terms: tuple[TermLabel, ...]) -> Placed:
     placed = []
     for rid, row in plan.by.items():
+        item = plan.pool.items[rid]
+        used = any(values[v.index] for v in plan.by_record[rid].values())
+        if item.leaf and not item.lock and not used:
+            # A plan found at the time limit can still hold a choice from another path.
+            continue
         t = next((i for i, v in enumerate(row) if values[v.index]), None)
         if t is not None:
-            placed.append((plan.pool.items[rid], terms[t]))
+            placed.append((item, terms[t]))
     return tuple(placed)
 
 
