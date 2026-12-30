@@ -1,6 +1,6 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from typing import Literal
+from typing import Literal, cast
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -18,6 +18,7 @@ from gamecock.http.audit import router as audit_router
 from gamecock.http.catalog import router as catalog_router
 from gamecock.http.errors import ErrorDetail, error_response
 from gamecock.http.graph import router as graph_router
+from gamecock.http.limits import Limits, Refused
 from gamecock.http.middleware import HTTPPolicy
 from gamecock.http.plan import router as plan_router
 from gamecock.http.transcripts import router as transcript_router
@@ -58,6 +59,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # Register HTTP policy outside CORS so it also covers preflights.
     app.add_middleware(HTTPPolicy)
     app.state.catalog = repository
+    app.state.limits = Limits(config.forwarded_hops, config.solvers)
     app.include_router(transcript_router)
     app.include_router(audit_router)
     app.include_router(plan_router)
@@ -74,6 +76,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 dict(error.headers or {}),
             )
         return error_response(500, "internal-error", "Internal server error")
+
+    @app.exception_handler(Refused)
+    async def refused(_request: Request, error: Exception) -> JSONResponse:
+        return cast(Refused, error).response()
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(_request: Request, _error: Exception) -> JSONResponse:

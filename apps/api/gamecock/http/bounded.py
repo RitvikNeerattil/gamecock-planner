@@ -1,4 +1,5 @@
-"""Stop reading a JSON body once it is larger than any real request."""
+"""The JSON routes that compute something: count each request against its sender, and stop
+reading a body once it is larger than any real request."""
 
 from collections.abc import Callable, Coroutine
 from typing import Any
@@ -8,6 +9,7 @@ from fastapi.routing import APIRoute
 from starlette.types import Message
 
 from gamecock.http.errors import error_response
+from gamecock.http.limits import charge
 
 # 200 course records take about 80 KB.
 MAX_JSON_BYTES = 512 * 1024
@@ -18,6 +20,7 @@ class BoundedRoute(APIRoute):
         handler = super().get_route_handler()
 
         async def bounded(request: Request) -> Response:
+            charge(request, "compute")
             size = 0
 
             async def receive() -> Message:

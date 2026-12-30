@@ -9,7 +9,7 @@ from gamecock.domain.student import GraphRequest
 from gamecock.graph import build
 from gamecock.http.bounded import BoundedRoute
 from gamecock.http.catalog import load_catalog
-from gamecock.http.errors import ErrorDetail, error_response
+from gamecock.http.errors import error_response, errors
 
 router = APIRouter(route_class=BoundedRoute)
 
@@ -18,7 +18,7 @@ router = APIRouter(route_class=BoundedRoute)
     "/api/v1/graph",
     response_model=PrereqGraph,
     operation_id="buildGraph",
-    responses={status: {"model": ErrorDetail} for status in (413, 422, 500, 503)},
+    responses=errors(413, 422, 429, 500, 503),
 )
 def _post(body: GraphRequest, request: Request) -> PrereqGraph | JSONResponse:
     catalog = load_catalog(request, body.year)

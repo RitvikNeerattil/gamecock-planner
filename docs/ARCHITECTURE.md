@@ -264,6 +264,7 @@ The student reviews and can correct the parsed list before the audit.
 - **Caching.** Catalog `GET` routes send `Cache-Control: public, max-age=300`. Errors and every `POST` send `no-store`.
 - **Unknown values.** An unknown year is 422 `unknown-year` on every route, an unknown program or course is 404.
 - **Size limits.** The JSON `POST` routes stop reading a body at 512 KB and answer 413. Text, lists and page sizes in every request have a maximum.
+- **Request limits.** Each address may send 30 transcripts, and 120 audits, plans, checks and graphs, at once. Both refill within a minute. Beyond that the answer is 429 `too-many-requests`. Audits and plans also share a fixed number of solver places. A request waits up to 10 seconds for one, with at most 31 others, and otherwise gets 503 `planner-busy`. One that leaves gives up its turn. Both answers carry `Retry-After`.
 
 TypeScript types are generated from the OpenAPI document. CI fails if they are out of date.
 
@@ -276,7 +277,8 @@ TypeScript types are generated from the OpenAPI document. CI fails if they are o
 - `Cache-Control: no-store` on every student-data response. Strict CSP, no third-party scripts, no analytics.
 - Course search and detail are `GET` routes, so what is typed there is in a URL. They are for looking up one course. The web app must not send them a transcript's course list, and the access log leaves out paths and query values.
 - Student state stays in browser memory. Closing the tab clears it.
-- Per-IP rate limit on parse, audit and plan.
+- Per-address rate limit on every costly route (`http/limits.py`). Counts are kept in memory, per process, for at most 10,000 addresses. An address is dropped at the first limited request that comes more than a minute after its last one. Our own log never holds an address, and the image turns off uvicorn's access log, which would. A reverse proxy keeps its own log. The limits are generous because a campus network can put many students behind one address.
+- `FORWARDED_HOPS` says how many entries at the end of `X-Forwarded-For` our own proxies wrote. With 0, the default, the API uses the socket address, and everyone behind the web server shares one allowance. The Next.js server passes on whatever header a client sends, so set 1 only behind a proxy that writes the header itself. A header with fewer entries than that is ignored.
 - Containers run as non-root.
 
 ## Decisions

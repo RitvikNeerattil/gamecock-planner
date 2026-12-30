@@ -98,6 +98,7 @@ describe("upload", () => {
     [422, "not-a-transcript", "does not look like"], [422, "timed-out", "took too long"],
     [422, "invalid-pdf", "could not read"], [408, "upload-timed-out", "upload took too long"],
     [503, "parser-busy", "Too many"], [502, "api-unavailable", "not available"],
+    [429, "too-many-requests", "from your network"],
     [500, "something-new", "could not read"],
   ])("%i %s has its own message", async (status, code, text) => {
     const { user } = openApp({ parse: failure(status, code) });
