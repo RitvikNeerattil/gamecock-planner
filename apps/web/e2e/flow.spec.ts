@@ -83,6 +83,29 @@ test("from a transcript to the prerequisite graph", async ({ page }, info) => {
   await expectNothingStored(page);
 });
 
+test("each course of the drawing is in sight when it has the focus", async ({ page }) => {
+  await page.goto("/");
+  await goTo(page, "Programs");
+  await page.getByLabel("Search by name or college").fill("computer science");
+  await page.getByRole("checkbox", { name: "Computer Science, B.S.C.S.", exact: true }).check();
+  await goTo(page, "Graph");
+  const view = page.getByRole("group", { name: "View" });
+  await view.getByRole("button", { name: "Graph" }).click();
+  await expect(page.locator(".react-flow__node").first()).toBeVisible();
+  await view.getByRole("button", { name: "Table" }).focus();
+  for (let count = 0; count < 30; count += 1) {
+    await page.keyboard.press("Tab");
+    const course = page.locator(".react-flow__node:focus");
+    await expect(course).toBeInViewport({ ratio: 1 });
+    // Nothing covers it, such as the zoom buttons.
+    await expect.poll(() => course.evaluate((node) => {
+      const box = node.getBoundingClientRect();
+      const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+      return node.contains(top) ? "in sight" : `under ${top?.outerHTML.slice(0, 200)}`;
+    })).toBe("in sight");
+  }
+});
+
 test("an unknown grade is settled in the review", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("Choose a PDF").setInputFiles(pdf("05_transfer_unrecognised_grade"));
