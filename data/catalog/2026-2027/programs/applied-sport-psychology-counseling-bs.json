@@ -1,0 +1,2007 @@
+{
+  "id": "applied-sport-psychology-counseling-bs",
+  "year": "2026-2027",
+  "kind": "major",
+  "title": "Applied Sport Psychology and Counseling, B.S.",
+  "degree": "B.S.",
+  "college": "College of Education",
+  "total_hours": {
+    "min": 120.0,
+    "max": 120.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "hours": {
+        "min": 31.0,
+        "max": 45.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-0fe63660ff949bd349e9713f83730efe13897799669cf16ad3a77edbf77fd99a"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "cmw-effective-engaged-and-persuasive-communication-written",
+          "label": "CMW - Effective, Engaged, and Persuasive Communication: Written",
+          "component": "carolina_core",
+          "core_area": "CMW",
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-cmw",
+              "label": "Core CMW",
+              "hours": {
+                "min": 6.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 6.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "CMW"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "arp-analytical-reasoning-and-problem-solving",
+          "label": "ARP - Analytical Reasoning and Problem Solving",
+          "component": "carolina_core",
+          "core_area": "ARP",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-arp",
+              "label": "Core ARP",
+              "hours": {
+                "min": 6.0,
+                "max": 8.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 6.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "ARP"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "sci-scientific-literacy",
+          "label": "SCI - Scientific Literacy",
+          "component": "carolina_core",
+          "core_area": "SCI",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-with-lab",
+              "label": "Core SCI with a laboratory",
+              "hours": {
+                "min": 7.0,
+                "max": 7.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "core-sci",
+                  "label": "Core SCI",
+                  "hours": {
+                    "min": 7.0,
+                    "max": 7.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 7.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [],
+                    "outcomes": [
+                      "SCI"
+                    ],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "lab-science",
+                  "label": "Laboratory science",
+                  "optional": false,
+                  "co_satisfy": true,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [],
+                    "outcomes": [
+                      "SCI"
+                    ],
+                    "match": "any",
+                    "course_hours": {
+                      "min": 4.0,
+                      "max": 4.0
+                    },
+                    "bundle_companions": true,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gfl-global-citizenship-and-multicultural-understanding-foreign-language",
+          "label": "GFL - Global Citizenship and Multicultural Understanding: Foreign Language",
+          "component": "carolina_core",
+          "core_area": "GFL",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "foreign-language-path",
+              "label": "Foreign language proficiency",
+              "hours": {
+                "min": 0.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "language-placement",
+                  "label": "Language placement",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "attest",
+                  "prompt": "Did a placement or exit test show the language level your program asks for?"
+                },
+                {
+                  "id": "language-course",
+                  "label": "Language course 110 or later",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [
+                      "ARAB 121",
+                      "ARAB 122",
+                      "CHIN 121",
+                      "CHIN 122",
+                      "FREN 110",
+                      "FREN 121",
+                      "FREN 122",
+                      "GERM 110",
+                      "GERM 121",
+                      "GERM 122",
+                      "GREK 121",
+                      "GREK 122",
+                      "ITAL 121",
+                      "ITAL 122",
+                      "JAPA 121",
+                      "JAPA 122",
+                      "LATN 110",
+                      "LATN 121",
+                      "LATN 122",
+                      "PORT 121",
+                      "PORT 122",
+                      "RUSS 121",
+                      "RUSS 122",
+                      "SPAN 110",
+                      "SPAN 121",
+                      "SPAN 122"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ghs-global-citizenship-and-multicultural-understanding-historical-thinking",
+          "label": "GHS - Global Citizenship and Multicultural Understanding: Historical Thinking",
+          "component": "carolina_core",
+          "core_area": "GHS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-ghs",
+              "label": "Core GHS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "GHS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "gss-global-citizenship-and-multicultural-understanding-social-sciences",
+          "label": "GSS - Global Citizenship and Multicultural Understanding: Social Sciences",
+          "component": "carolina_core",
+          "core_area": "GSS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "psyc-101",
+              "label": "PSYC 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "PSYC 101"
+            }
+          ]
+        },
+        {
+          "id": "aiu-aesthetic-and-interpretive-understanding",
+          "label": "AIU - Aesthetic and Interpretive Understanding",
+          "component": "carolina_core",
+          "core_area": "AIU",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-aiu",
+              "label": "Core AIU",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "AIU"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "cms-effective-engaged-and-persuasive-communication-spoken-component",
+          "label": "CMS - Effective, Engaged, and Persuasive Communication: Spoken Component",
+          "component": "carolina_core",
+          "core_area": "CMS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-cms",
+              "label": "Core CMS",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "CMS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "inf-information-literacy",
+          "label": "INF - Information Literacy",
+          "component": "carolina_core",
+          "core_area": "INF",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-inf",
+              "label": "Core INF",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "INF"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "vsr-values-ethics-and-social-responsibility",
+          "label": "VSR - Values, Ethics, and Social Responsibility",
+          "component": "carolina_core",
+          "core_area": "VSR",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-vsr",
+              "label": "Core VSR",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "VSR"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "program-requirements",
+      "label": "Program Requirements",
+      "component": "program",
+      "hours": {
+        "min": 25.0,
+        "max": 39.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-0fe63660ff949bd349e9713f83730efe13897799669cf16ad3a77edbf77fd99a"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "supporting-courses",
+          "label": "Supporting Courses",
+          "component": "program",
+          "hours": {
+            "min": 25.0,
+            "max": 25.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "socy-101",
+              "label": "SOCY 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "SOCY 101"
+            },
+            {
+              "id": "psyc-220",
+              "label": "PSYC 220",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "PSYC 220"
+            },
+            {
+              "id": "psyc-221",
+              "label": "PSYC 221",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "PSYC 221"
+            },
+            {
+              "id": "course-options",
+              "label": "Course options",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "edex-205",
+                  "label": "EDEX 205",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDEX 205"
+                },
+                {
+                  "id": "edex-523",
+                  "label": "EDEX 523",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDEX 523"
+                }
+              ]
+            },
+            {
+              "id": "course-options.2",
+              "label": "Course options",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "sowk-222",
+                  "label": "SOWK 222",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "SOWK 222"
+                },
+                {
+                  "id": "sowk-303",
+                  "label": "SOWK 303",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "SOWK 303"
+                },
+                {
+                  "id": "sowk-305",
+                  "label": "SOWK 305",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "SOWK 305"
+                },
+                {
+                  "id": "sowk-331",
+                  "label": "SOWK 331",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "SOWK 331"
+                },
+                {
+                  "id": "sowk-341",
+                  "label": "SOWK 341",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "SOWK 341"
+                }
+              ]
+            },
+            {
+              "id": "course-options.3",
+              "label": "Course options",
+              "hours": {
+                "min": 9.0,
+                "max": 9.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 3,
+              "children": [
+                {
+                  "id": "psyc-300",
+                  "label": "PSYC 300",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 300"
+                },
+                {
+                  "id": "psyc-301",
+                  "label": "PSYC 301",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 301"
+                },
+                {
+                  "id": "psyc-330",
+                  "label": "PSYC 330",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 330"
+                },
+                {
+                  "id": "psyc-350",
+                  "label": "PSYC 350",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 350"
+                },
+                {
+                  "id": "psyc-360",
+                  "label": "PSYC 360",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 360"
+                },
+                {
+                  "id": "psyc-400",
+                  "label": "PSYC 400",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 400"
+                },
+                {
+                  "id": "psyc-405",
+                  "label": "PSYC 405",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 405"
+                },
+                {
+                  "id": "psyc-410",
+                  "label": "PSYC 410",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 410"
+                },
+                {
+                  "id": "psyc-420",
+                  "label": "PSYC 420",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 420"
+                },
+                {
+                  "id": "psyc-430",
+                  "label": "PSYC 430",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 430"
+                },
+                {
+                  "id": "psyc-440",
+                  "label": "PSYC 440",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 440"
+                },
+                {
+                  "id": "psyc-450",
+                  "label": "PSYC 450",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 450"
+                },
+                {
+                  "id": "psyc-455",
+                  "label": "PSYC 455",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 455"
+                },
+                {
+                  "id": "psyc-465",
+                  "label": "PSYC 465",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 465"
+                },
+                {
+                  "id": "psyc-475",
+                  "label": "PSYC 475",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 475"
+                },
+                {
+                  "id": "psyc-503",
+                  "label": "PSYC 503",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 503"
+                },
+                {
+                  "id": "psyc-507",
+                  "label": "PSYC 507",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 507"
+                },
+                {
+                  "id": "psyc-510",
+                  "label": "PSYC 510",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 510"
+                },
+                {
+                  "id": "psyc-520",
+                  "label": "PSYC 520",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 520"
+                },
+                {
+                  "id": "psyc-526",
+                  "label": "PSYC 526",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 526"
+                },
+                {
+                  "id": "psyc-583",
+                  "label": "PSYC 583",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 583"
+                },
+                {
+                  "id": "psyc-589",
+                  "label": "PSYC 589",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 589"
+                }
+              ]
+            },
+            {
+              "id": "approved-alternatives",
+              "label": "Approved alternatives",
+              "optional": true,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin allows exceptions that need approval."
+            }
+          ]
+        },
+        {
+          "id": "minor-optional",
+          "label": "Minor Optional",
+          "component": "program",
+          "hours": {
+            "min": 0.0,
+            "max": 18.0
+          },
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "Optional. See the bulletin for what it asks."
+        },
+        {
+          "id": "electives",
+          "label": "Electives",
+          "component": "program",
+          "hours": {
+            "min": 0.0,
+            "max": 14.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "free-electives",
+              "label": "Free electives",
+              "component": "elective",
+              "hours": {
+                "min": 0.0,
+                "max": 14.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 0.0,
+              "fill_to_total": true,
+              "filter": {
+                "courses": [],
+                "ranges": [
+                  {
+                    "min_number": 101,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "major-requirements",
+      "label": "Major Requirements",
+      "component": "major",
+      "hours": {
+        "min": 50.0,
+        "max": 50.0
+      },
+      "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-0fe63660ff949bd349e9713f83730efe13897799669cf16ad3a77edbf77fd99a"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "major-courses",
+          "label": "Major Courses",
+          "component": "major",
+          "hours": {
+            "min": 50.0,
+            "max": 50.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "physical-education-and-coaching",
+              "label": "Physical Education and Coaching",
+              "component": "major",
+              "hours": {
+                "min": 20.0,
+                "max": 20.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "pedu-190",
+                  "label": "PEDU 190",
+                  "hours": {
+                    "min": 2.0,
+                    "max": 2.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PEDU 190"
+                },
+                {
+                  "id": "pedu-275",
+                  "label": "PEDU 275",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PEDU 275"
+                },
+                {
+                  "id": "pedu-302",
+                  "label": "PEDU 302",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PEDU 302"
+                },
+                {
+                  "id": "pedu-420",
+                  "label": "PEDU 420",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PEDU 420"
+                },
+                {
+                  "id": "pedu-515",
+                  "label": "PEDU 515",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PEDU 515"
+                },
+                {
+                  "id": "pedu-520",
+                  "label": "PEDU 520",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PEDU 520"
+                },
+                {
+                  "id": "pedu-570",
+                  "label": "PEDU 570",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PEDU 570"
+                }
+              ]
+            },
+            {
+              "id": "sport-psychology-and-counseling",
+              "label": "Sport Psychology and Counseling",
+              "component": "major",
+              "hours": {
+                "min": 30.0,
+                "max": 30.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "edce-340",
+                  "label": "EDCE 340",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDCE 340"
+                },
+                {
+                  "id": "edce-350",
+                  "label": "EDCE 350",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDCE 350"
+                },
+                {
+                  "id": "edce-360",
+                  "label": "EDCE 360",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDCE 360"
+                },
+                {
+                  "id": "edce-520",
+                  "label": "EDCE 520",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EDCE 520"
+                },
+                {
+                  "id": "exsc-410",
+                  "label": "EXSC 410",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EXSC 410"
+                },
+                {
+                  "id": "psyc-380",
+                  "label": "PSYC 380",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 380"
+                },
+                {
+                  "id": "pedu-511",
+                  "label": "PEDU 511",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PEDU 511"
+                },
+                {
+                  "id": "pedu-516",
+                  "label": "PEDU 516",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PEDU 516"
+                },
+                {
+                  "id": "pedu-647",
+                  "label": "PEDU 647",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PEDU 647"
+                },
+                {
+                  "id": "pedu-660",
+                  "label": "PEDU 660",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PEDU 660"
+                },
+                {
+                  "id": "published-condition",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                },
+                {
+                  "id": "limit-on-duplicate-credit",
+                  "label": "Limit on duplicate credit",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                },
+                {
+                  "id": "progression-rule",
+                  "label": "Progression rule",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "founding-documents",
+      "label": "Founding Documents",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-0fe63660ff949bd349e9713f83730efe13897799669cf16ad3a77edbf77fd99a",
+        "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3"
+      ],
+      "type": "credits",
+      "required_hours": 3.0,
+      "fill_to_total": false,
+      "filter": {
+        "courses": [
+          "AFAM 200",
+          "HIST 111",
+          "HIST 201",
+          "HIST 470",
+          "POLI 201",
+          "POLI 304",
+          "POLI 450",
+          "POLI 451",
+          "POLI 452",
+          "SCHC 327"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    },
+    {
+      "id": "integrative-course",
+      "label": "Integrative course",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e"
+      ],
+      "type": "count",
+      "n": 1,
+      "filter": {
+        "courses": [
+          "PEDU 511"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.25,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [
+    {
+      "a": {
+        "component": "carolina_core",
+        "where": "this"
+      },
+      "b": {
+        "component": "minor",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-0fe63660ff949bd349e9713f83730efe13897799669cf16ad3a77edbf77fd99a"
+    },
+    {
+      "a": {
+        "component": "major",
+        "where": "this"
+      },
+      "b": {
+        "component": "minor",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-0fe63660ff949bd349e9713f83730efe13897799669cf16ad3a77edbf77fd99a"
+    }
+  ],
+  "excluded_with": [],
+  "major_map": [
+    {
+      "index": 1,
+      "items": [
+        {
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 101"
+          ],
+          "outcome": "CMW",
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core ARP Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "ARP",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core AIU Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "AIU",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "PSYC 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PSYC 101"
+          ],
+          "outcome": "GSS",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "UNIV 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "UNIV 101"
+          ],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 2,
+      "items": [
+        {
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 102"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core ARP Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "ARP",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core SCI Requirement",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "outcome": "SCI",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "PEDU 190",
+          "hours": {
+            "min": 2.0,
+            "max": 2.0
+          },
+          "courses": [
+            "PEDU 190"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "label": "MATH 111",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MATH 111"
+          ],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 3,
+      "items": [
+        {
+          "label": "PEDU 515",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PEDU 515"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "PSYC 220",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PSYC 220"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "PSYC 380",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PSYC 380"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core SCI Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "SCI",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core GHS Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GHS",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 4,
+      "items": [
+        {
+          "label": "PEDU 302",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PEDU 302"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "PEDU 420",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PEDU 420"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "label": "PSYC 221",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "PSYC 221"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "EDCE 360",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "EDCE 360"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core CMS/VSR Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 16.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 5,
+      "items": [
+        {
+          "label": "PEDU 275",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PEDU 275"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "PEDU 511",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PEDU 511"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "PEDU 520",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PEDU 520"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "EDCE 340",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "EDCE 340"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "PSYC Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 6,
+      "items": [
+        {
+          "label": "EDCE 350",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "EDCE 350"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "EDEX 205 or EDEX 523",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "EDEX 205",
+            "EDEX 523"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "SOCY 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "SOCY 101"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "PSYC Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 7,
+      "items": [
+        {
+          "label": "EXSC 410",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "EXSC 410"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "PEDU 516",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PEDU 516"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "PEDU 570",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PEDU 570"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "PEDU 647",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PEDU 647"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "PEDU 660",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PEDU 660"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 8,
+      "items": [
+        {
+          "label": "EDCE 520",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "EDCE 520"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "SOWK Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "PSYC Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 2.0,
+            "max": 2.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 14.0,
+        "max": 14.0
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "source-0fe63660ff949bd349e9713f83730efe13897799669cf16ad3a77edbf77fd99a",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/education/educational-developmental-science/applied-sport-psychology-counseling-bs/",
+      "retrieved_at": "2026-12-29T17:27:55.502066Z",
+      "sha256": "b6cccaea1d5d2c04d0373e310ec8e85d50223f2935d23cb08bf9735f9e8adc7a"
+    },
+    {
+      "id": "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/founding-document-courses/",
+      "retrieved_at": "2026-12-29T17:20:48.044642Z",
+      "sha256": "7f6cfbe5f7a99d92ab9591b19aa19b7dba054aed06a40a14b950d720c049869d"
+    },
+    {
+      "id": "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/carolina-core-courses/",
+      "retrieved_at": "2026-12-29T17:20:46.765919Z",
+      "sha256": "d340592c4f3c02133464902c0e75fd93af188dbca1beef19092c04045686db0a"
+    },
+    {
+      "id": "source-5c7e4ad8fd6e2fbfb4a397448d9035ca565af312cee996a1f2c22d8a315e434c",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_applied-sport-psyc-counseling_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:07.636049Z",
+      "sha256": "cde88d46e8578a4ac30c2ed9ea580ff36d3dd7fd23ed11b0aa8ae8d836218366"
+    },
+    {
+      "id": "source-d4152a58849eed4f559e907e16f4eb5f75b90f33c1a0e4c676384f2ed15de446",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/education/",
+      "retrieved_at": "2026-12-29T17:27:50.265175Z",
+      "sha256": "40b96d058a48a128d0d7fb53041380d0bca500e9a9d74444bb4cabfe49ed980a"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Major maps name 23 of the 50 courses these requirements name, with the same minimum grade. An advisor has to check 3 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

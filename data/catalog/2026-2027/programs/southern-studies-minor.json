@@ -1,0 +1,96 @@
+{
+  "id": "southern-studies-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Southern Studies Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "program-courses",
+      "label": "Program Courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-d414a96f53573e5b55bcfae5ea572a258cd7929d73f07dbfeda9ba9f5d53ba29"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "sost-201",
+          "label": "SOST 201",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "SOST 201"
+        },
+        {
+          "id": "sost-202",
+          "label": "SOST 202",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "SOST 202"
+        },
+        {
+          "id": "catalog-rule",
+          "label": "Catalog rule",
+          "hours": {
+            "min": 12.0,
+            "max": 12.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "Published selection or condition requires advisor review."
+        },
+        {
+          "id": "approved-alternatives",
+          "label": "Approved alternatives",
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin allows exceptions that need approval."
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-d414a96f53573e5b55bcfae5ea572a258cd7929d73f07dbfeda9ba9f5d53ba29",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/southern-studies/southern-studies-minor/",
+      "retrieved_at": "2026-12-29T17:27:00.539279Z",
+      "sha256": "73b00e241011f09da937d658b76c7c4ca39bc5441fa4347c047c7c128bed1e3a"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 1 rule. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

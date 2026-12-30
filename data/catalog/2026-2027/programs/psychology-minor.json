@@ -1,0 +1,253 @@
+{
+  "id": "psychology-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Psychology Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "minor-requirements",
+      "label": "Minor Requirements",
+      "component": "minor",
+      "hours": {
+        "min": 18.0,
+        "max": 18.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-29a72829e58f27a7b0f08d1e97e360a9d0aec0f3cb98b5df6f71f9176b0ebba7"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "required-course",
+          "label": "Required Course",
+          "component": "minor",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "psyc-101",
+              "label": "PSYC 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "PSYC 101"
+            },
+            {
+              "id": "limit-on-sharing-courses",
+              "label": "Limit on sharing courses",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin sets a condition here that an advisor must check."
+            }
+          ]
+        },
+        {
+          "id": "elective-courses",
+          "label": "Elective Courses",
+          "component": "minor",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "elective-options",
+              "label": "Elective options",
+              "hours": {
+                "min": 9.0,
+                "max": 9.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 3,
+              "children": [
+                {
+                  "id": "psyc-400",
+                  "label": "PSYC 400",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 400"
+                },
+                {
+                  "id": "psyc-405",
+                  "label": "PSYC 405",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 405"
+                },
+                {
+                  "id": "psyc-410",
+                  "label": "PSYC 410",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 410"
+                },
+                {
+                  "id": "psyc-420",
+                  "label": "PSYC 420",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 420"
+                },
+                {
+                  "id": "psyc-430",
+                  "label": "PSYC 430",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 430"
+                },
+                {
+                  "id": "psyc-440",
+                  "label": "PSYC 440",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 440"
+                },
+                {
+                  "id": "psyc-450",
+                  "label": "PSYC 450",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 450"
+                },
+                {
+                  "id": "psyc-460",
+                  "label": "PSYC 460",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PSYC 460"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "additional-courses",
+          "label": "Additional Courses",
+          "component": "minor",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "subject-electives",
+              "label": "Subject electives",
+              "hours": {
+                "min": 6.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 2,
+              "filter": {
+                "courses": [],
+                "ranges": [
+                  {
+                    "subject": "PSYC",
+                    "min_number": 200,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "course-options",
+          "label": "Course options",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "Choice count or filters require advisor review."
+        },
+        {
+          "id": "limit-on-duplicate-credit",
+          "label": "Limit on duplicate credit",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-29a72829e58f27a7b0f08d1e97e360a9d0aec0f3cb98b5df6f71f9176b0ebba7",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/psychology/psychology-minor/",
+      "retrieved_at": "2026-12-29T17:26:41.260306Z",
+      "sha256": "ce2e70d0453185c7885cfa8536fa916ebb434ce6ee28546af3b49680aba94538"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 3 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

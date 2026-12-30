@@ -1,0 +1,204 @@
+{
+  "id": "music-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Music Minor",
+  "college": "School of Music",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "prerequisites": {
+    "id": "prerequisite-courses",
+    "label": "Prerequisite Courses",
+    "hours": {
+      "min": 3.0,
+      "max": 3.0
+    },
+    "optional": false,
+    "co_satisfy": false,
+    "fallback": false,
+    "source_ids": [
+      "source-29b8086bc95e8289a116423d0618d3fc839b508e48a3a55ddf14bc335ff90d16"
+    ],
+    "type": "all",
+    "children": [
+      {
+        "id": "musc-114",
+        "label": "MUSC 114",
+        "hours": {
+          "min": 3.0,
+          "max": 3.0
+        },
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "course",
+        "course": "MUSC 114"
+      },
+      {
+        "id": "approved-alternatives",
+        "label": "Approved alternatives",
+        "optional": true,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "manual",
+        "reason": "The bulletin allows exceptions that need approval."
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "core-requirements",
+      "label": "Core Requirements",
+      "component": "minor",
+      "hours": {
+        "min": 10.0,
+        "max": 10.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-29b8086bc95e8289a116423d0618d3fc839b508e48a3a55ddf14bc335ff90d16"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "musc-110",
+          "label": "MUSC 110",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "MUSC 110"
+        },
+        {
+          "id": "musc-115",
+          "label": "MUSC 115",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "MUSC 115"
+        },
+        {
+          "id": "musc-117",
+          "label": "MUSC 117",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "MUSC 117"
+        },
+        {
+          "id": "musc-118",
+          "label": "MUSC 118",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "MUSC 118"
+        },
+        {
+          "id": "course-options",
+          "label": "Course options",
+          "hours": {
+            "min": 2.0,
+            "max": 2.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "Choice count or filters require advisor review."
+        }
+      ]
+    },
+    {
+      "id": "music-electives",
+      "label": "Music Electives",
+      "component": "minor",
+      "hours": {
+        "min": 8.0,
+        "max": 8.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-29b8086bc95e8289a116423d0618d3fc839b508e48a3a55ddf14bc335ff90d16"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "course-options.2",
+          "label": "Course options",
+          "hours": {
+            "min": 8.0,
+            "max": 8.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "Choice count or filters require advisor review."
+        }
+      ]
+    },
+    {
+      "id": "approval-needed",
+      "label": "Approval needed",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-29b8086bc95e8289a116423d0618d3fc839b508e48a3a55ddf14bc335ff90d16"
+      ],
+      "type": "manual",
+      "reason": "The bulletin sets a condition here that an advisor must check."
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-29b8086bc95e8289a116423d0618d3fc839b508e48a3a55ddf14bc335ff90d16",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/music/music-minor/",
+      "retrieved_at": "2026-12-29T17:29:56.234159Z",
+      "sha256": "30f97bfacd03c71fde91d9ff37e2eb13e4c662fea5573d177f006a8ac971af33"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 3 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

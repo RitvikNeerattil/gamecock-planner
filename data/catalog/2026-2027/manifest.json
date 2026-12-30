@@ -1,9 +1,926 @@
 {
   "year": "2026-2027",
-  "updated_at": "2026-12-29T17:28:41.038858Z",
-  "program_count": 3,
+  "updated_at": "2026-12-29T17:48:34.800670Z",
+  "program_count": 209,
   "course_count": 5093,
   "sources": [
+    {
+      "id": "source-4e5a25e5af6636378f50cbd4f58c1dcff04d77156029bb95b4ac2e87d99c9f44",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/",
+      "retrieved_at": "2026-12-29T17:23:51.495443Z",
+      "sha256": "7730142aa145eb64c4bb78baa91ec2ee4a1f6f8e0a3a6b813b4bf00174ffa13d"
+    },
+    {
+      "id": "source-314cf0aa5765c955c7bd57bb4f26de3d22f9575b5a587e68a5c09d9c7beb190d",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/african-american-studies/african-american-studies-ba/",
+      "retrieved_at": "2026-12-29T17:23:54.056272Z",
+      "sha256": "79d19d120dead9b9d174d0ac648f459ce552b047a357be268482efce1fc4a5d4"
+    },
+    {
+      "id": "source-1a2819ae3cb477dc64bade75dc0efa32c55ec426c6c938f46d887805d292b4f5",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/african-american-studies/african-american-studies-minor/",
+      "retrieved_at": "2026-12-29T17:23:55.295351Z",
+      "sha256": "95063084741eb08096658a5792be3f895706b2a49d89c794f324be7ad14cd49f"
+    },
+    {
+      "id": "source-212350f569404289986ed96cf7dc6e966e6b518dd7a1d1413ff289487a595bf8",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/anthropology/anthropology-ba/",
+      "retrieved_at": "2026-12-29T17:23:58.018673Z",
+      "sha256": "8bf7713a273e69fc22b61f4ac3e77ed58f3d26d72a80ce3ff6dd0fd37d81e2de"
+    },
+    {
+      "id": "source-544d631b01a428384f4023516f73fa7a40f802a43530a75e00a0652c07da9288",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/anthropology/anthropology-minor/",
+      "retrieved_at": "2026-12-29T17:23:59.300915Z",
+      "sha256": "badc6ac00e18b1bb83a84fda9963cbffe80b1ca256802645cbf69d4e411c161f"
+    },
+    {
+      "id": "source-9b690c5cd4363051e3e64a125a4a9038bdf11638be902102ad6ce81a4d71b6b9",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/anthropology/medicalanthropology/",
+      "retrieved_at": "2026-12-29T17:24:00.550518Z",
+      "sha256": "49d064494394b28c89f4e76ee1ca9272816367f4ee88b61e63f81fda45e64276"
+    },
+    {
+      "id": "source-ff42b7b378b8625424cc58b1abdb82bd879418efeaa37ae90849c423e9907621",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/biological-sciences/biological-sciences-bs/",
+      "retrieved_at": "2026-12-29T17:24:03.164724Z",
+      "sha256": "a3d19afe9b3ba7ed74209f1940d5d7b7ad17d7e4130352b280ccecbabb3ec6cf"
+    },
+    {
+      "id": "source-0aa1c1bc6de14da6baa1822b135f3ae023fc5737238ac82970b9028b949085c5",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/biological-sciences/biology-minor/",
+      "retrieved_at": "2026-12-29T17:24:04.405701Z",
+      "sha256": "bbd4de3d62e012cd7449aada29f7d03f7f89d6537051a047a5ae94e911b91213"
+    },
+    {
+      "id": "source-800c49bf3d0ca31bb7933bd5af27676ee005a0dd30b8eb47088133355ebebd24",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/cardiovascular-technology/cardiovascular-technology-bs/",
+      "retrieved_at": "2026-12-29T17:24:06.940465Z",
+      "sha256": "1e1f8ce175ff773c3139bd615817fcdf1183b2339ad5daf72363ad63b13e526c"
+    },
+    {
+      "id": "source-3dce80f707c966d1f797afe8d75258bcbbbbb3a073ab12e05feabd6ee66e2f59",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/chemistry-biochemistry/biochemistry-molecular-biology-bs/",
+      "retrieved_at": "2026-12-29T17:24:09.579184Z",
+      "sha256": "f529f78307161838061874b323239439c880cfae29df58379a277c91b51761a1"
+    },
+    {
+      "id": "source-265473ede3e26470a7c6761b9d5686bb287e042a89af86a578e6d6fc6ac28bea",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/chemistry-biochemistry/chemistry-bs/",
+      "retrieved_at": "2026-12-29T17:24:10.919866Z",
+      "sha256": "985be3348d97a79e918a1565f795f5489b8e89b9fdbb3d423938e4db483e6f72"
+    },
+    {
+      "id": "source-17cb3cef89f0661ccd4c017e64e912d6eafaabc9a9b8dca23d2e5008abd68128",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/chemistry-biochemistry/chemistry-bschem/",
+      "retrieved_at": "2026-12-29T17:24:12.217627Z",
+      "sha256": "e50bed64deaf526a7f73c9d5d7dca32784105a65d281cfe8fab5692cd9c46c4d"
+    },
+    {
+      "id": "source-736914e684bf04e232245b235ac76ff39b085192fa0ac9a150a70d4efc71896f",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/chemistry-biochemistry/chemistry-minor/",
+      "retrieved_at": "2026-12-29T17:24:13.531624Z",
+      "sha256": "a6bce744b8a45017e2c0b16374513162863edef8aa3f99d535552eeb81038f9e"
+    },
+    {
+      "id": "source-aa4709d1d3e94539d5462c0616b661e9ba1396bcf3faa7b766395418c62cfb7f",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/chemistry-biochemistry/forensics-minor/",
+      "retrieved_at": "2026-12-29T17:24:14.848727Z",
+      "sha256": "f567f046bb3315853171b8555c9da99f38e4443324f46bb1ef172ae22de8b146"
+    },
+    {
+      "id": "source-fed5cadcfee41ccba6e3095fa05d8b40cf307e855fd240890de0279ea9229bf4",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/courses-acceptable-fine-arts-humanities/",
+      "retrieved_at": "2026-12-29T17:24:17.370639Z",
+      "sha256": "db4ef3893ea25c0f446496bfd8305613e2ff7a91e3b7b509063cc889ed9c90f4"
+    },
+    {
+      "id": "source-3fb8c5529733a4b01bf56a10bbc221fb5f0f3621d103ee7749c8ba01e8f773af",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/courses-acceptable-social-science/",
+      "retrieved_at": "2026-12-29T17:24:19.930171Z",
+      "sha256": "a99c4a00e67b8d5d513e6fd42cf91c9533c259402fc40bbe070c11a675d7ad3f"
+    },
+    {
+      "id": "source-4dc7f0d60b325d0353d71bfc3e6f5eae782dcf68cde04c08522982de001e1c7f",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/criminology-criminal-justice/criminal-justice-minor/",
+      "retrieved_at": "2026-12-29T17:24:22.457522Z",
+      "sha256": "d14eab9ee73606bcf0eb4d703bc2618a4212821f8261e670b246d0d9c1a2385f"
+    },
+    {
+      "id": "source-61de20055008685c807a3852f6f5a2895bafc9c7c64a715a714377c13f200c0f",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/criminology-criminal-justice/criminology-criminal-justice-ba/",
+      "retrieved_at": "2026-12-29T17:24:23.739156Z",
+      "sha256": "8202a3cefea6e99a64aa247a8cbe6235a0f865812e80c609519de6a1f6983eae"
+    },
+    {
+      "id": "source-e5dcfa4a9f7e26adcfabe79a3aca5d0d8acd30844fde5e591faa9af08b9e8be0",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/cyber-intelligence/",
+      "retrieved_at": "2026-12-29T17:24:25.020514Z",
+      "sha256": "87f8d6fbfab05e64724d30c616818d5f2aacf1ebcdbb37d799d183dae6d9d342"
+    },
+    {
+      "id": "source-bafda680ff3eb5efe6b40c3d0f30142ebe808060f6231df0b33a9f51b2fca9db",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/cyber-policy-and-ethics-bs/",
+      "retrieved_at": "2026-12-29T17:24:26.341153Z",
+      "sha256": "6b0f242392ecae4c931450c10f9b40e528a947c7772b11d2c957200a30601e7b"
+    },
+    {
+      "id": "source-bb7c796aaa063ac4f1736a1b5cc6b2a4597098b78a5ebe960e6d0b387919423e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/data-analytics-bs/",
+      "retrieved_at": "2026-12-29T17:24:27.674532Z",
+      "sha256": "e5cdcfb229f93791f6284ac6b9704f2f6c962af4ab10f51c51d3525f3a83da9c"
+    },
+    {
+      "id": "source-a3510c0fff5252a2aba6366fefdb0fb2f7404d12afc80a5359e768f07e798135",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/data-science-bs/",
+      "retrieved_at": "2026-12-29T17:24:29.001853Z",
+      "sha256": "ac9d354a0683453a2f4458e8e229289da383f3ee565ab7e726bc202d03021e54"
+    },
+    {
+      "id": "source-2dbf6aae976338a1f6e3e7be4f69235599b453b6e67b9d42ff741f903e6bd271",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/earth-ocean-environment/environmental-science-bs/",
+      "retrieved_at": "2026-12-29T17:24:31.700620Z",
+      "sha256": "d91b8410b8e4e66357f3ddb5163adf1ef22cd13b9bf912f0ff53697508d97fd0"
+    },
+    {
+      "id": "source-5ed918c7ac444224e92be091ca8c0c1b406dd92bb1c84830cb7c96c7840a54e8",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/earth-ocean-environment/environmental-studies-ba/",
+      "retrieved_at": "2026-12-29T17:24:33.033779Z",
+      "sha256": "57243016024860231047b584285a991c4dbc89f342165e09af4e7d06f96ff1a3"
+    },
+    {
+      "id": "source-af89e49b33a8c6fb3af31347bdaad3bdb0261cc3d1872b8f97417670dc181ea9",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/earth-ocean-environment/environmental-studies-minor/",
+      "retrieved_at": "2026-12-29T17:24:34.351510Z",
+      "sha256": "cb20a17ccdb691e8ac336fa96c2f989655995f80a279f3ef7bab7d62ae1baa34"
+    },
+    {
+      "id": "source-da58990025f21b314a0c8af2eff2aa088406a31e565fa29c2ac8c849e207743f",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/earth-ocean-environment/geological-sciences-bs/",
+      "retrieved_at": "2026-12-29T17:24:35.672822Z",
+      "sha256": "9c2625276269c1d83cacd3a68372d84f306e11ec15d7c24b472c05ac154c338d"
+    },
+    {
+      "id": "source-6a5ecd425d7a2bae23c6227df5f1d506d898d1316c7a3e6970a10a153e0f5f2a",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/earth-ocean-environment/geological-sciences-minor/",
+      "retrieved_at": "2026-12-29T17:24:36.954064Z",
+      "sha256": "9682956ee54ecfb06e3e4d89e705e2716f08c00e725cf7bbc853c3899df66be1"
+    },
+    {
+      "id": "source-6efe2819f233a2f7e429f39306c5cbdf91d14c4ff1e98be78603eb096f929e10",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/earth-ocean-environment/geophysics-minor/",
+      "retrieved_at": "2026-12-29T17:24:38.239800Z",
+      "sha256": "bd5db75822123d83fee947380b2dee00eaeeee5df52e702a5c699b08767ea7c3"
+    },
+    {
+      "id": "source-0f9904c9dcc90e598c5147e27d7a9c63ab5c4fc93acac97aabd3b96b420aace2",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/earth-ocean-environment/marine-science-bs/",
+      "retrieved_at": "2026-12-29T17:24:39.604507Z",
+      "sha256": "a1985a4bc8dd8144d935bdc4b81ac4ace4a1e18b59a1a6ef2a14de476dafb146"
+    },
+    {
+      "id": "source-30355e1362cf621f9afa09db2c6edd14c012af3488e8cac5b3b7171d2dc90bf2",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/earth-ocean-environment/marine-science-minor/",
+      "retrieved_at": "2026-12-29T17:24:40.953475Z",
+      "sha256": "97e691d27b946782271673f2405f0fdb2e2bc4f10434592c638c367b287fae9d"
+    },
+    {
+      "id": "source-161e26e75cf3961cac601fb76e9379296a470761d531a17bd875a85a1818ca1f",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/economics-arts-sciences/economics-ba/",
+      "retrieved_at": "2026-12-29T17:24:43.573130Z",
+      "sha256": "da9733da73efa1c62dd3f1764063459ac034e85a6aef619a2237264d45e373f1"
+    },
+    {
+      "id": "source-f98cffbbf7b5ffff7c144ff34cb6e30355bd1a2cb733ffb6c3f9034d81b6777b",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/economics-arts-sciences/economics-bs/",
+      "retrieved_at": "2026-12-29T17:24:44.853554Z",
+      "sha256": "21301bbfb5d485215349d13d802d49cc83c267a12f6ef735d87922f73408811b"
+    },
+    {
+      "id": "source-200881a404701e287be18c6a9e1db7982d5a5e352c157117468e34af75f2a953",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/english-language-literature/creative-writing-minor/",
+      "retrieved_at": "2026-12-29T17:24:48.743726Z",
+      "sha256": "f1575c7ff3364301f2b9bc5fdffdfda45e8c45d20ac6438ef53f3557038ec6b6"
+    },
+    {
+      "id": "source-37448db6b2f10d53179bd03bd7e0cbc752668bb79366e37a70177472b64ed1f4",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/english-language-literature/english-ba/",
+      "retrieved_at": "2026-12-29T17:24:50.076434Z",
+      "sha256": "64b992b767cfdbfd487771051ba637c03653746fa569ecbb86a7dc3019d08138"
+    },
+    {
+      "id": "source-523adfc896f7fa831c10b72ca01b045b2adc2aba9624545e0ac5ceefc62090ea",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/english-language-literature/english-minor/",
+      "retrieved_at": "2026-12-29T17:24:51.324937Z",
+      "sha256": "91d155dc160117ce8977c71eea0bb5ccef68078348fbbe0eb2e08ea2db955bf0"
+    },
+    {
+      "id": "source-362d6865617ec23daf5baae928e0b6040f4905510272a3491acb1e725e4db58e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/english-language-literature/professionals-writing-communication-minor/",
+      "retrieved_at": "2026-12-29T17:24:52.604041Z",
+      "sha256": "1a55c28f9b82b83e064538f548d40179f0a3aad81691a5d8fc881467fe2f8491"
+    },
+    {
+      "id": "source-34c08e9f68ef09c5c78e19411f45a23cebd0ae17ccbbf91dfb6c6e0e2ba53cc8",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/english-language-literature/speech-communication-minor/",
+      "retrieved_at": "2026-12-29T17:24:53.847392Z",
+      "sha256": "30f833d5be2ed4774fdcc256b7c7641224714beb13764c59e7de9cb2746ec1b3"
+    },
+    {
+      "id": "source-492f994fce20b130a0184f22b2236b04d2fb099b691bb774dac572fd9a7ae06b",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/film-media-studies/film-media-studies-minor/",
+      "retrieved_at": "2026-12-29T17:24:56.432302Z",
+      "sha256": "41c2150a7f2d43da88cd070aa753109f25d4fdfee894d2f821fb992eaccaf430"
+    },
+    {
+      "id": "source-d762615b87bc0ff07c34da5fdc52a3b1f9b2c6521390cfe816f2cf1b84a85769",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/foreign_language_edu_minor/",
+      "retrieved_at": "2026-12-29T17:24:57.750915Z",
+      "sha256": "060939ae2a43f6cfbe2377800023e0154ca5efcfafee6f9854fb9a56d700d285"
+    },
+    {
+      "id": "source-8bd2afc51e004a5ea6c2bd0d91af9bea69a87c816b54c1c2bc1252663fe6f957",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/geography/climate-society-minor/",
+      "retrieved_at": "2026-12-29T17:25:00.389199Z",
+      "sha256": "ba7231f24aee5cba577122a9f6d9b1782fd7919fd43f5e489586fea9e187cde9"
+    },
+    {
+      "id": "source-47ac7ea732467f0a21ce439f0672f7c12069411859af4b38622193e77c3dfdd1",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/geography/geography-ba/",
+      "retrieved_at": "2026-12-29T17:25:01.681227Z",
+      "sha256": "2a1c446126c13ba367250b76eb3373ed07004a3f143944559d4f2ac56ca0ffbf"
+    },
+    {
+      "id": "source-2c2a6382f2b04c8e0bfd124361e3d8d28cc1056c4cca40002d4f161f96e3eeb4",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/geography/geography-bs/",
+      "retrieved_at": "2026-12-29T17:25:03.006250Z",
+      "sha256": "2d353a58a4f68024ca582b3fec78bebcfc71d67f65c3e3ca54f3f6c9662bcc2f"
+    },
+    {
+      "id": "source-4adf84c36619d433c5898c8054385484e3b84ea91a9198b93ea67b4b9b41a496",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/geography/geography-minor/",
+      "retrieved_at": "2026-12-29T17:25:04.245291Z",
+      "sha256": "7552811925e2a48a70737402d11e756e690351b2a9f067c40e12f8f51d3df94d"
+    },
+    {
+      "id": "source-125938d20bb8830eb6a71b6351b49cd273b54f1b793f16163afa012b58329437",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/history-requirement/",
+      "retrieved_at": "2026-12-29T17:25:08.110806Z",
+      "sha256": "d4e758d0d5c14c3b051e602b967b54f3816b977b0f24b6a6bb975973f4214ac0"
+    },
+    {
+      "id": "source-1b30108d16efc372ca62fe0352faf0f8d53a46d6d3e8a23b4738bed8c5fff74d",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/history/history-ba/",
+      "retrieved_at": "2026-12-29T17:25:10.798936Z",
+      "sha256": "96951832dd2c1edf7f99b7f1b842c6d984c7d683265a8b45e68fdbcd07605bd4"
+    },
+    {
+      "id": "source-8da9662cddf1be88b8f671bcd5b85abfeddfe9c5f6c8437ae9d04320d5ec0512",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/history/history-minor/",
+      "retrieved_at": "2026-12-29T17:25:12.057412Z",
+      "sha256": "fc73c07b9332ad4ffd0dcd0e607b2bf8319c2232fdc785abe5d3bad3d10c75fb"
+    },
+    {
+      "id": "source-cd9dbe62168ec6f249cd34ec5a7f8e4615d56de04064ac210fba6ee775dc588a",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/interdisciplinary-studies/african-studies-minor/",
+      "retrieved_at": "2026-12-29T17:25:17.249559Z",
+      "sha256": "0ad58b5bf5f5095a91d3a51e73f27c36570b5c0c42ed0473ab4aff12890a08e4"
+    },
+    {
+      "id": "source-44284b71e6ab63bbe0e3969c6708b8d936d1bf3e356c4a7033fa0e2f09748b93",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/interdisciplinary-studies/asian-studies-minor/",
+      "retrieved_at": "2026-12-29T17:25:18.536424Z",
+      "sha256": "7b96427406f6fb58716cca07c1f43621fdd0421e66119d937dbb48e89115e93b"
+    },
+    {
+      "id": "source-d62f497f8302d049162ddf22676f0997df74d14c063bbce5469299158ceac8eb",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/interdisciplinary-studies/civics-and-humanities-minor/",
+      "retrieved_at": "2026-12-29T17:25:21.134621Z",
+      "sha256": "d4194e8040e7e1575df65a39033f34cbb015eca115d406a01a8cb32f01b5211d"
+    },
+    {
+      "id": "source-04d59845d58078e7aafcf749b0e702b00f8e76cf0bed247d876decd29d28ace9",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/interdisciplinary-studies/european-studies-minor/",
+      "retrieved_at": "2026-12-29T17:25:22.427419Z",
+      "sha256": "84b66df8dff3d45bf9c7b5209e6d7376ecb47f8f608399e76e759917ee1caad6"
+    },
+    {
+      "id": "source-04d6280261dc1cf6e0675f70a3c48990940339a9f02350fc0dd86ee045315141",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/interdisciplinary-studies/global-studies-ba/",
+      "retrieved_at": "2026-12-29T17:25:23.796422Z",
+      "sha256": "6353cbb40522f78e30b1801fa0688972b251573a07c6e7861f1d4f53cf4f41af"
+    },
+    {
+      "id": "source-e067dcd3335cb32682a750ee3055b5a493e0dbc395b7d180f24ae8be5832eda9",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/interdisciplinary-studies/islamic-world-studies-minor/",
+      "retrieved_at": "2026-12-29T17:25:25.072873Z",
+      "sha256": "20a5f22568814b54e6a384dc0c9d4c8bb8755c1c6cff365e840a52c1d0c2a818"
+    },
+    {
+      "id": "source-de524a1a31ea2c8327cc40c07fb0842e86cb58da5a07c5098a1c3cec5a8d8f6e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/interdisciplinary-studies/latin-american-studies-minor/",
+      "retrieved_at": "2026-12-29T17:25:27.606633Z",
+      "sha256": "d3d83ab0b58e63d52fc15b0b157493a5369c8feeb80a1ff7e721c6b1de9d4d42"
+    },
+    {
+      "id": "source-c8c7b4c8f11e70ae51c65201b1f108bd4165cf13e4e9ce02dcb0a5211ef97b1f",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/interdisciplinary-studies/law-society-minor/",
+      "retrieved_at": "2026-12-29T17:25:28.907869Z",
+      "sha256": "9e51238fb821f9f01847bdf7818c11199d82062de8c594b48966f3b0110137ed"
+    },
+    {
+      "id": "source-c1f98a738917fe2e618a453c5b3e1601c9e4771813535e474c9e072c90fc44d0",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/interdisciplinary-studies/linguistics-minor/",
+      "retrieved_at": "2026-12-29T17:25:31.448138Z",
+      "sha256": "ccd917f40aec7d808c0a6b49b7f741584242b993e478b640b217ae0a5a5cbd9e"
+    },
+    {
+      "id": "source-a695b54eb8945f73396b8a2cfc69fd419b5a71d5b66c8c0466c904c5a5e577a5",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/interdisciplinary-studies/medical-humanities-culture-minor/",
+      "retrieved_at": "2026-12-29T17:25:32.755816Z",
+      "sha256": "7b04bcfc79d02a04674c3cf9bd016d07a153351c2cd9d826d3b980fc5c383d84"
+    },
+    {
+      "id": "source-3e48cb3fdae9faa20bbfbc12838e4e67ff0e38fd5c0a55dfbd88912d91f0b83b",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/interdisciplinary-studies/middle-east-studies-minor/",
+      "retrieved_at": "2026-12-29T17:25:34.038064Z",
+      "sha256": "0fcce13d38f089cd7581a37aa3e6a656b4673e6d5af209c922c7dbe21bb8f8f1"
+    },
+    {
+      "id": "source-794f74fff00b02e183cc1fc92a23c4204574682842ea0ce2efd2c9f8f925752e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/interdisciplinary-studies/neuroscience-minor/",
+      "retrieved_at": "2026-12-29T17:25:36.628692Z",
+      "sha256": "31bc90c645c42e4d5ba91836b8826fd72dbbcd9381e1e6b931d49d90bc30ad08"
+    },
+    {
+      "id": "source-b338f4090684334b87ff83cb897df4a64312b2d09a5ef01b3eab3525180be07c",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/interdisciplinary-studies/renaissance-studies-minor/",
+      "retrieved_at": "2026-12-29T17:25:37.911133Z",
+      "sha256": "2b28218a3f476003c921e2466533ea8c0a6be772ef1c59926ffc01c415c717cf"
+    },
+    {
+      "id": "source-36e28e40cc4202f798b04b2fdb224bb3709a9b72da75530cb44622e1d3823ce9",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/interdisciplinary-studies/russian-eurasian-studies-minor/",
+      "retrieved_at": "2026-12-29T17:25:39.187662Z",
+      "sha256": "14a06eb4e89a142202465fa7c04b2d50b51d257d2006d9d008d696cd6684bd39"
+    },
+    {
+      "id": "source-981a2621b72b2ddc0f7e7091e49db9dd048e5d25c9c1fe3ba4752834bf63db0e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/interdisciplinary-studies/womens-gender-studies-ba/",
+      "retrieved_at": "2026-12-29T17:25:41.814404Z",
+      "sha256": "7526967cfdb13a975ab8f5f6fc534470bfc679827eaff1831c56783de629250f"
+    },
+    {
+      "id": "source-2d5f544d61b235ed8b0677bc36515d64c2cbf29e23eb973ebb0e030328bee801",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/interdisciplinary-studies/womens-gender-studies-minor/",
+      "retrieved_at": "2026-12-29T17:25:43.055937Z",
+      "sha256": "124d4a36310af680726646ecb52d00e3a4f06c5c2e46defe65793ff9678b64c8"
+    },
+    {
+      "id": "source-0f68dd0e2052d91cd65ec779323acdcf2ef7dd29854789f9b08eac8d7f6ad2bc",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/languages-literatures-cultures/ancient-greek-literature-minor/",
+      "retrieved_at": "2026-12-29T17:25:48.182716Z",
+      "sha256": "797464191275e404a9bc62044d63cdfeaa4ab056f951b08d1df8de3d1fd2dbfc"
+    },
+    {
+      "id": "source-640323b5bc3a212e043c50eeaffd5d2e5f8e2ce92a12422887d57ce86cfea6c7",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/languages-literatures-cultures/arabic-studies-minor/",
+      "retrieved_at": "2026-12-29T17:25:49.423734Z",
+      "sha256": "f47a29f087c49b14c2d6b382e8571926c0437abed96fba822697951a0cfd54eb"
+    },
+    {
+      "id": "source-c00ab450c5a7b6d95b60b8be1c786e06a32f21bfed9901c8cc7ef25211b4b774",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/languages-literatures-cultures/chinese-studies-minor/",
+      "retrieved_at": "2026-12-29T17:25:50.701911Z",
+      "sha256": "16a886883ff9a6762b6627b51f21fe6d7b5b03113d90ea017eec3d01231bf4ff"
+    },
+    {
+      "id": "source-007e5582beab211f9700f620366a8efc803d560c0b38c431db4283a615fb6dda",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/languages-literatures-cultures/classical-studies-minor/",
+      "retrieved_at": "2026-12-29T17:25:51.984959Z",
+      "sha256": "57e07e7cc9fcfb90b0f1f4f1b1f9023d3e3988f03ee433c062d7e4ac937bcec0"
+    },
+    {
+      "id": "source-3a0d2222c80d5fec1c08d4e973ec2c3a791eb89e32995d556df8596c7596a9d4",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/languages-literatures-cultures/comparative-literature-minor/",
+      "retrieved_at": "2026-12-29T17:25:53.228378Z",
+      "sha256": "2ca040f7bc5925767ebc1e5621db0aac8197789a8c48f52e48c5fc4e9ab7279a"
+    },
+    {
+      "id": "source-13a0add5cbeebc62448974c363a3f494ccfd27a36ba47e8b2a81fc1563f84fb7",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/languages-literatures-cultures/french-minor/",
+      "retrieved_at": "2026-12-29T17:25:54.510145Z",
+      "sha256": "488db1b230955c46e8fc04721a8fe2630c51ab831eaac6b053471c28c48a0b67"
+    },
+    {
+      "id": "source-28d938434285559569ddaf47621d7bc7004b77a9f757635b6e873ccdd35b5752",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/languages-literatures-cultures/german-minor/",
+      "retrieved_at": "2026-12-29T17:25:55.819688Z",
+      "sha256": "68887f628357d8b7bb8506b3dd86da5263435b8330d47351b796d57a26695606"
+    },
+    {
+      "id": "source-755b3b27dc657cbfb1a7645569d7d870580ba7cab51cc4f30d4c474191c47e2b",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/languages-literatures-cultures/german-studies-minor/",
+      "retrieved_at": "2026-12-29T17:25:57.097069Z",
+      "sha256": "d0539db3773e4d57bbbf32e5f90e1f110234bd07805d5a2e41cf17fdb82c8fc0"
+    },
+    {
+      "id": "source-e3f0b639a33fc8d0f3a5aae73c9626478304656893feb4aa5c737bbd45a32ebc",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/languages-literatures-cultures/italian-minor/",
+      "retrieved_at": "2026-12-29T17:25:58.373571Z",
+      "sha256": "e282692d028f79b64d2b7418a25b7eb4354634f31857469359f41b2867d1167a"
+    },
+    {
+      "id": "source-0bcfcfb4f605a891654d4146b020a56d885012bd12e2472c5609173a1440c709",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/languages-literatures-cultures/japanese-minor/",
+      "retrieved_at": "2026-12-29T17:25:59.656807Z",
+      "sha256": "beba9bbebf8d7990c07d2005017a64b940e0c1fc6a73546807e3b8e8dedb08ed"
+    },
+    {
+      "id": "source-e7c76b5c249918cb4834a7781d746d95789600458752142415c519e3abcb19ee",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/languages-literatures-cultures/languages-literatures-cultures-ba/",
+      "retrieved_at": "2026-12-29T17:26:01.091022Z",
+      "sha256": "38842170a625226382180970e7b26189e2a82d185d5471a4b58b5b631f42a980"
+    },
+    {
+      "id": "source-c96a6c5fd90853eb4bb404260534a50c7fb5bb88c0660dcf5aa61619d64fb1b2",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/languages-literatures-cultures/latin-minor/",
+      "retrieved_at": "2026-12-29T17:26:02.330705Z",
+      "sha256": "7cefa3322bd869b6cdb0041b37d5a47cdd71072b6f3016a058fdcf38af563e3f"
+    },
+    {
+      "id": "source-8f524a01c35efee225252e751c8003a1ee2a0c602aa0848379577d68051fc9da",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/languages-literatures-cultures/portuguese-minor/",
+      "retrieved_at": "2026-12-29T17:26:03.577937Z",
+      "sha256": "590e7c68a2bc429af362aa82ec676df0fd7f19e5e27689922419106f5214cffb"
+    },
+    {
+      "id": "source-2873fc4204acfdc11a14cdb7420cc454794ebc93aaa4a04fb5c1f1755c6b7779",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/languages-literatures-cultures/russian-minor/",
+      "retrieved_at": "2026-12-29T17:26:04.822305Z",
+      "sha256": "dcd707cef72b07ad8797587c7c6780311231cc1fab1f9f49421cab503659abc5"
+    },
+    {
+      "id": "source-14a914524a493885767d69af1623dda21e9107e83c63952ebfe7ac7d3581907a",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/languages-literatures-cultures/spanish-minor/",
+      "retrieved_at": "2026-12-29T17:26:06.066540Z",
+      "sha256": "fc6fe76dd5af2ab1d559d25aea2e35af69398c0f18ce501044ee68210dd07555"
+    },
+    {
+      "id": "source-2d32ce3b0912ff39994efed042c2dc03e13f607cb8c5d3ef1733524bcc10af8e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/mathematics/actuarial-mathematics-statistics-minor/",
+      "retrieved_at": "2026-12-29T17:26:11.271606Z",
+      "sha256": "d10ef0d3709c50d230535d3be7508177e6bcf8e78443f900f7b5605d8d85573a"
+    },
+    {
+      "id": "source-113513a1f48b0c5389622ba531898764edf6e738c8745beb7c2ffa606052fb1d",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/mathematics/mathematical-biology-minor/",
+      "retrieved_at": "2026-12-29T17:26:12.581235Z",
+      "sha256": "c25a298310fa342ced5a7f65866e9d6dd0a87e21bafdc889e1f5a9c2a33a250a"
+    },
+    {
+      "id": "source-18a8aa2a9667f52c157b0c4a13ab1f62cbfe9a1cfffd9e62a89ce7a6f8acae13",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/mathematics/mathematics-bs/",
+      "retrieved_at": "2026-12-29T17:26:13.901264Z",
+      "sha256": "8b404e964a0ab356d5f4079b8a3bfb564bb3d6ea1d16f71cb493e9c230f65964"
+    },
+    {
+      "id": "source-ee6823f82f380a5212bb90c53d82545b3f9d624d3a426191177262bb2d3fdef1",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/mathematics/mathematics-minor/",
+      "retrieved_at": "2026-12-29T17:26:15.160529Z",
+      "sha256": "801a87b0411466e60c07ae326f0186a3c24e241ffb01e6f6267b0cffcbdf521a"
+    },
+    {
+      "id": "source-3cc56ea530f488900ecd2427dd4f81f82f03dd9eb22f0a7fc9697bdc53267b64",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/neuroscience/neuroscience-bs/",
+      "retrieved_at": "2026-12-29T17:26:17.728760Z",
+      "sha256": "2cf6201e970a10c3d1391d3155869da339bc92b13a2958ca5344f28a5de3f952"
+    },
+    {
+      "id": "source-2980bd75d0fbffd1b07933445532e3f365cd5d2c8a93955f649b59a18ec58ded",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/philosophy/philosophy-ba/",
+      "retrieved_at": "2026-12-29T17:26:21.828291Z",
+      "sha256": "f806dfa212d3e32c0f306f58f8fda88fb53624c761ef0655eb5d80acd8129b4e"
+    },
+    {
+      "id": "source-3fc2bf8b651069f7533f451e3b17e4851b814587f819caa92c19536d20199a11",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/philosophy/philosophy-minor/",
+      "retrieved_at": "2026-12-29T17:26:23.080940Z",
+      "sha256": "bc088ad17336da195f43da72cf5d119e37b10d55a781bc6e3c10e1b6e98c8449"
+    },
+    {
+      "id": "source-91d9282d46168c15648b9b64f20334839b20680700e954c9f1424efe0b189bd7",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/physics-astronomy/astronomy-minor/",
+      "retrieved_at": "2026-12-29T17:26:25.613426Z",
+      "sha256": "cfe614fa13701cb8c7526d66f82a182bf61c146692400f388c440d8aaff42e51"
+    },
+    {
+      "id": "source-57e355a4e351fe78da5b03a942984b64fa8f9a9d377d14cba1edd249a965f337",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/physics-astronomy/physics-bs/",
+      "retrieved_at": "2026-12-29T17:26:26.932101Z",
+      "sha256": "53ff8de3ee599f79fe17c44e62ae61ae0b23bff840f5126cde2e1b37db198253"
+    },
+    {
+      "id": "source-b7f6c4f3a3662d9b78b870bed640639493b366011fa5af1acc778da8eaeee5d2",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/physics-astronomy/physics-minor/",
+      "retrieved_at": "2026-12-29T17:26:28.191269Z",
+      "sha256": "35d2e83667767fc77d4dd6a890948b9daf805b0aaa2ffa895cb412b0cdcbc07c"
+    },
+    {
+      "id": "source-acca171dc9da7c232bc8ba1d52a4e7a97f53a237d68824b7a0562f2ca28cff71",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/political-science/international-studies-ba/",
+      "retrieved_at": "2026-12-29T17:26:30.841891Z",
+      "sha256": "7907b92f10ee0537040e539c29cbbce9ab7015b339c132541a02611e4cd11062"
+    },
+    {
+      "id": "source-1ac08418caed7b1019a90c14f9c626e9b974c7f65357396f8661c8eca10f9ae8",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/political-science/international-studies-minor/",
+      "retrieved_at": "2026-12-29T17:26:32.131330Z",
+      "sha256": "da935eb1f7796d4d554eca7d87f909a4ea8dd957e8a4e0a4f6022888ce316b09"
+    },
+    {
+      "id": "source-75f7424c88a61276736635f48ae6f3e3ea7cea270b30e70973249b38c2ea0a20",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/political-science/leadership-studies-minor/",
+      "retrieved_at": "2026-12-29T17:26:33.414903Z",
+      "sha256": "1e4d3178288b2f64de5b24234b249f11477df0c8a79c09d717188d6d4886036e"
+    },
+    {
+      "id": "source-c449273c8961a03bd84d1df1e361b60c8c75584af4d1b9981e02e13078c9d45b",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/political-science/political-science-ba/",
+      "retrieved_at": "2026-12-29T17:26:34.744707Z",
+      "sha256": "c32db9b4f8c6c3942f4834784fc823010e28158c4f93eb6c46200d1d17f29e46"
+    },
+    {
+      "id": "source-d7a8b914b2b7cb3f83e8dedb5ff151c408aae94af34b8c79f57f54b2a45b27ca",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/political-science/political-science-minor/",
+      "retrieved_at": "2026-12-29T17:26:35.996893Z",
+      "sha256": "eada7c2ab55b6d2179647f684c69051120d55a6236619f1add17e67d9c806861"
+    },
+    {
+      "id": "source-4891ee5252880fdeed31c193c17272907a7ffef7c960c5a7fb9448b014087aa0",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/psychology/experimental-psychology-ba/",
+      "retrieved_at": "2026-12-29T17:26:38.590818Z",
+      "sha256": "553392d0f1c7641614bb39bd5ed9e77be2ab22fdf0916012e614c15386d7a90d"
+    },
+    {
+      "id": "source-d76ea4e3e3d582b72adc24fd8b5ca23c575eca7b95567655b568852f18263ada",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/psychology/experimental-psychology-bs/",
+      "retrieved_at": "2026-12-29T17:26:39.873637Z",
+      "sha256": "a81e91a0e50ef94254c7859b47c8ad5e6b28508e87ef762fd4eb808d9d9ea8ea"
+    },
+    {
+      "id": "source-29a72829e58f27a7b0f08d1e97e360a9d0aec0f3cb98b5df6f71f9176b0ebba7",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/psychology/psychology-minor/",
+      "retrieved_at": "2026-12-29T17:26:41.260306Z",
+      "sha256": "ce2e70d0453185c7885cfa8536fa916ebb434ce6ee28546af3b49680aba94538"
+    },
+    {
+      "id": "source-b148a2f7850f30e7d5ff4f853b05d697df4d81c2b9db33ef415acd3e5e2319ea",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/religious-studies/religious-studies-ba/",
+      "retrieved_at": "2026-12-29T17:26:43.878493Z",
+      "sha256": "cbe02fdcc8faf5eeb9fb8924061de6830af062a3463f865723b90e9374e155db"
+    },
+    {
+      "id": "source-56d28e0550813aa566a97cb8f3085809d204989206fa6048a61e94217751dc14",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/religious-studies/religious-studies-minor/",
+      "retrieved_at": "2026-12-29T17:26:45.122759Z",
+      "sha256": "1a30a01ff6fc883762248490f9747ef885b8ee2c4678a5eddc19c9a847709864"
+    },
+    {
+      "id": "source-6a5eaa9a920d797b96e374bcf9dcc7bdfd3a0ee2aeedabdaf61c99820fc2e821",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/rotc/aerospace-studies-minor/",
+      "retrieved_at": "2026-12-29T17:26:47.744702Z",
+      "sha256": "e44f23dcdb75b677cb325bedd974f37349011865e30a863a0181fde688d69213"
+    },
+    {
+      "id": "source-5d63d2ee1f83f999352fd74e2ff35c689b43ea83aaf7ffacc2e169f9567a07b6",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/rotc/military-science-minor/",
+      "retrieved_at": "2026-12-29T17:26:50.315021Z",
+      "sha256": "1c634fceeaffa02bd75aeade845def40a5a159a33f70bb49a88ffb4adc2d33aa"
+    },
+    {
+      "id": "source-9cc25fc0e3720a0039b788589158b1e8551c3c44504f4f73a985a39dc3a321d1",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/rotc/naval-science-minor/",
+      "retrieved_at": "2026-12-29T17:26:51.598112Z",
+      "sha256": "dd974c0ce652eafdca4293c9cf3be9c561f34e87247e461de40a62d1b9a89b1f"
+    },
+    {
+      "id": "source-13aaa057a02bc0e15bad74f2b261e04c2c4c4a9ecbbf4685ed084c6eae654559",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/sociology/sociology-ba/",
+      "retrieved_at": "2026-12-29T17:26:54.186992Z",
+      "sha256": "8f039049780b2099fbbe687c3aa41511fb2117c681a560bacbecaf0e139aaa7f"
+    },
+    {
+      "id": "source-bc3fa98e9c5bdc5e159dee692e6517181cc3dbda3bb1ad24c1fd86c5b66b0032",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/sociology/sociology-bs/",
+      "retrieved_at": "2026-12-29T17:26:55.517906Z",
+      "sha256": "66513ae86ecbe857d0eaf3f1d1c37888ceec05241957001717c7365278b08204"
+    },
+    {
+      "id": "source-dc1353edbc1734a7740d0fc3554f67209e9fea6cdb755347c1b56f076e160019",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/sociology/sociology-minor/",
+      "retrieved_at": "2026-12-29T17:26:56.762361Z",
+      "sha256": "73edfc32af1524c14a2897e2cf1500cc798a8cf0d065efb90f75209742fb779c"
+    },
+    {
+      "id": "source-d414a96f53573e5b55bcfae5ea572a258cd7929d73f07dbfeda9ba9f5d53ba29",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/southern-studies/southern-studies-minor/",
+      "retrieved_at": "2026-12-29T17:27:00.539279Z",
+      "sha256": "73b00e241011f09da937d658b76c7c4ca39bc5441fa4347c047c7c128bed1e3a"
+    },
+    {
+      "id": "source-d0c42745f21f1980c63afd42a3d03f0b5c4895ceffe9c736820e73e310badf0c",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/statistics/statistics-bs/",
+      "retrieved_at": "2026-12-29T17:27:04.478638Z",
+      "sha256": "54a235957d4ced58a118c3f927b3448d6e7884aebaad5ac10967ab8d1f3333e5"
+    },
+    {
+      "id": "source-f36b8f43d137b7474bb786b3141b4f172a5480e8c0f5175082de8827e72074d8",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/statistics/statistics-minor/",
+      "retrieved_at": "2026-12-29T17:27:05.743931Z",
+      "sha256": "69000bf32a1357fdfc6077ae400020cd8c2602cf4cfd25dd860304858ff17220"
+    },
+    {
+      "id": "source-47debbbfd9bce5a70cbc60e37fa9ea6d588483128db4d50ed497d3d9a65533b9",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/theatre-dance/dance-ba/",
+      "retrieved_at": "2026-12-29T17:27:08.485243Z",
+      "sha256": "5ceb17edeb37952eb7aded886d44e101ca04f9e407cb90383141c4b166b2696e"
+    },
+    {
+      "id": "source-412ce864a9389b24fd8cc8bc092b97880a2a5474f195a78e8cdf97a69a5125e3",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/theatre-dance/dance-minor/",
+      "retrieved_at": "2026-12-29T17:27:09.765804Z",
+      "sha256": "e4ddbdbf191aaa7c9972d1c764f5f5c2550c80155bf3a1a7e1fea7669d72a019"
+    },
+    {
+      "id": "source-7b5b788db723af11962bc4349b7ea69262a0f1ec1794531afc2124b19e0b551a",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/theatre-dance/theatre-ba/",
+      "retrieved_at": "2026-12-29T17:27:11.091502Z",
+      "sha256": "f2c0483a3bf234d5b5b2f1d3c29603a2bc6c268f64e50f2f9ac709150c5b75c0"
+    },
+    {
+      "id": "source-e03bad7a0ec4997bba1d784c2d26f5eb3013a77e9b12d40dee40419327db5bbf",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/theatre-dance/theatre-minor/",
+      "retrieved_at": "2026-12-29T17:27:12.366021Z",
+      "sha256": "f26d144e56a94abf2d2792c5ac102e0981d7342ed7c1b968f96acb5b072007a7"
+    },
+    {
+      "id": "source-8c4f0d83b7185d287b12dfeded85f42cb96b6ea056243b0b2db1905a5cd25ceb",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/visual-art-design/art-education-bfa/",
+      "retrieved_at": "2026-12-29T17:27:15.030060Z",
+      "sha256": "c1346015e97155401b2e8822153b2dfdf949a3e79aba8fbcc4288819f23d5902"
+    },
+    {
+      "id": "source-33938d7a5bf5539b0db2cf852535b1b6be23b76b4bfa4ec1f5c76e7a3ecfb7c5",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/visual-art-design/art-history-ba/",
+      "retrieved_at": "2026-12-29T17:27:16.378462Z",
+      "sha256": "af61fd82d5f5ca78d81179da07857a0ca210460dc14a72c24fdef4e4c1e049f1"
+    },
+    {
+      "id": "source-a86674d3da0a3a2bffad81ad591f7b2ad9f9d5c9849e3b0233d5237392df7ec2",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/visual-art-design/art-history-minor/",
+      "retrieved_at": "2026-12-29T17:27:17.631766Z",
+      "sha256": "07cf4bd929496ef76b1f392fddc1dc1bfd12e3ba2c859c4eb294ba373ca7642b"
+    },
+    {
+      "id": "source-d4848e236428310177cb286722eb1e879dcb43734ff5a4d71a09caf8984d8a7f",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/visual-art-design/art-studio-ba/",
+      "retrieved_at": "2026-12-29T17:27:18.920781Z",
+      "sha256": "e25489b7bce2440a5f24ee4275ff20b4fd39d91eb058d39ab35215b43f986dd6"
+    },
+    {
+      "id": "source-25a0b64b50a63d62a4f7db8199b75966efeaa11542854b4af1a3bb6d64477dc3",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/visual-art-design/art-studio-bfa/",
+      "retrieved_at": "2026-12-29T17:27:20.306324Z",
+      "sha256": "92d40e0fab2c3e15f7194969e96d823be4e5a8e8428ed4767b31080ee5e7c9ba"
+    },
+    {
+      "id": "source-0a2bfe2b8e3d69babbef586204e52b0ff24d2108fc7a240d1a7fbc3adc39bf60",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/visual-art-design/art-studio-minor/",
+      "retrieved_at": "2026-12-29T17:27:21.552763Z",
+      "sha256": "f2057c90331db1852a7093d02cc529c116f1a1b5907a5c62edacb976f121b798"
+    },
+    {
+      "id": "source-3de68844a31d1c22430c43c77f6a37056f49fc1c761157a71747ac7984e62f1a",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/visual-art-design/media-arts-ba/",
+      "retrieved_at": "2026-12-29T17:27:22.876556Z",
+      "sha256": "6e9e92aeba9a88436af192db1946ec56cd9b84cfe330ba7e5537955a91fd418f"
+    },
+    {
+      "id": "source-6d0574a23f9f37444c029283ac18d6d91753c3590fca26fc237eda77c538b9b0",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/visual-art-design/media-arts-minor/",
+      "retrieved_at": "2026-12-29T17:27:24.126563Z",
+      "sha256": "10cd8a658ffde737dc2c2825b3e528c843ce744220e27ac0ee17b3038d25ba27"
+    },
+    {
+      "id": "source-307484b89ec653b20972afa75ea4ebef4eec25873ce39b481e3312358b453b6c",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/business/",
+      "retrieved_at": "2026-12-29T17:27:29.181361Z",
+      "sha256": "f5344079642d876ccef248a2d55661872530a18809308ff2767fe703ccbd5866"
+    },
+    {
+      "id": "source-725edf3efcdeee71b1d120e89d5312c5a6577a0e201bcbef71010ff6c286c87c",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/business/accounting-bsba/",
+      "retrieved_at": "2026-12-29T17:27:30.499341Z",
+      "sha256": "6f5680f9844328f8c35eda73c2e5b5b901a7133d5ef56745202c01557c87f31c"
+    },
+    {
+      "id": "source-3387bfb4aaca37d45148723b89d1ff4818cf69472e8f9279c86a0614509ad671",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/business/business-administration-minor/",
+      "retrieved_at": "2026-12-29T17:27:31.751223Z",
+      "sha256": "c575b235cefd77f16bdafc2dc047ddac78a7ef0619fdfd7c98e57eb41a01c123"
+    },
+    {
+      "id": "source-5ebe240ba6503e43f1555d973f34f7229bd09126e32787cf2c273e108c8995a5",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/business/economics-minor/",
+      "retrieved_at": "2026-12-29T17:27:33.001055Z",
+      "sha256": "b33a072fb1776c33f96310835a045a46ea87e8aff246a87fe3cd5e5558550075"
+    },
+    {
+      "id": "source-d60283b69663ab4384293a64f816c5fcbaa538d40f30e0adb2bfb7a16e2b24b0",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/business/economics/business-economics-bsba/",
+      "retrieved_at": "2026-12-29T17:27:35.618070Z",
+      "sha256": "4670c91c3eb76b81d201e3a9d1df61e45083c8a0e0ade8ccb29d0d0137839095"
+    },
+    {
+      "id": "source-751531e033326f59ccd9c60eff3889f23ab18f14a50ff2a64534574ff6ce2b26",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/business/finance-bsba/",
+      "retrieved_at": "2026-12-29T17:27:36.950127Z",
+      "sha256": "78756426ae0eea361104d84c1b0a7954738cfa1c5df93409993d49d1094b2efd"
+    },
+    {
+      "id": "source-db77d4aad262325bf04230526b4c4e7b23fb5e437e0ed2cbf124ae3113020e8c",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/business/international-business-bsba/",
+      "retrieved_at": "2026-12-29T17:27:38.325361Z",
+      "sha256": "9fbf1fb8db6f9159b67d49c57be18015de1118670dc54dcf6df7ab649cc7c23f"
+    },
+    {
+      "id": "source-abcf83465d969f78c9d8a716bbb9c1b85dcebfd3866d11a6519c885aa6c80add",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/business/management-bsba/",
+      "retrieved_at": "2026-12-29T17:27:41.119809Z",
+      "sha256": "3d9dbf77e282fe93b8dc84d153e3c53a5b502d92ce2d1b8d2bca7e9d6eec6fe0"
+    },
+    {
+      "id": "source-9cd5543be969d7952bccc943bf84f6be26142c15ea1a474c288bc6c08df78fc8",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/business/marketing-bsba/",
+      "retrieved_at": "2026-12-29T17:27:42.459871Z",
+      "sha256": "fbc26a3b9ef8288e83b0986b8220d1d97bef74fb4270382b49f5c598b2d67c89"
+    },
+    {
+      "id": "source-6654739d9b61868b10cc823ed93a4d9b5b4fef4b01b433b633e8ffc17872443c",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/business/operations-supply-chain-bsba/",
+      "retrieved_at": "2026-12-29T17:27:43.757445Z",
+      "sha256": "027dd2642efd7a4ede3508975c10b800bb158a1ab367ca981fb7c1b7630c4d0f"
+    },
+    {
+      "id": "source-c17057c7cd48b943be81a35327a687fca948ce18bc9c02132cb4b946db8faefb",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/business/real-estate-bsba/",
+      "retrieved_at": "2026-12-29T17:27:45.063759Z",
+      "sha256": "99c8e486c36ca179903d9b475a0912d58421f9f171f69b41c9124075dd5028b4"
+    },
+    {
+      "id": "source-47392576cff457198a75225625396f5141f990bb096d1fe16e4c0f0ed70fba37",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/business/risk-management-insurance-bsba/",
+      "retrieved_at": "2026-12-29T17:27:46.404202Z",
+      "sha256": "e1bc1ee41abf3781574dcfecd4c89b8f8ebaffeca197bfcc863def7a2d3bb430"
+    },
+    {
+      "id": "source-f3a118bbc6ff6629b20cb6fc4b15edbd92a6bbb22810db9e31d88a16852f88f4",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/business/risk-management-insurance-minor/",
+      "retrieved_at": "2026-12-29T17:27:47.682425Z",
+      "sha256": "e6d6138783eba1abd8a1c27f954e7f5c3a0fe74fe2bf2aa557de79cf0a18f872"
+    },
     {
       "id": "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e",
       "kind": "bulletin",
@@ -957,6 +1874,83 @@
       "sha256": "6532ce848fe8be762d384c8c4c26fa32d7e89e31e188166344be6accd84cd813"
     },
     {
+      "id": "source-d4152a58849eed4f559e907e16f4eb5f75b90f33c1a0e4c676384f2ed15de446",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/education/",
+      "retrieved_at": "2026-12-29T17:27:50.265175Z",
+      "sha256": "40b96d058a48a128d0d7fb53041380d0bca500e9a9d74444bb4cabfe49ed980a"
+    },
+    {
+      "id": "source-d14f595e6a9ff4770b6eff9288e09d089d681d79a29ca2ce534288ab7bdc3b93",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/education/counselor-education-minor/",
+      "retrieved_at": "2026-12-29T17:27:51.527434Z",
+      "sha256": "e6ae19817f20343fd9440e9aec164c935c8b975c1234deea41508e2affe3de7b"
+    },
+    {
+      "id": "source-f87b355dc7d4af02f49866b1a2b06dc569a6c05206a85b6514f8a4ca1675f0ee",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/education/educational-developmental-science/-athletic-coaching-minor/",
+      "retrieved_at": "2026-12-29T17:27:54.176875Z",
+      "sha256": "c3a85388d7bccee5cf1c95b947bafa3132a6b5e03332424e436548b48e5a149a"
+    },
+    {
+      "id": "source-0fe63660ff949bd349e9713f83730efe13897799669cf16ad3a77edbf77fd99a",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/education/educational-developmental-science/applied-sport-psychology-counseling-bs/",
+      "retrieved_at": "2026-12-29T17:27:55.502066Z",
+      "sha256": "b6cccaea1d5d2c04d0373e310ec8e85d50223f2935d23cb08bf9735f9e8adc7a"
+    },
+    {
+      "id": "source-b12c96c2a0c8a151df34705d8320e71da68f455592a67001ef6b899f5d74403e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/education/educational-developmental-science/physical-education-bspe/",
+      "retrieved_at": "2026-12-29T17:27:56.788173Z",
+      "sha256": "d526e6fb07d023edeb388842322e21573851ce4f156bbb88d26d35ce0bed3eae"
+    },
+    {
+      "id": "source-5af160fd07946fc6b15a4e55ef96dc5bf9b47258d362aa0eef5ce8ffe08a8726",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/education/educational-developmental-science/special-education-ba/",
+      "retrieved_at": "2026-12-29T17:27:58.087235Z",
+      "sha256": "fd2df5c9bb8ec771048a80c1f30a62339661884c4d3a867244d5cc7e03edd4a2"
+    },
+    {
+      "id": "source-565d58e258122168a4f58356e8514316504618bd0de4fe98b283526e2cc76c31",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/education/general-education-minor/",
+      "retrieved_at": "2026-12-29T17:27:59.375400Z",
+      "sha256": "e5c2e30ab506ffb2d7fdfc17aa0f0f5b8639bb98012824299aa3398954a3f411"
+    },
+    {
+      "id": "source-1bd136a7b8044556e13b0205b07774aa730e2d45782f36ea08ef055a48971da1",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/education/teacher-education/early-childhood-education-ba/",
+      "retrieved_at": "2026-12-29T17:28:03.302565Z",
+      "sha256": "c17e63e3180c20d40a369af5edb61fe9b0494d0f6a395b1b247d3c03b60e6a8a"
+    },
+    {
+      "id": "source-d29557d545ed2db3b4f378dc2341f7b6042bf9ff032cbca9c948802ee7efd2ef",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/education/teacher-education/elementary-education-ba/",
+      "retrieved_at": "2026-12-29T17:28:04.586489Z",
+      "sha256": "3749d13d535adc49c4c37912e445670fccab60f1475c7ed701cc0b26944780e0"
+    },
+    {
+      "id": "source-6414b78c40186b530cf6bf02cf98a06ccba14d25be273a6f8891185e376a38e1",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/education/teacher-education/middle-level-education-ba/",
+      "retrieved_at": "2026-12-29T17:28:05.991584Z",
+      "sha256": "a2664d97c175111af0c6ca5deb0f3633c7339e2e1a08a8bd9306d25c805ecf3a"
+    },
+    {
+      "id": "source-ae4e0130fc7ce42adff05631e9b1ebfaaf863bfb19ed41d623b809329d5ea942",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/education/teacher-education/middle-level-education-bs/",
+      "retrieved_at": "2026-12-29T17:28:07.356150Z",
+      "sha256": "a488bd17c7075bea403a6033c255d21cf5396e0e42bdec5288e4b70291b4d3cb"
+    },
+    {
       "id": "source-a219575084d5ba4665b59f07ed2ba249a49e7df482c393bd6e6298340a5e1c1f",
       "kind": "bulletin",
       "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/",
@@ -971,11 +1965,39 @@
       "sha256": "7f61aac94811e93ff2407b176979ac815d9c7cdff18e6694518dc3160f8a72a2"
     },
     {
+      "id": "source-050aef18621f9e43c2917987bc5e53bca445a5ddc7690463d3527b3031067003",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/biomedical-engineering/biomedical-engineering-ba/",
+      "retrieved_at": "2026-12-29T17:28:11.292769Z",
+      "sha256": "740ebaad4f80f0267db597d507038434bddf4ce19f305d1f819a974c8cadcb34"
+    },
+    {
+      "id": "source-e39a417ad6869d8d24a15a6d0d84db236d6794ed994ca83f398ee73923b18fea",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/biomedical-engineering/biomedical-engineering-bs/",
+      "retrieved_at": "2026-12-29T17:28:12.621102Z",
+      "sha256": "a76c34578dc32c1bb96bdb1a514e3ef93fce91a17eb0703f51321f9540768337"
+    },
+    {
       "id": "source-042864b0f33e0f98b270cff6631efb1f18e3dd620b9c1c504318a4aa097c418b",
       "kind": "bulletin",
       "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/chemical-engineering/",
       "retrieved_at": "2026-12-29T17:28:13.909907Z",
       "sha256": "2f3d52cd5e205f5de43af4c14aef979c9e2076ce7a7cc111a1c5583d1c3e0506"
+    },
+    {
+      "id": "source-479fc94e18d7ac263b8dfa1642a5fe6b1d76ff0d3f10a87866f7485cb2df961b",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/chemical-engineering/chemical-engineering-bse/",
+      "retrieved_at": "2026-12-29T17:28:15.228845Z",
+      "sha256": "c3056cc047919337aa73d3befb54d8470d383376f68ce5ef9a01fbd612f6c6f3"
+    },
+    {
+      "id": "source-e5d50d409aa35fa64c515f3b9967e117aa2b5f0cd6459f068696abf260e8d359",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/chemical-engineering/chemical-engineering-minor/",
+      "retrieved_at": "2026-12-29T17:28:16.510270Z",
+      "sha256": "274e250ebdc2335796bb096033d3b7c774078de2e4458f142360ebb541396e86"
     },
     {
       "id": "source-bb33e54279bccebf71c8e66786ea9c1ac26f47fb335de53b084ecfdd0008146f",
@@ -985,11 +2007,53 @@
       "sha256": "f8966d5b3787e347654d9f6615744ee9a3def393d29d7a06c3fdcad5b7951c2f"
     },
     {
+      "id": "source-33ede2adb5602946036785545d10eabaedacac1f849f69d307d2d0743508ab4b",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/civil-environmental-engineering/civil-engineering-bse/",
+      "retrieved_at": "2026-12-29T17:28:19.115071Z",
+      "sha256": "0915fc7c5dc07a16d3c13c8d959adeb6a2167bc87277e73aa94eb360dfcd45bf"
+    },
+    {
+      "id": "source-086d842db03399f7113a8ad4719eb8ce624204105729f140c6832c358a2a6d16",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/civil-environmental-engineering/environmental-sustainable-engineering-minor/",
+      "retrieved_at": "2026-12-29T17:28:20.355742Z",
+      "sha256": "4ce457992120571a1d76786013a0f5e81bb5760ccc2cc61479dd1c750c194350"
+    },
+    {
       "id": "source-5dce94cefc65fd185fc6eb4d9a38b487bee9bf07a142bd325bcee80f8e9d3818",
       "kind": "bulletin",
       "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/computer-science-engineering/",
       "retrieved_at": "2026-12-29T17:28:21.718023Z",
       "sha256": "bd72b3a89e15560065ca9baefb5cdbe43f1fdba53c7f1d465c0134b162854089"
+    },
+    {
+      "id": "source-c78b7d076ee2e8ee6c66a48c2863520f3ec0ca865b1410ae3889750b0e583991",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/computer-science-engineering/applied-artificial-intelligence-minor/",
+      "retrieved_at": "2026-12-29T17:28:22.957825Z",
+      "sha256": "11f1d7c0d825d79114ef841e6555bd952f322dc608a3651c5b917b2d33a0f1eb"
+    },
+    {
+      "id": "source-ba4885b8729da7ab92a58b3f8f702391d2e70c8b8679b10abd0ee158804b7927",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/computer-science-engineering/applied-computing-minor/",
+      "retrieved_at": "2026-12-29T17:28:24.283722Z",
+      "sha256": "77c06f7d65c7592c5d1ba0c2794d6a13c198bf016c7f16f2b1d8f1fe85e37274"
+    },
+    {
+      "id": "source-d9092e58d38401cc75a1bb8df74c843c4e17dfb94e95ff61b7a75ae5495a7fc3",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/computer-science-engineering/computer-engineering-bse/",
+      "retrieved_at": "2026-12-29T17:28:25.582435Z",
+      "sha256": "8a0d00ea1660e53e4da7dc8c895b0d02d318f71d0251082bc2998d4561748821"
+    },
+    {
+      "id": "source-fdfb8528077ae084c0ebe7e7ee157bfd44645e39e998d0955ca59cfb125dfe47",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/computer-science-engineering/computer-information-systems-bs/",
+      "retrieved_at": "2026-12-29T17:28:26.884637Z",
+      "sha256": "7d3686e5d21d1539efa1feb369ab447ff7b1d3a310be907f48a36ee876e095b3"
     },
     {
       "id": "source-8cca200295c1c6234c300f87c1761b077a895fc7cd8f2c2809053e2416171273",
@@ -999,6 +2063,13 @@
       "sha256": "19880073bb0a80b7dbae041cc0a6309ce00685cbbde0233321a130b952f90983"
     },
     {
+      "id": "source-6fed5c43211c0e8a8da0fed400284ddfa615612b04732ee7044885eabac3dad6",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/computer-science-engineering/computer-science-minor/",
+      "retrieved_at": "2026-12-29T17:28:28.168241Z",
+      "sha256": "2be36442b8326d306606de3d492e93ca5f7b6b8f13a34f7de93e2af151de2c96"
+    },
+    {
       "id": "source-3918bcd5335d49850b766ec6ea3ab5ca06119a41042e91a2c8dcb56859e90012",
       "kind": "bulletin",
       "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/computer-science-engineering/data-science-minor/",
@@ -1006,11 +2077,32 @@
       "sha256": "ae9ee69024ff954a56f7cd6161a83d4d75724435f92e8f6c30579e77faff29ea"
     },
     {
+      "id": "source-819811f3e5da3cc71c2ca712badf79dcd8e78989acaad053be68b61c8c8f405b",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/critical-digital-technologies-minor/",
+      "retrieved_at": "2026-12-29T17:28:29.409307Z",
+      "sha256": "65d8d72117b59753a321df153a0e9f982ee86cd7387eb9f871a6d26823dd2f03"
+    },
+    {
       "id": "source-533709c148b3e81fffae92f8a552bf3338133ca81dd9cf24e8f276216a036311",
       "kind": "bulletin",
       "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/electrical-engineering/",
       "retrieved_at": "2026-12-29T17:28:30.694787Z",
       "sha256": "0bca9a5b41ea702ed572435180a1686728244e20d4b8d917c72616a4c274f7f7"
+    },
+    {
+      "id": "source-d629d9871d059d5488e07dd6d20e2e1cdf12356780b50db02ea4b45a6aa43f1c",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/electrical-engineering/electrical-engineering-bse/",
+      "retrieved_at": "2026-12-29T17:28:32.016832Z",
+      "sha256": "d90528f71455b17ac92931b18f86e2b20f0b0ee1d367b0adad032d6943064026"
+    },
+    {
+      "id": "source-4eaabf360b968906c20b37cebeb36e80479250309a327d57328603486bd03d82",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/electrical-engineering/electrical-engineering-minor/",
+      "retrieved_at": "2026-12-29T17:28:33.263865Z",
+      "sha256": "c083c11405da2585e7e2254cf1fa2cb9bac3ac51040fb59b60f543fc8539b88c"
     },
     {
       "id": "source-401c497cdeb1dd1e56dbaf96377e7a767f9a49fa3b2279693fb2e8d39afb2f5e",
@@ -1027,11 +2119,32 @@
       "sha256": "f644ea3192b6a7a5f6460b17915a29d3c0f40728458961ce87cf78367fe45e2a"
     },
     {
+      "id": "source-5a6809f201225a329218f539496df3001a0497264b9b66e24fb1175eb32259b0",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/integrated-information-technology/integrated-information-technology-bs/",
+      "retrieved_at": "2026-12-29T17:28:35.831351Z",
+      "sha256": "69636a55b3d0561d1d9c80a93d221af50b549fe256842f0313026cb0e2bcf80e"
+    },
+    {
+      "id": "source-8711210a97fb606dd98e07b75ae0bcab113d3211b888e495a7af8c28d19df77f",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/integrated-information-technology/integrated-information-technology-minor/",
+      "retrieved_at": "2026-12-29T17:28:37.151180Z",
+      "sha256": "3921b63eec9d66ec67452ce58a060b178ae1ec45599b299dc14e961641d07010"
+    },
+    {
       "id": "source-18973858b95fc1047255883774c768449c3ac0d1bf4d6570b3b1f68fffeb34ce",
       "kind": "bulletin",
       "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/interprofessional-programs/",
       "retrieved_at": "2026-12-29T17:28:38.430496Z",
       "sha256": "3c303489c2d210a332cca07caefb2b4c0116f78e1bde81a339888fb5efa1c7b7"
+    },
+    {
+      "id": "source-c6ea1ef05db188026508fef179ffe1b18fd9b4dbec98783dfb92bc2bd89af14a",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/interprofessional-programs/industrial-engineering-bs/",
+      "retrieved_at": "2026-12-29T17:28:39.715457Z",
+      "sha256": "78a76b22b2946f9dfc5adf5ce806f32d63e25f2dc1d876b4195acad9306f76d1"
     },
     {
       "id": "source-8618886457e9d722759b1062577d945838ba12048433d436b1f8daf081240841",
@@ -1041,11 +2154,382 @@
       "sha256": "600084b84aa4c436b564633c83412ecc967f02f8b382664c12a6361ff48237c4"
     },
     {
+      "id": "source-1068d2d18906b20a45d91ce90f84c2a845364ba4bc26ea48f2339a0591f4cd99",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/mechanical-engineering/aerospace-engineering-bse/",
+      "retrieved_at": "2026-12-29T17:28:42.333467Z",
+      "sha256": "5d7650aabc670d3d5548e7d06d6971ed39027aae33d5a3a252a9ceeb0136260a"
+    },
+    {
+      "id": "source-cb15db6f56979aef33010aa5bc8897c31c47c3241762d8c5d1b35934033b370d",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/mechanical-engineering/aerospace-engineering-minor/",
+      "retrieved_at": "2026-12-29T17:28:43.650168Z",
+      "sha256": "14f7f2811d3048d4def0e1407438061a5b5db1b445b5dcfa0a768a758722a42d"
+    },
+    {
+      "id": "source-6c1489be54f436bb353be7572d00a13c26ec534a4950e442c034a7c669bb4c8e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/mechanical-engineering/mechanical-engineering-bse/",
+      "retrieved_at": "2026-12-29T17:28:44.929884Z",
+      "sha256": "5b10678c10d07e27be43bef44ba1075194ba2e4b7178bc9e279a9ca1d7c8b703"
+    },
+    {
+      "id": "source-ecc24e68e5e8311df2c5b29de31836cd7a532e3d1cdc34af40f231dbe84ff759",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/mechanical-engineering/mechanical-engineering-minor/",
+      "retrieved_at": "2026-12-29T17:28:46.172889Z",
+      "sha256": "c537642274bc8ca4217cb4dfc4f29d0fcaa4c141f407bc4452ce84d5a0cd6954"
+    },
+    {
+      "id": "source-3c93e4dea065e62941c93a14f33bc4085fb5abdf29e9c6055d124a6b083d8cba",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/mechanical-engineering/nuclear-engineering-minor/",
+      "retrieved_at": "2026-12-29T17:28:47.428282Z",
+      "sha256": "b957ee0ef10370f89fbbb4c1c596ca6eb8e0753250b9932c5dc808a68b5c05c4"
+    },
+    {
       "id": "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3",
       "kind": "bulletin",
       "url": "https://academicbulletins.sc.edu/undergraduate/founding-document-courses/",
       "retrieved_at": "2026-12-29T17:20:48.044642Z",
       "sha256": "7f6cfbe5f7a99d92ab9591b19aa19b7dba054aed06a40a14b950d720c049869d"
+    },
+    {
+      "id": "source-fc89f67f4321cae84d1a5a8348e74858aac0538b11692f7a1e4ec8e81f24c6ad",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/honors/",
+      "retrieved_at": "2026-12-29T17:28:50.156219Z",
+      "sha256": "a0507ee0a242654db58ab374e5b813860cc5764709f43f0b9c4771d3498548c4"
+    },
+    {
+      "id": "source-1dc7c8324abe63db71710225d6065f442b69d3d7b6203e29b634112d4c2b702b",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/honors/interdisciplinary-studies-barsc/",
+      "retrieved_at": "2026-12-29T17:28:51.435480Z",
+      "sha256": "da730770475c494dd1cf5ae5299123dbe78a8f52a25e23f04c498be55df95de8"
+    },
+    {
+      "id": "source-a828beb74ce029655c4941d21e07acc8742184427bbacdb69bcfc6fe813ade4c",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/hospitality-retail-sport-management/",
+      "retrieved_at": "2026-12-29T17:28:52.687942Z",
+      "sha256": "3d3a0c566b477278a5de93e8d0cd6622711d9c84ad97c4c44ad327b6f7a3773f"
+    },
+    {
+      "id": "source-e17379ad48068e9df8119c71d62535efa159f4cba5177f5b7a3aa0169ba8d7ef",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/hospitality-retail-sport-management/event-management-minor/",
+      "retrieved_at": "2026-12-29T17:28:53.934723Z",
+      "sha256": "3410e1d78d62b801af86d795e47cec51c11892a536afca81a86c0a36fb7670e9"
+    },
+    {
+      "id": "source-630a084dea13a9e11c95bd77443ade2a19dbd6ac13c4459baf54f843214ef5ed",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/hospitality-retail-sport-management/hotel-restaurant-tourism-management/beverage-management-minor/",
+      "retrieved_at": "2026-12-29T17:28:56.519453Z",
+      "sha256": "493a82f539047afad2eec4f5bff3cc6659b606d8b0e1a74ef52e2c6732aea3e9"
+    },
+    {
+      "id": "source-c6cb2772a4684a0a8861610ddf3d4f28827d2dc1534c63dfbea07890c6d04544",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/hospitality-retail-sport-management/hotel-restaurant-tourism-management/hospitality-management-bs/",
+      "retrieved_at": "2026-12-29T17:28:57.857257Z",
+      "sha256": "65526b4aa80ae9a01010ad8873bf3624b31b481648b892c2cd011cb9ff4b0374"
+    },
+    {
+      "id": "source-49440e71adc9e52ee83c09de620da116bd9597e4e49e4eff565d1aea45c7b28a",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/hospitality-retail-sport-management/hotel-restaurant-tourism-management/hotel-restaurant-tourism-management-minor/",
+      "retrieved_at": "2026-12-29T17:28:59.115875Z",
+      "sha256": "97da71c21856fbb76ff58f77d0021f544c51db58295f602643d6a6044d1bff06"
+    },
+    {
+      "id": "source-6734d9ab05d25f61501a065eeec8f0eea7bb14b28d0888cea10728917c9422c1",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/hospitality-retail-sport-management/hotel-restaurant-tourism-management/tourism-management-bs/",
+      "retrieved_at": "2026-12-29T17:29:00.442116Z",
+      "sha256": "af62d49dbccf22f90afcd06d768073eeca62fed54759949b8e53a2916572adec"
+    },
+    {
+      "id": "source-938984f330108c2d87531b16b41b8b22f784503edd971dbd507998ec1a13df04",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/hospitality-retail-sport-management/retailing/retailing-bs/",
+      "retrieved_at": "2026-12-29T17:29:03.065470Z",
+      "sha256": "0cbe1cf134bf2592cee74980418f9bec0538c9019b0fb8b0f2266fff63e92373"
+    },
+    {
+      "id": "source-9c37ff06505c934cf6d99a2e5a83cd2acb07987a82e7989b62e7cfe440e5f4e1",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/hospitality-retail-sport-management/retailing/retailing-minor/",
+      "retrieved_at": "2026-12-29T17:29:04.375016Z",
+      "sha256": "25ad28f598c78dee2e7234e8ec184751bcbbaaa89b16ca3c3da54085956a2350"
+    },
+    {
+      "id": "source-7732497cedb0bed5094814a955431fb8ab31af299e1d31f47433a82ed5f867a8",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/hospitality-retail-sport-management/services-management-bais/",
+      "retrieved_at": "2026-12-29T17:29:05.663126Z",
+      "sha256": "44998becdae2d760bf9bed4d6b0d02088ff2de544aa1b5cd63ba05a8a8815b7f"
+    },
+    {
+      "id": "source-a6a2c7fc7ac9248a720720b82a922baa662f6405f52e84a8ff27bb624488f0a6",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/hospitality-retail-sport-management/sport-entertainment-management/sport-entertainment-management-bs/",
+      "retrieved_at": "2026-12-29T17:29:08.314210Z",
+      "sha256": "8a3d7669b47c15d8ed446602c7b8531b8ed655955fb3ab6305d45a5b041c4908"
+    },
+    {
+      "id": "source-330196a34b15c15b38645a2e08e89b7d3cdca61f1fe9eb0f711d291eda57c2d2",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/hospitality-retail-sport-management/sport-entertainment-management/sport-entertainment-management-minor/",
+      "retrieved_at": "2026-12-29T17:29:09.596162Z",
+      "sha256": "a94a1bf116bfe370eeaed56da003dfd451a1fcdefcd49f93bf0b59a2511bf0b4"
+    },
+    {
+      "id": "source-72c31b0a4318e8ae8e80d7cf497d9cbc35d2fa07bf7c31ed4665439ddb849641",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/",
+      "retrieved_at": "2026-12-29T17:29:10.847547Z",
+      "sha256": "3b0882b2111a6b01c3ecce91904fad3b876c396b2e23cfd3ad9b151b29bd3df3"
+    },
+    {
+      "id": "source-4cf6fa845ed94b1a6462141765f947c8f280db0b040fb5d066d99fd517655774",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/information-communication-studies/communication-ba/",
+      "retrieved_at": "2026-12-29T17:29:13.439733Z",
+      "sha256": "34d9760bd46b0c151f37d0859976d9a945cf674ad0c5896bd01221a1ce4fdd2d"
+    },
+    {
+      "id": "source-eefd83a00da8bc7db06449566f08f81276a219b20dabe9f204b57d1db32690a5",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/journalism-mass-communications/advertising-and-public-relations-minor/",
+      "retrieved_at": "2026-12-29T17:29:16.006089Z",
+      "sha256": "cfc72f8a78c54b6a057b0ba9ffd6f1070256a05282b84973bc893c51211897c9"
+    },
+    {
+      "id": "source-93761d36f316c2b1d9bd86bccc899d7b86e9096d6479ad9c11c7043c4bf75881",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/journalism-mass-communications/advertising-bajmc/",
+      "retrieved_at": "2026-12-29T17:29:17.328426Z",
+      "sha256": "c2d030184e5acce1940f140a576a765b07cee0a4d7f100bbd1d0a04585953c3e"
+    },
+    {
+      "id": "source-c777dcdc1e82db97f79b81ea6e8efbe3ebadd16e29f54b66a8dd930fa2473fe4",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/journalism-mass-communications/broadcast-journalism-bajmc/",
+      "retrieved_at": "2026-12-29T17:29:18.646556Z",
+      "sha256": "667ecfacbce59b1b97c8b3a6c1587f5250c717a22a0b5b011ea37c93f7c46863"
+    },
+    {
+      "id": "source-f0229eca5311b5efcdf5d94f21140b875297ba0a48fe3c19873430b72cb87c9f",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/journalism-mass-communications/digital-content-creation-strategy-minor/",
+      "retrieved_at": "2026-12-29T17:29:19.889788Z",
+      "sha256": "13c8b0a15574c60b91c6f154137dd2309cb07685e427e08d685d33070feddc40"
+    },
+    {
+      "id": "source-b94e4081c4b54a5850b7232722a80da6df8b1be0f12375c53bed8b8d3a70b5b9",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/journalism-mass-communications/journalism-bajmc/",
+      "retrieved_at": "2026-12-29T17:29:21.214358Z",
+      "sha256": "6487e58c714922f091a77c1a198d0fe3029c8f0175704b50c8b6d34af3b8b27a"
+    },
+    {
+      "id": "source-ee5167c2e8927d0df33f145b3b2a4db6d071ad780253b60008f53cafa89c32ec",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/journalism-mass-communications/mass-communications-bajmc/",
+      "retrieved_at": "2026-12-29T17:29:22.539655Z",
+      "sha256": "0397328026c16b4372894178bff96fbef031a0fac2991031ff533b8fa7b0c2b3"
+    },
+    {
+      "id": "source-1cfc42464b650c98e342692c465260e95ca1c6ec00cb79c64fb64f600539612a",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/journalism-mass-communications/mass-communications-minor/",
+      "retrieved_at": "2026-12-29T17:29:23.908204Z",
+      "sha256": "5358469608d5314f3db6f23556cab839143a1d23db0197facac1e3b770b0af23"
+    },
+    {
+      "id": "source-f92229aaaef247cb98e97a3051d7ef6e4967422f3df404125c7ef141be87c411",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/journalism-mass-communications/public-relations-bajmc/",
+      "retrieved_at": "2026-12-29T17:29:25.260909Z",
+      "sha256": "aec19a67571853016dad2123ace8450d174c22970c199130dd0bd41356a4e170"
+    },
+    {
+      "id": "source-ce17af1c807ec562e7746c58e13142402826feb1f19ddbe152b6ec6163b61a69",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/journalism-mass-communications/social-media-mass-communications-minor/",
+      "retrieved_at": "2026-12-29T17:29:26.548930Z",
+      "sha256": "8d64aa16fcf61a39e2351cc6c5f432470f63ea7029b4bb42fa4c4a8cefa4d514"
+    },
+    {
+      "id": "source-86c119e9c8dfbd6fb325c9e484d7ed0a70fcd08cb5a8911cf4030ce4afe6bc0d",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/journalism-mass-communications/sports-media-ba/",
+      "retrieved_at": "2026-12-29T17:29:27.843655Z",
+      "sha256": "ac145ddf49e0d4379d17274a3643eb9d819545f0d904084a17b91f1e8c71502c"
+    },
+    {
+      "id": "source-5072c3b5e88e4c29d995241a8449a71bf4e740441b4357d98124239857029543",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/journalism-mass-communications/sports-media-minor/",
+      "retrieved_at": "2026-12-29T17:29:29.087104Z",
+      "sha256": "2993db36829b6d248efa229b980d6132c8614197dfee75449e5f2352e21f8d99"
+    },
+    {
+      "id": "source-00eb39bafa917504536b68093964ec6c503dea9bbd9213de0230a19b33651ade",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/journalism-mass-communications/visual-communications-bajmc/",
+      "retrieved_at": "2026-12-29T17:29:30.409187Z",
+      "sha256": "b5e9a22bad9e562a498e2507b73722f404aebc3b884ab849e3c96dcd7742c22b"
+    },
+    {
+      "id": "source-b1d87489ef625aa89d45897f15a5edad7bc6a7325e1cbf4f2821020a59638ad5",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/journalism-mass-communications/visual-communications-minor/",
+      "retrieved_at": "2026-12-29T17:29:31.692981Z",
+      "sha256": "bd1056a5a66369ab4e924df0dde8dfc7317b93b33c0cf3fd5ed2c465f69fc731"
+    },
+    {
+      "id": "source-c2dd4d357aeb4bde0a55f37398877b93c5a355822252c8ad103d88942d09f544",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/library-information-science/informatics-minor/",
+      "retrieved_at": "2026-12-29T17:29:34.209369Z",
+      "sha256": "584a9ba932e7d759cf421f2abe0def0e69fc9780e5b981f045d66dac481f9318"
+    },
+    {
+      "id": "source-284e1e85b81c6f0cb76da5832c69939c500e5e6f5fc05e8424161bc975b384e4",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/library-information-science/information-science-bs/",
+      "retrieved_at": "2026-12-29T17:29:35.489088Z",
+      "sha256": "24be28b4c8a8ee898d6a02a91d0a2dae98fbc46a39230cc7aa5da65342ab0e5e"
+    },
+    {
+      "id": "source-c8745465e5f5ccd6c2b1fc3a8e877056b7cb464ebd4c697ffadd3e07f7a75f6a",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/library-information-science/user-experience-design-minor/",
+      "retrieved_at": "2026-12-29T17:29:36.765936Z",
+      "sha256": "0b82e00961b557686b018ee3bc39270d5aadf1e3d22b296542a92f031b913419"
+    },
+    {
+      "id": "source-50d6e9ada6dfdc3d10ab7112caa7c18e046d6221e742f348b845e40d908c1e86",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/music/",
+      "retrieved_at": "2026-12-29T17:29:45.874713Z",
+      "sha256": "12b63218b0ba412c7c0ccd2372129e0ece0d9fde6369ecf86b657bddecf78c5f"
+    },
+    {
+      "id": "source-7f1ac1283bc0573374f5202281d3213c72dc621813302178cb4d46e2d9be6107",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/music/audio-recording-minor/",
+      "retrieved_at": "2026-12-29T17:29:47.115680Z",
+      "sha256": "594e59aa73e9138a2d0f68c51e4c39e74cffe15fd34c4bf564cfc118f917583b"
+    },
+    {
+      "id": "source-9a6ad028a3ee4ec260d48b01a066c8ed6cad0ec47c6546fe99f44466be568f4d",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/music/entrepreneurship-minor/",
+      "retrieved_at": "2026-12-29T17:29:48.400622Z",
+      "sha256": "3aa7dd591480ccd931c6cc3d7d6267b4905ea754d50b86e7e013ddd09d6a0f7f"
+    },
+    {
+      "id": "source-8341ff52367718bcd8a32a268d991e55599e44f20c9599ea6d104dbf618eae68",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/music/music-ba/",
+      "retrieved_at": "2026-12-29T17:29:49.720671Z",
+      "sha256": "e2be7890b0f14e3f7bfc3ff9c75dabf35d53fdbaaae8ef29d864de45b313c823"
+    },
+    {
+      "id": "source-3460ad55d6e0560fdbdbff6ada073d0548c2cfa7269d460fef8c0f79cda6fffd",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/music/music-bm/",
+      "retrieved_at": "2026-12-29T17:29:51.119422Z",
+      "sha256": "7972e393ffae17e6bee2cdbdb1e3ba0b712fc0482e36142b21ae898642134f61"
+    },
+    {
+      "id": "source-04658935bec5a3361a5cf0c80d27da4ef07c1c45cb94c3814365c47c66920ff7",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/music/music-entrepreneurship-minor/",
+      "retrieved_at": "2026-12-29T17:29:52.405368Z",
+      "sha256": "c4164314341fbf4dc5c070b9af7b89cefa7fcfd6df9ce331927a3ec7acb2d078"
+    },
+    {
+      "id": "source-1b7824086ae3c4f75a92f3f28374b18b38f0661acf635c353b83f83da4c7bc21",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/music/music-industry-studies-bs/",
+      "retrieved_at": "2026-12-29T17:29:53.742919Z",
+      "sha256": "6c0ec832a4aa6102dd92669144357aa023f0e01b4045dc9a41062622427e7aac"
+    },
+    {
+      "id": "source-62157932c781d089238379c8a7619c3458908b4a798d698b866f70096c5a0649",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/music/music-industry-studies-minor/",
+      "retrieved_at": "2026-12-29T17:29:54.983246Z",
+      "sha256": "6364a8dd0faaab2e4708622229040cfc8b707fffeeee863d5ab745e61898cd7f"
+    },
+    {
+      "id": "source-29b8086bc95e8289a116423d0618d3fc839b508e48a3a55ddf14bc335ff90d16",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/music/music-minor/",
+      "retrieved_at": "2026-12-29T17:29:56.234159Z",
+      "sha256": "30f97bfacd03c71fde91d9ff37e2eb13e4c662fea5573d177f006a8ac971af33"
+    },
+    {
+      "id": "source-af822c1d7a6ef631996795f586bc80b93d4eeccc2c2e9973de233b494b8b49c3",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/nursing/",
+      "retrieved_at": "2026-12-29T17:29:58.714981Z",
+      "sha256": "7f033fbb32b8e45e870df6ff4fd931b27b889eaf721a46800c9fba6a1d461753"
+    },
+    {
+      "id": "source-bf85fcd1bed2a3b946413226bf7fc1b631f7d403eb8758392d811f1512690c58",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/nursing/nursing-generic-bsn/",
+      "retrieved_at": "2026-12-29T17:30:00.037479Z",
+      "sha256": "df634d49295a94f539a33e89053c1add8ab3baaa3da21996413afc5bc6f3ec66"
+    },
+    {
+      "id": "source-a9b1a939e4218c171bd1a745c38cb7d5a8c191fab236143d15f1352deed7d7a8",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/nursing/nursing-rn-bsn/",
+      "retrieved_at": "2026-12-29T17:30:01.318250Z",
+      "sha256": "1f5ca5d754426ff5c5a3d3ed3675e01d1f69459b63aa6518b5af66ced1c219ab"
+    },
+    {
+      "id": "source-d364b44209741f09d61d30b11162a08a4c5d1f221f18d67dfa58abca6e6c6302",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/palmetto/",
+      "retrieved_at": "2026-12-29T17:30:02.557997Z",
+      "sha256": "2e46d957763cd0b917a107987aa3ed915229b9cbf8b3ff9acc7ac6aa120995ee"
+    },
+    {
+      "id": "source-868760e51562e15c2cc09177656794ed060eb1f99a12fa1395bb6dc8b926da91",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/palmetto/liberal-studies-ba/",
+      "retrieved_at": "2026-12-29T17:30:05.101145Z",
+      "sha256": "d6d0d3f0c168842d8019e5d0b19c6097bbc12fd5e8ae82ab9b60a2a43c79f491"
+    },
+    {
+      "id": "source-6b8699a3cab1c4ddea84d0d0e74c2c0ab4c1646ba0372aa909b6093b352d8823",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/palmetto/organizational-leadership-ba/",
+      "retrieved_at": "2026-12-29T17:30:06.377861Z",
+      "sha256": "f6bc0bbe6324d81536a1ebeb685faf0101a6cd79fca530827ac00895f0c8c374"
+    },
+    {
+      "id": "source-23492e8aebb06f2e07ca1d235f641144778e2a2f78b119b2ef577d3b45dde19a",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/pharmacy/",
+      "retrieved_at": "2026-12-29T17:30:07.619908Z",
+      "sha256": "05f96aa138087f777f11a090c0b215f7dcacdcfaeaae23089911f830f34941d8"
+    },
+    {
+      "id": "source-9434d090c9c31c83bd06780b93eed539389dc12a939509236fe55b9cefbfde0c",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/pharmacy/pharmaceutical-sciences-bs/",
+      "retrieved_at": "2026-12-29T17:30:08.896870Z",
+      "sha256": "9297c484f1a4f287da6a9c5db9805eed854d17b2e1efd890459fe713735754af"
     },
     {
       "id": "source-c5ba1e1594f085017f46499ab59e564c9f6596c5979e3df830714aa92b642158",
@@ -1062,11 +2546,1362 @@
       "sha256": "5b94eb59474a531580fc9b99001374c68ef82caddad225563efc87301f78ac52"
     },
     {
+      "id": "source-545827749fad4ee882ea7f60135ffb1f763657785d38ef4cb144b8a44dacb3ce",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/public-health/",
+      "retrieved_at": "2026-12-29T17:30:12.655083Z",
+      "sha256": "522c54c590f07fbe05f92ed2194eaaca5961d2b391f1b9ebe0ec56185200a0ad"
+    },
+    {
+      "id": "source-e321372c16cf4e91563a1ef46086e071aa1d526920cc0c5e1d685efa29709a9d",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/public-health/exercise-science/exercise-science-bs/",
+      "retrieved_at": "2026-12-29T17:30:21.597728Z",
+      "sha256": "5029f483bbc6d9155e7f594618745b25db5ba812983a244131311daec9ceeb38"
+    },
+    {
+      "id": "source-4ea796a935ca129a36412b11ae9ae4da12f1aef2307293808d0a7f36650525c3",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/public-health/health-promotion-education-behavior/health-promotion-education-behavior-minor/",
+      "retrieved_at": "2026-12-29T17:30:24.160263Z",
+      "sha256": "f7f63439020740e0d27eaf937499c37fd4e20d9498b5013320cc08e50a5dfebd"
+    },
+    {
+      "id": "source-ebab62f88c9531f97b4df947df58ec84b040725c7a7b541f5b830fd94e013325",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/public-health/health-promotion-education-behavior/nutrition-food-systems-minor/",
+      "retrieved_at": "2026-12-29T17:30:25.402967Z",
+      "sha256": "90e4ced4923332c41e0845d151d224af4f353cf5d8b70561bb7147d377f0deae"
+    },
+    {
+      "id": "source-6488b85edfd3ea7494672ddb3028f68b4aa0943f39a3eec0259f00ac3e5b9f1f",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/public-health/public-health-programs/public-health-ba/",
+      "retrieved_at": "2026-12-29T17:30:30.433126Z",
+      "sha256": "f4c63f0118e2b222eb3ed87a477c831783991fed591bd245469e21e547baef10"
+    },
+    {
+      "id": "source-3b682b503d9c6043d87d4a72314a27d70630a873f13146957520758494340cfe",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/public-health/public-health-programs/public-health-bs/",
+      "retrieved_at": "2026-12-29T17:30:31.725229Z",
+      "sha256": "821383302abc6aa797a20c24eccec1ee749c88ec9824b182946a7d474b371889"
+    },
+    {
+      "id": "source-e810466ddd382a9d65ea70c2adb719328db2822ca2781ddfbb5592ca61a959e6",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/social-work/",
+      "retrieved_at": "2026-12-29T17:30:32.977188Z",
+      "sha256": "4a8acd6781474489fa8292600e3f6160092467332e49a98b44a96f42ecd28ff2"
+    },
+    {
+      "id": "source-146f35b737a2932bf0096dc12229e842b1f573d47be36c78e5a0d23564caba1e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/social-work/social-work-bsw/",
+      "retrieved_at": "2026-12-29T17:30:34.269227Z",
+      "sha256": "a3e9831ba1003c0621f646b6ec2f3d4787dd9c58c702c5c955bc19536a02d6bf"
+    },
+    {
+      "id": "source-f64d82921eb3e00e15bb1aceaddba6b010a4baef08e0f5b047071a379998851b",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/social-work/social-work-minor/",
+      "retrieved_at": "2026-12-29T17:30:35.522996Z",
+      "sha256": "6cb4de4af4fbf66f25a3cf95608fec75765223727e433a3ce07897d188ced62a"
+    },
+    {
+      "id": "source-77e2f3e8434563489cb4e6b8a7b7ff295a8ce1add7fde0e455f3dc2e10d1d875",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_acct_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:01.814067Z",
+      "sha256": "7407d77df135b48efb9d2b19766980918171d8262d18781343f8c1a64183c5f2"
+    },
+    {
+      "id": "source-0f3c2829cbf3d05c33abb4cdc7e7cfd2bfcf1b3599fc0cd7f6235d8e95e9d8c2",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_advertising_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:03.029450Z",
+      "sha256": "97d8e9efbcc5d60763f6f2bcfcc7e06f2168503d5e23954c8590f816a267a8d4"
+    },
+    {
+      "id": "source-90e8252c4ec451028d59721ad3ee07ab2a95ec0d8f86ce9d5fe9a13f8cdb9082",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_aero-engr_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:04.198840Z",
+      "sha256": "0407473c698aa91a2f6ba28bac4976139c26e84ed7abefa8b9ca63170a4b3fa5"
+    },
+    {
+      "id": "source-6ab21a63ffdae8335f17e8971781205dc167532aa0f380cb6ceeeabd2f8c3523",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_afam_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:05.345915Z",
+      "sha256": "6e862ce24dd11a9ee4f36a522af2a289d1b7fed658380d44b39200c3f4c8942a"
+    },
+    {
+      "id": "source-590cf73472ac7149cf9539047700b7bc690f8d0cefc24012c0eb80141ac2cf26",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_anth_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:06.490485Z",
+      "sha256": "c3ff3fb8fba24880792f15618469a18a9e03269af461a04fee0e2900b10d242c"
+    },
+    {
+      "id": "source-5c7e4ad8fd6e2fbfb4a397448d9035ca565af312cee996a1f2c22d8a315e434c",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_applied-sport-psyc-counseling_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:07.636049Z",
+      "sha256": "cde88d46e8578a4ac30c2ed9ea580ff36d3dd7fd23ed11b0aa8ae8d836218366"
+    },
+    {
+      "id": "source-baf4845c0beb1099a3100cedae5b092ddca7169860c38c0d5481bee3401088f7",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_art-ed-map.pdf",
+      "retrieved_at": "2026-12-29T17:45:08.763407Z",
+      "sha256": "7c3a37e11735246627214d450677b34c0ab23c2376488ade281a38dd26fffc95"
+    },
+    {
+      "id": "source-7a156d68c5e423d0e83b5a5887ebfe7f66a66ab73f5788a8366c00359ede616f",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_arth_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:09.926110Z",
+      "sha256": "a7e7f253487091d7a238c33a880a6041ed8b3190a9473ec5c78e82c44d14fade"
+    },
+    {
+      "id": "source-44575ca62e26e34f72cd9b0932da430966a1f69a76c19570ea8f427174439370",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_arts-ba_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:11.087012Z",
+      "sha256": "a10d0b30ef6a2d8616e70894c6fb428b11309c66764dabd9e7ad42a71bdc4377"
+    },
+    {
+      "id": "source-ae431170f02a71f38306cf91cee4e4e0b4f6813788a2de49d767523c1f91a671",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_arts-bfa-ceramics_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:12.218051Z",
+      "sha256": "4f37346f6400754a5cdf76fddad09e45e91bfe27d51d0a89aecf5121d18fa85e"
+    },
+    {
+      "id": "source-abb95a0a74c19d42c1493e67015f08fdcbd8a5989b2fd56706ca956499c7f5b5",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_arts-bfa-drawing_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:13.354664Z",
+      "sha256": "7a574319caeebd64109c44174736d07a6d9d90fdcd1980dbb8352d56c76d698c"
+    },
+    {
+      "id": "source-363f2843022978c75fe55c7ae8928bb1ad6cb81d1dcc40e18ffd1bed69d0f8ac",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_arts-bfa-graphic-design_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:14.517961Z",
+      "sha256": "bd1dcc7ed4d37c07638e1392e268f4c9232eff15005b1a44d60514ba378080aa"
+    },
+    {
+      "id": "source-ba3a8491e861f999307b69229d8d8688c8c813f0b8ed3413c1a43ceb8a0b2cbd",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_arts-bfa-painting_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:15.648194Z",
+      "sha256": "b4f6fa2e6f30193802cafa2af671af080685229f59e41a60d1f4605c69594581"
+    },
+    {
+      "id": "source-3342b4cb95e05e1a3765fcb9c0fd56b7367da89e33e3dfd548ec1d2b99492d9e",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_arts-bfa-photography_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:16.793734Z",
+      "sha256": "0e66a0300aad38a83edb54b798f82268356c34869051b95757b0b9ce88a33865"
+    },
+    {
+      "id": "source-416fba6805a6bfd395ac4e4e0c02c0760edc748f0b5eae84745b6703ab30e96d",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_arts-bfa-printmaking_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:17.926455Z",
+      "sha256": "73d2c9070634f45f061995f844fd8a41bfdf20aaf9522abc7e4b8594bab4beab"
+    },
+    {
+      "id": "source-a1c94e3154f24da44d3eb3c9a977f74cd1649208eb2a0cfaa36c357bea51c7b1",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_arts-bfa-sculpture_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:19.071793Z",
+      "sha256": "060e1ede1290f2699f048d08ba4a0e26ca9f21ba7e4bac447bc71aed284cc0f8"
+    },
+    {
+      "id": "source-dd7e583aec9c3ce252fc7e6a668a602e069f578c753af10eafd8aa53b39bda8f",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_bio-sciences_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:20.231363Z",
+      "sha256": "d8e34dee4d63999ae6a12feadd1f4f3c6e8cee56d2e6bfca69d318c512ae2df4"
+    },
+    {
+      "id": "source-fc0950af16c6b62af0122d9c1e7e081365eed2ddb4b376828c513f4d80f9726e",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_biochem-mol-bio_asc-cert_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:21.375909Z",
+      "sha256": "37fdfc28eb10715377eceaba36c1c3cd4dcdb8fd783a011a4d0ae11e547dc851"
+    },
+    {
+      "id": "source-ebc0c6e9c07f7684a9cb24ae26e237638ad8e29d8820c30f94d91f0d87eddce3",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_biochem-mol-bio_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:22.540453Z",
+      "sha256": "6b45eb9449bda362a152e75afdd285f9562642ae4c13d3d30569abb01466ac3c"
+    },
+    {
+      "id": "source-7de8367e7413e7c4eaee9e0ef20093d7b7ccfcca06eedd0260273af2da6bdce8",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_biomed-engr-ba_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:23.686382Z",
+      "sha256": "36f52fba204c407ecfc92069f6f961d6ca6fc3f36c67bd7379851944e9242740"
+    },
+    {
+      "id": "source-bcdbbab6d7205f7443aa5fa11063d48eefac668cfabc9602cd42b6b9db8b0a07",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_biomed-engr-bs_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:24.895626Z",
+      "sha256": "cd1cb12b456b685e282dfb0f31eff7d5a67897cbb74a8271f13273d5d695ee60"
+    },
+    {
+      "id": "source-92ea017e582a89367df63ba40af9b61b811965a3da4efbf8388bb0499dca4754",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_broadcast-jour_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:26.051423Z",
+      "sha256": "659a09ea29321e73847d90077eedad527d9f2121f275df2134a7b0a87c2347a9"
+    },
+    {
+      "id": "source-7bebe41d4e6f5475a83ea9b82337e9d7eaa6849e22756a53c8dc844ecdcd2390",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_bus-econ_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:27.196573Z",
+      "sha256": "7224e2de1f61c6bef71a05e66f4f194d6520e79fee1aa259c63ca9749dab003c"
+    },
+    {
+      "id": "source-20b80f5b5bdfac5db164ae1a58fead68bb6304dbd01570f2b7d236d390b41343",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_chem-bs_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:28.341823Z",
+      "sha256": "2b6ed7fb1dfd5fd8fa046e4bdd355e0bf694abc532daed9b9d95de2ff05c2b00"
+    },
+    {
+      "id": "source-5e012e541f0cd493b3907a35b41803dac78a37984e2bedd1628bd0f0d02bc677",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_chem-bsc_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:29.491949Z",
+      "sha256": "0a26b7271326ceb02ab843985617036524f7c9b78e629f610d38a081b73776cd"
+    },
+    {
+      "id": "source-b1f0c89001a5aecaac2729ec369071aa4bb897047ad8a63f49924140c9462d52",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_chem_engr_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:30.643578Z",
+      "sha256": "3ad49e78a0e1fddaa64c45936bcbbc0e1bc0c2029561e71cbfc29b7d4b502285"
+    },
+    {
+      "id": "source-33e4a13bea458a0d3bc9fcae6d6790e62d68da29db7ff77c7337ebbdc75578b4",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_chin-studies_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:31.777177Z",
+      "sha256": "4a55c5e83fbc8516442d0777bf870e2130ef77a15bd9edf6d8446468f8737da3"
+    },
+    {
+      "id": "source-d0f854e53bb6d14b45888ab5819b8b82ae19f5f70df87f97227545905dacc83f",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_civil-engr_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:32.925494Z",
+      "sha256": "2e843be797b648c6f4a7cf6cdab37c6c4114c388607197dcca8ef2818edbf622"
+    },
+    {
+      "id": "source-f1c7ccbf06765a16067dde7453e41eb5f9160301524af66ae988cac0245d058a",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_classics-classical-studies_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:34.072778Z",
+      "sha256": "7daf1e3e26af0c364a4cb24938c9bf53f78436c487da5ecab7d492e729716847"
+    },
+    {
+      "id": "source-86f405e950b52eba90d2612db761e6015640002da36997033450e7d1180e8181",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_classics-greek_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:35.205275Z",
+      "sha256": "b4703eaf37b0b3cbe75d6f009ec9a5a804c0859344ee0c33ae682c55d70ee40c"
+    },
+    {
+      "id": "source-80032276233bd6d71cc98d8778a76974f1c392f99bb2aeb4cc275e001e76f875",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_classics-latin-pk12_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:36.369674Z",
+      "sha256": "be371fde69a6d8bc3d93ec1108f9605f083192fe8fd3a2b26053cbb728d04fa3"
+    },
+    {
+      "id": "source-e9659debc3cb6fa6eb5fa0b7705f81a7193aab2c9d46642b489120ebf0907381",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_classics-latin_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:37.500294Z",
+      "sha256": "239e96d5bda3fc380c5d9ac1ed3d18fe1f9d1cb17521ac28e5ed6d4268a4dde5"
+    },
+    {
+      "id": "source-9a5937c9a018715b968fb6dbb2e3ec5cd62ac63b0465c549bcdc073ba492048e",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_club-mgmt_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:38.648800Z",
+      "sha256": "f5feb5f416a00fd62af8e5c338f92d9f482199ea8ce0d33df54de8d5acd36a2c"
+    },
+    {
+      "id": "source-9da76e3d7c04f94924cd1da5d442316bff84c6794db761c5c861d5a314c04e35",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_communication_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:39.799813Z",
+      "sha256": "7f49d013635532101022984fef052d859656d28a669170b4ec4880ce66b8aebd"
+    },
+    {
+      "id": "source-eb6334431d5895778b116adfe046d9733f5a2da406c4a5a9aa23cd64d16bb043",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_comp-info-systems_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:40.945368Z",
+      "sha256": "ee5040e9730c01c18590328b47ec9da79a2e09ee748171425b210fcfcb852ee0"
+    },
+    {
+      "id": "source-83270fb4048cde3780ee1f1c436b54957c57208a0f7d238978971d5516df2def",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_comp-lit_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:42.092414Z",
+      "sha256": "c7647f42ebb68b5d472328e161f635a2e91c9dbda0ef6bc1ae11116725286192"
+    },
+    {
+      "id": "source-ec15e3087398f3aa06045a68d4c05cb218c1aab537372da30469764fee1b5b1e",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_computer-engr_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:43.237893Z",
+      "sha256": "63c5265e4381beeaac1cbc3c1522f0334f0e6eac97534e12c62fbcb169a09887"
+    },
+    {
+      "id": "source-62c9313b91915c054b0bc713b7429cc453029baabb8cf0a60120432fe91c6d10",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_crju_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:44.397404Z",
+      "sha256": "80066d1643e34399eeae4e16ab10722c5cb26049945b6886fa2e224106a4138e"
+    },
+    {
       "id": "source-23a2e8bf883d87d008acc2648e3981f92e2cba95ff7699c612398968e0ce3ba3",
       "kind": "major_map",
       "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_cs_map.pdf",
       "retrieved_at": "2026-12-29T17:22:53.701269Z",
       "sha256": "c14bb1f2954afc193e08d1ab83f50972dc3ec978dffbc9fffcbf17f8d31b0036"
+    },
+    {
+      "id": "source-d79f43d5a6fbfe2dfdbc4d3785e2430408bef40b0d4891a80e74ac2e38f5e56a",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_cvt_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:45.542727Z",
+      "sha256": "e1c198616911ca1147c60d3a93bd5c169c53ab24230f19d41c0930ef8994a8ea"
+    },
+    {
+      "id": "source-5b60eae14bdf373d133ac381329ccc08d959c9655bba50f88352a45b53d12470",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_cyberpolicyandethics_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:46.689027Z",
+      "sha256": "3238cce6ec92a0ab4ef99c3d1532cc0f21740f1f47809948b61395e9fc590a3a"
+    },
+    {
+      "id": "source-c9e361785e4ac54476231e454ac66277f295820356a92eb9f05a78ccd75921ce",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_danc-ed_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:47.883784Z",
+      "sha256": "ee41bcf77edfd29d2b4e2a908a4c4be6920765b2e139f0f2a0664ea0f6c37d58"
+    },
+    {
+      "id": "source-989ccea1e5131cdad8b3364a0573cd11626de884c2c6ffc51f59aeba2f0336a0",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_danc_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:49.041039Z",
+      "sha256": "9101eccb046c56c59da66279ac60c64763f5e2f4d8341b3dfe7d27b2b90e0cf1"
+    },
+    {
+      "id": "source-e7b3df63f9e12474157dd0cc655e99c4c1eecab5e902bedb9b423c3f437d00ae",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_data_analytics_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:50.187536Z",
+      "sha256": "734ad85018da1a704f67306170ff01b63a087ddfe0c01314cc784d5509d8bfd5"
+    },
+    {
+      "id": "source-354abe48bc0ab61e0ed4df8a92de866784da46c55c2eaf173bd9f3117e8e5797",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_data_science_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:51.331796Z",
+      "sha256": "f11104a19db8984efbac09ad0b2660ca1ac4cb486d36790a00960538af016bb1"
+    },
+    {
+      "id": "source-d8a141ada91755b00f63bd27bd202315dfb6f1dcc4a2386a45d0c5e913d95d7b",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_early-childhood_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:52.475603Z",
+      "sha256": "b668dd7d0b2856c99888aa23a563d288ae4129a24ab7910308af2ae6b931a2e8"
+    },
+    {
+      "id": "source-971128745c610a44645cc42a2064e954877b8b2995b40a1d61f1509f502172fb",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_econ-bs_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:53.622241Z",
+      "sha256": "35338a2bf076c3406fbc63ea8fcef55446299a14753e52ea7d252dfe603330e9"
+    },
+    {
+      "id": "source-7f39dd3f7980f48c5a64f479684e61ced65bdc893deab90fc1e652fd8ea9c394",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_econ_ba_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:54.770957Z",
+      "sha256": "e03b2f6d615c147a8b4becf63e128c815e5513fc7a8300f50ad74c5b42a0e65d"
+    },
+    {
+      "id": "source-d6837061c39e2cdd60815f0b72576c25b11ec783245a452ad9b7d621145b547b",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_electrical-engr_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:55.925643Z",
+      "sha256": "2d3ce30e53f7d9df8f29f21cfb9bf905f96496b98387160fe708e0e6fb9935eb"
+    },
+    {
+      "id": "source-71f462de898531732a1cb18f460ba0c3f1fa4cd0d69483cdba11926d1c70eec7",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_elem-ed_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:57.071320Z",
+      "sha256": "c4b50770fd4776bc67d5a0e8b4b1ea5240ba9e1e5fded6dd8abc211774b65e0b"
+    },
+    {
+      "id": "source-fc54b83eb7b4133a0f6e6c6aad0bb119f5be9a1b34c1b2f275b3e8163ade72d7",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_engl-communication_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:58.221230Z",
+      "sha256": "c78e353c87162490126b0ba886b8d46f9cbf3f185ac71b77531bd55a7ef63e3e"
+    },
+    {
+      "id": "source-62fba317719383b9c4d7c54016563f97ba0287480997ddd6b2582b0b00972f4d",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_engl-writing_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:59.367586Z",
+      "sha256": "126f9777a099b6bae27066134a54e0f002d883e0e32f916bea7710adf73c6249"
+    },
+    {
+      "id": "source-57d45e3e9a04871751dbe852a596b274ab827a99292aeef14081f8e2960392bf",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_engl_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:00.513873Z",
+      "sha256": "8b4b73cb0b37925fd03ae44c54980d7560c251bbbfe904146c2e051f652cbeeb"
+    },
+    {
+      "id": "source-a3b75e77608e242a50cff802062f2ca2b5f578f9ca749e66fea7fddd105247bf",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_engl_secondary-ed_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:01.766788Z",
+      "sha256": "7bbccf2cbcbaf2bfe05ac12a2ba03e3b31e4843ad88da36a5840e7f2e5c8a47e"
+    },
+    {
+      "id": "source-c1cd98a03cded49e84c6c7e806e902041eb0d76880270eb8c1030dbd01ec2950",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_engr-phys-elct_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:02.928742Z",
+      "sha256": "ff373ea00a2b14ee754c20c69af0e5c2d6f859d83860ae14e6483d50f6ba69fd"
+    },
+    {
+      "id": "source-6716482664b5c1c7a24904327050398a19cfb9e97a07f5fd1f1f7901ff771666",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_engr-phys-mech_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:04.106996Z",
+      "sha256": "87b738cb619c68436f01948e133bd835ce42d534eac9fa3d126f67d16553ee7f"
+    },
+    {
+      "id": "source-23673809ef3d2528da9bf5cdf870201126cb80169e34d1e95f45d7a55d8acb92",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_envr-science_climate_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:05.270562Z",
+      "sha256": "22bc621580f1fbede2c3aac33573af2986e43709128db9741014168398a83e72"
+    },
+    {
+      "id": "source-cdd095c7625169580a196acea5a1842da2bfc6c2f324af34e85a6c17580b3d9f",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_envr-science_conservation_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:06.414910Z",
+      "sha256": "ed145ecaa92df599ff08fad43cf242d08d40454cadbbef5a6b84dcc664750c26"
+    },
+    {
+      "id": "source-66e4aa9f726e3bbfca9949dc2e992d0f50b1a4ca22dde071c6953470dab3e06f",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_envr-science_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:07.579583Z",
+      "sha256": "806115a7076be3bdbbaf232e5bd39266cd79deefa449a296188d6d16c57bcb4f"
+    },
+    {
+      "id": "source-5cf3aa58ac8f440c8923843f18df7a55406c9dc441541b08745be7dbf6554d0a",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_envr-science_water_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:08.728439Z",
+      "sha256": "522c584645d6418e2e71386415273d80f3d566e4389aa9f6dbda73188554c42d"
+    },
+    {
+      "id": "source-1c399d27a8f535db47b2b8adee3b0788464e43b61b77157819021a9b98e6881f",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_envr-studies_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:10.859411Z",
+      "sha256": "f905cb6b0789cc10ec692ce8b774c2572dbb5ad902b5d10fa6353ced26967a16"
+    },
+    {
+      "id": "source-b6b14d2d85663904bb277a3de06230a7e9e02a150fd7cef6aa42468c33481e1c",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_exsc_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:12.010818Z",
+      "sha256": "87a1aae7fb1fbcee5627e05cb45ae3655f53ab774c7598f54ee0c8854d619e85"
+    },
+    {
+      "id": "source-3d4e633485e808e26f3817ce3948d9c5eb5897610afb66218ee3767ca7016a49",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_fame_media_production_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:13.201763Z",
+      "sha256": "e37ca9ee7f76b16d122798ffde1abc9c969a7b850aa6f20adeafd40d7b895ebb"
+    },
+    {
+      "id": "source-709a41267464182ab659f78f92b2b9df4c47e62a9b232ec9c6cb824cbd372518",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_fame_media_studies_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:14.921734Z",
+      "sha256": "99f2f9ee7e7eff2b551dcf32c7b81d3ec633ec77d7842647c394214b748ada7d"
+    },
+    {
+      "id": "source-e6cd3038497d35713a36cca9e4c7f2917c8487237843076ebb25ff09f28c105e",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_fina_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:16.109556Z",
+      "sha256": "7d2f3db1630e9fad9f3e2850d754ce51085b08ab6968fa0bb09bb75466c2b03c"
+    },
+    {
+      "id": "source-3165bc9ff5101567225ce0a16930519e30ce6e4853d86521b040f5865b1bc74a",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_fren-pk12_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:17.316521Z",
+      "sha256": "bab875670ca13f5e6c407045b6ddb82b30bc26c90e775306b9dbbb43b9722cc0"
+    },
+    {
+      "id": "source-de718d0c69745f9c2f898a9b8fc032f9b872bfe9422eaddbc566c98d7db18d25",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_fren_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:18.466480Z",
+      "sha256": "996d1c879e166468e8ffaff8ab5c3777afb06cccd491e7a6b83280f5ad5728d2"
+    },
+    {
+      "id": "source-1068afe524c1b526f9edc81f0363d24f250797123f7e0a122b03ea3040f37fa8",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_geog-ba_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:19.648508Z",
+      "sha256": "39462272ad78c95975659c317efe9d8c34bfe543036c232303b554636fcaf7c3"
+    },
+    {
+      "id": "source-ee6fae53caacc7785f6e5019bb3aea3a686df96fd0f412de53608de818393341",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_geog-bs_gisc_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:20.795372Z",
+      "sha256": "c6a6ff255031115a59ee183b25727a25d3a9ef5a341995f3e3b2dcf3ce283556"
+    },
+    {
+      "id": "source-7ded990b5673f842f6691996c9ec9b7ae3439732d1dc047714f78ed7535fe0e0",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_geog-bs_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:21.938073Z",
+      "sha256": "553d9aed01cf26fff20049ad2250813506e0d63553c7a289bbdcba273b16db58"
+    },
+    {
+      "id": "source-17a5fb8b9aafb86ae3e064d783dc21d1038f31fe22529bfa6fff23564fc68c81",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_geog-bs_phys-env_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:23.100361Z",
+      "sha256": "14c92a8308327075b1ba963e738f5284a372c30af24ae4d92148b283d8800dfb"
+    },
+    {
+      "id": "source-357362181ce09e768510fa1cfa2bfad3ff65f57f2601fc13ddd47db72c3a8ffe",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_geol-sci-envr-geosci_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:24.246242Z",
+      "sha256": "b0de7a4462b5d9057b5d545cce04b613d50be0ec2e5abf643566eb53e6c79089"
+    },
+    {
+      "id": "source-d683b70cc8196d626153f36bbe9574af6fa90c2f0b9df016d5f4ce6ee581e625",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_geol-sci-geophysics_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:25.393759Z",
+      "sha256": "5492ae2ccc923ee6a21106c96681204370d7d0e3135dc3636f9470374a5fe1b6"
+    },
+    {
+      "id": "source-b255e06710f029039118ccbd34ae04d8a12a88ff3f1e1deb32e590cbe6ad87b3",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_geol-sci-intensive_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:26.552644Z",
+      "sha256": "75258b93da6efd915ddec16c43b4d9d856dd23772710fde5466205708a5f9353"
+    },
+    {
+      "id": "source-cb92284d56b7a4caa867aadb1b7a678b7342f236925602bf42efc2ce196907c6",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_geol-sciences_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:27.712146Z",
+      "sha256": "0f561fe7e32f890c5bf9ccfb95130521a9175794424909a6bde1e1a19e6ef56b"
+    },
+    {
+      "id": "source-bace849c3789fce54a730850aad0f62dd607e4fe43c8b67f8e5a3b83422d95a6",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_germ-pk-12_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:28.874465Z",
+      "sha256": "6b7b29c14bf15a25913c6a859245d6490d58ea9357e3b6f45f6b36e851fbb08d"
+    },
+    {
+      "id": "source-2dfec2d015366b598c3e7646d37c01c9700eae126b44fc7f67a424a128eeff5a",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_germ_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:30.022882Z",
+      "sha256": "0d0f0cc6d866af72179e729eff8c30b384c05a516b90cc0c18de1d7ba773c549"
+    },
+    {
+      "id": "source-1b7018e8dc57eac91750b781f748524ff2c2203895f9c43050f58b1466bcc947",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_global-studies_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:31.167602Z",
+      "sha256": "487c84a15bd92c4a27f1faecf70b8cfec88146208a6b23eb1a3b0485c526e141"
+    },
+    {
+      "id": "source-4e96117eb3e0f5acb6f58f8e2ae3a02e09a8cac6b8834a153f92ed0c9f16d7a6",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_hist_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:32.303797Z",
+      "sha256": "c7359791cc26e8d6f525d35ee03a545c2cbaee274a03ba41c9633720dcedf21a"
+    },
+    {
+      "id": "source-615c536cd7b16dd34814fd05a566dedf98293fc0feb56d872eb5b6da5bd27dd0",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_hosp-mgmt_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:33.448716Z",
+      "sha256": "49578ce4f766732df4c4d1b46ff51752aa8f5c14445102e724f695cf7accee42"
+    },
+    {
+      "id": "source-5e9c1d88830937e3c3caeba19b05fe77ce70340cc163c7e9803732dd083eca4d",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_hosp-mgmt_real-estate_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:34.597273Z",
+      "sha256": "5b0a72b5894ecf72608b48b7d12b24c1cc1319f0978061c5c23105ce8b03b92f"
+    },
+    {
+      "id": "source-b20e6eb54508149fd72e1c563f544ef87fbeed20d691b9527dd94072744521de",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_ibus-chin_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:35.747209Z",
+      "sha256": "5af0a8ee1bc404e159a7ea87c5e6661b8aa951faef64af63ae5e576690e04dd1"
+    },
+    {
+      "id": "source-fe55eeb836b7e23bfbc9d62fb2eb44db1d8dec2f4ee5876602a8d688812a865c",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_ibus-european.pdf",
+      "retrieved_at": "2026-12-29T17:46:36.905054Z",
+      "sha256": "c690a513d7db59d4dea47b86096dd80f6aa03242d8a6a74cf508fd60640c1839"
+    },
+    {
+      "id": "source-893f2ff021000ac691d5c49f1b87785e724fb45dd3b06d31fc6053f9fc86248f",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_ibus-global-innovation_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:38.053161Z",
+      "sha256": "26ae56e0e87fbcb9979f2f31922ff001b5791ac71b62d8032fcd97eecf44d8c3"
+    },
+    {
+      "id": "source-ca7398a183cf56eb7af8061ceb7c7105a2867205dcd5c6eb7646901c9e6bb7a2",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_ibus-global_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:39.205977Z",
+      "sha256": "2130b3c1a0fae8ef0a18a4de4905cdb9513eccf91dbe4d90588199111e9465a3"
+    },
+    {
+      "id": "source-ae5dd05943cc5317993840cd31bef8c1fe0ca97f67273ac7aa5e3b40d9df8466",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_ibus-mena_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:40.349284Z",
+      "sha256": "c2f56e360cbd11a867f72c48622322ff80ac331336db1707164ccb1400c90d5d"
+    },
+    {
+      "id": "source-85eaf69069e76291c4461fdaf4222893c8105df4828db89142a8e57f8668d70f",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_ibus-sa_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:41.497463Z",
+      "sha256": "512cbc4c3212c9e0e4ad4b5a239ef6db5f3d7beab308fabc3b7d03ef0e10d769"
+    },
+    {
+      "id": "source-a1a3cb53565990b034d268d89b3ba55fac4c51e3aeedad626d97d414d093f5ad",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_ibus_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:42.644143Z",
+      "sha256": "cdebaad6a701940c312eef26718d4fc6082769834b8d96271ae8ec2ce04cace4"
+    },
+    {
+      "id": "source-46aaa0373e9ca8ed3b837c5fab4faecabb9300987cc9d45ca4175c98dd571af0",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_iit_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:43.793528Z",
+      "sha256": "8e00cd2706253bc73c96baf100f19e502ad63cdc451f49375fd8ed1fc27ed7f8"
+    },
+    {
+      "id": "source-235e81fe9d5dfaebadf2e14cb7347e7fd2185cbfdf8c32ca2f02c478ddcc405f",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_industrial-engr_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:44.941514Z",
+      "sha256": "40e11a3c57f1f182ba56eeec0900454161366f669fed34a7691a952257fbbf2d"
+    },
+    {
+      "id": "source-86fab6897d00f84a42ba0eba184acf73b369c3b354ca843776d52be67486fe89",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_info-science_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:46.139274Z",
+      "sha256": "ae72ad09a3c733959a42aa30c58d8d95338467743d42adf72bfb824afbadc2f3"
+    },
+    {
+      "id": "source-ff033f656eba0eebcfe549ddf714b33d08d2681c26503d791edd7f393c54c445",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_intl-studies_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:47.291974Z",
+      "sha256": "8a585c2a65cec4e3383606a8cfb88ce2eaf0541bcca109a0485dd2b64a69e25d"
+    },
+    {
+      "id": "source-a9fb28dac6c0a4feba9471ad23475a1e0c7cc79709b132fe91264c6d18c559eb",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_ital_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:48.423128Z",
+      "sha256": "976e983f69d0a0453729c092e8eb8d22a2fc6fa978b3a6779ea90c722d6fbae6"
+    },
+    {
+      "id": "source-cf74045d3c901c5e6397e95aa40108b4897fc7d8d076f988129f94d510daf355",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_jour_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:49.566416Z",
+      "sha256": "ca893b377f41d087568534e54b4f641186c720d83d20e3a32daa9bde668bc95b"
+    },
+    {
+      "id": "source-6b09e8d01b1160a1e502a74d10d43b734b0509b4b72ba0501312dcd4b19c4d69",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_liberal-studies_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:50.722136Z",
+      "sha256": "e1842516486dd04116de46cd6f2df5b070cd90e4cdc2cd37fab55f6949e1fc2b"
+    },
+    {
+      "id": "source-320083c0b4854262c86ff9305e1093d237fa92315d6d62c3fa3869b390c8cf59",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_ling_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:51.870803Z",
+      "sha256": "4fe0585f5a6c3486a5bc2f6169acdc149308723d0161bd3a7a7d22a13e4e2b2c"
+    },
+    {
+      "id": "source-f3a5aff3959317351ebb8e45618c5e6b2c9d70ec657c931821bf394793604161",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_mass-comm_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:53.019181Z",
+      "sha256": "abd607f2a1ce24152e3684846a970ed7f19114c22f422171fcefc21a48db0638"
+    },
+    {
+      "id": "source-18392d39bba1ea89b90693becdc3050bbe07bd784b2cb5cf8590cff43bf23ad5",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_math_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:54.165172Z",
+      "sha256": "ffe333a9b669a5f0170bd05de908e8829f729c5d629bb7cbe93f358918d26334"
+    },
+    {
+      "id": "source-e4293dc41f08392a10914501db7ccfc07beec8b7700633aabf9d445fdd48fd85",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_mech-engr_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:55.333571Z",
+      "sha256": "6e9d909f229c7b258591bcaeaa1c5c57f0cd094ff982609131c4eecaa7638dbf"
+    },
+    {
+      "id": "source-3e7744bec560e370d09c4aba1d49fffebc1168f28d28ed3c97bb6cfda5df107d",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_mgmt-bus-leader_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:56.488566Z",
+      "sha256": "884557399a68d5d782f754b9c340982a0dfadec53b55f95db01b708ef06ed15e"
+    },
+    {
+      "id": "source-a12789ebd14c6333f772099d8b61f633c4af0f80c0c052717ada1a77e98819bd",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_mgmt-entre_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:57.652328Z",
+      "sha256": "25d4488fde0db6d311e2f56d9971f851f9e55e818cfc2584dee984d27f3ceeb8"
+    },
+    {
+      "id": "source-71d7cad852ee9e7cac385cce2201f9a2209634d282574440ace4b86e4e94c38c",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_mgmt-hr_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:58.802803Z",
+      "sha256": "0dcb335089eda59325b7cd1650291511505787193055aa2c2fd05f8f6dfe9b96"
+    },
+    {
+      "id": "source-3f6b6c0157657cb1f7bb87577d50cebd0359198143cab9e27caa859684fe8a01",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_middle-ed-ba-math-engl_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:59.951266Z",
+      "sha256": "fb84676a3b17cc0c73050af09ad6752d806ff53ffe305f5bd3aa357fc6bdf081"
+    },
+    {
+      "id": "source-c1969f044e5d580e3ddb691e8779b9347830b4997c7c50af7ed512f6da32c8c1",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_middle-ed-ba-math-ss_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:01.102770Z",
+      "sha256": "dd5a95dfc27a75f6ab773f61fa19580178467a59e149621d0906cd802d078121"
+    },
+    {
+      "id": "source-782e905557088ad992e36e0b118c9f8dde67d2c4b9beee1b0d39f20a7bd058b0",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_middle-ed-ba-sci-engl_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:02.247164Z",
+      "sha256": "8412d3bf1c8750409259e793b0471111107679c781d223201693d1bf05581481"
+    },
+    {
+      "id": "source-86d0249e96cc254fb0c9fc1e98acfc1aa7bb87d10ae94ab6cde7d8e7ed967735",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_middle-ed-ba-sci-ss_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:03.393641Z",
+      "sha256": "209fd797cef2039243d547e1e4c8bd5a123af70dac14b1ed3b387bd974caad22"
+    },
+    {
+      "id": "source-a5a3c91d83431c3d8eacddd693303bb0e55823fc1be1238cabc57484a36ad95f",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_middle-ed-ba-ss-engl_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:04.549917Z",
+      "sha256": "dfa718431043741f8131815aef6aa28ad5be9511d4b49d71d62a2a554348dc8f"
+    },
+    {
+      "id": "source-c5daf44e53b8bbf04a3b19f71a333c02b1c5a503cbd3824603e2851e7a47b8eb",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_middle-ed-bs-math-engl_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:05.696207Z",
+      "sha256": "03abd7b4a3dbfaf8a57013359b7c98775f41bc12da199ed963ef8113e2c7c899"
+    },
+    {
+      "id": "source-f1d765c2c4821b3e07424d867d08cd7abb6ce0547ddb6b4461458aca87cf156b",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_middle-ed-bs-math-sci_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:06.844708Z",
+      "sha256": "9a2cd5390a4f08c46d6a35c08b96b26dbfbeaf5d09c3fe9e9468e143823ee3d0"
+    },
+    {
+      "id": "source-5d0fd75c76f39bbdc04bb68914c9fe6343343affdf71949a0148cf76d1018940",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_middle-ed-bs-math-ss_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:07.993798Z",
+      "sha256": "78c06df639cb5a967917910239fe5fbccf82e8e74a3270e0a87787cf8be6d7e7"
+    },
+    {
+      "id": "source-1fece8e4fe7751e317e30a9beb9e5bdcaa8dccb302571f9b3835b833a9c59cb2",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_middle-ed-bs-sci-engl_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:09.159283Z",
+      "sha256": "24a3263dcefed8b4f305648f90aa9faae93a3620089c6e954865769fa94033a1"
+    },
+    {
+      "id": "source-3ce71384aa5e89a06aee3fdf7ef350c3ceeccbfd17cd39a549eca9c36ed9f33f",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_middle-ed-bs-sci-ss_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:10.329400Z",
+      "sha256": "0dec8ee68c8c36e9faad63d7951b8285264547fa1e38cdc2aaca49d955dcf957"
+    },
+    {
+      "id": "source-438479c42f00b6905564aa00eff176edfb7dde4516228d8174a51b840012f54b",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_mktg-product-mgmt_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:11.479089Z",
+      "sha256": "fabdf0cfa46650a404a8c73bb388c38b87f42d3158e70be54b6ac77eb6d3d326"
+    },
+    {
+      "id": "source-111b4f8fc3df953ec14df57deff7ac36e6febe11b393b7ba6eeacd3bedd2da36",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_mktg-sales-lead_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:12.625363Z",
+      "sha256": "a816b8a55ce0edf74e831cac43fa1d8b3c88549f10e7ee32f9a289149ce365f2"
+    },
+    {
+      "id": "source-442f80eae4641d0f92c9bd15952f7134e69c9dba04ec0d247dd90ce560c9c06f",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_mktg_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:13.772686Z",
+      "sha256": "8f82abe793129b56ed81ad8ac530c74b1b3ce9f5c4b0ee74f44a6cb8f234e30a"
+    },
+    {
+      "id": "source-244c81f65f607fc2875610309ceb163f9775a321764ea10393648051acf73fb3",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_msci-bio-ocean_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:14.922820Z",
+      "sha256": "10c95c8f9d9107992d423db464fcd5b7b34494e6d080c4aac462663a220b3d5a"
+    },
+    {
+      "id": "source-3b19cba34dff697d75ca8026f91c394d0149bcd062155a41e5321e566d0813e7",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_msci-chem-ocean_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:16.110341Z",
+      "sha256": "1b6cae2990abfe3e5e9c81459443904253c6eb5d8a9407dd29e62ff3930638f5"
+    },
+    {
+      "id": "source-c6f62cde0613a5bd38e280a7a9e81518a1444675f3da3d2a44f70c2127efffb6",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_msci-coast-mgmt_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:17.292012Z",
+      "sha256": "3997a8ade717a8c1e3a53df5f6b64323b0ced129c77ef3e1c0a78a1f9dda5df6"
+    },
+    {
+      "id": "source-848bb669fecaedfaa7f92d31b3e768cbb2394dd72815873efc4f4fe4d2fa0c8f",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_msci-general_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:18.443787Z",
+      "sha256": "673bf517b0a267df7d1aa33e3c36796311d94a401a1ec19515ed9d344db7c3ec"
+    },
+    {
+      "id": "source-313dc0d678f4c7aaaaabc41269753bc20ff4a8b9434944e18ddbbebf9512a607",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_msci-geol-ocean_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:19.592595Z",
+      "sha256": "3373f2420859f09866933488a861db01a2f99a3a2f5d17742ae474124d6e11a2"
+    },
+    {
+      "id": "source-eb115f4284192bb8ea93e1c8cf27e494b23aa18d5c4c3b05b5fad449271a269e",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_msci-phys-ocean_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:20.736980Z",
+      "sha256": "a4c736b680eabaa96faa650672177a077cded685566428cd340a3aa0a9fcba6c"
+    },
+    {
+      "id": "source-f61b121e0e48ab56c4f5ffacfa65f2d72d0384a83bf1d8835881ccf3145bb87f",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-ba_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:21.887789Z",
+      "sha256": "6530f5042672a4a0878d12fd8a533deaad71d6a2c9ab68725ef460a7106e1101"
+    },
+    {
+      "id": "source-1ab4b712436821cc30e752856712333d658022cdc7311f0279840f44db1fa599",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-ba_mus-thea_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:23.037389Z",
+      "sha256": "ce8968695bd18171deb0159baf27704239be93ed001fb90541e2645a32fba65b"
+    },
+    {
+      "id": "source-3ae43f8d2475ecad43f41f3842c9708935892ee3b6e13167aee83bd17f1a841b",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-comp_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:24.192016Z",
+      "sha256": "b76205fa1b2d55d6c78d258bfe5c5173de5f8786195ad9369352ff8229ce2d50"
+    },
+    {
+      "id": "source-2e45cb5e36d73b0e586f5a8b2fe9e2d4558bc8d8f0c3a5b3023871bc7d1d3c62",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-jazz_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:25.335494Z",
+      "sha256": "7f222d78c9dbd0991bc653155db2e287beb7f40865b1e26ef48a2bd6d26de9af"
+    },
+    {
+      "id": "source-f75bbf870f7d4d976ca209f175dd63f937aa4bb884e7bd089dab3cc5414e3e2b",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-mued-choral_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:26.487744Z",
+      "sha256": "040ffedeb48eb33dfbec5bd3ae79761a768fadb71bbae28d17ac8de51ee59c2b"
+    },
+    {
+      "id": "source-66785355ebe02d0b3691793f3d5530622e43e729ca395fdd46f42c3d14be9f16",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-mued-instr-perc_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:27.641776Z",
+      "sha256": "291cd63262e4a15f4eb62f4673df4d8a3907193f4334254e32513b3c45a08e8f"
+    },
+    {
+      "id": "source-87dc4deba65deebda80336a81dd945e7b479df1f0024db614dad7c6c6ce35ce2",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-mued-instr-strings_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:28.790421Z",
+      "sha256": "d9f8358df6f60a1487f92222e2dedf705a2932c064c034fff877e85a3963da44"
+    },
+    {
+      "id": "source-fe653dd0f7b8328d57c145ef85d4299f781915e1111d059acfc8b5a1e567a43b",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-mued-instr-wind_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:29.935636Z",
+      "sha256": "085366ede9252663eda574d08030682acdf844d95fed268d5820102de64c04ab"
+    },
+    {
+      "id": "source-c7e88fb9587b4e1be80b8aab2798c91cf80e5f2a8ab40e568d45e7fb6a223d26",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-perf-entrepr_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:31.083529Z",
+      "sha256": "a7e62453e7b0b8986cf42d497e901d212e666a338dbd89e8b900039c76c881b6"
+    },
+    {
+      "id": "source-6ae5a8a0cdeb02204169010f9aada5b7aa0d9725ef41d0eef5ca5edca24bb8c9",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-perf-teaching_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:32.232869Z",
+      "sha256": "efcb57305835bb2f6121ac2e178835acc36d50720c6162fd3dbbab8e0e90c99f"
+    },
+    {
+      "id": "source-5096bf7d578df0a7a4f7e75d1f7955468f2cae4d987b15039ce04e0ca7046e68",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-perf-technology_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:33.398250Z",
+      "sha256": "121f43a055dbb689afcab49b0586abd3bce00a3566854bd7200bf2b6b7bd9868"
+    },
+    {
+      "id": "source-6301a10e3e246f950d4ade000a8af1a800dbf088ca2fe79516c1aae38f372fdc",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-perf_chamber_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:34.548416Z",
+      "sha256": "0a5be8340223de12b3493da1ed17d2e72157d7aef442d48bb8f5b805e0ab98c2"
+    },
+    {
+      "id": "source-4cc54de2605582752464af01f56e1890488ca075269e4802c238022d9ea58dfe",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-perform_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:35.796336Z",
+      "sha256": "8561ed54cffdc779ca88b7e326d95ab3ffcec59ad8c6e2fb1d3c461b544e79e1"
+    },
+    {
+      "id": "source-0ac690bfa44e56012a3b727f391a124c631ed9d960da66cc81ebd992daef0807",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bm-theory_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:36.966361Z",
+      "sha256": "19e411d3b79b04003e406a970f48a58952ef954f37b86ccd6656ac0839cd1204"
+    },
+    {
+      "id": "source-af035cf9d3a0f6da63801452742652e322cec87fc42f7f6fdd57225a5f5398ae",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bs-mus-indu-audio_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:38.117610Z",
+      "sha256": "b3f7410043aa0d6ee2679962df4ba8bf60d23f8931e7246a311c974e3fdfffe6"
+    },
+    {
+      "id": "source-50e0c669c05fffa6aeca7856b163344d1724ec9baebf531f8ffb7f510947a581",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bs-mus-indu-promotion_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:39.278404Z",
+      "sha256": "ebfc0bed96a478787be1f0d9ea12dc0c018ccb1f0170949ebaa19bf4c58a6fb4"
+    },
+    {
+      "id": "source-385d31d10213efc996b1703b871807e0f139731a15c939a89fbace8d2a662017",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bs-mus-indu-record-label_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:40.540794Z",
+      "sha256": "b77c3b8171d5217e0803bb40da9fbc52013d57e1dc0f6015fa7fb9c4da73968a"
+    },
+    {
+      "id": "source-991dc80876f05a21a329b6d553a1f4966b072e51b4d694207aa1c79e30b965ca",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bs-mus-indu_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:41.689649Z",
+      "sha256": "ebed4dfdeb9d469cbe6c8123e40042eb8d470cd0749a2b81df0c8871f5e3b831"
+    },
+    {
+      "id": "source-22f5efc54d7f7270263d491b1d62af9247a7b88265d3abde0ed0ce53d117708a",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_neuro-bs_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:42.838684Z",
+      "sha256": "439c901f048eb4347cae061c1923e4078a34d21823d79af859b3c757d17024c8"
+    },
+    {
+      "id": "source-6ab40c7c11b2208a2c8314765553070d6c78b830d3c20c692cc69a4bf4d7939e",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_nurs-rn-bsn_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:44.002873Z",
+      "sha256": "17c9a2966d56b543370c8e23dbda3b7a2742fc2c6cca0830c21714dc9be61a60"
+    },
+    {
+      "id": "source-c625fb52f097584802ed83cefd9cf8f9150a711cd850f0503e37a9457bd60cc9",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_nurs_generic_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:45.156604Z",
+      "sha256": "e8d0a525640e4d31121aa38b9f9b5230f505216a687e751ee85d4cb4c79f990a"
+    },
+    {
+      "id": "source-7600795e0debd02a04b2b0fde794e7ce327196d316d9028b47edd25db2aa057f",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_org-leadership_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:46.305871Z",
+      "sha256": "6475b6d7e9299cfa23ca9856a139bec8c0dcf4f85020a50e450aff5459dc8b72"
+    },
+    {
+      "id": "source-ba739952d318693bb0bb0d5e2319b113bd02c84997fcbe0b0658d8a39ffde3f1",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_osc_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:47.458048Z",
+      "sha256": "0123107f11cd1800ce7946e2101173d2cf48700249b7a00f28a74d604eb55673"
+    },
+    {
+      "id": "source-d2dfd572ce2f584b59c59412920f9552999ffe1e194987010409bef6a923b130",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_phar_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:48.610443Z",
+      "sha256": "1cf24e4fdcba6e9d5e5e9996b974f8fb017587cec664304a494876d8d4a73f08"
+    },
+    {
+      "id": "source-2fb4b42ae069086f4cd8647394d1791cd116e96723f68d74676bcbbb1c820583",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_phil-law-ethics-society_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:49.743647Z",
+      "sha256": "f186bd1ec60ace13f1a499af1f6097ffce7de36ffc02678da8731cd082133bc0"
+    },
+    {
+      "id": "source-884b6bb30dceeef0300746b0affc94e5be1edd6ae9bb35bb6aafe9c4fa9bb302",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_phil_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:50.880461Z",
+      "sha256": "87f50b27e6a0cf5fe6db5b3c10855cef0fb5b32c6dda9a69c77b35de77d79df2"
+    },
+    {
+      "id": "source-9c704630e07f4cdf959f3bc6e69d9f8c316c7e1e6093067d470ae4ec2b808bdd",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_phys-astr_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:52.029427Z",
+      "sha256": "21389275ca67ab8c837b65c02f785b93caa0ada2f762b00059b5a94448e2ce0a"
+    },
+    {
+      "id": "source-1eb5e5501353a07458f96af46bbfca11ba386e104c42fa5e74708ec3cc2488d0",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_phys-biomed_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:53.180304Z",
+      "sha256": "c92edb7bfc47cff3d14f02048c9d7f2f859582f5d0b6ea434c6e341a409609f8"
+    },
+    {
+      "id": "source-efda6ce93aaf105aff83d4c168ea37aba464f768d9dbf1dd6dc5f459c8057eed",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_phys-ed-teaching_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:54.351107Z",
+      "sha256": "871daa1649ea38084caec928607e0e466279bcc02de038651546b5625e880e60"
+    },
+    {
+      "id": "source-a046c09405654bbb103ab37d2b2f5002cf46628398f8180c689b1fef37d9fe9e",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_phys_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:55.516961Z",
+      "sha256": "af2747309b55b3fe1efc35f7dc79341e89f8641739c743abaa6bb739e8ca0e98"
+    },
+    {
+      "id": "source-6a113e3bd75ca358da0942f394fa2872f772af26bc57fc6fa344a3ccc271d4ef",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_poli_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:56.667366Z",
+      "sha256": "1bf9c487b5cfc7c833cd09d7dc1cb935592969e1c52ca2323852be874de77e25"
+    },
+    {
+      "id": "source-d274935a11ba90ccd5db7966db82234e5db695931e36dded3c990302fc0d2cdf",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_psyc-ba_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:57.858448Z",
+      "sha256": "606f81a6b64bc63494a20fd2f36badaac9927924a5bd7f6267ca236272785cb8"
+    },
+    {
+      "id": "source-bedf7bb4d75a7da21975f8db6091819384679d084c75257a2dc5712d082331cf",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_psyc-bs_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:59.015812Z",
+      "sha256": "7d181bbfb43cfd4656d1a26c558acfffe292f37d73b16ce77abbc18c223bfab0"
+    },
+    {
+      "id": "source-4b0b7dd12e7bbf4901667b58e955a9d0ce5c2a8bd884c360b9ab05192ef19859",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_pubh-ba_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:00.186537Z",
+      "sha256": "9805c22c6ef457234f29b84a657e48f4c374c34e35f8e1f5f8bd65babf83898e"
+    },
+    {
+      "id": "source-d66a510a401a3e7643a721b4ca361b8a8792d0db579463af0f9e22295652610f",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_pubh-bs_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:01.360295Z",
+      "sha256": "469bba823f55e890567ef78ca8e0514584c8afd8673a6881b826e0357f84fc83"
+    },
+    {
+      "id": "source-d3e4c86ce3eec8f00f65b65e3c89b33f0d0c8eaf94ee3220a46e9479a6606dcd",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_public-relations_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:02.528611Z",
+      "sha256": "d43a4930b4b7e6ba36fb802b32c7e8b8917f75a0b1341fb474a183e03d16a684"
+    },
+    {
+      "id": "source-3bb3a94e4dee57aa68c2836b4f0fbd209c29013a76f63ea4b273aacd5b5291e0",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_real-estate_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:03.707811Z",
+      "sha256": "2156918115c7dd4b49eb8582d55bde8dfd00896087ad9c125536c7c305480564"
+    },
+    {
+      "id": "source-2c3d64a630ee1b6ee3247cf60b6cd5fcc970f7a8a4ced96ebc65ce71da367197",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_relg_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:04.863953Z",
+      "sha256": "12c60b7dbb9af4bf4ba6d3f48cdb0f77aa2be6dc5a39a125557261848eca1ebb"
+    },
+    {
+      "id": "source-b235c779df427f735faa2bc6f2799e0369ead2f2b61d40003aa3f7a61ec0730d",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_retl_fashion-merch_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:06.016200Z",
+      "sha256": "bf35e83961380b709e01ca0f49bc5cdc510e4f82c38a736c1588fc6261fe111f"
+    },
+    {
+      "id": "source-9d44feb4568033a4bb2bc4cefc3e828c0fa55d09c568163d08947c8c8766ed29",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_retl_retail-mgmt_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:07.177114Z",
+      "sha256": "8176498ec0e7b1a9f42b673716b73af3be989b00a66375c1ad299a9d7bf35faf"
+    },
+    {
+      "id": "source-de8d3307cc18783595796aa23b1ea30382d5da9ac8afbcd2628117992b086fa9",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_risk-mgmt_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:08.328539Z",
+      "sha256": "dcff86c32382d7db7e881f20b5a79eddb76dd84e270aaf501fd422d765a35828"
+    },
+    {
+      "id": "source-f6d48f358833020dfa08f4b0c82d548d2e0ef170a06225adc1e5d7cf6b1adc63",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_russ_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:09.479965Z",
+      "sha256": "8efbc47615e71f1c8cc3d664b77ca1b9d02f1dafc9eb4335cd916159f420e924"
+    },
+    {
+      "id": "source-fa4e099b9a8fdd3ed111fa77c07505312922ba468c402de019a90a94da626f38",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_services-mgmt-bais_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:10.641186Z",
+      "sha256": "63c214e640cbe3a911e8ad09a5bdd87ef1dd882bf1f719376fd9a091b13d531f"
+    },
+    {
+      "id": "source-a85ed0a149f273bb7c3c797d384e8f339053554f73071826ddf7281d2c87298e",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_socy-bs_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:11.786202Z",
+      "sha256": "bbd3cc3a6aba9666c2aafb93d4bff8f42e29df4bdd73e1492328698cee3cfff0"
+    },
+    {
+      "id": "source-d86d830a6631fa2a7a89d0759f2ff411c86b71f433993c6cc9e179036cd55d49",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_socy_ba-map.pdf",
+      "retrieved_at": "2026-12-29T17:48:12.922017Z",
+      "sha256": "960cdf4ce484ebb242b15ce0bafbea4b23dc4292e8b8a06a3dbacf6c96d94baf"
+    },
+    {
+      "id": "source-7770604564aa2692e6be21b70a917e34b62832cace982cfdf47882eafb0fe006",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_sowk_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:14.074498Z",
+      "sha256": "eb0ca25c88479f8c50762fc020b23fa4c68c436783e7085a3f8abbb9edcf55ab"
+    },
+    {
+      "id": "source-92bbd5c4607a4bfdbab77f74c6da093a081d93f31c1ed31e56e261a03495db33",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_span-pk12_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:15.223767Z",
+      "sha256": "5acf807cfc64802af032e196f8f0e0d5dedf0fc9f3d7682a3c625df064ea194a"
+    },
+    {
+      "id": "source-5b3d36869932521ea8dfa3760e64e4d05255926aa870d6b6c93bb76d49db5316",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_span_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:16.373354Z",
+      "sha256": "02e008a320dbfd7076da0845a105aeefb7fccaa64197ec1a5151d623decba12c"
+    },
+    {
+      "id": "source-2928ac0665fb121f8811878d2fc181da5834685983a7a6f5a823448ffe9834a3",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_special-education_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:17.506033Z",
+      "sha256": "de8a2b75533b85c752deee5d226dfe0fe3c3083f930f6deced9344a1e75fea51"
+    },
+    {
+      "id": "source-bb0be3e7878f67723c6e478a0d7cbe000ec39a610b6980833dad6cdcb6c8d76f",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_sports-media_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:18.655540Z",
+      "sha256": "7a03deee5b0f0ae72a7c831921461b0f2c9ac78f1f988ad5a2443b663cad22fb"
+    },
+    {
+      "id": "source-de495aa85797fdbd61015330955742864796702b71106474e4f4ecdc305e903d",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_spte-entmt-mgmt_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:19.807256Z",
+      "sha256": "b234d40cfa5df6f5d1afc472306118978f92296c743b4984f12a41ee26534e26"
+    },
+    {
+      "id": "source-b309bd0c863ffa2c96569eef941a4d03db4bbe35e7cec0380f602b6e3a46f0b3",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_spte-spte-mgmt_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:20.956488Z",
+      "sha256": "e031a75eeec16d265cc741e209a0f7384b894a59482bc6dd5186ca7bec0f0c51"
+    },
+    {
+      "id": "source-9ad30df97d46d0fc8ba0ba24ec45ecdf8ee1fdf7aa4c2455b7c325727c3bfb33",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_spte-venue_event-mgmt_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:22.133196Z",
+      "sha256": "e2a82b9d517362b15dbf5480b6658af750f43c6996ca28e52d625b351fb3e980"
+    },
+    {
+      "id": "source-8054c167a407f773a985dbdf9fdf1da50fcf797cfe67073a36cd7112c3b666e2",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_spte_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:23.274890Z",
+      "sha256": "6e89993eb45fad1a59cf2405762ac9d161240ce1835fd75e9dfa6c1e3c9c9c36"
+    },
+    {
+      "id": "source-3341b05c6a2df4ba5019ce41c2c63a419a46fac2ff064f5b72678dc737f36343",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_spte_real-estate_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:24.422730Z",
+      "sha256": "de9efe601fb8ed0397d2aabd0070a014d82163df1872afe3cfbc45543f6f0b6c"
+    },
+    {
+      "id": "source-eff2b6ce47d1c2cd1b8c9d6ca56b4dffb5726ed56c4508fd92d76da19cfd9002",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_stat-actuarial_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:25.572428Z",
+      "sha256": "09519192a19fb6b239d68804e8740c6ef2258aa976a045aab7441485e8b865e2"
+    },
+    {
+      "id": "source-229e83b33fafe051785d630e7b4b7c08d8da620ce67f42493bdde3cfb595617a",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_stat_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:26.722077Z",
+      "sha256": "23d70b05f971572b21d805abf360790a0fa4c23fcd820cccc1fcac28edd9ccff"
+    },
+    {
+      "id": "source-e5269b960d73038bd0eb66c9cc8e8734a31acf1d838ed57f903e338a5450beda",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_thea-design_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:27.868346Z",
+      "sha256": "04e308334c0a1aabafd0745af85220f029419bb53a5378118ad503e5a233b016"
+    },
+    {
+      "id": "source-ef353803919c71b95447b0edca1a1b0b75fe375377d1b03e00499f0ed44d5490",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_thea-performance_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:29.016716Z",
+      "sha256": "7c3e1f931b3d1f4fe155950c2c5013627aa340f0cf86ee851e72bf5aa9899b29"
+    },
+    {
+      "id": "source-2423b7b5181010616003cb27f6d84c4248163aacb6149b88dbc0daca25bb58ae",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_thea_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:30.169324Z",
+      "sha256": "f433918b860a704358cc66dcf39313f68182876b82808ddb6aba61635a7ae0ab"
+    },
+    {
+      "id": "source-d23510b22f7a4bc0c026476baca1b327fe6f2c02644418e8cf8915900d33cad8",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_tourism-mgmt_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:31.337792Z",
+      "sha256": "bd395e451d2e7abadccf6dbc4563d7aa9001f2d77eaf63411abb31d41f1aa03d"
+    },
+    {
+      "id": "source-4bd64165cf04e53454fa085625e6511a7ccb1f8d8e7d9ffa58058bf2ca38e78e",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_tourism-mgmt_real-estate_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:32.486235Z",
+      "sha256": "4358cb6ed978cfa203ced0ed7db92261a63830499fac3be31f5c294a22a70cde"
+    },
+    {
+      "id": "source-6db8284a4b4b381fe361bf37af3db9150e58c75743d45f29f0ea30250145d97c",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_visual-comm_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:33.635089Z",
+      "sha256": "82eb73415e5ae848035f94fd028464d1774cdf391fca989c1bcd91fb92523b1d"
+    },
+    {
+      "id": "source-b7d0bdc8c20b036cca6051e562c61852d1b00698843f01127548d1319485623f",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_wgst_map.pdf",
+      "retrieved_at": "2026-12-29T17:48:34.800670Z",
+      "sha256": "c524b976df5a7b200587f7c91539ec946413b6922b164b278f8ef7848f564a2b"
     },
     {
       "id": "source-6f88fff4ddff97b39f6ce66e8c1051fea6076eccd3d59d7d96e0ffd826a3b62c",

@@ -61,7 +61,7 @@ from pipeline.discover import (
     title_id,
 )
 from pipeline.fetch import REPO_ROOT, Fetcher, Response
-from pipeline.maps import MapEvidence, NamedMap, parse_bulletin_maps, parse_pdf_map
+from pipeline.maps import MapEvidence, NamedMap, parse_bulletin_maps, parse_pdf_map, with_labs
 from pipeline.matching import ProgramMap, match_maps
 from pipeline.overrides import apply_overrides, load_overrides
 from pipeline.phrases import Reference
@@ -452,10 +452,13 @@ def _current_program(
         reference=context.reference,
     )
     tabs = parse_bulletin_maps(page)
+    printed_maps, printed_tabs = maps, tabs
     findings: list[Discrepancy] = []
     if program.kind == "major":
+        named = named_courses(page)
+        maps = with_labs(maps, context.courses, named)
+        tabs = with_labs(tabs, context.courses, named)
         if maps:
-            named = named_courses(page)
             findings.extend(
                 compare_maps(program, bulletin, maps, context.courses, tabs, named=named)
             )
@@ -479,8 +482,8 @@ def _current_program(
         Evidence(
             program_id=identifier,
             bulletin=bulletin,
-            bulletin_maps=tabs,
-            advising_maps=maps,
+            bulletin_maps=printed_tabs,
+            advising_maps=printed_maps,
             corroboration=tuple(corroboration),
         ),
         tuple(findings),

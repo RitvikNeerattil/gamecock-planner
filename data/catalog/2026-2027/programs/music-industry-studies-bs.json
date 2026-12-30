@@ -1,0 +1,2190 @@
+{
+  "id": "music-industry-studies-bs",
+  "year": "2026-2027",
+  "kind": "major",
+  "title": "Music Industry Studies, B.S.",
+  "degree": "B.S.",
+  "college": "School of Music",
+  "total_hours": {
+    "min": 120.0,
+    "max": 120.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "hours": {
+        "min": 32.0,
+        "max": 44.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-1b7824086ae3c4f75a92f3f28374b18b38f0661acf635c353b83f83da4c7bc21"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "cmw-effective-engaged-and-persuasive-communication-written",
+          "label": "CMW - Effective, Engaged, and Persuasive Communication: Written",
+          "component": "carolina_core",
+          "core_area": "CMW",
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "engl-101",
+              "label": "ENGL 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ENGL 101"
+            },
+            {
+              "id": "engl-102",
+              "label": "ENGL 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ENGL 102"
+            }
+          ]
+        },
+        {
+          "id": "arp-analytical-reasoning-and-problem-solving",
+          "label": "ARP - Analytical Reasoning and Problem Solving",
+          "component": "carolina_core",
+          "core_area": "ARP",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-arp",
+              "label": "Core ARP",
+              "hours": {
+                "min": 6.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 6.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "ARP"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "sci-scientific-literacy",
+          "label": "SCI - Scientific Literacy",
+          "component": "carolina_core",
+          "core_area": "SCI",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "lab-science",
+              "label": "Laboratory science",
+              "hours": {
+                "min": 8.0,
+                "max": 8.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 2,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "SCI"
+                ],
+                "match": "any",
+                "course_hours": {
+                  "min": 4.0,
+                  "max": 4.0
+                },
+                "bundle_companions": true,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "gfl-global-citizenship-and-multicultural-understanding-foreign-language",
+          "label": "GFL - Global Citizenship and Multicultural Understanding: Foreign Language",
+          "component": "carolina_core",
+          "core_area": "GFL",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "foreign-language-path",
+              "label": "Foreign language proficiency",
+              "hours": {
+                "min": 0.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "language-placement",
+                  "label": "Language placement",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "attest",
+                  "prompt": "Did a placement or exit test show the language level your program asks for?"
+                },
+                {
+                  "id": "language-course",
+                  "label": "Language course 122 or later",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [
+                      "ARAB 122",
+                      "CHIN 122",
+                      "FREN 122",
+                      "GERM 122",
+                      "GREK 122",
+                      "ITAL 122",
+                      "JAPA 122",
+                      "LATN 122",
+                      "PORT 122",
+                      "RUSS 122",
+                      "SPAN 122"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ghs-global-citizenship-and-multicultural-understanding-historical-thinking",
+          "label": "GHS - Global Citizenship and Multicultural Understanding: Historical Thinking",
+          "component": "carolina_core",
+          "core_area": "GHS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-ghs",
+              "label": "Core GHS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "GHS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "gss-global-citizenship-and-multicultural-understanding-social-sciences",
+          "label": "GSS - Global Citizenship and Multicultural Understanding: Social Sciences",
+          "component": "carolina_core",
+          "core_area": "GSS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-gss",
+              "label": "Core GSS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "GSS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "aiu-aesthetic-and-interpretive-understanding",
+          "label": "AIU - Aesthetic and Interpretive Understanding",
+          "component": "carolina_core",
+          "core_area": "AIU",
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-aiu",
+              "label": "Core AIU",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "AIU"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": [
+                  {
+                    "subject": "MUSC",
+                    "min_number": 101,
+                    "max_number": 999
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "cms-effective-engaged-and-persuasive-communication-spoken-component",
+          "label": "CMS - Effective, Engaged, and Persuasive Communication: Spoken Component",
+          "component": "carolina_core",
+          "core_area": "CMS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-cms",
+              "label": "Core CMS",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "CMS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "inf-information-literacy",
+          "label": "INF - Information Literacy",
+          "component": "carolina_core",
+          "core_area": "INF",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-inf",
+              "label": "Core INF",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "INF"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "vsr-values-ethics-and-social-responsibility",
+          "label": "VSR - Values, Ethics, and Social Responsibility",
+          "component": "carolina_core",
+          "core_area": "VSR",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-vsr",
+              "label": "Core VSR",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "VSR"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "program-requirements",
+      "label": "Program Requirements",
+      "component": "program",
+      "hours": {
+        "min": 0.0,
+        "max": 7.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-1b7824086ae3c4f75a92f3f28374b18b38f0661acf635c353b83f83da4c7bc21"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "supporting-courses",
+          "label": "Supporting Courses",
+          "component": "program",
+          "hours": {
+            "min": 0.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "foreign-language",
+              "label": "Foreign Language",
+              "component": "program",
+              "hours": {
+                "min": 0.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "foreign-language-path.2",
+                  "label": "Foreign language proficiency",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": true,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "language-placement.2",
+                      "label": "Language placement",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "attest",
+                      "prompt": "Did a placement or exit test show the language level your program asks for?"
+                    },
+                    {
+                      "id": "language-course.2",
+                      "label": "Language course 122 or later",
+                      "optional": false,
+                      "co_satisfy": true,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "count",
+                      "n": 1,
+                      "filter": {
+                        "courses": [
+                          "ARAB 122",
+                          "CHIN 122",
+                          "FREN 122",
+                          "GERM 122",
+                          "GREK 122",
+                          "ITAL 122",
+                          "JAPA 122",
+                          "LATN 122",
+                          "PORT 122",
+                          "RUSS 122",
+                          "SPAN 122"
+                        ],
+                        "ranges": [],
+                        "outcomes": [],
+                        "match": "any",
+                        "bundle_companions": false,
+                        "exclude_courses": [],
+                        "exclude_ranges": []
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "electives",
+          "label": "Electives",
+          "component": "program",
+          "hours": {
+            "min": 0.0,
+            "max": 7.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "catalog-rule",
+              "label": "Catalog rule",
+              "hours": {
+                "min": 0.0,
+                "max": 7.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "Published selection or condition requires advisor review."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "major-requirements",
+      "label": "Major Requirements",
+      "component": "major",
+      "hours": {
+        "min": 81.0,
+        "max": 81.0
+      },
+      "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-1b7824086ae3c4f75a92f3f28374b18b38f0661acf635c353b83f83da4c7bc21"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "major-courses",
+          "label": "Major Courses",
+          "component": "major",
+          "hours": {
+            "min": 72.0,
+            "max": 72.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "musc-100",
+              "label": "MUSC 100",
+              "hours": {
+                "min": 0.0,
+                "max": 0.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 100"
+            },
+            {
+              "id": "musc-100a",
+              "label": "MUSC 100A",
+              "hours": {
+                "min": 0.0,
+                "max": 0.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 100A"
+            },
+            {
+              "id": "musc-100l",
+              "label": "MUSC 100L",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 100L"
+            },
+            {
+              "id": "musc-150",
+              "label": "MUSC 150",
+              "hours": {
+                "min": 0.0,
+                "max": 0.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 150"
+            },
+            {
+              "id": "choose-course",
+              "label": "Choose a course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "musc-113",
+                  "label": "MUSC 113",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 113"
+                },
+                {
+                  "id": "musc-140",
+                  "label": "MUSC 140",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 140"
+                }
+              ]
+            },
+            {
+              "id": "musc-115",
+              "label": "MUSC 115",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 115"
+            },
+            {
+              "id": "musc-117",
+              "label": "MUSC 117",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 117"
+            },
+            {
+              "id": "musc-118",
+              "label": "MUSC 118",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 118"
+            },
+            {
+              "id": "musc-210",
+              "label": "MUSC 210",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 210"
+            },
+            {
+              "id": "musc-215",
+              "label": "MUSC 215",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 215"
+            },
+            {
+              "id": "choose-course.2",
+              "label": "Choose a course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "musc-230",
+                  "label": "MUSC 230",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 230"
+                },
+                {
+                  "id": "musc-231",
+                  "label": "MUSC 231",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 231"
+                }
+              ]
+            },
+            {
+              "id": "musc-104",
+              "label": "MUSC 104",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 104"
+            },
+            {
+              "id": "course-options",
+              "label": "Course options",
+              "hours": {
+                "min": 6.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 3,
+              "children": [
+                {
+                  "id": "mued-165",
+                  "label": "MUED 165",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUED 165"
+                },
+                {
+                  "id": "mued-265",
+                  "label": "MUED 265",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUED 265"
+                },
+                {
+                  "id": "catalog-rule.2",
+                  "label": "Catalog rule",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "Published selection or condition requires advisor review."
+                },
+                {
+                  "id": "musc-103",
+                  "label": "MUSC 103",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 103"
+                },
+                {
+                  "id": "musc-105",
+                  "label": "MUSC 105",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 105"
+                },
+                {
+                  "id": "musc-203",
+                  "label": "MUSC 203",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MUSC 203"
+                }
+              ]
+            },
+            {
+              "id": "course-options.2",
+              "label": "Course options",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "Choice count or filters require advisor review."
+            },
+            {
+              "id": "econ-224",
+              "label": "ECON 224",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ECON 224"
+            },
+            {
+              "id": "musc-305",
+              "label": "MUSC 305",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 305"
+            },
+            {
+              "id": "musc-365",
+              "label": "MUSC 365",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 365"
+            },
+            {
+              "id": "musc-498",
+              "label": "MUSC 498",
+              "hours": {
+                "min": 2.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 498"
+            },
+            {
+              "id": "musc-582",
+              "label": "MUSC 582",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 582"
+            },
+            {
+              "id": "musc-593",
+              "label": "MUSC 593",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 593"
+            },
+            {
+              "id": "spte-202",
+              "label": "SPTE 202",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "SPTE 202"
+            },
+            {
+              "id": "spte-240",
+              "label": "SPTE 240",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "SPTE 240"
+            },
+            {
+              "id": "spte-302",
+              "label": "SPTE 302",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "SPTE 302"
+            },
+            {
+              "id": "spte-303",
+              "label": "SPTE 303",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "SPTE 303"
+            },
+            {
+              "id": "additional-major-courses-if-no-concentration-selected",
+              "label": "Additional Major Courses (if no concentration selected)",
+              "component": "major",
+              "hours": {
+                "min": 12.0,
+                "max": 12.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "course-options.3",
+                  "label": "Course options",
+                  "hours": {
+                    "min": 12.0,
+                    "max": 12.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "Choice count or filters require advisor review."
+                }
+              ]
+            },
+            {
+              "id": "hours-not-listed",
+              "label": "Hours not listed",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin asks for more hours here than the courses it lists."
+            }
+          ]
+        },
+        {
+          "id": "major-electives",
+          "label": "Major Electives",
+          "component": "major",
+          "hours": {
+            "min": 9.0,
+            "max": 9.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "subject-electives.2",
+              "label": "Subject electives",
+              "hours": {
+                "min": 9.0,
+                "max": 9.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 9.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [
+                  {
+                    "subject": "MUSC",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "MUED",
+                    "min_number": 101,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "audio-concentration-optional",
+          "label": "Audio Concentration Optional",
+          "component": "major",
+          "hours": {
+            "min": 12.0,
+            "max": 12.0
+          },
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "musc-366",
+              "label": "MUSC 366",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 366"
+            },
+            {
+              "id": "musc-565.2",
+              "label": "MUSC 565",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 565"
+            },
+            {
+              "id": "musc-567.2",
+              "label": "MUSC 567",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 567"
+            },
+            {
+              "id": "musc-498.3",
+              "label": "MUSC 498",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 498"
+            },
+            {
+              "id": "hours-not-listed.2",
+              "label": "Hours not listed",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin asks for more hours here than the courses it lists."
+            }
+          ]
+        },
+        {
+          "id": "live-promotion-concentration-optional",
+          "label": "Live Promotion Concentration Optional",
+          "component": "major",
+          "hours": {
+            "min": 12.0,
+            "max": 12.0
+          },
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "musc-366.2",
+              "label": "MUSC 366",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 366"
+            },
+            {
+              "id": "musc-385",
+              "label": "MUSC 385",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 385"
+            },
+            {
+              "id": "musc-495",
+              "label": "MUSC 495",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 495"
+            },
+            {
+              "id": "musc-497.2",
+              "label": "MUSC 497",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 497"
+            }
+          ]
+        },
+        {
+          "id": "record-label-concentration-optional",
+          "label": "Record Label Concentration Optional",
+          "component": "major",
+          "hours": {
+            "min": 12.0,
+            "max": 12.0
+          },
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "musc-385.2",
+              "label": "MUSC 385",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 385"
+            },
+            {
+              "id": "musc-496.2",
+              "label": "MUSC 496",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 496"
+            },
+            {
+              "id": "musc-588",
+              "label": "MUSC 588",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MUSC 588"
+            },
+            {
+              "id": "spte-342",
+              "label": "SPTE 342",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "SPTE 342"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "founding-documents",
+      "label": "Founding Documents",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-1b7824086ae3c4f75a92f3f28374b18b38f0661acf635c353b83f83da4c7bc21",
+        "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3"
+      ],
+      "type": "credits",
+      "required_hours": 3.0,
+      "fill_to_total": false,
+      "filter": {
+        "courses": [
+          "AFAM 200",
+          "HIST 111",
+          "HIST 201",
+          "HIST 470",
+          "POLI 201",
+          "POLI 304",
+          "POLI 450",
+          "POLI 451",
+          "POLI 452",
+          "SCHC 327"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    },
+    {
+      "id": "integrative-course",
+      "label": "Integrative course",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e"
+      ],
+      "type": "count",
+      "n": 1,
+      "filter": {
+        "courses": [
+          "MUSC 498"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.0,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [
+    {
+      "index": 1,
+      "items": [
+        {
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 101"
+          ],
+          "outcome": "CMW",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MUSC 117",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [
+            "MUSC 117"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MUSC 104",
+          "hours": {
+            "min": 2.0,
+            "max": 2.0
+          },
+          "courses": [
+            "MUSC 104"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MUSC 113 or MUSC 140",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MUSC 113",
+            "MUSC 140"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Ensemble",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MUSC 100",
+          "hours": {
+            "min": 0.0,
+            "max": 0.0
+          },
+          "courses": [
+            "MUSC 100"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "MUSC 305",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MUSC 305"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Foreign Language or other Carolina Core Req.6",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 16.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 2,
+      "items": [
+        {
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 102"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MUSC 115",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MUSC 115"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MUSC 118",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [
+            "MUSC 118"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MUSC 210",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MUSC 210"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Applied Music Course",
+          "hours": {
+            "min": 2.0,
+            "max": 2.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MUSC 100",
+          "hours": {
+            "min": 0.0,
+            "max": 0.0
+          },
+          "courses": [
+            "MUSC 100"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "MUSC 100L",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [
+            "MUSC 100L"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Foreign Language or other Carolina Core Req.6",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 16.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 3,
+      "items": [
+        {
+          "label": "MUSC 230 or MUSC 231",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MUSC 230",
+            "MUSC 231"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Applied Music Course",
+          "hours": {
+            "min": 2.0,
+            "max": 2.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Ensemble",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MUSC 150",
+          "hours": {
+            "min": 0.0,
+            "max": 0.0
+          },
+          "courses": [
+            "MUSC 150"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "MUSC 215",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MUSC 215"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "ECON 224",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECON 224"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core AIU",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "AIU",
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Foreign Language or Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 18.0,
+        "max": 18.0
+      }
+    },
+    {
+      "index": 4,
+      "items": [
+        {
+          "label": "MUSC 365",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MUSC 365"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Music Industry Studies major course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Applied Music Course",
+          "hours": {
+            "min": 2.0,
+            "max": 2.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Ensemble",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MUSC 150",
+          "hours": {
+            "min": 0.0,
+            "max": 0.0
+          },
+          "courses": [
+            "MUSC 150"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "MUSC 100A",
+          "hours": {
+            "min": 0.0,
+            "max": 0.0
+          },
+          "courses": [
+            "MUSC 100A"
+          ],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 12.0,
+        "max": 13.0
+      }
+    },
+    {
+      "index": 5,
+      "items": [
+        {
+          "label": "Music Industry Studies major course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MUSC 582",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MUSC 582"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Ensemble",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MUSC 150",
+          "hours": {
+            "min": 0.0,
+            "max": 0.0
+          },
+          "courses": [
+            "MUSC 150"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Major Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "SPTE 202",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "SPTE 202"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 16.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 6,
+      "items": [
+        {
+          "label": "Music Industry Studies major course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MUSC 593",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MUSC 593"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MUSC 150",
+          "hours": {
+            "min": 0.0,
+            "max": 0.0
+          },
+          "courses": [
+            "MUSC 150"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Major Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "SPTE 302",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "SPTE 302"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 7,
+      "items": [
+        {
+          "label": "MUSC 498",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MUSC 498"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MUSC 150",
+          "hours": {
+            "min": 0.0,
+            "max": 0.0
+          },
+          "courses": [
+            "MUSC 150"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "SPTE 240",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "SPTE 240"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "SPTE 303",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "SPTE 303"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 12.0,
+        "max": 12.0
+      }
+    },
+    {
+      "index": 8,
+      "items": [
+        {
+          "label": "Music Industry Studies major course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Major Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Elective (only if needed to meet Carolina Core Requirement)",
+          "hours": {
+            "min": 1.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 13.0,
+        "max": 15.0
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "source-1b7824086ae3c4f75a92f3f28374b18b38f0661acf635c353b83f83da4c7bc21",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/music/music-industry-studies-bs/",
+      "retrieved_at": "2026-12-29T17:29:53.742919Z",
+      "sha256": "6c0ec832a4aa6102dd92669144357aa023f0e01b4045dc9a41062622427e7aac"
+    },
+    {
+      "id": "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/founding-document-courses/",
+      "retrieved_at": "2026-12-29T17:20:48.044642Z",
+      "sha256": "7f6cfbe5f7a99d92ab9591b19aa19b7dba054aed06a40a14b950d720c049869d"
+    },
+    {
+      "id": "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/carolina-core-courses/",
+      "retrieved_at": "2026-12-29T17:20:46.765919Z",
+      "sha256": "d340592c4f3c02133464902c0e75fd93af188dbca1beef19092c04045686db0a"
+    },
+    {
+      "id": "source-991dc80876f05a21a329b6d553a1f4966b072e51b4d694207aa1c79e30b965ca",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bs-mus-indu_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:41.689649Z",
+      "sha256": "ebed4dfdeb9d469cbe6c8123e40042eb8d470cd0749a2b81df0c8871f5e3b831"
+    },
+    {
+      "id": "source-af035cf9d3a0f6da63801452742652e322cec87fc42f7f6fdd57225a5f5398ae",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bs-mus-indu-audio_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:38.117610Z",
+      "sha256": "b3f7410043aa0d6ee2679962df4ba8bf60d23f8931e7246a311c974e3fdfffe6"
+    },
+    {
+      "id": "source-50e0c669c05fffa6aeca7856b163344d1724ec9baebf531f8ffb7f510947a581",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bs-mus-indu-promotion_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:39.278404Z",
+      "sha256": "ebfc0bed96a478787be1f0d9ea12dc0c018ccb1f0170949ebaa19bf4c58a6fb4"
+    },
+    {
+      "id": "source-385d31d10213efc996b1703b871807e0f139731a15c939a89fbace8d2a662017",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_musc-bs-mus-indu-record-label_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:40.540794Z",
+      "sha256": "b77c3b8171d5217e0803bb40da9fbc52013d57e1dc0f6015fa7fb9c4da73968a"
+    },
+    {
+      "id": "source-50d6e9ada6dfdc3d10ab7112caa7c18e046d6221e742f348b845e40d908c1e86",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/music/",
+      "retrieved_at": "2026-12-29T17:29:45.874713Z",
+      "sha256": "12b63218b0ba412c7c0ccd2372129e0ece0d9fde6369ecf86b657bddecf78c5f"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Major maps name 32 of the 40 courses these requirements name, with the same minimum grade. Official sources differ on 5 points, still open. An advisor has to check 5 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": [
+    "music-industry-studies-bs-grade-ec83f58d179636",
+    "music-industry-studies-bs-term-2bcfa3c9f471c0",
+    "music-industry-studies-bs-term-e517108a227491",
+    "music-industry-studies-bs-term-edc8197bc1123a",
+    "music-industry-studies-bs-term-f37b99563c7572"
+  ]
+}

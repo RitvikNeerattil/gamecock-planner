@@ -1,0 +1,135 @@
+{
+  "id": "anthropology-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Anthropology Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "required-courses",
+      "label": "Required Courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-544d631b01a428384f4023516f73fa7a40f802a43530a75e00a0652c07da9288"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "choose-course",
+          "label": "Choose a course",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "anth-101",
+              "label": "ANTH 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ANTH 101"
+            },
+            {
+              "id": "anth-161",
+              "label": "ANTH 161",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ANTH 161"
+            }
+          ]
+        },
+        {
+          "id": "anth-102",
+          "label": "ANTH 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ANTH 102"
+        }
+      ]
+    },
+    {
+      "id": "additional-courses",
+      "label": "Additional Courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-544d631b01a428384f4023516f73fa7a40f802a43530a75e00a0652c07da9288"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "select-four-courses-at-the-200-level-or-above",
+          "label": "Select four courses at the 200-level or above",
+          "hours": {
+            "min": 12.0,
+            "max": 12.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "Published selection or condition requires advisor review."
+        }
+      ]
+    },
+    {
+      "id": "approved-alternatives",
+      "label": "Approved alternatives",
+      "component": "minor",
+      "optional": true,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-544d631b01a428384f4023516f73fa7a40f802a43530a75e00a0652c07da9288"
+      ],
+      "type": "manual",
+      "reason": "The bulletin allows exceptions that need approval."
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-544d631b01a428384f4023516f73fa7a40f802a43530a75e00a0652c07da9288",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/anthropology/anthropology-minor/",
+      "retrieved_at": "2026-12-29T17:23:59.300915Z",
+      "sha256": "badc6ac00e18b1bb83a84fda9963cbffe80b1ca256802645cbf69d4e411c161f"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 1 rule. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

@@ -1,0 +1,189 @@
+{
+  "id": "comparative-literature-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Comparative Literature Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "required-courses",
+      "label": "Required Courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-3a0d2222c80d5fec1c08d4e973ec2c3a791eb89e32995d556df8596c7596a9d4"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "cplt-270",
+          "label": "CPLT 270",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "CPLT 270"
+        },
+        {
+          "id": "cplt-300",
+          "label": "CPLT 300",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "CPLT 300"
+        }
+      ]
+    },
+    {
+      "id": "electives",
+      "label": "Electives",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-3a0d2222c80d5fec1c08d4e973ec2c3a791eb89e32995d556df8596c7596a9d4"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "elective-options",
+          "label": "Elective options",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 2,
+          "children": [
+            {
+              "id": "cplt-301",
+              "label": "CPLT 301",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CPLT 301"
+            },
+            {
+              "id": "cplt-302",
+              "label": "CPLT 302",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CPLT 302"
+            },
+            {
+              "id": "cplt-303",
+              "label": "CPLT 303",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CPLT 303"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comparative-literature-electives",
+      "label": "Comparative Literature Electives",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-3a0d2222c80d5fec1c08d4e973ec2c3a791eb89e32995d556df8596c7596a9d4"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "subject-electives",
+          "label": "Subject electives",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "count",
+          "n": 1,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "subject": "CPLT",
+                "min_number": 300,
+                "max_number": 999
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "catalog-rule",
+          "label": "Catalog rule",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "Published selection or condition requires advisor review."
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-3a0d2222c80d5fec1c08d4e973ec2c3a791eb89e32995d556df8596c7596a9d4",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/languages-literatures-cultures/comparative-literature-minor/",
+      "retrieved_at": "2026-12-29T17:25:53.228378Z",
+      "sha256": "2ca040f7bc5925767ebc1e5621db0aac8197789a8c48f52e48c5fc4e9ab7279a"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 1 rule. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

@@ -1,0 +1,1738 @@
+{
+  "id": "management-bsba",
+  "year": "2026-2027",
+  "kind": "major",
+  "title": "Management, B.S.B.A.",
+  "degree": "B.S.B.A.",
+  "college": "Darla Moore School of Business",
+  "total_hours": {
+    "min": 122.0,
+    "max": 128.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "hours": {
+        "min": 31.0,
+        "max": 43.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-abcf83465d969f78c9d8a716bbb9c1b85dcebfd3866d11a6519c885aa6c80add"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "cmw-effective-engaged-and-persuasive-communication-written",
+          "label": "CMW - Effective, Engaged, and Persuasive Communication: Written",
+          "component": "carolina_core",
+          "core_area": "CMW",
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "engl-101",
+              "label": "ENGL 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ENGL 101"
+            },
+            {
+              "id": "engl-102",
+              "label": "ENGL 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ENGL 102"
+            }
+          ]
+        },
+        {
+          "id": "arp-analytical-reasoning-and-problem-solving",
+          "label": "ARP - Analytical Reasoning and Problem Solving",
+          "component": "carolina_core",
+          "core_area": "ARP",
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "choose-course",
+              "label": "Choose a course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "math-122",
+                  "label": "MATH 122",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MATH 122"
+                },
+                {
+                  "id": "math-141",
+                  "label": "MATH 141",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MATH 141"
+                }
+              ]
+            },
+            {
+              "id": "choose-course.2",
+              "label": "Choose a course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "stat-206",
+                  "label": "STAT 206",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "STAT 206"
+                },
+                {
+                  "id": "stat-205",
+                  "label": "STAT 205",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "STAT 205"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sci-scientific-literacy",
+          "label": "SCI - Scientific Literacy",
+          "component": "carolina_core",
+          "core_area": "SCI",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-sci",
+              "label": "Core SCI",
+              "hours": {
+                "min": 7.0,
+                "max": 7.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 7.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "SCI"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "gfl-global-citizenship-and-multicultural-understanding-foreign-language",
+          "label": "GFL - Global Citizenship and Multicultural Understanding: Foreign Language",
+          "component": "carolina_core",
+          "core_area": "GFL",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "foreign-language-path",
+              "label": "Foreign language proficiency",
+              "hours": {
+                "min": 0.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "language-placement",
+                  "label": "Language placement",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "attest",
+                  "prompt": "Did a placement or exit test show the language level your program asks for?"
+                },
+                {
+                  "id": "language-course",
+                  "label": "Language course 110 or later",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [
+                      "ARAB 121",
+                      "ARAB 122",
+                      "CHIN 121",
+                      "CHIN 122",
+                      "FREN 110",
+                      "FREN 121",
+                      "FREN 122",
+                      "GERM 110",
+                      "GERM 121",
+                      "GERM 122",
+                      "GREK 121",
+                      "GREK 122",
+                      "ITAL 121",
+                      "ITAL 122",
+                      "JAPA 121",
+                      "JAPA 122",
+                      "LATN 110",
+                      "LATN 121",
+                      "LATN 122",
+                      "PORT 121",
+                      "PORT 122",
+                      "RUSS 121",
+                      "RUSS 122",
+                      "SPAN 110",
+                      "SPAN 121",
+                      "SPAN 122"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ghs-global-citizenship-and-multicultural-understanding-historical-thinking",
+          "label": "GHS - Global Citizenship and Multicultural Understanding: Historical Thinking",
+          "component": "carolina_core",
+          "core_area": "GHS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-ghs",
+              "label": "Core GHS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "GHS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "gss-global-citizenship-and-multicultural-understanding-social-sciences",
+          "label": "GSS - Global Citizenship and Multicultural Understanding: Social Sciences",
+          "component": "carolina_core",
+          "core_area": "GSS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-gss",
+              "label": "Core GSS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "GSS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "aiu-aesthetic-and-interpretive-understanding",
+          "label": "AIU - Aesthetic and Interpretive Understanding",
+          "component": "carolina_core",
+          "core_area": "AIU",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-aiu",
+              "label": "Core AIU",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "AIU"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "cms-effective-engaged-and-persuasive-communication-spoken-component",
+          "label": "CMS - Effective, Engaged, and Persuasive Communication: Spoken Component",
+          "component": "carolina_core",
+          "core_area": "CMS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-cms",
+              "label": "Core CMS",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "CMS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "inf-information-literacy",
+          "label": "INF - Information Literacy",
+          "component": "carolina_core",
+          "core_area": "INF",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-inf",
+              "label": "Core INF",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "INF"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "vsr-values-ethics-and-social-responsibility",
+          "label": "VSR - Values, Ethics, and Social Responsibility",
+          "component": "carolina_core",
+          "core_area": "VSR",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-vsr",
+              "label": "Core VSR",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "VSR"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "college-requirements",
+      "label": "College Requirements",
+      "component": "college",
+      "hours": {
+        "min": 40.0,
+        "max": 40.0
+      },
+      "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-abcf83465d969f78c9d8a716bbb9c1b85dcebfd3866d11a6519c885aa6c80add"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "acct-225",
+          "label": "ACCT 225",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ACCT 225"
+        },
+        {
+          "id": "acct-226",
+          "label": "ACCT 226",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ACCT 226"
+        },
+        {
+          "id": "acct-324",
+          "label": "ACCT 324",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ACCT 324"
+        },
+        {
+          "id": "badm-301",
+          "label": "BADM 301",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "BADM 301"
+        },
+        {
+          "id": "econ-221",
+          "label": "ECON 221",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECON 221"
+        },
+        {
+          "id": "econ-222",
+          "label": "ECON 222",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECON 222"
+        },
+        {
+          "id": "fina-363",
+          "label": "FINA 363",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "FINA 363"
+        },
+        {
+          "id": "mgmt-250",
+          "label": "MGMT 250",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "MGMT 250"
+        },
+        {
+          "id": "mgmt-371",
+          "label": "MGMT 371",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "MGMT 371"
+        },
+        {
+          "id": "mgmt-478",
+          "label": "MGMT 478",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "MGMT 478"
+        },
+        {
+          "id": "mgsc-290",
+          "label": "MGSC 290",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "MGSC 290"
+        },
+        {
+          "id": "mgsc-291",
+          "label": "MGSC 291",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "MGSC 291"
+        },
+        {
+          "id": "mgsc-395",
+          "label": "MGSC 395",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "MGSC 395"
+        },
+        {
+          "id": "mktg-350",
+          "label": "MKTG 350",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "MKTG 350"
+        }
+      ]
+    },
+    {
+      "id": "program-requirements",
+      "label": "Program Requirements",
+      "component": "program",
+      "hours": {
+        "min": 0.0,
+        "max": 30.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-abcf83465d969f78c9d8a716bbb9c1b85dcebfd3866d11a6519c885aa6c80add"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "supporting-courses",
+          "label": "Supporting Courses",
+          "component": "program",
+          "hours": {
+            "min": 0.0,
+            "max": 9.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "internationalization-requirement",
+              "label": "Internationalization Requirement",
+              "component": "program",
+              "hours": {
+                "min": 0.0,
+                "max": 9.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "course-options",
+                  "label": "Course options",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 9.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "Choice count or filters require advisor review."
+                },
+                {
+                  "id": "approved-alternatives",
+                  "label": "Approved alternatives",
+                  "optional": true,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin allows exceptions that need approval."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "minor-or-cognate-optional",
+          "label": "Minor or Cognate Optional",
+          "component": "program",
+          "hours": {
+            "min": 0.0,
+            "max": 18.0
+          },
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "Optional. See the bulletin for what it asks."
+        },
+        {
+          "id": "electives",
+          "label": "Electives",
+          "component": "program",
+          "hours": {
+            "min": 0.0,
+            "max": 30.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "free-electives",
+              "label": "Free electives",
+              "component": "elective",
+              "hours": {
+                "min": 0.0,
+                "max": 30.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 0.0,
+              "fill_to_total": true,
+              "filter": {
+                "courses": [],
+                "ranges": [
+                  {
+                    "min_number": 101,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "major-requirements",
+      "label": "Major Requirements",
+      "component": "major",
+      "hours": {
+        "min": 21.0,
+        "max": 45.0
+      },
+      "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-abcf83465d969f78c9d8a716bbb9c1b85dcebfd3866d11a6519c885aa6c80add"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "choose-concentration",
+          "label": "Choose a concentration",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "management-of-human-resources-concentration",
+              "label": "Management of Human Resources Concentration",
+              "component": "major",
+              "hours": {
+                "min": 21.0,
+                "max": 21.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "mgmt-374",
+                  "label": "MGMT 374",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MGMT 374"
+                },
+                {
+                  "id": "course-options.2",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "mgmt-373",
+                      "label": "MGMT 373",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 373"
+                    },
+                    {
+                      "id": "mgmt-376",
+                      "label": "MGMT 376",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 376"
+                    },
+                    {
+                      "id": "mgmt-401",
+                      "label": "MGMT 401",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 401"
+                    },
+                    {
+                      "id": "mgmt-402",
+                      "label": "MGMT 402",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 402"
+                    },
+                    {
+                      "id": "mgmt-403",
+                      "label": "MGMT 403",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 403"
+                    },
+                    {
+                      "id": "mgmt-408",
+                      "label": "MGMT 408",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 408"
+                    },
+                    {
+                      "id": "mgmt-425",
+                      "label": "MGMT 425",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 425"
+                    }
+                  ]
+                },
+                {
+                  "id": "course-options.3",
+                  "label": "Course options",
+                  "hours": {
+                    "min": 9.0,
+                    "max": 9.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 3,
+                  "children": [
+                    {
+                      "id": "mgmt-376.2",
+                      "label": "MGMT 376",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 376"
+                    },
+                    {
+                      "id": "mgmt-401.2",
+                      "label": "MGMT 401",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 401"
+                    },
+                    {
+                      "id": "mgmt-402.2",
+                      "label": "MGMT 402",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 402"
+                    },
+                    {
+                      "id": "mgmt-403.2",
+                      "label": "MGMT 403",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 403"
+                    },
+                    {
+                      "id": "mgmt-404",
+                      "label": "MGMT 404",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 404"
+                    },
+                    {
+                      "id": "mgmt-405",
+                      "label": "MGMT 405",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 405"
+                    },
+                    {
+                      "id": "mgmt-406",
+                      "label": "MGMT 406",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 406"
+                    },
+                    {
+                      "id": "mgmt-407",
+                      "label": "MGMT 407",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 407"
+                    },
+                    {
+                      "id": "mgmt-408.2",
+                      "label": "MGMT 408",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 408"
+                    },
+                    {
+                      "id": "mgmt-425.2",
+                      "label": "MGMT 425",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 425"
+                    },
+                    {
+                      "id": "mgmt-431",
+                      "label": "MGMT 431",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 431"
+                    },
+                    {
+                      "id": "mgmt-476",
+                      "label": "MGMT 476",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 476"
+                    },
+                    {
+                      "id": "mgmt-499",
+                      "label": "MGMT 499",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MGMT 499"
+                    }
+                  ]
+                },
+                {
+                  "id": "hours-not-listed",
+                  "label": "Hours not listed",
+                  "hours": {
+                    "min": 6.0,
+                    "max": 6.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin asks for more hours here than the courses it lists."
+                },
+                {
+                  "id": "published-condition",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                },
+                {
+                  "id": "approved-alternatives.2",
+                  "label": "Approved alternatives",
+                  "optional": true,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin allows exceptions that need approval."
+                }
+              ]
+            },
+            {
+              "id": "entrepreneurship-concentration",
+              "label": "Entrepreneurship Concentration",
+              "component": "major",
+              "hours": {
+                "min": 27.0,
+                "max": 36.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "second-major",
+                  "label": "Second Major",
+                  "component": "major",
+                  "hours": {
+                    "min": 15.0,
+                    "max": 24.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "Your advisor confirms the plan for this block."
+                },
+                {
+                  "id": "hours-not-listed.2",
+                  "label": "Hours not listed",
+                  "hours": {
+                    "min": 12.0,
+                    "max": 21.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin asks for more hours here than the courses it lists."
+                }
+              ]
+            },
+            {
+              "id": "business-leadership-concentration",
+              "label": "Business Leadership Concentration",
+              "component": "major",
+              "hours": {
+                "min": 27.0,
+                "max": 36.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "second-major.2",
+                  "label": "Second Major",
+                  "component": "major",
+                  "hours": {
+                    "min": 15.0,
+                    "max": 24.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "Your advisor confirms the plan for this block."
+                },
+                {
+                  "id": "hours-not-listed.3",
+                  "label": "Hours not listed",
+                  "hours": {
+                    "min": 12.0,
+                    "max": 21.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin asks for more hours here than the courses it lists."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "business-analytics-concentration-optional",
+          "label": "Business Analytics Concentration Optional",
+          "component": "major",
+          "hours": {
+            "min": 9.0,
+            "max": 9.0
+          },
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "mgsc-394",
+              "label": "MGSC 394",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MGSC 394"
+            },
+            {
+              "id": "course-options.4",
+              "label": "Course options",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 2,
+              "children": [
+                {
+                  "id": "acct-404",
+                  "label": "ACCT 404",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ACCT 404"
+                },
+                {
+                  "id": "acct-475",
+                  "label": "ACCT 475",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ACCT 475"
+                },
+                {
+                  "id": "econ-336",
+                  "label": "ECON 336",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECON 336"
+                },
+                {
+                  "id": "econ-436",
+                  "label": "ECON 436",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECON 436"
+                },
+                {
+                  "id": "econ-594",
+                  "label": "ECON 594",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ECON 594"
+                },
+                {
+                  "id": "fina-444",
+                  "label": "FINA 444",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "FINA 444"
+                },
+                {
+                  "id": "fina-464",
+                  "label": "FINA 464",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "FINA 464"
+                },
+                {
+                  "id": "fina-469",
+                  "label": "FINA 469",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "FINA 469"
+                },
+                {
+                  "id": "fina-472",
+                  "label": "FINA 472",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "FINA 472"
+                },
+                {
+                  "id": "ibus-430",
+                  "label": "IBUS 430",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "IBUS 430"
+                },
+                {
+                  "id": "mgmt-425.3",
+                  "label": "MGMT 425",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MGMT 425"
+                },
+                {
+                  "id": "mgsc-390",
+                  "label": "MGSC 390",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MGSC 390"
+                },
+                {
+                  "id": "mgsc-391",
+                  "label": "MGSC 391",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MGSC 391"
+                },
+                {
+                  "id": "mgsc-486",
+                  "label": "MGSC 486",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MGSC 486"
+                },
+                {
+                  "id": "mktg-352",
+                  "label": "MKTG 352",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MKTG 352"
+                },
+                {
+                  "id": "mktg-447",
+                  "label": "MKTG 447",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MKTG 447"
+                },
+                {
+                  "id": "mktg-448",
+                  "label": "MKTG 448",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MKTG 448"
+                },
+                {
+                  "id": "mktg-470",
+                  "label": "MKTG 470",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MKTG 470"
+                }
+              ]
+            },
+            {
+              "id": "published-condition.2",
+              "label": "Published condition",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin sets a condition here that an advisor must check."
+            }
+          ]
+        },
+        {
+          "id": "sustainability-in-business-concentration-optional",
+          "label": "Sustainability in Business Concentration Optional",
+          "component": "major",
+          "hours": {
+            "min": 12.0,
+            "max": 12.0
+          },
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "mktg-472",
+              "label": "MKTG 472",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MKTG 472"
+            },
+            {
+              "id": "course-options.5",
+              "label": "Course options",
+              "hours": {
+                "min": 6.0,
+                "max": 9.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 6.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [
+                  "ACCT 550",
+                  "ECON 500",
+                  "ECON 505",
+                  "ECON 548",
+                  "FINA 462",
+                  "FINA 473",
+                  "MGMT 407",
+                  "MGMT 408",
+                  "MGSC 489",
+                  "MKTG 479"
+                ],
+                "ranges": [],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            },
+            {
+              "id": "course-options.6",
+              "label": "Course options",
+              "hours": {
+                "min": 0.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 0.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [
+                  "ENVR 321",
+                  "ENVR 322",
+                  "ENVR 331",
+                  "ENVR 533",
+                  "GEOG 321",
+                  "HTMT 485",
+                  "POLI 478"
+                ],
+                "ranges": [],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            },
+            {
+              "id": "hours-not-listed.4",
+              "label": "Hours not listed",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin asks for more hours here than the courses it lists."
+            }
+          ]
+        },
+        {
+          "id": "published-condition.3",
+          "label": "Published condition",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        }
+      ]
+    },
+    {
+      "id": "founding-documents",
+      "label": "Founding Documents",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-abcf83465d969f78c9d8a716bbb9c1b85dcebfd3866d11a6519c885aa6c80add",
+        "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3"
+      ],
+      "type": "credits",
+      "required_hours": 3.0,
+      "fill_to_total": false,
+      "filter": {
+        "courses": [
+          "AFAM 200",
+          "HIST 111",
+          "HIST 201",
+          "HIST 470",
+          "POLI 201",
+          "POLI 304",
+          "POLI 450",
+          "POLI 451",
+          "POLI 452",
+          "SCHC 327"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    },
+    {
+      "id": "integrative-course",
+      "label": "Integrative course",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e"
+      ],
+      "type": "count",
+      "n": 1,
+      "filter": {
+        "courses": [
+          "MGMT 478"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.8,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-abcf83465d969f78c9d8a716bbb9c1b85dcebfd3866d11a6519c885aa6c80add",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/business/management-bsba/",
+      "retrieved_at": "2026-12-29T17:27:41.119809Z",
+      "sha256": "3d9dbf77e282fe93b8dc84d153e3c53a5b502d92ce2d1b8d2bca7e9d6eec6fe0"
+    },
+    {
+      "id": "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/founding-document-courses/",
+      "retrieved_at": "2026-12-29T17:20:48.044642Z",
+      "sha256": "7f6cfbe5f7a99d92ab9591b19aa19b7dba054aed06a40a14b950d720c049869d"
+    },
+    {
+      "id": "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/carolina-core-courses/",
+      "retrieved_at": "2026-12-29T17:20:46.765919Z",
+      "sha256": "d340592c4f3c02133464902c0e75fd93af188dbca1beef19092c04045686db0a"
+    },
+    {
+      "id": "source-3e7744bec560e370d09c4aba1d49fffebc1168f28d28ed3c97bb6cfda5df107d",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_mgmt-bus-leader_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:56.488566Z",
+      "sha256": "884557399a68d5d782f754b9c340982a0dfadec53b55f95db01b708ef06ed15e"
+    },
+    {
+      "id": "source-a12789ebd14c6333f772099d8b61f633c4af0f80c0c052717ada1a77e98819bd",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_mgmt-entre_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:57.652328Z",
+      "sha256": "25d4488fde0db6d311e2f56d9971f851f9e55e818cfc2584dee984d27f3ceeb8"
+    },
+    {
+      "id": "source-71d7cad852ee9e7cac385cce2201f9a2209634d282574440ace4b86e4e94c38c",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_mgmt-hr_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:58.802803Z",
+      "sha256": "0dcb335089eda59325b7cd1650291511505787193055aa2c2fd05f8f6dfe9b96"
+    },
+    {
+      "id": "source-307484b89ec653b20972afa75ea4ebef4eec25873ce39b481e3312358b453b6c",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/business/",
+      "retrieved_at": "2026-12-29T17:27:29.181361Z",
+      "sha256": "f5344079642d876ccef248a2d55661872530a18809308ff2767fe703ccbd5866"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Major maps name 29 of the 54 courses these requirements name, with the same minimum grade. Official sources differ on 3 points, still open. An advisor has to check 8 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": [
+    "management-bsba-hours-af43f62591b968",
+    "management-bsba-hours-e80469df749ed0",
+    "management-bsba-term-3b38a8de5b6eea"
+  ]
+}

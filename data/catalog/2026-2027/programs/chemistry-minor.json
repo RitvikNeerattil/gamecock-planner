@@ -1,0 +1,281 @@
+{
+  "id": "chemistry-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Chemistry Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "prerequisites": {
+    "id": "prerequisites",
+    "label": "Prerequisites",
+    "hours": {
+      "min": 9.0,
+      "max": 10.0
+    },
+    "optional": false,
+    "co_satisfy": false,
+    "fallback": false,
+    "source_ids": [
+      "source-736914e684bf04e232245b235ac76ff39b085192fa0ac9a150a70d4efc71896f"
+    ],
+    "type": "all",
+    "children": [
+      {
+        "id": "chem-111",
+        "label": "CHEM 111",
+        "hours": {
+          "min": 3.0,
+          "max": 3.0
+        },
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "course",
+        "course": "CHEM 111"
+      },
+      {
+        "id": "chem-112",
+        "label": "CHEM 112",
+        "hours": {
+          "min": 3.0,
+          "max": 3.0
+        },
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "course",
+        "course": "CHEM 112"
+      },
+      {
+        "id": "choose-course",
+        "label": "Choose a course",
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "any",
+        "n": 1,
+        "children": [
+          {
+            "id": "math-111",
+            "label": "MATH 111",
+            "hours": {
+              "min": 3.0,
+              "max": 4.0
+            },
+            "optional": false,
+            "co_satisfy": false,
+            "fallback": false,
+            "source_ids": [],
+            "type": "course",
+            "course": "MATH 111"
+          },
+          {
+            "id": "math-115",
+            "label": "MATH 115",
+            "optional": false,
+            "co_satisfy": false,
+            "fallback": false,
+            "source_ids": [],
+            "type": "course",
+            "course": "MATH 115"
+          }
+        ]
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "required-courses",
+      "label": "Required Courses",
+      "component": "minor",
+      "hours": {
+        "min": 12.0,
+        "max": 12.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-736914e684bf04e232245b235ac76ff39b085192fa0ac9a150a70d4efc71896f"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "chem-321",
+          "label": "CHEM 321",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "CHEM 321"
+        },
+        {
+          "id": "chem-321l",
+          "label": "CHEM 321L",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "CHEM 321L"
+        },
+        {
+          "id": "chem-333",
+          "label": "CHEM 333",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "CHEM 333"
+        },
+        {
+          "id": "chem-331l",
+          "label": "CHEM 331L",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "CHEM 331L"
+        },
+        {
+          "id": "chem-334",
+          "label": "CHEM 334",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "CHEM 334"
+        },
+        {
+          "id": "chem-332l",
+          "label": "CHEM 332L",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "CHEM 332L"
+        },
+        {
+          "id": "approved-alternatives",
+          "label": "Approved alternatives",
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin allows exceptions that need approval."
+        }
+      ]
+    },
+    {
+      "id": "chemistry-electives",
+      "label": "Chemistry Electives",
+      "component": "minor",
+      "hours": {
+        "min": 6.0,
+        "max": 6.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-736914e684bf04e232245b235ac76ff39b085192fa0ac9a150a70d4efc71896f"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "subject-electives",
+          "label": "Subject electives",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 6.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "subject": "CHEM",
+                "min_number": 300,
+                "max_number": 999
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "published-condition",
+          "label": "Published condition",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-736914e684bf04e232245b235ac76ff39b085192fa0ac9a150a70d4efc71896f",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/chemistry-biochemistry/chemistry-minor/",
+      "retrieved_at": "2026-12-29T17:24:13.531624Z",
+      "sha256": "a6bce744b8a45017e2c0b16374513162863edef8aa3f99d535552eeb81038f9e"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 1 rule. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

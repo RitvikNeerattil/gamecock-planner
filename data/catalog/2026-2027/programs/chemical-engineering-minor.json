@@ -1,0 +1,158 @@
+{
+  "id": "chemical-engineering-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Chemical Engineering, Minor",
+  "college": "Molinaroli College of Engineering and Computing",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "required-courses",
+      "label": "Required Courses",
+      "component": "minor",
+      "hours": {
+        "min": 12.0,
+        "max": 12.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-e5d50d409aa35fa64c515f3b9967e117aa2b5f0cd6459f068696abf260e8d359"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "eche-300",
+          "label": "ECHE 300",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECHE 300"
+        },
+        {
+          "id": "eche-311",
+          "label": "ECHE 311",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECHE 311"
+        },
+        {
+          "id": "choose-course",
+          "label": "Choose a course",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "eche-320",
+              "label": "ECHE 320",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ECHE 320"
+            },
+            {
+              "id": "encp-360",
+              "label": "ENCP 360",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ENCP 360"
+            }
+          ]
+        },
+        {
+          "id": "eche-440",
+          "label": "ECHE 440",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECHE 440"
+        }
+      ]
+    },
+    {
+      "id": "chemical-engineering-minor-electives-6-additional-hours-selected-from",
+      "label": "Chemical Engineering Minor Electives : 6 additional hours selected from",
+      "component": "minor",
+      "hours": {
+        "min": 6.0,
+        "max": 6.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-e5d50d409aa35fa64c515f3b9967e117aa2b5f0cd6459f068696abf260e8d359"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "course-options",
+          "label": "Course options",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "Choice count or filters require advisor review."
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-e5d50d409aa35fa64c515f3b9967e117aa2b5f0cd6459f068696abf260e8d359",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/engineering-computing/chemical-engineering/chemical-engineering-minor/",
+      "retrieved_at": "2026-12-29T17:28:16.510270Z",
+      "sha256": "274e250ebdc2335796bb096033d3b7c774078de2e4458f142360ebb541396e86"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 1 rule. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

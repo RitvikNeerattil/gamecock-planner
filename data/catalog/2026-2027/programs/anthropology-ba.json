@@ -1,0 +1,2938 @@
+{
+  "id": "anthropology-ba",
+  "year": "2026-2027",
+  "kind": "major",
+  "title": "Anthropology, B.A.",
+  "degree": "B.A.",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 120.0,
+    "max": 120.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "hours": {
+        "min": 32.0,
+        "max": 44.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-212350f569404289986ed96cf7dc6e966e6b518dd7a1d1413ff289487a595bf8"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "cmw-effective-engaged-and-persuasive-communication-written",
+          "label": "CMW - Effective, Engaged, and Persuasive Communication: Written",
+          "component": "carolina_core",
+          "core_area": "CMW",
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-cmw",
+              "label": "Core CMW",
+              "hours": {
+                "min": 6.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 6.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "CMW"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "arp-analytical-reasoning-and-problem-solving",
+          "label": "ARP - Analytical Reasoning and Problem Solving",
+          "component": "carolina_core",
+          "core_area": "ARP",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-arp",
+              "label": "Core ARP",
+              "hours": {
+                "min": 6.0,
+                "max": 8.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 6.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "ARP"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "sci-scientific-literacy",
+          "label": "SCI - Scientific Literacy",
+          "component": "carolina_core",
+          "core_area": "SCI",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "lab-science",
+              "label": "Laboratory science",
+              "hours": {
+                "min": 8.0,
+                "max": 8.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 2,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "SCI"
+                ],
+                "match": "any",
+                "course_hours": {
+                  "min": 4.0,
+                  "max": 4.0
+                },
+                "bundle_companions": true,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "gfl-global-citizenship-and-multicultural-understanding-foreign-language",
+          "label": "GFL - Global Citizenship and Multicultural Understanding: Foreign Language",
+          "component": "carolina_core",
+          "core_area": "GFL",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "foreign-language-path",
+              "label": "Foreign language proficiency",
+              "hours": {
+                "min": 0.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "language-placement",
+                  "label": "Language placement",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "attest",
+                  "prompt": "Did a placement or exit test show the language level your program asks for?"
+                },
+                {
+                  "id": "language-course",
+                  "label": "Language course 122 or later",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [
+                      "ARAB 122",
+                      "CHIN 122",
+                      "FREN 122",
+                      "GERM 122",
+                      "GREK 122",
+                      "ITAL 122",
+                      "JAPA 122",
+                      "LATN 122",
+                      "PORT 122",
+                      "RUSS 122",
+                      "SPAN 122"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ghs-global-citizenship-and-multicultural-understanding-historical-thinking",
+          "label": "GHS - Global Citizenship and Multicultural Understanding: Historical Thinking",
+          "component": "carolina_core",
+          "core_area": "GHS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-ghs",
+              "label": "Core GHS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "GHS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "gss-global-citizenship-and-multicultural-understanding-social-sciences",
+          "label": "GSS - Global Citizenship and Multicultural Understanding: Social Sciences",
+          "component": "carolina_core",
+          "core_area": "GSS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-gss",
+              "label": "Core GSS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "GSS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "aiu-aesthetic-and-interpretive-understanding",
+          "label": "AIU - Aesthetic and Interpretive Understanding",
+          "component": "carolina_core",
+          "core_area": "AIU",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-aiu",
+              "label": "Core AIU",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "AIU"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "cms-effective-engaged-and-persuasive-communication-spoken-component",
+          "label": "CMS - Effective, Engaged, and Persuasive Communication: Spoken Component",
+          "component": "carolina_core",
+          "core_area": "CMS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-cms",
+              "label": "Core CMS",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "CMS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "inf-information-literacy",
+          "label": "INF - Information Literacy",
+          "component": "carolina_core",
+          "core_area": "INF",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-inf",
+              "label": "Core INF",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "INF"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "vsr-values-ethics-and-social-responsibility",
+          "label": "VSR - Values, Ethics, and Social Responsibility",
+          "component": "carolina_core",
+          "core_area": "VSR",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-vsr",
+              "label": "Core VSR",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "VSR"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            },
+            {
+              "id": "course-options",
+              "label": "Course options",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "anth-101",
+                  "label": "ANTH 101",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 101"
+                },
+                {
+                  "id": "anth-161",
+                  "label": "ANTH 161",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 161"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "college-requirements",
+      "label": "College Requirements",
+      "component": "college",
+      "hours": {
+        "min": 15.0,
+        "max": 18.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-212350f569404289986ed96cf7dc6e966e6b518dd7a1d1413ff289487a595bf8"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "foreign-language",
+          "label": "Foreign Language",
+          "component": "college",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "foreign-language-path.2",
+              "label": "Foreign language proficiency",
+              "hours": {
+                "min": 0.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": true,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "language-placement.2",
+                  "label": "Language placement",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "attest",
+                  "prompt": "Did a placement or exit test show the language level your program asks for?"
+                },
+                {
+                  "id": "language-course.2",
+                  "label": "Language course 122 or later",
+                  "optional": false,
+                  "co_satisfy": true,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [
+                      "ARAB 122",
+                      "CHIN 122",
+                      "FREN 122",
+                      "GERM 122",
+                      "GREK 122",
+                      "ITAL 122",
+                      "JAPA 122",
+                      "LATN 122",
+                      "PORT 122",
+                      "RUSS 122",
+                      "SPAN 122"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "history",
+          "label": "History",
+          "component": "college",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "history-course",
+              "label": "U.S. or non-U.S. history course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-212350f569404289986ed96cf7dc6e966e6b518dd7a1d1413ff289487a595bf8",
+                "source-125938d20bb8830eb6a71b6351b49cd273b54f1b793f16163afa012b58329437"
+              ],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [
+                  "ARTH 107",
+                  "FAME 300",
+                  "GERM 280",
+                  "HIST 101",
+                  "HIST 102",
+                  "HIST 103",
+                  "HIST 104",
+                  "HIST 105",
+                  "HIST 106",
+                  "HIST 108",
+                  "HIST 109",
+                  "HIST 110",
+                  "HIST 111",
+                  "HIST 112",
+                  "HIST 201",
+                  "HIST 214",
+                  "JSTU 101",
+                  "SOST 201",
+                  "SOST 202"
+                ],
+                "ranges": [],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            },
+            {
+              "id": "history-mix",
+              "label": "One U.S. and one non-U.S. history course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "attest",
+              "prompt": "Of your Carolina Core history course and this one, is one U.S. history and the other non-U.S. history?"
+            }
+          ]
+        },
+        {
+          "id": "social-science",
+          "label": "Social Science",
+          "component": "college",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "anth-102",
+              "label": "ANTH 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ANTH 102"
+            }
+          ]
+        },
+        {
+          "id": "fine-arts-humanities",
+          "label": "Fine Arts/Humanities",
+          "component": "college",
+          "hours": {
+            "min": 9.0,
+            "max": 9.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "fine-arts-humanities-courses",
+              "label": "Fine Arts/Humanities Courses",
+              "hours": {
+                "min": 9.0,
+                "max": 9.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-212350f569404289986ed96cf7dc6e966e6b518dd7a1d1413ff289487a595bf8",
+                "source-fed5cadcfee41ccba6e3095fa05d8b40cf307e855fd240890de0279ea9229bf4"
+              ],
+              "type": "credits",
+              "required_hours": 9.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [
+                  "GLST 220",
+                  "GLST 308",
+                  "GLST 369",
+                  "GLST 370",
+                  "GLST 378",
+                  "LASP 201",
+                  "LASP 301",
+                  "LASP 341",
+                  "LASP 342",
+                  "LASP 361",
+                  "LASP 371",
+                  "LASP 398",
+                  "LASP 441",
+                  "LASP 442",
+                  "LASP 471",
+                  "LASP 501",
+                  "LASP 541",
+                  "LING 301",
+                  "LING 405",
+                  "LING 421",
+                  "LING 431",
+                  "LING 440",
+                  "LING 442",
+                  "LING 502",
+                  "LING 503",
+                  "LING 504",
+                  "LING 505",
+                  "LING 512",
+                  "LING 514",
+                  "LING 530",
+                  "LING 540",
+                  "LING 565",
+                  "LING 600",
+                  "LING 627",
+                  "LING 650",
+                  "SOST 298",
+                  "SOST 299",
+                  "SOST 301",
+                  "SOST 302",
+                  "SOST 305",
+                  "SOST 405",
+                  "WGST 307",
+                  "WGST 308",
+                  "WGST 320",
+                  "WGST 321",
+                  "WGST 376",
+                  "WGST 379",
+                  "WGST 437",
+                  "WGST 464",
+                  "WGST 485",
+                  "WGST 535"
+                ],
+                "ranges": [
+                  {
+                    "subject": "AFAM",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ARAB",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ARTE",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ARTH",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ARTS",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "CHIN",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "CLAS",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "CPLT",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "DANC",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ENGL",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "EURO",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "FAMS",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "FREN",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "GERM",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "GREK",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "HIST",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ITAL",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "JAPA",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "LATN",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "MART",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "MUSC",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "PHIL",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "PORT",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "RELG",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "RUSS",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "SPAN",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "SPCH",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "THEA",
+                    "min_number": 101,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [
+                  "AFAM 201",
+                  "AFAM 330",
+                  "AFAM 353",
+                  "AFAM 355",
+                  "AFAM 364",
+                  "AFAM 366",
+                  "AFAM 402",
+                  "AFAM 580",
+                  "ARAB 315",
+                  "ARTE 565",
+                  "ARTE 595",
+                  "CHIN 315",
+                  "DANC 102",
+                  "DANC 111",
+                  "DANC 112",
+                  "DANC 170",
+                  "DANC 171",
+                  "DANC 177",
+                  "DANC 178",
+                  "DANC 202A",
+                  "DANC 202B",
+                  "DANC 204",
+                  "DANC 212A",
+                  "DANC 212B",
+                  "DANC 270",
+                  "DANC 277",
+                  "DANC 278",
+                  "DANC 302",
+                  "DANC 303",
+                  "DANC 304",
+                  "DANC 307",
+                  "DANC 312",
+                  "DANC 376",
+                  "DANC 378",
+                  "DANC 402",
+                  "DANC 412",
+                  "DANC 440",
+                  "DANC 471",
+                  "DANC 480",
+                  "DANC 490",
+                  "DANC 500",
+                  "DANC 573",
+                  "DANC 577",
+                  "FREN 315",
+                  "GERM 315",
+                  "GREK 315",
+                  "ITAL 315",
+                  "JAPA 315",
+                  "LATN 315",
+                  "MUSC 100",
+                  "MUSC 100A",
+                  "MUSC 100L",
+                  "MUSC 102",
+                  "MUSC 110L",
+                  "MUSC 117",
+                  "MUSC 118",
+                  "MUSC 120",
+                  "MUSC 125",
+                  "MUSC 129",
+                  "MUSC 130",
+                  "MUSC 130D",
+                  "MUSC 130E",
+                  "MUSC 130F",
+                  "MUSC 130G",
+                  "MUSC 130H",
+                  "MUSC 130K",
+                  "MUSC 130L",
+                  "MUSC 130O",
+                  "MUSC 130P",
+                  "MUSC 130Q",
+                  "MUSC 130U",
+                  "MUSC 130X",
+                  "MUSC 130Y",
+                  "MUSC 134",
+                  "MUSC 135B",
+                  "MUSC 135C",
+                  "MUSC 150",
+                  "MUSC 151",
+                  "MUSC 152",
+                  "MUSC 210",
+                  "MUSC 217",
+                  "MUSC 218",
+                  "MUSC 268",
+                  "MUSC 269",
+                  "MUSC 399",
+                  "MUSC 400",
+                  "MUSC 401",
+                  "MUSC 402",
+                  "MUSC 576L",
+                  "PHIL 111",
+                  "PHIL 114",
+                  "PHIL 115",
+                  "PHIL 511",
+                  "PORT 315",
+                  "RELG 101",
+                  "RUSS 315",
+                  "SPAN 315",
+                  "THEA 120",
+                  "THEA 121",
+                  "THEA 122",
+                  "THEA 123",
+                  "THEA 221"
+                ],
+                "exclude_ranges": [
+                  {
+                    "subject": "ARAB",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "CHIN",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "FREN",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "GERM",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "GREK",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "ITAL",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "JAPA",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "LATN",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "PORT",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "RUSS",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "SPAN",
+                    "min_number": 100,
+                    "max_number": 199
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "program-requirements",
+      "label": "Program Requirements",
+      "component": "program",
+      "hours": {
+        "min": 31.0,
+        "max": 46.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-212350f569404289986ed96cf7dc6e966e6b518dd7a1d1413ff289487a595bf8"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "cognate-or-minor",
+          "label": "Cognate or Minor",
+          "component": "program",
+          "hours": {
+            "min": 12.0,
+            "max": 18.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "Your advisor confirms the plan for this block."
+        },
+        {
+          "id": "electives",
+          "label": "Electives",
+          "component": "program",
+          "hours": {
+            "min": 13.0,
+            "max": 34.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "free-electives",
+              "label": "Free electives",
+              "component": "elective",
+              "hours": {
+                "min": 13.0,
+                "max": 34.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 13.0,
+              "fill_to_total": true,
+              "filter": {
+                "courses": [],
+                "ranges": [
+                  {
+                    "min_number": 101,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "major-requirements",
+      "label": "Major Requirements",
+      "component": "major",
+      "hours": {
+        "min": 27.0,
+        "max": 27.0
+      },
+      "min_grade": "C",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-212350f569404289986ed96cf7dc6e966e6b518dd7a1d1413ff289487a595bf8"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "major-courses",
+          "label": "Major Courses",
+          "component": "major",
+          "hours": {
+            "min": 12.0,
+            "max": 12.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "course-options.2",
+              "label": "Course options",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "anth-204",
+                  "label": "ANTH 204",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 204"
+                },
+                {
+                  "id": "anth-221",
+                  "label": "ANTH 221",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 221"
+                },
+                {
+                  "id": "anth-260",
+                  "label": "ANTH 260",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 260"
+                },
+                {
+                  "id": "anth-261",
+                  "label": "ANTH 261",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 261"
+                },
+                {
+                  "id": "anth-262",
+                  "label": "ANTH 262",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 262"
+                },
+                {
+                  "id": "anth-263",
+                  "label": "ANTH 263",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 263"
+                },
+                {
+                  "id": "anth-288",
+                  "label": "ANTH 288",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 288"
+                },
+                {
+                  "id": "anth-361",
+                  "label": "ANTH 361",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 361"
+                },
+                {
+                  "id": "anth-366",
+                  "label": "ANTH 366",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 366"
+                },
+                {
+                  "id": "anth-561",
+                  "label": "ANTH 561",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 561"
+                },
+                {
+                  "id": "anth-565",
+                  "label": "ANTH 565",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 565"
+                },
+                {
+                  "id": "anth-567",
+                  "label": "ANTH 567",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 567"
+                },
+                {
+                  "id": "anth-568",
+                  "label": "ANTH 568",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 568"
+                }
+              ]
+            },
+            {
+              "id": "course-options.3",
+              "label": "Course options",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "anth-219",
+                  "label": "ANTH 219",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 219"
+                },
+                {
+                  "id": "anth-223",
+                  "label": "ANTH 223",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 223"
+                },
+                {
+                  "id": "anth-224",
+                  "label": "ANTH 224",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 224"
+                },
+                {
+                  "id": "anth-225",
+                  "label": "ANTH 225",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 225"
+                },
+                {
+                  "id": "anth-226",
+                  "label": "ANTH 226",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 226"
+                },
+                {
+                  "id": "anth-227",
+                  "label": "ANTH 227",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 227"
+                },
+                {
+                  "id": "anth-228",
+                  "label": "ANTH 228",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 228"
+                },
+                {
+                  "id": "anth-229",
+                  "label": "ANTH 229",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 229"
+                },
+                {
+                  "id": "anth-287",
+                  "label": "ANTH 287",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 287"
+                },
+                {
+                  "id": "anth-319",
+                  "label": "ANTH 319",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 319"
+                },
+                {
+                  "id": "anth-320",
+                  "label": "ANTH 320",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 320"
+                },
+                {
+                  "id": "anth-321",
+                  "label": "ANTH 321",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 321"
+                },
+                {
+                  "id": "anth-322",
+                  "label": "ANTH 322",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 322"
+                },
+                {
+                  "id": "anth-324",
+                  "label": "ANTH 324",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 324"
+                },
+                {
+                  "id": "anth-327",
+                  "label": "ANTH 327",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 327"
+                },
+                {
+                  "id": "anth-331",
+                  "label": "ANTH 331",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 331"
+                },
+                {
+                  "id": "anth-328",
+                  "label": "ANTH 328",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 328"
+                },
+                {
+                  "id": "anth-533",
+                  "label": "ANTH 533",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 533"
+                },
+                {
+                  "id": "anth-534",
+                  "label": "ANTH 534",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 534"
+                },
+                {
+                  "id": "anth-535",
+                  "label": "ANTH 535",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 535"
+                },
+                {
+                  "id": "anth-536",
+                  "label": "ANTH 536",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 536"
+                },
+                {
+                  "id": "anth-541",
+                  "label": "ANTH 541",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 541"
+                },
+                {
+                  "id": "anth-546",
+                  "label": "ANTH 546",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 546"
+                },
+                {
+                  "id": "anth-550",
+                  "label": "ANTH 550",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 550"
+                },
+                {
+                  "id": "anth-576",
+                  "label": "ANTH 576",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 576"
+                }
+              ]
+            },
+            {
+              "id": "course-options.4",
+              "label": "Course options",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "anth-270",
+                  "label": "ANTH 270",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 270"
+                },
+                {
+                  "id": "anth-271",
+                  "label": "ANTH 271",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 271"
+                },
+                {
+                  "id": "anth-273",
+                  "label": "ANTH 273",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 273"
+                },
+                {
+                  "id": "anth-290",
+                  "label": "ANTH 290",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 290"
+                },
+                {
+                  "id": "anth-355",
+                  "label": "ANTH 355",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 355"
+                },
+                {
+                  "id": "anth-371",
+                  "label": "ANTH 371",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 371"
+                },
+                {
+                  "id": "anth-373",
+                  "label": "ANTH 373",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 373"
+                },
+                {
+                  "id": "anth-374",
+                  "label": "ANTH 374",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 374"
+                },
+                {
+                  "id": "anth-442",
+                  "label": "ANTH 442",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 442"
+                },
+                {
+                  "id": "anth-553",
+                  "label": "ANTH 553",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 553"
+                },
+                {
+                  "id": "anth-555",
+                  "label": "ANTH 555",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 555"
+                },
+                {
+                  "id": "anth-556",
+                  "label": "ANTH 556",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 556"
+                },
+                {
+                  "id": "anth-586",
+                  "label": "ANTH 586",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 586"
+                }
+              ]
+            },
+            {
+              "id": "course-options.5",
+              "label": "Course options",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "anth-203",
+                  "label": "ANTH 203",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 203"
+                },
+                {
+                  "id": "anth-206",
+                  "label": "ANTH 206",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 206"
+                },
+                {
+                  "id": "anth-207",
+                  "label": "ANTH 207",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 207"
+                },
+                {
+                  "id": "anth-209",
+                  "label": "ANTH 209",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 209"
+                },
+                {
+                  "id": "anth-213",
+                  "label": "ANTH 213",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 213"
+                },
+                {
+                  "id": "anth-230",
+                  "label": "ANTH 230",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 230"
+                },
+                {
+                  "id": "anth-232",
+                  "label": "ANTH 232",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 232"
+                },
+                {
+                  "id": "anth-234",
+                  "label": "ANTH 234",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 234"
+                },
+                {
+                  "id": "anth-236",
+                  "label": "ANTH 236",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 236"
+                },
+                {
+                  "id": "anth-237",
+                  "label": "ANTH 237",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 237"
+                },
+                {
+                  "id": "anth-238",
+                  "label": "ANTH 238",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 238"
+                },
+                {
+                  "id": "anth-240",
+                  "label": "ANTH 240",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 240"
+                },
+                {
+                  "id": "anth-241",
+                  "label": "ANTH 241",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 241"
+                },
+                {
+                  "id": "anth-242",
+                  "label": "ANTH 242",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 242"
+                },
+                {
+                  "id": "anth-243",
+                  "label": "ANTH 243",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 243"
+                },
+                {
+                  "id": "anth-244",
+                  "label": "ANTH 244",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 244"
+                },
+                {
+                  "id": "anth-280",
+                  "label": "ANTH 280",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 280"
+                },
+                {
+                  "id": "anth-289",
+                  "label": "ANTH 289",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 289"
+                },
+                {
+                  "id": "anth-292",
+                  "label": "ANTH 292",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 292"
+                },
+                {
+                  "id": "anth-301",
+                  "label": "ANTH 301",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 301"
+                },
+                {
+                  "id": "anth-303",
+                  "label": "ANTH 303",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 303"
+                },
+                {
+                  "id": "anth-342",
+                  "label": "ANTH 342",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 342"
+                },
+                {
+                  "id": "anth-349",
+                  "label": "ANTH 349",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 349"
+                },
+                {
+                  "id": "anth-350",
+                  "label": "ANTH 350",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 350"
+                },
+                {
+                  "id": "anth-351",
+                  "label": "ANTH 351",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 351"
+                },
+                {
+                  "id": "anth-353",
+                  "label": "ANTH 353",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 353"
+                },
+                {
+                  "id": "anth-356",
+                  "label": "ANTH 356",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 356"
+                },
+                {
+                  "id": "anth-359",
+                  "label": "ANTH 359",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 359"
+                },
+                {
+                  "id": "anth-360",
+                  "label": "ANTH 360",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 360"
+                },
+                {
+                  "id": "anth-381",
+                  "label": "ANTH 381",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 381"
+                },
+                {
+                  "id": "anth-396",
+                  "label": "ANTH 396",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 396"
+                },
+                {
+                  "id": "anth-512",
+                  "label": "ANTH 512",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 512"
+                },
+                {
+                  "id": "anth-515",
+                  "label": "ANTH 515",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 515"
+                },
+                {
+                  "id": "anth-517",
+                  "label": "ANTH 517",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 517"
+                },
+                {
+                  "id": "anth-518",
+                  "label": "ANTH 518",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 518"
+                },
+                {
+                  "id": "anth-552",
+                  "label": "ANTH 552",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 552"
+                },
+                {
+                  "id": "anth-572",
+                  "label": "ANTH 572",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 572"
+                },
+                {
+                  "id": "anth-579",
+                  "label": "ANTH 579",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 579"
+                },
+                {
+                  "id": "anth-580",
+                  "label": "ANTH 580",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 580"
+                },
+                {
+                  "id": "anth-581",
+                  "label": "ANTH 581",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ANTH 581"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "major-electives",
+          "label": "Major Electives",
+          "component": "major",
+          "hours": {
+            "min": 15.0,
+            "max": 15.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "subject-electives",
+              "label": "Subject electives",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [
+                  {
+                    "subject": "ANTH",
+                    "min_number": 500,
+                    "max_number": 599
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            },
+            {
+              "id": "subject-electives.2",
+              "label": "Subject electives",
+              "hours": {
+                "min": 12.0,
+                "max": 12.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 12.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [
+                  {
+                    "subject": "ANTH",
+                    "min_number": 200,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            },
+            {
+              "id": "must-include",
+              "label": "Courses the selection must include",
+              "optional": false,
+              "co_satisfy": true,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [
+                  "ANTH 261",
+                  "ANTH 319",
+                  "ANTH 320",
+                  "ANTH 355",
+                  "ANTH 366",
+                  "ANTH 371",
+                  "ANTH 381",
+                  "ANTH 512",
+                  "ANTH 518",
+                  "ANTH 581"
+                ],
+                "ranges": [],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b-a-with-distinction",
+      "label": "B.A. with Distinction",
+      "component": "major",
+      "hours": {
+        "min": 33.0,
+        "max": 33.0
+      },
+      "optional": true,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-212350f569404289986ed96cf7dc6e966e6b518dd7a1d1413ff289487a595bf8"
+      ],
+      "type": "manual",
+      "reason": "Optional. See the bulletin for what it asks."
+    },
+    {
+      "id": "founding-documents",
+      "label": "Founding Documents",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-212350f569404289986ed96cf7dc6e966e6b518dd7a1d1413ff289487a595bf8",
+        "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3"
+      ],
+      "type": "credits",
+      "required_hours": 3.0,
+      "fill_to_total": false,
+      "filter": {
+        "courses": [
+          "AFAM 200",
+          "HIST 111",
+          "HIST 201",
+          "HIST 470",
+          "POLI 201",
+          "POLI 304",
+          "POLI 450",
+          "POLI 451",
+          "POLI 452",
+          "SCHC 327"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    },
+    {
+      "id": "integrative-course",
+      "label": "Integrative course",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e"
+      ],
+      "type": "count",
+      "n": 1,
+      "filter": {
+        "courses": [
+          "ANTH 261",
+          "ANTH 319",
+          "ANTH 320",
+          "ANTH 355",
+          "ANTH 366",
+          "ANTH 371",
+          "ANTH 381",
+          "ANTH 512",
+          "ANTH 518",
+          "ANTH 581"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.0,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [
+    {
+      "a": {
+        "component": "carolina_core",
+        "where": "this"
+      },
+      "b": {
+        "component": "minor",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-212350f569404289986ed96cf7dc6e966e6b518dd7a1d1413ff289487a595bf8"
+    },
+    {
+      "a": {
+        "component": "major",
+        "where": "this"
+      },
+      "b": {
+        "component": "minor",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-212350f569404289986ed96cf7dc6e966e6b518dd7a1d1413ff289487a595bf8"
+    }
+  ],
+  "excluded_with": [],
+  "major_map": [
+    {
+      "index": 1,
+      "items": [
+        {
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 101"
+          ],
+          "outcome": "CMW",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core ARP Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "outcome": "ARP",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Foreign language or other Carolina Core Req.4",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "UNIV 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "UNIV 101"
+          ],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 2,
+      "items": [
+        {
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 102"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core ARP Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "outcome": "ARP",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Foreign language or other Carolina Core Req.4",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "History",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 3,
+      "items": [
+        {
+          "label": "ANTH 101 or ANTH 161",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [
+            "ANTH 101",
+            "ANTH 161"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Cognate or Minor Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Foreign language or Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Humanities or Fine Arts",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 4,
+      "items": [
+        {
+          "label": "ANTH 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ANTH 102"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Cognate or Minor Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Cognate or Minor Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Humanities or Fine Arts",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 5,
+      "items": [
+        {
+          "label": "ANTH Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "ANTH Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "ANTH Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Cognate or Minor Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Humanities or Fine Arts",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 6,
+      "items": [
+        {
+          "label": "ANTH Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "ANTH Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Minor Course or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 7,
+      "items": [
+        {
+          "label": "ANTH Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "ANTH Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Minor Course or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 8,
+      "items": [
+        {
+          "label": "ANTH Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "ANTH Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective (only if needed to meet hours to graduate)",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "source-212350f569404289986ed96cf7dc6e966e6b518dd7a1d1413ff289487a595bf8",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/anthropology/anthropology-ba/",
+      "retrieved_at": "2026-12-29T17:23:58.018673Z",
+      "sha256": "8bf7713a273e69fc22b61f4ac3e77ed58f3d26d72a80ce3ff6dd0fd37d81e2de"
+    },
+    {
+      "id": "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/founding-document-courses/",
+      "retrieved_at": "2026-12-29T17:20:48.044642Z",
+      "sha256": "7f6cfbe5f7a99d92ab9591b19aa19b7dba054aed06a40a14b950d720c049869d"
+    },
+    {
+      "id": "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/carolina-core-courses/",
+      "retrieved_at": "2026-12-29T17:20:46.765919Z",
+      "sha256": "d340592c4f3c02133464902c0e75fd93af188dbca1beef19092c04045686db0a"
+    },
+    {
+      "id": "source-fed5cadcfee41ccba6e3095fa05d8b40cf307e855fd240890de0279ea9229bf4",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/courses-acceptable-fine-arts-humanities/",
+      "retrieved_at": "2026-12-29T17:24:17.370639Z",
+      "sha256": "db4ef3893ea25c0f446496bfd8305613e2ff7a91e3b7b509063cc889ed9c90f4"
+    },
+    {
+      "id": "source-125938d20bb8830eb6a71b6351b49cd273b54f1b793f16163afa012b58329437",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/history-requirement/",
+      "retrieved_at": "2026-12-29T17:25:08.110806Z",
+      "sha256": "d4e758d0d5c14c3b051e602b967b54f3816b977b0f24b6a6bb975973f4214ac0"
+    },
+    {
+      "id": "source-590cf73472ac7149cf9539047700b7bc690f8d0cefc24012c0eb80141ac2cf26",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_anth_map.pdf",
+      "retrieved_at": "2026-12-29T17:45:06.490485Z",
+      "sha256": "c3ff3fb8fba24880792f15618469a18a9e03269af461a04fee0e2900b10d242c"
+    },
+    {
+      "id": "source-4e5a25e5af6636378f50cbd4f58c1dcff04d77156029bb95b4ac2e87d99c9f44",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/",
+      "retrieved_at": "2026-12-29T17:23:51.495443Z",
+      "sha256": "7730142aa145eb64c4bb78baa91ec2ee4a1f6f8e0a3a6b813b4bf00174ffa13d"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Major maps name 3 of the 94 courses these requirements name, with the same minimum grade. Official sources differ on 1 point, still open. An advisor has to check 1 rule. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": [
+    "anthropology-ba-term-edc8197bc1123a"
+  ]
+}

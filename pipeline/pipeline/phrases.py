@@ -160,7 +160,7 @@ def without_asides(label: str) -> tuple[str, tuple[str, ...]]:
         for note in re.findall(r"\(([^)]*)\)", label)
         if re.search(r"[a-z]{3}", note)
         and not re.fullmatch(
-            rf"\s*(?:at least\s+)?{_NUMBER}\s*(?:credit\s*)?(?:hours?|credits?)"
+            rf"\s*(?:at least\s+|select\s+|choose\s+)?{_NUMBER}\s*(?:credit\s*)?(?:hours?|credits?)"
             r"(?:\s+minimum)?\s*",
             note,
             re.I,
@@ -173,10 +173,14 @@ def without_asides(label: str) -> tuple[str, tuple[str, ...]]:
     return clean, tuple(remarks)
 
 
+# "Laboratory courses (select 2 hours):"
+_BRACKETED = re.compile(rf"\((?:select|choose) ({_NUMBER})(?:\s+({_MEASURE}))?\)\s*:?$", re.I)
+
+
 def selection(label: str, hours: HourRange | None = None) -> Quantity | None:
     """``Select two of the following``, which applies to the options below it."""
-    if match := re.search(rf"\((?:select|choose) ({'|'.join(WORDS)}|\d)\)\s*:?$", label, re.I):
-        return quantity(match[1], "course")
+    if match := _BRACKETED.search(label):
+        return quantity(match[1], match[2])
     clean = without_asides(label.strip())[0]
     if not re.search(r"no more", clean, re.I):
         clean = re.sub(r"^((?:select|choose)\s+)?at least\s+", r"\1", clean, flags=re.I)
@@ -290,7 +294,10 @@ def counted_range(
     raw = re.sub(r"\s*\(courses? may be taught in English\)", "", raw, flags=re.I)
     hours = printed_hours(raw)
     label = re.sub(
-        rf"\(\s*{HOUR_PATTERN}\s*(?:credit\s*)?(?:hours?|credits?)\s*\)", " ", raw, flags=re.I
+        rf"\(\s*(?:at least\s+)?{HOUR_PATTERN}\s*(?:credit\s*)?(?:hours?|credits?)\s*\)",
+        " ",
+        raw,
+        flags=re.I,
     ).strip()
     amount = None
     label = re.sub(r"\(select \d+ hours\)\s*$", "", label, flags=re.I)

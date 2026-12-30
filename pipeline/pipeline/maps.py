@@ -3,14 +3,14 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Sequence
+from collections.abc import Container, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from io import BytesIO
 
 import pdfplumber
 from bs4 import Tag
 from gamecock.domain.base import CourseCode, HourRange, Model
-from gamecock.domain.catalog import MapItem, MapTerm, Season, SourceRef
+from gamecock.domain.catalog import Course, MapItem, MapTerm, Season, SourceRef
 from pydantic import Field
 
 from pipeline.discover import YEAR, soup, text
@@ -385,3 +385,46 @@ def parse_pdf_map(response: Response, *, year: str) -> MapEvidence:
 
 def planned_season(index: int) -> Season:
     return "fall" if index % 2 else "spring"
+
+
+def _split_lab(
+    term: MapTerm, courses: Mapping[str, Course], named: Container[str], elsewhere: set[str]
+) -> MapTerm:
+    items: list[MapItem] = []
+    labs: list[MapItem] = []
+    for item in term.items:
+        lecture = courses.get(item.courses[0]) if len(item.courses) == 1 else None
+        lab = courses.get(lecture.companion) if lecture and lecture.companion else None
+        if (
+            lecture
+            and lab
+            and lab.code in named
+            and lab.code not in elsewhere
+            and item.hours.min == item.hours.max == lecture.hours.min + lab.hours.min
+        ):
+            items.append(item.model_copy(update={"hours": lecture.hours}))
+            both = {"label": lab.code, "courses": (lab.code,), "hours": lab.hours}
+            labs.append(item.model_copy(update=both))
+        else:
+            items.append(item)
+    # Labs go last, since rows refer to the slots by number.
+    return term.model_copy(update={"items": (*items, *labs)}) if labs else term
+
+
+def with_labs(
+    maps: tuple[NamedMap, ...], courses: Mapping[str, Course], named: Container[str]
+) -> tuple[NamedMap, ...]:
+    """Maps with the lab as a slot of its own.
+
+    Many maps print ``CHEM 111, 4 hours`` for the three-hour lecture and its one-hour lab.
+    A slot is split only when the hours add up exactly, the bulletin's requirements name the
+    lab, and the map does not list the lab itself.
+    """
+    result: list[NamedMap] = []
+    for entry in maps:
+        evidence = entry.evidence
+        printed = {code for term in evidence.terms for item in term.items for code in item.courses}
+        terms = tuple(_split_lab(term, courses, named, printed) for term in evidence.terms)
+        evidence = evidence.model_copy(update={"terms": terms})
+        result.append(entry.model_copy(update={"evidence": evidence}))
+    return tuple(result)

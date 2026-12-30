@@ -1,0 +1,136 @@
+{
+  "id": "general-education-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Education Minor",
+  "college": "College of Education",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "core-courses",
+      "label": "Core Courses",
+      "component": "minor",
+      "hours": {
+        "min": 12.0,
+        "max": 12.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-565d58e258122168a4f58356e8514316504618bd0de4fe98b283526e2cc76c31"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "edfi-300",
+          "label": "EDFI 300",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EDFI 300"
+        },
+        {
+          "id": "edpy-401",
+          "label": "EDPY 401",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EDPY 401"
+        },
+        {
+          "id": "edlp-317",
+          "label": "EDLP 317",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EDLP 317"
+        },
+        {
+          "id": "edfi-361",
+          "label": "EDFI 361",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "EDFI 361"
+        }
+      ]
+    },
+    {
+      "id": "additional-courses",
+      "label": "Additional Courses",
+      "component": "minor",
+      "hours": {
+        "min": 6.0,
+        "max": 6.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-565d58e258122168a4f58356e8514316504618bd0de4fe98b283526e2cc76c31"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "course-list",
+          "label": "Course list",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The listed courses exceed the published hours, so an advisor must confirm which are needed."
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-565d58e258122168a4f58356e8514316504618bd0de4fe98b283526e2cc76c31",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/education/general-education-minor/",
+      "retrieved_at": "2026-12-29T17:27:59.375400Z",
+      "sha256": "e5c2e30ab506ffb2d7fdfc17aa0f0f5b8639bb98012824299aa3398954a3f411"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 1 rule. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

@@ -1,0 +1,186 @@
+{
+  "id": "visual-communications-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Visual Communications Minor",
+  "college": "College of Information and Communications",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "required-courses",
+      "label": "Required Courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-b1d87489ef625aa89d45897f15a5edad7bc6a7325e1cbf4f2821020a59638ad5"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "jour-203",
+          "label": "JOUR 203",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "JOUR 203"
+        },
+        {
+          "id": "course-options",
+          "label": "Course options",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 2,
+          "children": [
+            {
+              "id": "jour-101",
+              "label": "JOUR 101",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "JOUR 101"
+            },
+            {
+              "id": "jour-246",
+              "label": "JOUR 246",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "JOUR 246"
+            },
+            {
+              "id": "jour-249",
+              "label": "JOUR 249",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "JOUR 249"
+            },
+            {
+              "id": "jour-348",
+              "label": "JOUR 348",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "JOUR 348"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electives",
+      "label": "Electives",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-b1d87489ef625aa89d45897f15a5edad7bc6a7325e1cbf4f2821020a59638ad5"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "elective-options",
+          "label": "Elective options",
+          "hours": {
+            "min": 9.0,
+            "max": 9.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 9.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [
+              "ISCI 259",
+              "ISCI 560",
+              "JOUR 101",
+              "JOUR 245",
+              "JOUR 246",
+              "JOUR 249",
+              "JOUR 334",
+              "JOUR 346",
+              "JOUR 347",
+              "JOUR 348",
+              "JOUR 396",
+              "JOUR 428",
+              "JOUR 430",
+              "JOUR 434",
+              "JOUR 442",
+              "JOUR 444",
+              "JOUR 448",
+              "JOUR 449",
+              "JOUR 451",
+              "JOUR 455",
+              "JOUR 475",
+              "JOUR 509",
+              "JOUR 553"
+            ],
+            "ranges": [],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "approved-alternatives",
+          "label": "Approved alternatives",
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin allows exceptions that need approval."
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-b1d87489ef625aa89d45897f15a5edad7bc6a7325e1cbf4f2821020a59638ad5",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/journalism-mass-communications/visual-communications-minor/",
+      "retrieved_at": "2026-12-29T17:29:31.692981Z",
+      "sha256": "bd1056a5a66369ab4e924df0dde8dfc7317b93b33c0cf3fd5ed2c465f69fc731"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

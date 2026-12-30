@@ -1,0 +1,153 @@
+{
+  "id": "informatics-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Informatics Minor",
+  "college": "College of Information and Communications",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "required-courses",
+      "label": "Required Courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-c2dd4d357aeb4bde0a55f37398877b93c5a355822252c8ad103d88942d09f544"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "isci-201",
+          "label": "ISCI 201",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ISCI 201"
+        },
+        {
+          "id": "isci-301",
+          "label": "ISCI 301",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ISCI 301"
+        },
+        {
+          "id": "isci-436",
+          "label": "ISCI 436",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ISCI 436"
+        }
+      ]
+    },
+    {
+      "id": "electives",
+      "label": "Electives",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-c2dd4d357aeb4bde0a55f37398877b93c5a355822252c8ad103d88942d09f544"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "subject-electives",
+          "label": "Subject electives",
+          "hours": {
+            "min": 9.0,
+            "max": 9.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 9.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "subject": "ISCI",
+                "min_number": 101,
+                "max_number": 999
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "approved-alternatives",
+          "label": "Approved alternatives",
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin allows exceptions that need approval."
+        }
+      ]
+    },
+    {
+      "id": "eligibility",
+      "label": "Eligibility",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-c2dd4d357aeb4bde0a55f37398877b93c5a355822252c8ad103d88942d09f544"
+      ],
+      "type": "manual",
+      "reason": "The bulletin sets a condition here that an advisor must check."
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-c2dd4d357aeb4bde0a55f37398877b93c5a355822252c8ad103d88942d09f544",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/information-communications/library-information-science/informatics-minor/",
+      "retrieved_at": "2026-12-29T17:29:34.209369Z",
+      "sha256": "584a9ba932e7d759cf421f2abe0def0e69fc9780e5b981f045d66dac481f9318"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 1 rule. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

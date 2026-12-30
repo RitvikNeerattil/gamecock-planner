@@ -1,0 +1,3222 @@
+{
+  "id": "physics-bs",
+  "year": "2026-2027",
+  "kind": "major",
+  "title": "Physics, B.S.",
+  "degree": "B.S.",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 120.0,
+    "max": 120.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "hours": {
+        "min": 34.0,
+        "max": 46.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-57e355a4e351fe78da5b03a942984b64fa8f9a9d377d14cba1edd249a965f337"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "cmw-effective-engaged-and-persuasive-communication-written",
+          "label": "CMW - Effective, Engaged, and Persuasive Communication: Written",
+          "component": "carolina_core",
+          "core_area": "CMW",
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-cmw",
+              "label": "Core CMW",
+              "hours": {
+                "min": 6.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 6.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "CMW"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "arp-analytical-reasoning-and-problem-solving",
+          "label": "ARP - Analytical Reasoning and Problem Solving",
+          "component": "carolina_core",
+          "core_area": "ARP",
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "math-141",
+              "label": "MATH 141",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 141"
+            },
+            {
+              "id": "math-142",
+              "label": "MATH 142",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 142"
+            }
+          ]
+        },
+        {
+          "id": "sci-scientific-literacy",
+          "label": "SCI - Scientific Literacy",
+          "component": "carolina_core",
+          "core_area": "SCI",
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "phys-211-and-phys-211l",
+              "label": "PHYS 211 and PHYS 211L",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "phys-211",
+                  "label": "PHYS 211",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 211"
+                },
+                {
+                  "id": "phys-211l",
+                  "label": "PHYS 211L",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 211L"
+                }
+              ]
+            },
+            {
+              "id": "phys-212-and-phys-212l",
+              "label": "PHYS 212 and PHYS 212L",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "phys-212",
+                  "label": "PHYS 212",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 212"
+                },
+                {
+                  "id": "phys-212l",
+                  "label": "PHYS 212L",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 212L"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gfl-global-citizenship-and-multicultural-understanding-foreign-language",
+          "label": "GFL - Global Citizenship and Multicultural Understanding: Foreign Language",
+          "component": "carolina_core",
+          "core_area": "GFL",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "foreign-language-path",
+              "label": "Foreign language proficiency",
+              "hours": {
+                "min": 0.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "language-placement",
+                  "label": "Language placement",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "attest",
+                  "prompt": "Did a placement or exit test show the language level your program asks for?"
+                },
+                {
+                  "id": "language-course",
+                  "label": "Language course 122 or later",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [
+                      "ARAB 122",
+                      "CHIN 122",
+                      "FREN 122",
+                      "GERM 122",
+                      "GREK 122",
+                      "ITAL 122",
+                      "JAPA 122",
+                      "LATN 122",
+                      "PORT 122",
+                      "RUSS 122",
+                      "SPAN 122"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ghs-global-citizenship-and-multicultural-understanding-historical-thinking",
+          "label": "GHS - Global Citizenship and Multicultural Understanding: Historical Thinking",
+          "component": "carolina_core",
+          "core_area": "GHS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-ghs",
+              "label": "Core GHS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "GHS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "gss-global-citizenship-and-multicultural-understanding-social-sciences",
+          "label": "GSS - Global Citizenship and Multicultural Understanding: Social Sciences",
+          "component": "carolina_core",
+          "core_area": "GSS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-gss",
+              "label": "Core GSS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "GSS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "aiu-aesthetic-and-interpretive-understanding",
+          "label": "AIU - Aesthetic and Interpretive Understanding",
+          "component": "carolina_core",
+          "core_area": "AIU",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-aiu",
+              "label": "Core AIU",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "AIU"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "cms-effective-engaged-and-persuasive-communication-spoken-component",
+          "label": "CMS - Effective, Engaged, and Persuasive Communication: Spoken Component",
+          "component": "carolina_core",
+          "core_area": "CMS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-cms",
+              "label": "Core CMS",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "CMS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "inf-information-literacy",
+          "label": "INF - Information Literacy",
+          "component": "carolina_core",
+          "core_area": "INF",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-inf",
+              "label": "Core INF",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "INF"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "vsr-values-ethics-and-social-responsibility",
+          "label": "VSR - Values, Ethics, and Social Responsibility",
+          "component": "carolina_core",
+          "core_area": "VSR",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-vsr",
+              "label": "Core VSR",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "VSR"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "college-requirements",
+      "label": "College Requirements",
+      "component": "college",
+      "hours": {
+        "min": 15.0,
+        "max": 19.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-57e355a4e351fe78da5b03a942984b64fa8f9a9d377d14cba1edd249a965f337"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "foreign-language",
+          "label": "Foreign Language",
+          "component": "college",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "foreign-language-path.2",
+              "label": "Foreign language proficiency",
+              "hours": {
+                "min": 0.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": true,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "language-placement.2",
+                  "label": "Language placement",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "attest",
+                  "prompt": "Did a placement or exit test show the language level your program asks for?"
+                },
+                {
+                  "id": "language-course.2",
+                  "label": "Language course 122 or later",
+                  "optional": false,
+                  "co_satisfy": true,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [
+                      "ARAB 122",
+                      "CHIN 122",
+                      "FREN 122",
+                      "GERM 122",
+                      "GREK 122",
+                      "ITAL 122",
+                      "JAPA 122",
+                      "LATN 122",
+                      "PORT 122",
+                      "RUSS 122",
+                      "SPAN 122"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "analytical-reasoning",
+          "label": "Analytical Reasoning",
+          "component": "college",
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "choose-course",
+              "label": "Choose a course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "csce-145",
+                  "label": "CSCE 145",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CSCE 145"
+                },
+                {
+                  "id": "csce-106",
+                  "label": "CSCE 106",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CSCE 106"
+                }
+              ]
+            },
+            {
+              "id": "choose-course.2",
+              "label": "Choose a course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "stat-509",
+                  "label": "STAT 509",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "STAT 509"
+                },
+                {
+                  "id": "stat-515",
+                  "label": "STAT 515",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "STAT 515"
+                }
+              ]
+            },
+            {
+              "id": "published-condition",
+              "label": "Published condition",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin sets a condition here that an advisor must check."
+            }
+          ]
+        },
+        {
+          "id": "history",
+          "label": "History",
+          "component": "college",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "course-options",
+              "label": "Course options",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "Choice count or filters require advisor review."
+            }
+          ]
+        },
+        {
+          "id": "social-science",
+          "label": "Social Science",
+          "component": "college",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "social-science-courses",
+              "label": "Social Science Courses",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-57e355a4e351fe78da5b03a942984b64fa8f9a9d377d14cba1edd249a965f337",
+                "source-3fb8c5529733a4b01bf56a10bbc221fb5f0f3621d103ee7749c8ba01e8f773af"
+              ],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [
+                  "AFAM 201",
+                  "LASP 301",
+                  "LASP 311",
+                  "LASP 315",
+                  "LASP 322",
+                  "LASP 325",
+                  "LASP 351",
+                  "LASP 398",
+                  "LASP 425",
+                  "LASP 451",
+                  "LING 101",
+                  "LING 300",
+                  "LING 340",
+                  "LING 405",
+                  "LING 442",
+                  "LING 505",
+                  "LING 540",
+                  "LING 541",
+                  "LING 542",
+                  "LING 543",
+                  "LING 545",
+                  "LING 567",
+                  "LING 570",
+                  "LING 600",
+                  "RELG 101",
+                  "SOST 298",
+                  "SOST 299",
+                  "SOST 301",
+                  "SOST 302",
+                  "SOST 305",
+                  "SOST 405",
+                  "WGST 112",
+                  "WGST 210",
+                  "WGST 300",
+                  "WGST 301",
+                  "WGST 304",
+                  "WGST 305",
+                  "WGST 307",
+                  "WGST 308",
+                  "WGST 310",
+                  "WGST 351",
+                  "WGST 352",
+                  "WGST 381",
+                  "WGST 430",
+                  "WGST 454",
+                  "WGST 525",
+                  "WGST 554",
+                  "WGST 555"
+                ],
+                "ranges": [
+                  {
+                    "subject": "ANTH",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "COLA",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "CRJU",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "CYBR",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ECON",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "GEOG",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "GLST",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "POLI",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "PSYC",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "SOCY",
+                    "min_number": 101,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [
+                  "ANTH 161",
+                  "CRJU 202",
+                  "CRJU 399",
+                  "CRJU 494",
+                  "CYBR 399",
+                  "CYBR 498",
+                  "CYBR 499",
+                  "GEOG 105",
+                  "GEOG 201",
+                  "GEOG 202",
+                  "GLST 107",
+                  "GLST 220",
+                  "GLST 308",
+                  "GLST 369",
+                  "GLST 370",
+                  "GLST 378",
+                  "GLST 401",
+                  "GLST 490",
+                  "PSYC 120",
+                  "PSYC 220",
+                  "PSYC 221",
+                  "PSYC 226",
+                  "PSYC 227",
+                  "PSYC 228",
+                  "SOCY 220"
+                ],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "fine-arts-or-humanities",
+          "label": "Fine Arts or Humanities",
+          "component": "college",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "fine-arts-humanities-courses",
+              "label": "Fine Arts/Humanities Courses",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-57e355a4e351fe78da5b03a942984b64fa8f9a9d377d14cba1edd249a965f337",
+                "source-fed5cadcfee41ccba6e3095fa05d8b40cf307e855fd240890de0279ea9229bf4"
+              ],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [
+                  "GLST 220",
+                  "GLST 308",
+                  "GLST 369",
+                  "GLST 370",
+                  "GLST 378",
+                  "LASP 201",
+                  "LASP 301",
+                  "LASP 341",
+                  "LASP 342",
+                  "LASP 361",
+                  "LASP 371",
+                  "LASP 398",
+                  "LASP 441",
+                  "LASP 442",
+                  "LASP 471",
+                  "LASP 501",
+                  "LASP 541",
+                  "LING 301",
+                  "LING 405",
+                  "LING 421",
+                  "LING 431",
+                  "LING 440",
+                  "LING 442",
+                  "LING 502",
+                  "LING 503",
+                  "LING 504",
+                  "LING 505",
+                  "LING 512",
+                  "LING 514",
+                  "LING 530",
+                  "LING 540",
+                  "LING 565",
+                  "LING 600",
+                  "LING 627",
+                  "LING 650",
+                  "SOST 298",
+                  "SOST 299",
+                  "SOST 301",
+                  "SOST 302",
+                  "SOST 305",
+                  "SOST 405",
+                  "WGST 307",
+                  "WGST 308",
+                  "WGST 320",
+                  "WGST 321",
+                  "WGST 376",
+                  "WGST 379",
+                  "WGST 437",
+                  "WGST 464",
+                  "WGST 485",
+                  "WGST 535"
+                ],
+                "ranges": [
+                  {
+                    "subject": "AFAM",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ARAB",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ARTE",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ARTH",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ARTS",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "CHIN",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "CLAS",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "CPLT",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "DANC",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ENGL",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "EURO",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "FAMS",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "FREN",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "GERM",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "GREK",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "HIST",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ITAL",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "JAPA",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "LATN",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "MART",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "MUSC",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "PHIL",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "PORT",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "RELG",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "RUSS",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "SPAN",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "SPCH",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "THEA",
+                    "min_number": 101,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [
+                  "AFAM 201",
+                  "AFAM 330",
+                  "AFAM 353",
+                  "AFAM 355",
+                  "AFAM 364",
+                  "AFAM 366",
+                  "AFAM 402",
+                  "AFAM 580",
+                  "ARAB 315",
+                  "ARTE 565",
+                  "ARTE 595",
+                  "CHIN 315",
+                  "DANC 102",
+                  "DANC 111",
+                  "DANC 112",
+                  "DANC 170",
+                  "DANC 171",
+                  "DANC 177",
+                  "DANC 178",
+                  "DANC 202A",
+                  "DANC 202B",
+                  "DANC 204",
+                  "DANC 212A",
+                  "DANC 212B",
+                  "DANC 270",
+                  "DANC 277",
+                  "DANC 278",
+                  "DANC 302",
+                  "DANC 303",
+                  "DANC 304",
+                  "DANC 307",
+                  "DANC 312",
+                  "DANC 376",
+                  "DANC 378",
+                  "DANC 402",
+                  "DANC 412",
+                  "DANC 440",
+                  "DANC 471",
+                  "DANC 480",
+                  "DANC 490",
+                  "DANC 500",
+                  "DANC 573",
+                  "DANC 577",
+                  "FREN 315",
+                  "GERM 315",
+                  "GREK 315",
+                  "ITAL 315",
+                  "JAPA 315",
+                  "LATN 315",
+                  "MUSC 100",
+                  "MUSC 100A",
+                  "MUSC 100L",
+                  "MUSC 102",
+                  "MUSC 110L",
+                  "MUSC 117",
+                  "MUSC 118",
+                  "MUSC 120",
+                  "MUSC 125",
+                  "MUSC 129",
+                  "MUSC 130",
+                  "MUSC 130D",
+                  "MUSC 130E",
+                  "MUSC 130F",
+                  "MUSC 130G",
+                  "MUSC 130H",
+                  "MUSC 130K",
+                  "MUSC 130L",
+                  "MUSC 130O",
+                  "MUSC 130P",
+                  "MUSC 130Q",
+                  "MUSC 130U",
+                  "MUSC 130X",
+                  "MUSC 130Y",
+                  "MUSC 134",
+                  "MUSC 135B",
+                  "MUSC 135C",
+                  "MUSC 150",
+                  "MUSC 151",
+                  "MUSC 152",
+                  "MUSC 210",
+                  "MUSC 217",
+                  "MUSC 218",
+                  "MUSC 268",
+                  "MUSC 269",
+                  "MUSC 399",
+                  "MUSC 400",
+                  "MUSC 401",
+                  "MUSC 402",
+                  "MUSC 576L",
+                  "PHIL 111",
+                  "PHIL 114",
+                  "PHIL 115",
+                  "PHIL 511",
+                  "PORT 315",
+                  "RELG 101",
+                  "RUSS 315",
+                  "SPAN 315",
+                  "THEA 120",
+                  "THEA 121",
+                  "THEA 122",
+                  "THEA 123",
+                  "THEA 221"
+                ],
+                "exclude_ranges": [
+                  {
+                    "subject": "ARAB",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "CHIN",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "FREN",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "GERM",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "GREK",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "ITAL",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "JAPA",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "LATN",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "PORT",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "RUSS",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "SPAN",
+                    "min_number": 100,
+                    "max_number": 199
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "program-requirements",
+      "label": "Program Requirements",
+      "component": "program",
+      "hours": {
+        "min": 19.0,
+        "max": 39.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-57e355a4e351fe78da5b03a942984b64fa8f9a9d377d14cba1edd249a965f337"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "supporting-courses",
+          "label": "Supporting Courses",
+          "component": "program",
+          "hours": {
+            "min": 19.0,
+            "max": 19.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "chem-111",
+              "label": "CHEM 111",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 111"
+            },
+            {
+              "id": "chem-111l",
+              "label": "CHEM 111L",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 111L"
+            },
+            {
+              "id": "phys-306",
+              "label": "PHYS 306",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "PHYS 306"
+            },
+            {
+              "id": "math-241",
+              "label": "MATH 241",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 241"
+            },
+            {
+              "id": "choose-course.3",
+              "label": "Choose a course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "math-242",
+                  "label": "MATH 242",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MATH 242"
+                },
+                {
+                  "id": "math-520",
+                  "label": "MATH 520",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MATH 520"
+                }
+              ]
+            },
+            {
+              "id": "course-options.2",
+              "label": "Course options",
+              "hours": {
+                "min": 6.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "Choice count or filters require advisor review."
+            }
+          ]
+        },
+        {
+          "id": "minor-optional",
+          "label": "Minor Optional",
+          "component": "program",
+          "hours": {
+            "min": 0.0,
+            "max": 18.0
+          },
+          "optional": true,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "Optional. See the bulletin for what it asks."
+        },
+        {
+          "id": "electives",
+          "label": "Electives",
+          "component": "program",
+          "hours": {
+            "min": 0.0,
+            "max": 20.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "free-electives",
+              "label": "Free electives",
+              "component": "elective",
+              "hours": {
+                "min": 0.0,
+                "max": 20.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 0.0,
+              "fill_to_total": true,
+              "filter": {
+                "courses": [],
+                "ranges": [
+                  {
+                    "min_number": 101,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "major-requirements",
+      "label": "Major Requirements",
+      "component": "major",
+      "hours": {
+        "min": 32.0,
+        "max": 54.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-57e355a4e351fe78da5b03a942984b64fa8f9a9d377d14cba1edd249a965f337"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "choose-one",
+          "label": "Choose one version",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "general-major",
+              "label": "General major",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "phys-307",
+                  "label": "PHYS 307",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 307"
+                },
+                {
+                  "id": "phys-310",
+                  "label": "PHYS 310",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 310"
+                },
+                {
+                  "id": "phys-501",
+                  "label": "PHYS 501",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 501"
+                },
+                {
+                  "id": "phys-502",
+                  "label": "PHYS 502",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 502"
+                },
+                {
+                  "id": "phys-503",
+                  "label": "PHYS 503",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 503"
+                },
+                {
+                  "id": "phys-504",
+                  "label": "PHYS 504",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 504"
+                },
+                {
+                  "id": "phys-506",
+                  "label": "PHYS 506",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 506"
+                },
+                {
+                  "id": "phys-541",
+                  "label": "PHYS 541",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 541"
+                },
+                {
+                  "id": "course-options.3",
+                  "label": "Course options",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "phys-511",
+                      "label": "PHYS 511",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "PHYS 511"
+                    },
+                    {
+                      "id": "phys-542",
+                      "label": "PHYS 542",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "PHYS 542"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "astronomy-astrophysics-concentration-optional",
+              "label": "Astronomy & Astrophysics Concentration",
+              "component": "major",
+              "hours": {
+                "min": 50.0,
+                "max": 53.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "choose-course.4",
+                  "label": "Choose a course",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "astr-101",
+                      "label": "ASTR 101",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ASTR 101"
+                    },
+                    {
+                      "id": "schc-115",
+                      "label": "SCHC 115",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "SCHC 115"
+                    }
+                  ]
+                },
+                {
+                  "id": "astr-201",
+                  "label": "ASTR 201",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ASTR 201"
+                },
+                {
+                  "id": "astr-301",
+                  "label": "ASTR 301",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ASTR 301"
+                },
+                {
+                  "id": "astr-302",
+                  "label": "ASTR 302",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ASTR 302"
+                },
+                {
+                  "id": "astr-320",
+                  "label": "ASTR 320",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ASTR 320"
+                },
+                {
+                  "id": "astr-340",
+                  "label": "ASTR 340",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ASTR 340"
+                },
+                {
+                  "id": "astr-499",
+                  "label": "ASTR 499",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ASTR 499"
+                },
+                {
+                  "id": "astr-510",
+                  "label": "ASTR 510",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ASTR 510"
+                },
+                {
+                  "id": "astr-546",
+                  "label": "ASTR 546",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ASTR 546"
+                },
+                {
+                  "id": "phys-307.2",
+                  "label": "PHYS 307",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 307"
+                },
+                {
+                  "id": "phys-310.2",
+                  "label": "PHYS 310",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 310"
+                },
+                {
+                  "id": "phys-501.2",
+                  "label": "PHYS 501",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 501"
+                },
+                {
+                  "id": "phys-503.2",
+                  "label": "PHYS 503",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 503"
+                },
+                {
+                  "id": "phys-504.2",
+                  "label": "PHYS 504",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 504"
+                },
+                {
+                  "id": "phys-506.2",
+                  "label": "PHYS 506",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 506"
+                },
+                {
+                  "id": "course-options.4",
+                  "label": "Course options",
+                  "hours": {
+                    "min": 1.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 1.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [
+                      "ASTR 103",
+                      "ASTR 499",
+                      "ASTR 534",
+                      "ASTR 599",
+                      "PHYS 311",
+                      "PHYS 502",
+                      "PHYS 541",
+                      "PHYS 542"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            },
+            {
+              "id": "biomedical-physics-concentration-optional",
+              "label": "Biomedical Physics Concentration",
+              "component": "major",
+              "hours": {
+                "min": 52.0,
+                "max": 52.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "biol-101",
+                  "label": "BIOL 101",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 101"
+                },
+                {
+                  "id": "biol-101l",
+                  "label": "BIOL 101L",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 101L"
+                },
+                {
+                  "id": "bmen-240",
+                  "label": "BMEN 240",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BMEN 240"
+                },
+                {
+                  "id": "bmen-340",
+                  "label": "BMEN 340",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BMEN 340"
+                },
+                {
+                  "id": "bmen-345",
+                  "label": "BMEN 345",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BMEN 345"
+                },
+                {
+                  "id": "chem-112",
+                  "label": "CHEM 112",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 112"
+                },
+                {
+                  "id": "chem-112l",
+                  "label": "CHEM 112L",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 112L"
+                },
+                {
+                  "id": "chem-333",
+                  "label": "CHEM 333",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 333"
+                },
+                {
+                  "id": "chem-333l",
+                  "label": "CHEM 333L",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 333L"
+                },
+                {
+                  "id": "math-523",
+                  "label": "MATH 523",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MATH 523"
+                },
+                {
+                  "id": "phys-307.3",
+                  "label": "PHYS 307",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 307"
+                },
+                {
+                  "id": "phys-310.3",
+                  "label": "PHYS 310",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 310"
+                },
+                {
+                  "id": "phys-501.3",
+                  "label": "PHYS 501",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 501"
+                },
+                {
+                  "id": "phys-503.3",
+                  "label": "PHYS 503",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 503"
+                },
+                {
+                  "id": "phys-504.3",
+                  "label": "PHYS 504",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 504"
+                },
+                {
+                  "id": "phys-506.3",
+                  "label": "PHYS 506",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 506"
+                },
+                {
+                  "id": "phys-520",
+                  "label": "PHYS 520",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 520"
+                }
+              ]
+            },
+            {
+              "id": "engineering-physics-electrical-concentration-optional",
+              "label": "Engineering Physics Electrical Concentration",
+              "component": "major",
+              "hours": {
+                "min": 52.0,
+                "max": 53.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "csce-211",
+                  "label": "CSCE 211",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CSCE 211"
+                },
+                {
+                  "id": "elct-102",
+                  "label": "ELCT 102",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ELCT 102"
+                },
+                {
+                  "id": "elct-201",
+                  "label": "ELCT 201",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ELCT 201"
+                },
+                {
+                  "id": "elct-221",
+                  "label": "ELCT 221",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ELCT 221"
+                },
+                {
+                  "id": "elct-222",
+                  "label": "ELCT 222",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ELCT 222"
+                },
+                {
+                  "id": "elct-301",
+                  "label": "ELCT 301",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ELCT 301"
+                },
+                {
+                  "id": "elct-371",
+                  "label": "ELCT 371",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ELCT 371"
+                },
+                {
+                  "id": "phys-307.4",
+                  "label": "PHYS 307",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 307"
+                },
+                {
+                  "id": "phys-310.4",
+                  "label": "PHYS 310",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 310"
+                },
+                {
+                  "id": "phys-311.2",
+                  "label": "PHYS 311",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 311"
+                },
+                {
+                  "id": "phys-501.4",
+                  "label": "PHYS 501",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 501"
+                },
+                {
+                  "id": "phys-503.4",
+                  "label": "PHYS 503",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 503"
+                },
+                {
+                  "id": "phys-504.4",
+                  "label": "PHYS 504",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 504"
+                },
+                {
+                  "id": "phys-506.4",
+                  "label": "PHYS 506",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 506"
+                },
+                {
+                  "id": "phys-541.3",
+                  "label": "PHYS 541",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 541"
+                },
+                {
+                  "id": "course-options.5",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "phys-502.3",
+                      "label": "PHYS 502",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "PHYS 502"
+                    },
+                    {
+                      "id": "phys-511.2",
+                      "label": "PHYS 511",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "PHYS 511"
+                    },
+                    {
+                      "id": "phys-542.3",
+                      "label": "PHYS 542",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "PHYS 542"
+                    }
+                  ]
+                },
+                {
+                  "id": "gpa-minimum",
+                  "label": "GPA minimum",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                },
+                {
+                  "id": "published-condition.2",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                }
+              ]
+            },
+            {
+              "id": "engineering-physics-mechanical-concentration-optional",
+              "label": "Engineering Physics Mechanical Concentration",
+              "component": "major",
+              "hours": {
+                "min": 52.0,
+                "max": 54.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "emch-200",
+                  "label": "EMCH 200",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EMCH 200"
+                },
+                {
+                  "id": "emch-260",
+                  "label": "EMCH 260",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EMCH 260"
+                },
+                {
+                  "id": "emch-290",
+                  "label": "EMCH 290",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EMCH 290"
+                },
+                {
+                  "id": "subject-electives",
+                  "label": "Subject electives",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 4,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [
+                      {
+                        "subject": "EMCH",
+                        "min_number": 300,
+                        "max_number": 999
+                      }
+                    ],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "phys-307.5",
+                  "label": "PHYS 307",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 307"
+                },
+                {
+                  "id": "phys-310.5",
+                  "label": "PHYS 310",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 310"
+                },
+                {
+                  "id": "phys-311.3",
+                  "label": "PHYS 311",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 311"
+                },
+                {
+                  "id": "phys-501.5",
+                  "label": "PHYS 501",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 501"
+                },
+                {
+                  "id": "phys-503.5",
+                  "label": "PHYS 503",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 503"
+                },
+                {
+                  "id": "phys-504.5",
+                  "label": "PHYS 504",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 504"
+                },
+                {
+                  "id": "phys-541.4",
+                  "label": "PHYS 541",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 541"
+                },
+                {
+                  "id": "course-options.6",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 2,
+                  "children": [
+                    {
+                      "id": "phys-502.4",
+                      "label": "PHYS 502",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "PHYS 502"
+                    },
+                    {
+                      "id": "phys-506.5",
+                      "label": "PHYS 506",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "PHYS 506"
+                    },
+                    {
+                      "id": "phys-511.3",
+                      "label": "PHYS 511",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "PHYS 511"
+                    },
+                    {
+                      "id": "phys-542.4",
+                      "label": "PHYS 542",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "PHYS 542"
+                    }
+                  ]
+                },
+                {
+                  "id": "gpa-minimum.2",
+                  "label": "GPA minimum",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                },
+                {
+                  "id": "published-condition.3",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "founding-documents",
+      "label": "Founding Documents",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-57e355a4e351fe78da5b03a942984b64fa8f9a9d377d14cba1edd249a965f337",
+        "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3"
+      ],
+      "type": "credits",
+      "required_hours": 3.0,
+      "fill_to_total": false,
+      "filter": {
+        "courses": [
+          "AFAM 200",
+          "HIST 111",
+          "HIST 201",
+          "HIST 470",
+          "POLI 201",
+          "POLI 304",
+          "POLI 450",
+          "POLI 451",
+          "POLI 452",
+          "SCHC 327"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    },
+    {
+      "id": "integrative-course",
+      "label": "Integrative course",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e"
+      ],
+      "type": "count",
+      "n": 1,
+      "filter": {
+        "courses": [
+          "PHYS 511",
+          "PHYS 541"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.0,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [
+    {
+      "a": {
+        "component": "carolina_core",
+        "where": "this"
+      },
+      "b": {
+        "component": "minor",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-57e355a4e351fe78da5b03a942984b64fa8f9a9d377d14cba1edd249a965f337"
+    },
+    {
+      "a": {
+        "component": "major",
+        "where": "this"
+      },
+      "b": {
+        "component": "minor",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-57e355a4e351fe78da5b03a942984b64fa8f9a9d377d14cba1edd249a965f337"
+    }
+  ],
+  "excluded_with": [],
+  "major_map": [
+    {
+      "index": 1,
+      "items": [
+        {
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 101"
+          ],
+          "outcome": "CMW",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MATH 141",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "MATH 141"
+          ],
+          "outcome": "ARP",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "CHEM 111 or CHEM 111L",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "CHEM 111",
+            "CHEM 111L"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "UNIV 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "UNIV 101"
+          ],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 14.0,
+        "max": 14.0
+      }
+    },
+    {
+      "index": 2,
+      "items": [
+        {
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 102"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MATH 142",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "MATH 142"
+          ],
+          "outcome": "ARP",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Social Science",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "PHYS 211 or PHYS 111L",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "PHYS 211",
+            "PHYS 111L"
+          ],
+          "outcome": "SCI",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 17.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 3,
+      "items": [
+        {
+          "label": "MATH 241",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MATH 241"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "PHYS 212 or PHYS 212L",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "PHYS 212",
+            "PHYS 212L"
+          ],
+          "outcome": "SCI",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "CSCE 145 or CSCE 106",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [
+            "CSCE 145",
+            "CSCE 106"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Foreign language or other Carolina Core Req.4",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 16.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 4,
+      "items": [
+        {
+          "label": "MATH 242 or MATH 520",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MATH 242",
+            "MATH 520"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "PHYS 307",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PHYS 307"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "label": "STAT 509 or STAT 515",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "STAT 509",
+            "STAT 515"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "History",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Foreign language or other Carolina Core Req.4",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 5,
+      "items": [
+        {
+          "label": "MATH 300 or MATH 344",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MATH 300",
+            "MATH 344"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "PHYS 306",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PHYS 306"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "PHYS 310",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "PHYS 310"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "PHYS 501",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PHYS 501"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "Foreign language or Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 16.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 6,
+      "items": [
+        {
+          "label": "PHYS 541",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "PHYS 541"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "PHYS 502",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PHYS 502"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "label": "PHYS 506",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PHYS 506"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "label": "Carolina Core Requirement or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 13.0,
+        "max": 13.0
+      }
+    },
+    {
+      "index": 7,
+      "items": [
+        {
+          "label": "PHYS 503",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "PHYS 503"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "MATH 300 or MATH 344",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MATH 300",
+            "MATH 344"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Humanities or Fine Arts",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 2.0,
+            "max": 2.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 8,
+      "items": [
+        {
+          "label": "Experimental Physics Elective",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "PHYS 504",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "PHYS 504"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 14.0,
+        "max": 14.0
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "source-57e355a4e351fe78da5b03a942984b64fa8f9a9d377d14cba1edd249a965f337",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/physics-astronomy/physics-bs/",
+      "retrieved_at": "2026-12-29T17:26:26.932101Z",
+      "sha256": "53ff8de3ee599f79fe17c44e62ae61ae0b23bff840f5126cde2e1b37db198253"
+    },
+    {
+      "id": "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/founding-document-courses/",
+      "retrieved_at": "2026-12-29T17:20:48.044642Z",
+      "sha256": "7f6cfbe5f7a99d92ab9591b19aa19b7dba054aed06a40a14b950d720c049869d"
+    },
+    {
+      "id": "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/carolina-core-courses/",
+      "retrieved_at": "2026-12-29T17:20:46.765919Z",
+      "sha256": "d340592c4f3c02133464902c0e75fd93af188dbca1beef19092c04045686db0a"
+    },
+    {
+      "id": "source-fed5cadcfee41ccba6e3095fa05d8b40cf307e855fd240890de0279ea9229bf4",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/courses-acceptable-fine-arts-humanities/",
+      "retrieved_at": "2026-12-29T17:24:17.370639Z",
+      "sha256": "db4ef3893ea25c0f446496bfd8305613e2ff7a91e3b7b509063cc889ed9c90f4"
+    },
+    {
+      "id": "source-3fb8c5529733a4b01bf56a10bbc221fb5f0f3621d103ee7749c8ba01e8f773af",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/courses-acceptable-social-science/",
+      "retrieved_at": "2026-12-29T17:24:19.930171Z",
+      "sha256": "a99c4a00e67b8d5d513e6fd42cf91c9533c259402fc40bbe070c11a675d7ad3f"
+    },
+    {
+      "id": "source-a046c09405654bbb103ab37d2b2f5002cf46628398f8180c689b1fef37d9fe9e",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_phys_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:55.516961Z",
+      "sha256": "af2747309b55b3fe1efc35f7dc79341e89f8641739c743abaa6bb739e8ca0e98"
+    },
+    {
+      "id": "source-9c704630e07f4cdf959f3bc6e69d9f8c316c7e1e6093067d470ae4ec2b808bdd",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_phys-astr_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:52.029427Z",
+      "sha256": "21389275ca67ab8c837b65c02f785b93caa0ada2f762b00059b5a94448e2ce0a"
+    },
+    {
+      "id": "source-1eb5e5501353a07458f96af46bbfca11ba386e104c42fa5e74708ec3cc2488d0",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_phys-biomed_map.pdf",
+      "retrieved_at": "2026-12-29T17:47:53.180304Z",
+      "sha256": "c92edb7bfc47cff3d14f02048c9d7f2f859582f5d0b6ea434c6e341a409609f8"
+    },
+    {
+      "id": "source-c1cd98a03cded49e84c6c7e806e902041eb0d76880270eb8c1030dbd01ec2950",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_engr-phys-elct_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:02.928742Z",
+      "sha256": "ff373ea00a2b14ee754c20c69af0e5c2d6f859d83860ae14e6483d50f6ba69fd"
+    },
+    {
+      "id": "source-6716482664b5c1c7a24904327050398a19cfb9e97a07f5fd1f1f7901ff771666",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_engr-phys-mech_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:04.106996Z",
+      "sha256": "87b738cb619c68436f01948e133bd835ce42d534eac9fa3d126f67d16553ee7f"
+    },
+    {
+      "id": "source-4e5a25e5af6636378f50cbd4f58c1dcff04d77156029bb95b4ac2e87d99c9f44",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/",
+      "retrieved_at": "2026-12-29T17:23:51.495443Z",
+      "sha256": "7730142aa145eb64c4bb78baa91ec2ee4a1f6f8e0a3a6b813b4bf00174ffa13d"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Major maps name 16 of the 58 courses these requirements name, with the same minimum grade. Official sources differ on 7 points, still open. An advisor has to check 7 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": [
+    "physics-bs-grade-ebe420ba0a589c",
+    "physics-bs-hours-23bb18c9a4afc1",
+    "physics-bs-term-ae25bf312a2ffb",
+    "physics-bs-term-ae93209f342fec",
+    "physics-bs-term-c20c0cc37ddfb4",
+    "physics-bs-term-cf9e02821c8ee9",
+    "physics-bs-term-edc8197bc1123a"
+  ]
+}

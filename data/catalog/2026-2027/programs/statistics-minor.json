@@ -1,0 +1,88 @@
+{
+  "id": "statistics-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Statistics Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "minor-requirements",
+      "label": "Minor Requirements",
+      "component": "minor",
+      "hours": {
+        "min": 18.0,
+        "max": 18.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-f36b8f43d137b7474bb786b3141b4f172a5480e8c0f5175082de8827e72074d8"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "subject-electives",
+          "label": "Subject electives",
+          "hours": {
+            "min": 18.0,
+            "max": 18.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 18.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "subject": "STAT",
+                "min_number": 500,
+                "max_number": 599
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "limit-on-the-selection",
+          "label": "Limit on the selection",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-f36b8f43d137b7474bb786b3141b4f172a5480e8c0f5175082de8827e72074d8",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/statistics/statistics-minor/",
+      "retrieved_at": "2026-12-29T17:27:05.743931Z",
+      "sha256": "69000bf32a1357fdfc6077ae400020cd8c2602cf4cfd25dd860304858ff17220"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 1 rule. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

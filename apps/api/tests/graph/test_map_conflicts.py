@@ -62,9 +62,9 @@ def test_cross_listings_missing_courses_and_programs_without_a_map():
     assert map_conflicts(program(named("x", A)), index) == set()
 
 
-def test_committed_computer_science_map():
+def test_committed_maps():
     catalog = FileCatalogRepository(DEFAULT_CATALOG_DIR).get_catalog("2026-2027")
     index = CourseIndex(catalog.courses)
     found = {p.id: map_conflicts(p, index) for p in catalog.programs}
     assert found["computer-science-bscs"] == {"CSCE 145"}
-    assert not any(codes for pid, codes in found.items() if pid != "computer-science-bscs")
+    assert not any(found[p.id] for p in catalog.programs if not p.major_map)

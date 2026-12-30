@@ -1,0 +1,255 @@
+{
+  "id": "neuroscience-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Neuroscience Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "prerequisites": {
+    "id": "required-prerequisites",
+    "label": "Required Prerequisites",
+    "optional": false,
+    "co_satisfy": false,
+    "fallback": false,
+    "source_ids": [
+      "source-794f74fff00b02e183cc1fc92a23c4204574682842ea0ce2efd2c9f8f925752e"
+    ],
+    "type": "all",
+    "children": [
+      {
+        "id": "biol-101",
+        "label": "BIOL 101",
+        "hours": {
+          "min": 3.0,
+          "max": 3.0
+        },
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "course",
+        "course": "BIOL 101"
+      },
+      {
+        "id": "psyc-101",
+        "label": "PSYC 101",
+        "hours": {
+          "min": 3.0,
+          "max": 3.0
+        },
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "course",
+        "course": "PSYC 101"
+      },
+      {
+        "id": "approved-alternatives",
+        "label": "Approved alternatives",
+        "optional": true,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "manual",
+        "reason": "The bulletin allows exceptions that need approval."
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "required-for-the-minor",
+      "label": "Required for the Minor",
+      "component": "minor",
+      "hours": {
+        "min": 3.0,
+        "max": 3.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-794f74fff00b02e183cc1fc92a23c4204574682842ea0ce2efd2c9f8f925752e"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "nsci-300",
+          "label": "NSCI 300",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "NSCI 300"
+        },
+        {
+          "id": "published-condition",
+          "label": "Published condition",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        }
+      ]
+    },
+    {
+      "id": "electives",
+      "label": "Electives",
+      "component": "minor",
+      "hours": {
+        "min": 15.0,
+        "max": 15.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-794f74fff00b02e183cc1fc92a23c4204574682842ea0ce2efd2c9f8f925752e"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "elective-options",
+          "label": "Elective options",
+          "hours": {
+            "min": 15.0,
+            "max": 15.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 15.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [
+              "BIOL 302",
+              "BIOL 302L",
+              "BIOL 303",
+              "BIOL 405",
+              "BIOL 460",
+              "BIOL 461",
+              "BIOL 505",
+              "BIOL 530",
+              "BIOL 534",
+              "BIOL 541",
+              "BIOL 541L",
+              "BIOL 543",
+              "BIOL 553",
+              "BIOL 612",
+              "BIOL 614",
+              "BIOL 620",
+              "BIOL 634",
+              "BIOL 635",
+              "BIOL 665",
+              "BIOL 667",
+              "BMEN 321",
+              "CSCE 555",
+              "ELCT 220",
+              "EXSC 303",
+              "EXSC 351",
+              "NSCI 498",
+              "NSCI 560",
+              "NSCI 570",
+              "PHIL 351",
+              "PSYC 370",
+              "PSYC 400",
+              "PSYC 405",
+              "PSYC 450",
+              "PSYC 503",
+              "PSYC 507",
+              "PSYC 550",
+              "PSYC 560",
+              "PSYC 570",
+              "PSYC 571",
+              "PSYC 572"
+            ],
+            "ranges": [],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "limit-on-the-selection",
+          "label": "Limit on the selection",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        }
+      ]
+    },
+    {
+      "id": "published-condition.2",
+      "label": "Published condition",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-794f74fff00b02e183cc1fc92a23c4204574682842ea0ce2efd2c9f8f925752e"
+      ],
+      "type": "manual",
+      "reason": "The bulletin sets a condition here that an advisor must check."
+    },
+    {
+      "id": "limit-on-the-selection.2",
+      "label": "Limit on the selection",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-794f74fff00b02e183cc1fc92a23c4204574682842ea0ce2efd2c9f8f925752e"
+      ],
+      "type": "manual",
+      "reason": "The bulletin sets a condition here that an advisor must check."
+    },
+    {
+      "id": "approved-alternatives.2",
+      "label": "Approved alternatives",
+      "component": "minor",
+      "optional": true,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-794f74fff00b02e183cc1fc92a23c4204574682842ea0ce2efd2c9f8f925752e"
+      ],
+      "type": "manual",
+      "reason": "The bulletin allows exceptions that need approval."
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-794f74fff00b02e183cc1fc92a23c4204574682842ea0ce2efd2c9f8f925752e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/interdisciplinary-studies/neuroscience-minor/",
+      "retrieved_at": "2026-12-29T17:25:36.628692Z",
+      "sha256": "31bc90c645c42e4d5ba91836b8826fd72dbbcd9381e1e6b931d49d90bc30ad08"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 4 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

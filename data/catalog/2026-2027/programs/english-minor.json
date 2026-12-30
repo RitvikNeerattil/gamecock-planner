@@ -1,0 +1,152 @@
+{
+  "id": "english-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "English Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "prerequisites": {
+    "id": "prerequisites",
+    "label": "Prerequisites",
+    "hours": {
+      "min": 6.0,
+      "max": 6.0
+    },
+    "optional": false,
+    "co_satisfy": false,
+    "fallback": false,
+    "source_ids": [
+      "source-523adfc896f7fa831c10b72ca01b045b2adc2aba9624545e0ac5ceefc62090ea"
+    ],
+    "type": "all",
+    "children": [
+      {
+        "id": "engl-101",
+        "label": "ENGL 101",
+        "hours": {
+          "min": 3.0,
+          "max": 3.0
+        },
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "course",
+        "course": "ENGL 101"
+      },
+      {
+        "id": "engl-102",
+        "label": "ENGL 102",
+        "hours": {
+          "min": 3.0,
+          "max": 3.0
+        },
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "course",
+        "course": "ENGL 102"
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "required-courses",
+      "label": "Required Courses",
+      "component": "minor",
+      "hours": {
+        "min": 18.0,
+        "max": 18.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-523adfc896f7fa831c10b72ca01b045b2adc2aba9624545e0ac5ceefc62090ea"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "subject-electives",
+          "label": "Subject electives",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "count",
+          "n": 1,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "subject": "ENGL",
+                "min_number": 200,
+                "max_number": 299
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "subject-electives.2",
+          "label": "Subject electives",
+          "hours": {
+            "min": 15.0,
+            "max": 15.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 15.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "subject": "ENGL",
+                "min_number": 300,
+                "max_number": 599
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-523adfc896f7fa831c10b72ca01b045b2adc2aba9624545e0ac5ceefc62090ea",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/english-language-literature/english-minor/",
+      "retrieved_at": "2026-12-29T17:24:51.324937Z",
+      "sha256": "91d155dc160117ce8977c71eea0bb5ccef68078348fbbe0eb2e08ea2db955bf0"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

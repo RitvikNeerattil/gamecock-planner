@@ -1,0 +1,245 @@
+{
+  "id": "geophysics-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Geophysics Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 18.0,
+    "max": 20.0
+  },
+  "prerequisites": {
+    "id": "prerequisites",
+    "label": "Prerequisites",
+    "optional": false,
+    "co_satisfy": false,
+    "fallback": false,
+    "source_ids": [
+      "source-6efe2819f233a2f7e429f39306c5cbdf91d14c4ff1e98be78603eb096f929e10"
+    ],
+    "type": "all",
+    "children": [
+      {
+        "id": "math-141",
+        "label": "MATH 141",
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "course",
+        "course": "MATH 141"
+      },
+      {
+        "id": "choose-course",
+        "label": "Choose a course",
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "any",
+        "n": 1,
+        "children": [
+          {
+            "id": "phys-201-and-phys-201l",
+            "label": "PHYS 201 and PHYS 201L",
+            "optional": false,
+            "co_satisfy": false,
+            "fallback": false,
+            "source_ids": [],
+            "type": "all",
+            "children": [
+              {
+                "id": "phys-201",
+                "label": "PHYS 201",
+                "optional": false,
+                "co_satisfy": false,
+                "fallback": false,
+                "source_ids": [],
+                "type": "course",
+                "course": "PHYS 201"
+              },
+              {
+                "id": "phys-201l",
+                "label": "PHYS 201L",
+                "optional": false,
+                "co_satisfy": false,
+                "fallback": false,
+                "source_ids": [],
+                "type": "course",
+                "course": "PHYS 201L"
+              }
+            ]
+          },
+          {
+            "id": "phys-211-and-phys-211l",
+            "label": "PHYS 211 and PHYS 211L",
+            "optional": false,
+            "co_satisfy": false,
+            "fallback": false,
+            "source_ids": [],
+            "type": "all",
+            "children": [
+              {
+                "id": "phys-211",
+                "label": "PHYS 211",
+                "optional": false,
+                "co_satisfy": false,
+                "fallback": false,
+                "source_ids": [],
+                "type": "course",
+                "course": "PHYS 211"
+              },
+              {
+                "id": "phys-211l",
+                "label": "PHYS 211L",
+                "optional": false,
+                "co_satisfy": false,
+                "fallback": false,
+                "source_ids": [],
+                "type": "course",
+                "course": "PHYS 211L"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "published-condition",
+        "label": "Published condition",
+        "optional": false,
+        "co_satisfy": false,
+        "fallback": false,
+        "source_ids": [],
+        "type": "manual",
+        "reason": "The bulletin sets a condition here that an advisor must check."
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "core-courses",
+      "label": "Core Courses",
+      "component": "minor",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-6efe2819f233a2f7e429f39306c5cbdf91d14c4ff1e98be78603eb096f929e10"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "course-options",
+          "label": "Course options",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "geol-101",
+              "label": "GEOL 101",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "GEOL 101"
+            },
+            {
+              "id": "geol-103",
+              "label": "GEOL 103",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "GEOL 103"
+            },
+            {
+              "id": "geol-201",
+              "label": "GEOL 201",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "GEOL 201"
+            }
+          ]
+        },
+        {
+          "id": "geol-302",
+          "label": "GEOL 302",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "GEOL 302"
+        },
+        {
+          "id": "course-options.2",
+          "label": "Course options",
+          "hours": {
+            "min": 10.0,
+            "max": 12.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 10.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [
+              "GEOL 345",
+              "GEOL 355",
+              "GEOL 531",
+              "GEOL 548",
+              "GEOL 554",
+              "GEOL 555",
+              "GEOL 556",
+              "GEOL 575",
+              "GEOL 582"
+            ],
+            "ranges": [],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        }
+      ]
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-6efe2819f233a2f7e429f39306c5cbdf91d14c4ff1e98be78603eb096f929e10",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/earth-ocean-environment/geophysics-minor/",
+      "retrieved_at": "2026-12-29T17:24:38.239800Z",
+      "sha256": "bd5db75822123d83fee947380b2dee00eaeeee5df52e702a5c699b08767ea7c3"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

@@ -1,0 +1,157 @@
+{
+  "id": "asian-studies-minor",
+  "year": "2026-2027",
+  "kind": "minor",
+  "title": "Asian Studies Minor",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 18.0,
+    "max": 18.0
+  },
+  "requirements": [
+    {
+      "id": "minor-requirements",
+      "label": "Minor Requirements",
+      "component": "minor",
+      "hours": {
+        "min": 18.0,
+        "max": 18.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-44284b71e6ab63bbe0e3969c6708b8d936d1bf3e356c4a7033fa0e2f09748b93"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "course-options",
+          "label": "Course options",
+          "hours": {
+            "min": 18.0,
+            "max": 18.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 18.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [
+              "ANTH 240",
+              "ANTH 512",
+              "ANTH 556",
+              "ARTH 107",
+              "CPLT 303",
+              "ENGL 392",
+              "GEOG 227",
+              "GLST 101",
+              "GLST 391",
+              "HIST 103",
+              "HIST 105",
+              "HIST 354",
+              "HIST 356",
+              "HIST 358",
+              "HIST 359",
+              "HIST 365",
+              "HIST 367",
+              "HIST 386",
+              "HIST 497",
+              "HIST 600",
+              "LING 243",
+              "LING 303",
+              "LING 556",
+              "POLI 315",
+              "POLI 380",
+              "POLI 381",
+              "POLI 443",
+              "POLI 448",
+              "RELG 210",
+              "RELG 220",
+              "RELG 250",
+              "RELG 352",
+              "RELG 354",
+              "THEA 369",
+              "WGST 335"
+            ],
+            "ranges": [
+              {
+                "subject": "CHIN",
+                "min_number": 101,
+                "max_number": 999
+              },
+              {
+                "subject": "JAPA",
+                "min_number": 101,
+                "max_number": 999
+              },
+              {
+                "subject": "KORE",
+                "min_number": 101,
+                "max_number": 999
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "limit-on-the-selection",
+          "label": "Limit on the selection",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        },
+        {
+          "id": "limit-on-sharing-courses",
+          "label": "Limit on sharing courses",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        }
+      ]
+    },
+    {
+      "id": "petition-for-substitution",
+      "label": "Petition for substitution",
+      "component": "minor",
+      "optional": true,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-44284b71e6ab63bbe0e3969c6708b8d936d1bf3e356c4a7033fa0e2f09748b93"
+      ],
+      "type": "manual",
+      "reason": "An advisor must approve substitutions."
+    }
+  ],
+  "gpa_rules": [],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "sources": [
+    {
+      "id": "source-44284b71e6ab63bbe0e3969c6708b8d936d1bf3e356c4a7033fa0e2f09748b93",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/interdisciplinary-studies/asian-studies-minor/",
+      "retrieved_at": "2026-12-29T17:25:18.536424Z",
+      "sha256": "7b96427406f6fb58716cca07c1f43621fdd0421e66119d937dbb48e89115e93b"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 2 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": []
+}

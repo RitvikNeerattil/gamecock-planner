@@ -1,0 +1,237 @@
+"""Major maps: reading the tables, matching them to programs and comparing the sources."""
+
+import pytest
+from gamecock.domain.catalog import Program
+from helpers import BULLETIN, course, hours, page, response, table
+
+from pipeline.crosscheck import compare_maps, confirmed_courses, manual_rules
+from pipeline.discover import MapLink
+from pipeline.maps import (
+    NamedMap,
+    parse_bulletin_maps,
+    parse_map_tables,
+    parse_pdf_map,
+    requirement_codes,
+    with_labs,
+)
+from pipeline.matching import match_maps, pair_titles, split_title
+from pipeline.programs import named_courses, parse_program
+
+PDF = "https://sc.edu/major_maps/2026-2027/2026_demo.pdf"
+HEADER = ["Course Subject and Title", "Hours", "Min. Grade", "Code", "Notes"]
+
+
+def pdf_map(*rows, title="", url=PDF, summary=None):
+    """A map with one term per ``Semester`` row."""
+    tables = [[HEADER, *(list(row) + [""] * (5 - len(row)) for row in rows)]]
+    if summary:
+        tables.append(
+            [
+                [
+                    "Minimum Total",
+                    "Minimum Major",
+                    "College & Program",
+                    "Core",
+                    "Institutional GPA",
+                ],
+                [*summary, "2.00"],
+            ]
+        )
+    source = response(url, title or "map").source(kind="major_map")
+    return NamedMap(title=title, evidence=parse_map_tables(tables, source))
+
+
+class TestTables:
+    def test_cells_are_told_apart_by_what_they_hold(self):
+        found = pdf_map(
+            ["Semester One (7 Credit Hours)"],
+            ["!", "MATH 141 - Calculus I", "4", "C", "PR", "Fall only"],
+            ["CC-CMS/INF course", "3", "", "CC-CMS/INF"],
+        ).evidence
+        first, second = found.terms[0].items
+        assert (first.courses, first.min_grade, first.critical) == (("MATH 141",), "C", True)
+        assert first.seasons == ("fall",)
+        assert (second.courses, second.outcome) == ((), None)
+        assert found.rows[1].requirement_codes == ("CC-CMS", "CC-INF")
+        assert found.rows[1].suggested
+        assert found.terms[0].published_hours == hours(7)
+
+    def test_a_conditional_grade_is_not_a_minimum(self):
+        found = pdf_map(["Semester One"], ["PSYC 101", "3", "B (PSYC)", "PR"])
+        assert found.evidence.terms[0].items[0].min_grade is None
+
+    def test_what_cannot_be_read_stops_the_map(self):
+        with pytest.raises(ValueError, match="Unreadable major map row"):
+            pdf_map(["Semester One"], ["MATH 141", "", "C", "PR"])
+        with pytest.raises(ValueError, match="printed twice"):
+            pdf_map(["Semester One"], ["MATH 141", "4"], ["Semester One"], ["MATH 142", "4"])
+        with pytest.raises(ValueError, match="No semester tables"):
+            pdf_map(["MATH 141", "4"])
+        with pytest.raises(ValueError, match="Expected a major-map PDF"):
+            parse_pdf_map(response(PDF, "<html></html>"), year="2026-2027")
+
+    @pytest.mark.parametrize(
+        ("cell", "codes"),
+        [("CC-CMW/INF", ("CC-CMW", "CC-INF")), ("PR/CC (GFL)", ("PR", "CC-GFL")), ("MR", ("MR",))],
+    )
+    def test_requirement_codes(self, cell, codes):
+        assert requirement_codes(cell) == codes
+
+    def test_the_bulletin_tab_has_one_map_for_each_heading(self):
+        def grid(code):
+            return (
+                '<table class="sc_plangrid"><tbody><tr>'
+                f'<td class="codecol">{code} - Title</td><td class="hourscol">3</td>'
+                "</tr></tbody></table>"
+            )
+
+        tab = f"<h2>Major Map</h2>{grid('ENGL 101')}<h3>Data Concentration</h3>{grid('MATH 141')}"
+        found = parse_bulletin_maps(
+            response(BULLETIN, f'<div id="majormaptextcontainer">{tab}</div>')
+        )
+        assert [(m.title, m.evidence.terms[0].items[0].courses) for m in found] == [
+            ("", ("ENGL 101",)),
+            ("Data Concentration", ("MATH 141",)),
+        ]
+        assert parse_bulletin_maps(response(BULLETIN, "<p>No map</p>")) == ()
+
+
+LABS = {c.code: c for c in (course("CHEM 111", 3, companion="CHEM 111L"), course("CHEM 111L", 1))}
+
+
+class TestLabs:
+    def split(self, *rows, named=("CHEM 111", "CHEM 111L")):
+        (found,) = with_labs((pdf_map(["Semester One"], *rows),), LABS, frozenset(named))
+        return [(i.courses, i.hours.min) for t in found.evidence.terms for i in t.items]
+
+    def test_a_lecture_printed_with_the_hours_of_its_lab(self):
+        assert self.split(["CHEM 111", "4", "C"], ["MATH 141", "4"]) == [
+            (("CHEM 111",), 3),
+            (("MATH 141",), 4),
+            (("CHEM 111L",), 1),
+        ]
+
+    def test_other_slots_stay_as_printed(self):
+        assert self.split(["CHEM 111", "3"]) == [(("CHEM 111",), 3)]
+        assert self.split(["CHEM 111", "5"]) == [(("CHEM 111",), 5)]
+        assert self.split(["CHEM 111", "4"], named=("CHEM 111",)) == [(("CHEM 111",), 4)]
+        assert len(self.split(["CHEM 111", "4"], ["CHEM 111L", "1"])) == 2
+
+
+class TestMatching:
+    @staticmethod
+    def links(*titles, degree="B.S."):
+        return [
+            MapLink("2026-2027", f"{PDF}?{i}", title, degree=degree)
+            for i, title in enumerate(titles)
+        ]
+
+    def test_the_general_map_comes_first(self):
+        links = self.links("Physics: Biomedical Physics", "Physics", "Chemistry")
+        found = match_maps(links, "physics-bs")
+        assert [m.concentration for m in found] == ["", "Biomedical Physics"]
+        assert match_maps(links, "biology-bs") == ()
+
+    def test_two_maps_for_the_same_thing_are_an_error(self):
+        with pytest.raises(ValueError, match="Several maps match"):
+            match_maps(self.links("Physics", "Physics"), "physics-bs")
+
+    @pytest.mark.parametrize(
+        ("title", "expected"),
+        [
+            ("Statistics: [major with no concentration]", ("Statistics", "")),
+            ("Music: Jazz Studies", ("Music", "Jazz Studies")),
+            ("History", ("History", "")),
+        ],
+    )
+    def test_titles(self, title, expected):
+        assert split_title(title) == expected
+
+    def test_concentrations_pair_by_their_words(self):
+        tabs = ("Physics, B.S.", "Physics, B.S. Biomedical Physics Concentration")
+        assert pair_titles("Physics, B.S.", tabs, ("", "Biomedical Physics")) == ((0, 0), (1, 1))
+        assert pair_titles("Art, B.A.", ("Clay",), ("Ceramics",)) == ((0, 0),)
+
+
+BODY = """
+    ## 1. Carolina Core (3 hours)
+    # AIU - Aesthetic and Interpretive Understanding
+    CC-AIU course(s) | 3
+    ## 4. Major Requirements (7 hours)
+    MATH 141 | 4
+    MATH 241 | 3
+"""
+COURSES = {c.code: c for c in (course("MATH 141", 4), course("MATH 241", 3), course("ARTS 101", 3))}
+
+
+class TestComparison:
+    def compare(self, *maps, tabs=(), body=BODY, total="10"):
+        response_ = page(body, total=total)
+        program, evidence = parse_program(response_, year="2026-2027")
+        found = compare_maps(program, evidence, maps, COURSES, tabs, named=named_courses(response_))
+        assert all(item.status == "open" and len(set(item.source_ids)) >= 2 for item in found)
+        return {item.kind: item.detail for item in found}
+
+    AGREES = (
+        ["Semester One"],
+        ["MATH 141", "4", "", "MR"],
+        ["CC-AIU course", "3", "", "CC-AIU"],
+        ["Semester Two"],
+        ["MATH 241", "3", "", "MR"],
+    )
+
+    def test_sources_that_agree(self):
+        entry = pdf_map(*self.AGREES, summary=["10", "7", "0", "3"])
+        assert self.compare(entry) == {}
+        program = parse_program(page(BODY, total="10"), year="2026-2027")[0]
+        assert confirmed_courses(program, (entry,)) == (2, 2)
+        assert manual_rules(program) == 0
+        assert self.compare() == {}
+
+    def test_a_course_in_one_source_only(self):
+        assert self.compare(pdf_map(*self.AGREES[:3])) == {
+            "course": "Required in the bulletin but not named in the major map: MATH 241."
+        }
+        assert self.compare(pdf_map(*self.AGREES, ["STAT 509", "3"])) == {
+            "course": "Named in the major map but not in the bulletin's requirements: STAT 509."
+        }
+
+    def test_grades_and_hours(self):
+        rows = [list(row) for row in self.AGREES]
+        rows[1][2] = "C"
+        rows[4][1] = "4"
+        assert self.compare(pdf_map(*rows)) == {
+            "grade": "Minimum grade none in the bulletin's requirements and C in the major map: "
+            "MATH 141.",
+            "hours": "Credit hours in the bulletin and in the major map: MATH 241 (3 against 4).",
+        }
+
+    def test_a_difference_needs_every_concentration_to_show_it(self):
+        other = pdf_map(["Semester One"], ["MATH 141", "4", "C"], title="Data", url=PDF + "?2")
+        assert "grade" not in self.compare(pdf_map(*self.AGREES), other)
+        assert "course" not in self.compare(pdf_map(*self.AGREES), other)
+
+    @pytest.mark.parametrize(
+        ("summary", "kinds"),
+        [
+            (["120", "7", "0", "3"], set()),
+            (["122", "7", "0", "3"], {"total"}),
+            (["120", "9", "0", "3"], {"hours"}),
+        ],
+    )
+    def test_a_plan_inside_the_published_range_is_no_conflict(self, summary, kinds):
+        entry = pdf_map(*self.AGREES, summary=summary)
+        printed = "<table class='tbl_summary'><tr><td>4. Major Requirements</td><td>7</td></tr>"
+        body = f"{printed}</table>{table(BODY)}"
+        assert set(self.compare(entry, total="120-126", body=body)) == kinds
+
+    def test_the_bulletins_own_copy_of_the_map(self):
+        tab = pdf_map(["Semester One"], ["MATH 141", "4"], ["MATH 241", "3"], url=BULLETIN)
+        detail = self.compare(pdf_map(*self.AGREES), tabs=(tab,))["term"]
+        assert detail.startswith("The bulletin's own map differs from the major map.")
+        assert "MATH 241 (1 against 2)" in detail
+
+
+def test_the_model_is_strict_about_programs():
+    program = parse_program(page(BODY, total="10"), year="2026-2027")[0]
+    assert Program.model_validate(program.model_dump()) == program

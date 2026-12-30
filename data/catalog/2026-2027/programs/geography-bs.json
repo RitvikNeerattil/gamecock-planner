@@ -1,0 +1,2923 @@
+{
+  "id": "geography-bs",
+  "year": "2026-2027",
+  "kind": "major",
+  "title": "Geography, B.S.",
+  "degree": "B.S.",
+  "college": "McCausland College of Arts and Sciences",
+  "total_hours": {
+    "min": 120.0,
+    "max": 120.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "hours": {
+        "min": 32.0,
+        "max": 44.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-2c2a6382f2b04c8e0bfd124361e3d8d28cc1056c4cca40002d4f161f96e3eeb4"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "cmw-effective-engaged-and-persuasive-communication-written",
+          "label": "CMW - Effective, Engaged, and Persuasive Communication: Written",
+          "component": "carolina_core",
+          "core_area": "CMW",
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-cmw",
+              "label": "Core CMW",
+              "hours": {
+                "min": 6.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 6.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "CMW"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "arp-analytical-reasoning-and-problem-solving",
+          "label": "ARP - Analytical Reasoning and Problem Solving",
+          "component": "carolina_core",
+          "core_area": "ARP",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "choose-course",
+              "label": "Choose a course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "math-122",
+                  "label": "MATH 122",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MATH 122"
+                },
+                {
+                  "id": "math-141",
+                  "label": "MATH 141",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MATH 141"
+                }
+              ]
+            },
+            {
+              "id": "choose-course.2",
+              "label": "Choose a course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "math-142",
+                  "label": "MATH 142",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MATH 142"
+                },
+                {
+                  "id": "math-170",
+                  "label": "MATH 170",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MATH 170"
+                },
+                {
+                  "id": "math-172",
+                  "label": "MATH 172",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "MATH 172"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sci-scientific-literacy",
+          "label": "SCI - Scientific Literacy",
+          "component": "carolina_core",
+          "core_area": "SCI",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "lab-science",
+              "label": "Laboratory science",
+              "hours": {
+                "min": 8.0,
+                "max": 8.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 2,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "SCI"
+                ],
+                "match": "any",
+                "course_hours": {
+                  "min": 4.0,
+                  "max": 4.0
+                },
+                "bundle_companions": true,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "gfl-global-citizenship-and-multicultural-understanding-foreign-language",
+          "label": "GFL - Global Citizenship and Multicultural Understanding: Foreign Language",
+          "component": "carolina_core",
+          "core_area": "GFL",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "foreign-language-path",
+              "label": "Foreign language proficiency",
+              "hours": {
+                "min": 0.0,
+                "max": 6.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "language-placement",
+                  "label": "Language placement",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "attest",
+                  "prompt": "Did a placement or exit test show the language level your program asks for?"
+                },
+                {
+                  "id": "language-course",
+                  "label": "Language course 122 or later",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [
+                      "ARAB 122",
+                      "CHIN 122",
+                      "FREN 122",
+                      "GERM 122",
+                      "GREK 122",
+                      "ITAL 122",
+                      "JAPA 122",
+                      "LATN 122",
+                      "PORT 122",
+                      "RUSS 122",
+                      "SPAN 122"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ghs-global-citizenship-and-multicultural-understanding-historical-thinking",
+          "label": "GHS - Global Citizenship and Multicultural Understanding: Historical Thinking",
+          "component": "carolina_core",
+          "core_area": "GHS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-ghs",
+              "label": "Core GHS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "GHS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "gss-global-citizenship-and-multicultural-understanding-social-sciences",
+          "label": "GSS - Global Citizenship and Multicultural Understanding: Social Sciences",
+          "component": "carolina_core",
+          "core_area": "GSS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-gss",
+              "label": "Core GSS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "GSS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "aiu-aesthetic-and-interpretive-understanding",
+          "label": "AIU - Aesthetic and Interpretive Understanding",
+          "component": "carolina_core",
+          "core_area": "AIU",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-aiu",
+              "label": "Core AIU",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "AIU"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "cms-effective-engaged-and-persuasive-communication-spoken-component",
+          "label": "CMS - Effective, Engaged, and Persuasive Communication: Spoken Component",
+          "component": "carolina_core",
+          "core_area": "CMS",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-cms",
+              "label": "Core CMS",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "CMS"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "inf-information-literacy",
+          "label": "INF - Information Literacy",
+          "component": "carolina_core",
+          "core_area": "INF",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-inf",
+              "label": "Core INF",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "INF"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "vsr-values-ethics-and-social-responsibility",
+          "label": "VSR - Values, Ethics, and Social Responsibility",
+          "component": "carolina_core",
+          "core_area": "VSR",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "core-vsr",
+              "label": "Core VSR",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [],
+                "ranges": [],
+                "outcomes": [
+                  "VSR"
+                ],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            },
+            {
+              "id": "course-options",
+              "label": "Course options",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "geog-103",
+                  "label": "GEOG 103",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GEOG 103"
+                },
+                {
+                  "id": "geog-121",
+                  "label": "GEOG 121",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GEOG 121"
+                },
+                {
+                  "id": "geog-201",
+                  "label": "GEOG 201",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GEOG 201"
+                },
+                {
+                  "id": "geog-202",
+                  "label": "GEOG 202",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GEOG 202"
+                },
+                {
+                  "id": "geog-210",
+                  "label": "GEOG 210",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GEOG 210"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "college-requirements",
+      "label": "College Requirements",
+      "component": "college",
+      "hours": {
+        "min": 15.0,
+        "max": 18.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-2c2a6382f2b04c8e0bfd124361e3d8d28cc1056c4cca40002d4f161f96e3eeb4"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "foreign-language",
+          "label": "Foreign Language",
+          "component": "college",
+          "hours": {
+            "min": 0.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "foreign-language-path.2",
+              "label": "Foreign language proficiency",
+              "hours": {
+                "min": 0.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": true,
+              "fallback": false,
+              "source_ids": [],
+              "type": "any",
+              "n": 1,
+              "children": [
+                {
+                  "id": "language-placement.2",
+                  "label": "Language placement",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "attest",
+                  "prompt": "Did a placement or exit test show the language level your program asks for?"
+                },
+                {
+                  "id": "language-course.2",
+                  "label": "Language course 122 or later",
+                  "optional": false,
+                  "co_satisfy": true,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [
+                      "ARAB 122",
+                      "CHIN 122",
+                      "FREN 122",
+                      "GERM 122",
+                      "GREK 122",
+                      "ITAL 122",
+                      "JAPA 122",
+                      "LATN 122",
+                      "PORT 122",
+                      "RUSS 122",
+                      "SPAN 122"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "analytical-reasoning",
+          "label": "Analytical Reasoning",
+          "component": "college",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "stat-201",
+              "label": "STAT 201",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 201"
+            },
+            {
+              "id": "csce-102",
+              "label": "CSCE 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CSCE 102"
+            }
+          ]
+        },
+        {
+          "id": "history",
+          "label": "History",
+          "component": "college",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "history-course",
+              "label": "U.S. or non-U.S. history course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-2c2a6382f2b04c8e0bfd124361e3d8d28cc1056c4cca40002d4f161f96e3eeb4",
+                "source-125938d20bb8830eb6a71b6351b49cd273b54f1b793f16163afa012b58329437"
+              ],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [
+                  "ARTH 107",
+                  "FAME 300",
+                  "GERM 280",
+                  "HIST 101",
+                  "HIST 102",
+                  "HIST 103",
+                  "HIST 104",
+                  "HIST 105",
+                  "HIST 106",
+                  "HIST 108",
+                  "HIST 109",
+                  "HIST 110",
+                  "HIST 111",
+                  "HIST 112",
+                  "HIST 201",
+                  "HIST 214",
+                  "JSTU 101",
+                  "SOST 201",
+                  "SOST 202"
+                ],
+                "ranges": [],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            },
+            {
+              "id": "history-mix",
+              "label": "One U.S. and one non-U.S. history course",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "attest",
+              "prompt": "Of your Carolina Core history course and this one, is one U.S. history and the other non-U.S. history?"
+            }
+          ]
+        },
+        {
+          "id": "social-science",
+          "label": "Social Science",
+          "component": "college",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "social-science-courses",
+              "label": "Social Science Courses",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-2c2a6382f2b04c8e0bfd124361e3d8d28cc1056c4cca40002d4f161f96e3eeb4",
+                "source-3fb8c5529733a4b01bf56a10bbc221fb5f0f3621d103ee7749c8ba01e8f773af"
+              ],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [
+                  "AFAM 201",
+                  "LASP 301",
+                  "LASP 311",
+                  "LASP 315",
+                  "LASP 322",
+                  "LASP 325",
+                  "LASP 351",
+                  "LASP 398",
+                  "LASP 425",
+                  "LASP 451",
+                  "LING 101",
+                  "LING 300",
+                  "LING 340",
+                  "LING 405",
+                  "LING 442",
+                  "LING 505",
+                  "LING 540",
+                  "LING 541",
+                  "LING 542",
+                  "LING 543",
+                  "LING 545",
+                  "LING 567",
+                  "LING 570",
+                  "LING 600",
+                  "RELG 101",
+                  "SOST 298",
+                  "SOST 299",
+                  "SOST 301",
+                  "SOST 302",
+                  "SOST 305",
+                  "SOST 405",
+                  "WGST 112",
+                  "WGST 210",
+                  "WGST 300",
+                  "WGST 301",
+                  "WGST 304",
+                  "WGST 305",
+                  "WGST 307",
+                  "WGST 308",
+                  "WGST 310",
+                  "WGST 351",
+                  "WGST 352",
+                  "WGST 381",
+                  "WGST 430",
+                  "WGST 454",
+                  "WGST 525",
+                  "WGST 554",
+                  "WGST 555"
+                ],
+                "ranges": [
+                  {
+                    "subject": "ANTH",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "COLA",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "CRJU",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "CYBR",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ECON",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "GEOG",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "GLST",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "POLI",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "PSYC",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "SOCY",
+                    "min_number": 101,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [
+                  "ANTH 161",
+                  "CRJU 202",
+                  "CRJU 399",
+                  "CRJU 494",
+                  "CYBR 399",
+                  "CYBR 498",
+                  "CYBR 499",
+                  "GEOG 105",
+                  "GEOG 201",
+                  "GEOG 202",
+                  "GLST 107",
+                  "GLST 220",
+                  "GLST 308",
+                  "GLST 369",
+                  "GLST 370",
+                  "GLST 378",
+                  "GLST 401",
+                  "GLST 490",
+                  "PSYC 120",
+                  "PSYC 220",
+                  "PSYC 221",
+                  "PSYC 226",
+                  "PSYC 227",
+                  "PSYC 228",
+                  "SOCY 220"
+                ],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "fine-arts-or-humanities",
+          "label": "Fine Arts or Humanities",
+          "component": "college",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "fine-arts-humanities-courses",
+              "label": "Fine Arts/Humanities Courses",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-2c2a6382f2b04c8e0bfd124361e3d8d28cc1056c4cca40002d4f161f96e3eeb4",
+                "source-fed5cadcfee41ccba6e3095fa05d8b40cf307e855fd240890de0279ea9229bf4"
+              ],
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [
+                  "GLST 220",
+                  "GLST 308",
+                  "GLST 369",
+                  "GLST 370",
+                  "GLST 378",
+                  "LASP 201",
+                  "LASP 301",
+                  "LASP 341",
+                  "LASP 342",
+                  "LASP 361",
+                  "LASP 371",
+                  "LASP 398",
+                  "LASP 441",
+                  "LASP 442",
+                  "LASP 471",
+                  "LASP 501",
+                  "LASP 541",
+                  "LING 301",
+                  "LING 405",
+                  "LING 421",
+                  "LING 431",
+                  "LING 440",
+                  "LING 442",
+                  "LING 502",
+                  "LING 503",
+                  "LING 504",
+                  "LING 505",
+                  "LING 512",
+                  "LING 514",
+                  "LING 530",
+                  "LING 540",
+                  "LING 565",
+                  "LING 600",
+                  "LING 627",
+                  "LING 650",
+                  "SOST 298",
+                  "SOST 299",
+                  "SOST 301",
+                  "SOST 302",
+                  "SOST 305",
+                  "SOST 405",
+                  "WGST 307",
+                  "WGST 308",
+                  "WGST 320",
+                  "WGST 321",
+                  "WGST 376",
+                  "WGST 379",
+                  "WGST 437",
+                  "WGST 464",
+                  "WGST 485",
+                  "WGST 535"
+                ],
+                "ranges": [
+                  {
+                    "subject": "AFAM",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ARAB",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ARTE",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ARTH",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ARTS",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "CHIN",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "CLAS",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "CPLT",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "DANC",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ENGL",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "EURO",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "FAMS",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "FREN",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "GERM",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "GREK",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "HIST",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "ITAL",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "JAPA",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "LATN",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "MART",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "MUSC",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "PHIL",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "PORT",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "RELG",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "RUSS",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "SPAN",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "SPCH",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "THEA",
+                    "min_number": 101,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [
+                  "AFAM 201",
+                  "AFAM 330",
+                  "AFAM 353",
+                  "AFAM 355",
+                  "AFAM 364",
+                  "AFAM 366",
+                  "AFAM 402",
+                  "AFAM 580",
+                  "ARAB 315",
+                  "ARTE 565",
+                  "ARTE 595",
+                  "CHIN 315",
+                  "DANC 102",
+                  "DANC 111",
+                  "DANC 112",
+                  "DANC 170",
+                  "DANC 171",
+                  "DANC 177",
+                  "DANC 178",
+                  "DANC 202A",
+                  "DANC 202B",
+                  "DANC 204",
+                  "DANC 212A",
+                  "DANC 212B",
+                  "DANC 270",
+                  "DANC 277",
+                  "DANC 278",
+                  "DANC 302",
+                  "DANC 303",
+                  "DANC 304",
+                  "DANC 307",
+                  "DANC 312",
+                  "DANC 376",
+                  "DANC 378",
+                  "DANC 402",
+                  "DANC 412",
+                  "DANC 440",
+                  "DANC 471",
+                  "DANC 480",
+                  "DANC 490",
+                  "DANC 500",
+                  "DANC 573",
+                  "DANC 577",
+                  "FREN 315",
+                  "GERM 315",
+                  "GREK 315",
+                  "ITAL 315",
+                  "JAPA 315",
+                  "LATN 315",
+                  "MUSC 100",
+                  "MUSC 100A",
+                  "MUSC 100L",
+                  "MUSC 102",
+                  "MUSC 110L",
+                  "MUSC 117",
+                  "MUSC 118",
+                  "MUSC 120",
+                  "MUSC 125",
+                  "MUSC 129",
+                  "MUSC 130",
+                  "MUSC 130D",
+                  "MUSC 130E",
+                  "MUSC 130F",
+                  "MUSC 130G",
+                  "MUSC 130H",
+                  "MUSC 130K",
+                  "MUSC 130L",
+                  "MUSC 130O",
+                  "MUSC 130P",
+                  "MUSC 130Q",
+                  "MUSC 130U",
+                  "MUSC 130X",
+                  "MUSC 130Y",
+                  "MUSC 134",
+                  "MUSC 135B",
+                  "MUSC 135C",
+                  "MUSC 150",
+                  "MUSC 151",
+                  "MUSC 152",
+                  "MUSC 210",
+                  "MUSC 217",
+                  "MUSC 218",
+                  "MUSC 268",
+                  "MUSC 269",
+                  "MUSC 399",
+                  "MUSC 400",
+                  "MUSC 401",
+                  "MUSC 402",
+                  "MUSC 576L",
+                  "PHIL 111",
+                  "PHIL 114",
+                  "PHIL 115",
+                  "PHIL 511",
+                  "PORT 315",
+                  "RELG 101",
+                  "RUSS 315",
+                  "SPAN 315",
+                  "THEA 120",
+                  "THEA 121",
+                  "THEA 122",
+                  "THEA 123",
+                  "THEA 221"
+                ],
+                "exclude_ranges": [
+                  {
+                    "subject": "ARAB",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "CHIN",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "FREN",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "GERM",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "GREK",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "ITAL",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "JAPA",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "LATN",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "PORT",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "RUSS",
+                    "min_number": 100,
+                    "max_number": 199
+                  },
+                  {
+                    "subject": "SPAN",
+                    "min_number": 100,
+                    "max_number": 199
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "program-requirements",
+      "label": "Program Requirements",
+      "component": "program",
+      "hours": {
+        "min": 33.0,
+        "max": 49.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-2c2a6382f2b04c8e0bfd124361e3d8d28cc1056c4cca40002d4f161f96e3eeb4"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "cognate-or-minor",
+          "label": "Cognate or Minor",
+          "component": "program",
+          "hours": {
+            "min": 12.0,
+            "max": 18.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "Your advisor confirms the plan for this block."
+        },
+        {
+          "id": "electives",
+          "label": "Electives",
+          "component": "program",
+          "hours": {
+            "min": 15.0,
+            "max": 37.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "free-electives",
+              "label": "Free electives",
+              "component": "elective",
+              "hours": {
+                "min": 15.0,
+                "max": 37.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "credits",
+              "required_hours": 15.0,
+              "fill_to_total": true,
+              "filter": {
+                "courses": [],
+                "ranges": [
+                  {
+                    "min_number": 101,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "major-requirements",
+      "label": "Major Requirements",
+      "component": "major",
+      "hours": {
+        "min": 24.0,
+        "max": 25.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-2c2a6382f2b04c8e0bfd124361e3d8d28cc1056c4cca40002d4f161f96e3eeb4"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "choose-one",
+          "label": "Choose one version",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "general-geography-concentration",
+              "label": "General Geography Concentration",
+              "component": "major",
+              "hours": {
+                "min": 24.0,
+                "max": 24.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "geog-495",
+                  "label": "GEOG 495",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GEOG 495"
+                },
+                {
+                  "id": "course-options.2",
+                  "label": "Course options",
+                  "hours": {
+                    "min": 15.0,
+                    "max": 15.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 15.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [
+                      "GEOG 263",
+                      "GEOG 285",
+                      "GEOG 310",
+                      "GEOG 311",
+                      "GEOG 312",
+                      "GEOG 313",
+                      "GEOG 321",
+                      "GEOG 324",
+                      "GEOG 330",
+                      "GEOG 341",
+                      "GEOG 343",
+                      "GEOG 344",
+                      "GEOG 345",
+                      "GEOG 346",
+                      "GEOG 347",
+                      "GEOG 348",
+                      "GEOG 349",
+                      "GEOG 360",
+                      "GEOG 365",
+                      "GEOG 370",
+                      "GEOG 371",
+                      "GEOG 510",
+                      "GEOG 511",
+                      "GEOG 512",
+                      "GEOG 515",
+                      "GEOG 516",
+                      "GEOG 521",
+                      "GEOG 525",
+                      "GEOG 530",
+                      "GEOG 531",
+                      "GEOG 535",
+                      "GEOG 541",
+                      "GEOG 542",
+                      "GEOG 544",
+                      "GEOG 545",
+                      "GEOG 546",
+                      "GEOG 547",
+                      "GEOG 549",
+                      "GEOG 551",
+                      "GEOG 552",
+                      "GEOG 554",
+                      "GEOG 556",
+                      "GEOG 561",
+                      "GEOG 562",
+                      "GEOG 563",
+                      "GEOG 564",
+                      "GEOG 565",
+                      "GEOG 566",
+                      "GEOG 567",
+                      "GEOG 568",
+                      "GEOG 569",
+                      "GEOG 570",
+                      "GEOG 571",
+                      "GEOG 573",
+                      "GEOG 581",
+                      "GEOG 590"
+                    ],
+                    "ranges": [],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "hours-not-listed",
+                  "label": "Hours not listed",
+                  "hours": {
+                    "min": 6.0,
+                    "max": 6.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin asks for more hours here than the courses it lists."
+                },
+                {
+                  "id": "approval-needed",
+                  "label": "Approval needed",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                }
+              ]
+            },
+            {
+              "id": "geographic-information-science-concentration",
+              "label": "Geographic Information Science Concentration",
+              "component": "major",
+              "hours": {
+                "min": 24.0,
+                "max": 25.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "geog-263.2",
+                  "label": "GEOG 263",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GEOG 263"
+                },
+                {
+                  "id": "course-options.3",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 2,
+                  "children": [
+                    {
+                      "id": "geog-341.2",
+                      "label": "GEOG 341",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 341"
+                    },
+                    {
+                      "id": "geog-345.2",
+                      "label": "GEOG 345",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 345"
+                    },
+                    {
+                      "id": "geog-531.2",
+                      "label": "GEOG 531",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 531"
+                    }
+                  ]
+                },
+                {
+                  "id": "course-options.4",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 3,
+                  "children": [
+                    {
+                      "id": "geog-285.2",
+                      "label": "GEOG 285",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 285"
+                    },
+                    {
+                      "id": "geog-341.3",
+                      "label": "GEOG 341",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 341"
+                    },
+                    {
+                      "id": "geog-345.3",
+                      "label": "GEOG 345",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 345"
+                    },
+                    {
+                      "id": "geog-349.2",
+                      "label": "GEOG 349",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 349"
+                    },
+                    {
+                      "id": "geog-531.3",
+                      "label": "GEOG 531",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 531"
+                    },
+                    {
+                      "id": "geog-535.2",
+                      "label": "GEOG 535",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 535"
+                    },
+                    {
+                      "id": "geog-541.2",
+                      "label": "GEOG 541",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 541"
+                    },
+                    {
+                      "id": "geog-542.2",
+                      "label": "GEOG 542",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 542"
+                    },
+                    {
+                      "id": "geog-551.2",
+                      "label": "GEOG 551",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 551"
+                    },
+                    {
+                      "id": "geog-552.2",
+                      "label": "GEOG 552",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 552"
+                    },
+                    {
+                      "id": "geog-554.2",
+                      "label": "GEOG 554",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 554"
+                    },
+                    {
+                      "id": "geog-556.2",
+                      "label": "GEOG 556",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 556"
+                    },
+                    {
+                      "id": "geog-562.2",
+                      "label": "GEOG 562",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 562"
+                    },
+                    {
+                      "id": "geog-563.2",
+                      "label": "GEOG 563",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 563"
+                    },
+                    {
+                      "id": "geog-564.2",
+                      "label": "GEOG 564",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 564"
+                    },
+                    {
+                      "id": "geog-565.2",
+                      "label": "GEOG 565",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 565"
+                    }
+                  ]
+                },
+                {
+                  "id": "geog-495.2",
+                  "label": "GEOG 495",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GEOG 495"
+                },
+                {
+                  "id": "course-options.5",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "Choice count or filters require advisor review."
+                },
+                {
+                  "id": "published-condition",
+                  "label": "Published condition",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin sets a condition here that an advisor must check."
+                }
+              ]
+            },
+            {
+              "id": "physical-environmental-geography-concentration",
+              "label": "Physical/Environmental Geography Concentration",
+              "component": "major",
+              "hours": {
+                "min": 24.0,
+                "max": 24.0
+              },
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "geog-495.3",
+                  "label": "GEOG 495",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GEOG 495"
+                },
+                {
+                  "id": "course-options.6",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "geog-263.3",
+                      "label": "GEOG 263",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 263"
+                    },
+                    {
+                      "id": "geog-341.4",
+                      "label": "GEOG 341",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 341"
+                    },
+                    {
+                      "id": "geog-345.4",
+                      "label": "GEOG 345",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 345"
+                    },
+                    {
+                      "id": "geog-551.3",
+                      "label": "GEOG 551",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 551"
+                    }
+                  ]
+                },
+                {
+                  "id": "course-options.7",
+                  "label": "Course options",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 5,
+                  "children": [
+                    {
+                      "id": "geog-330.3",
+                      "label": "GEOG 330",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 330"
+                    },
+                    {
+                      "id": "geog-343.3",
+                      "label": "GEOG 343",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 343"
+                    },
+                    {
+                      "id": "geog-346.3",
+                      "label": "GEOG 346",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 346"
+                    },
+                    {
+                      "id": "geog-347.3",
+                      "label": "GEOG 347",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 347"
+                    },
+                    {
+                      "id": "geog-348.3",
+                      "label": "GEOG 348",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 348"
+                    },
+                    {
+                      "id": "geog-360.3",
+                      "label": "GEOG 360",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 360"
+                    },
+                    {
+                      "id": "geog-365.3",
+                      "label": "GEOG 365",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 365"
+                    },
+                    {
+                      "id": "geog-370.3",
+                      "label": "GEOG 370",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 370"
+                    },
+                    {
+                      "id": "geog-371.3",
+                      "label": "GEOG 371",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 371"
+                    },
+                    {
+                      "id": "geog-516.3",
+                      "label": "GEOG 516",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 516"
+                    },
+                    {
+                      "id": "geog-530.3",
+                      "label": "GEOG 530",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 530"
+                    },
+                    {
+                      "id": "geog-535.4",
+                      "label": "GEOG 535",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 535"
+                    },
+                    {
+                      "id": "geog-545.3",
+                      "label": "GEOG 545",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 545"
+                    },
+                    {
+                      "id": "geog-546.3",
+                      "label": "GEOG 546",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 546"
+                    },
+                    {
+                      "id": "geog-547.3",
+                      "label": "GEOG 547",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 547"
+                    },
+                    {
+                      "id": "geog-549.3",
+                      "label": "GEOG 549",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 549"
+                    },
+                    {
+                      "id": "geog-566.3",
+                      "label": "GEOG 566",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 566"
+                    },
+                    {
+                      "id": "geog-567.3",
+                      "label": "GEOG 567",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 567"
+                    },
+                    {
+                      "id": "geog-568.3",
+                      "label": "GEOG 568",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 568"
+                    },
+                    {
+                      "id": "geog-569.3",
+                      "label": "GEOG 569",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 569"
+                    },
+                    {
+                      "id": "geog-570.3",
+                      "label": "GEOG 570",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 570"
+                    },
+                    {
+                      "id": "geog-571.3",
+                      "label": "GEOG 571",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 571"
+                    },
+                    {
+                      "id": "geog-573.3",
+                      "label": "GEOG 573",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 573"
+                    },
+                    {
+                      "id": "geog-590.3",
+                      "label": "GEOG 590",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOG 590"
+                    }
+                  ]
+                },
+                {
+                  "id": "hours-not-listed.2",
+                  "label": "Hours not listed",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The bulletin asks for more hours here than the courses it lists."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "published-condition.2",
+          "label": "Published condition",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        },
+        {
+          "id": "limit-on-the-selection",
+          "label": "Limit on the selection",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The bulletin sets a condition here that an advisor must check."
+        }
+      ]
+    },
+    {
+      "id": "b-s-with-distinction-in-geography",
+      "label": "B.S. with Distinction in Geography",
+      "component": "major",
+      "hours": {
+        "min": 36.0,
+        "max": 36.0
+      },
+      "optional": true,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-2c2a6382f2b04c8e0bfd124361e3d8d28cc1056c4cca40002d4f161f96e3eeb4"
+      ],
+      "type": "manual",
+      "reason": "Optional. See the bulletin for what it asks."
+    },
+    {
+      "id": "founding-documents",
+      "label": "Founding Documents",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-2c2a6382f2b04c8e0bfd124361e3d8d28cc1056c4cca40002d4f161f96e3eeb4",
+        "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3"
+      ],
+      "type": "credits",
+      "required_hours": 3.0,
+      "fill_to_total": false,
+      "filter": {
+        "courses": [
+          "AFAM 200",
+          "HIST 111",
+          "HIST 201",
+          "HIST 470",
+          "POLI 201",
+          "POLI 304",
+          "POLI 450",
+          "POLI 451",
+          "POLI 452",
+          "SCHC 327"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    },
+    {
+      "id": "integrative-course",
+      "label": "Integrative course",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": true,
+      "fallback": false,
+      "source_ids": [
+        "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e"
+      ],
+      "type": "count",
+      "n": 1,
+      "filter": {
+        "courses": [
+          "GEOG 495"
+        ],
+        "ranges": [],
+        "outcomes": [],
+        "match": "any",
+        "bundle_companions": false,
+        "exclude_courses": [],
+        "exclude_ranges": []
+      }
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.0,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [
+    {
+      "a": {
+        "component": "carolina_core",
+        "where": "this"
+      },
+      "b": {
+        "component": "minor",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-2c2a6382f2b04c8e0bfd124361e3d8d28cc1056c4cca40002d4f161f96e3eeb4"
+    },
+    {
+      "a": {
+        "component": "major",
+        "where": "this"
+      },
+      "b": {
+        "component": "minor",
+        "where": "others"
+      },
+      "max_courses": 0,
+      "note": "Published minor course-sharing restriction.",
+      "source_id": "source-2c2a6382f2b04c8e0bfd124361e3d8d28cc1056c4cca40002d4f161f96e3eeb4"
+    }
+  ],
+  "excluded_with": [],
+  "major_map": [
+    {
+      "index": 1,
+      "items": [
+        {
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 101"
+          ],
+          "outcome": "CMW",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MATH 122 or MATH 141",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [
+            "MATH 122",
+            "MATH 141"
+          ],
+          "outcome": "ARP",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Foreign Language or other Carolina Core Req.5",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "UNIV 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "UNIV 101"
+          ],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 2,
+      "items": [
+        {
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 102"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MATH 142 or MATH 170 or MATH 172",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [
+            "MATH 142",
+            "MATH 170",
+            "MATH 172"
+          ],
+          "outcome": "ARP",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "STAT 201",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "STAT 201"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Foreign Language or other Carolina Core Req.5",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 3,
+      "items": [
+        {
+          "label": "GEOG 103 or GEOG 121 or GEOG 201 or GEOG 202 or GEOG 210",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [
+            "GEOG 103",
+            "GEOG 121",
+            "GEOG 201",
+            "GEOG 202",
+            "GEOG 210"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "CSCE 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "CSCE 102"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Foreign language or Carolina Core Req.5",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "History",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 4,
+      "items": [
+        {
+          "label": "GEOG Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Cognate or Minor Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Humanities or Fine Arts",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Social Science",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 5,
+      "items": [
+        {
+          "label": "GEOG Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Cognate or Minor Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Cognate or Minor Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 6,
+      "items": [
+        {
+          "label": "GEOG Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "GEOG Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Cognate or Minor Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 7,
+      "items": [
+        {
+          "label": "GEOG 495",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "GEOG 495"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "GEOG Elective (200-level or above)",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Minor Course or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 8,
+      "items": [
+        {
+          "label": "GEOG Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "GEOG Elective (500-level or above)",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Minor Course or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 13.0,
+        "max": 15.0
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "source-2c2a6382f2b04c8e0bfd124361e3d8d28cc1056c4cca40002d4f161f96e3eeb4",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/geography/geography-bs/",
+      "retrieved_at": "2026-12-29T17:25:03.006250Z",
+      "sha256": "2d353a58a4f68024ca582b3fec78bebcfc71d67f65c3e3ca54f3f6c9662bcc2f"
+    },
+    {
+      "id": "source-cd957b8078a453c7a41b13a6f347bebc8682bef3ca8be06be79e14fe3ffef5a3",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/founding-document-courses/",
+      "retrieved_at": "2026-12-29T17:20:48.044642Z",
+      "sha256": "7f6cfbe5f7a99d92ab9591b19aa19b7dba054aed06a40a14b950d720c049869d"
+    },
+    {
+      "id": "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/carolina-core-courses/",
+      "retrieved_at": "2026-12-29T17:20:46.765919Z",
+      "sha256": "d340592c4f3c02133464902c0e75fd93af188dbca1beef19092c04045686db0a"
+    },
+    {
+      "id": "source-fed5cadcfee41ccba6e3095fa05d8b40cf307e855fd240890de0279ea9229bf4",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/courses-acceptable-fine-arts-humanities/",
+      "retrieved_at": "2026-12-29T17:24:17.370639Z",
+      "sha256": "db4ef3893ea25c0f446496bfd8305613e2ff7a91e3b7b509063cc889ed9c90f4"
+    },
+    {
+      "id": "source-3fb8c5529733a4b01bf56a10bbc221fb5f0f3621d103ee7749c8ba01e8f773af",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/courses-acceptable-social-science/",
+      "retrieved_at": "2026-12-29T17:24:19.930171Z",
+      "sha256": "a99c4a00e67b8d5d513e6fd42cf91c9533c259402fc40bbe070c11a675d7ad3f"
+    },
+    {
+      "id": "source-125938d20bb8830eb6a71b6351b49cd273b54f1b793f16163afa012b58329437",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/history-requirement/",
+      "retrieved_at": "2026-12-29T17:25:08.110806Z",
+      "sha256": "d4e758d0d5c14c3b051e602b967b54f3816b977b0f24b6a6bb975973f4214ac0"
+    },
+    {
+      "id": "source-7ded990b5673f842f6691996c9ec9b7ae3439732d1dc047714f78ed7535fe0e0",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_geog-bs_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:21.938073Z",
+      "sha256": "553d9aed01cf26fff20049ad2250813506e0d63553c7a289bbdcba273b16db58"
+    },
+    {
+      "id": "source-ee6fae53caacc7785f6e5019bb3aea3a686df96fd0f412de53608de818393341",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_geog-bs_gisc_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:20.795372Z",
+      "sha256": "c6a6ff255031115a59ee183b25727a25d3a9ef5a341995f3e3b2dcf3ce283556"
+    },
+    {
+      "id": "source-17a5fb8b9aafb86ae3e064d783dc21d1038f31fe22529bfa6fff23564fc68c81",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_geog-bs_phys-env_map.pdf",
+      "retrieved_at": "2026-12-29T17:46:23.100361Z",
+      "sha256": "14c92a8308327075b1ba963e738f5284a372c30af24ae4d92148b283d8800dfb"
+    },
+    {
+      "id": "source-4e5a25e5af6636378f50cbd4f58c1dcff04d77156029bb95b4ac2e87d99c9f44",
+      "kind": "bulletin",
+      "url": "https://academicbulletins.sc.edu/undergraduate/arts-sciences/",
+      "retrieved_at": "2026-12-29T17:23:51.495443Z",
+      "sha256": "7730142aa145eb64c4bb78baa91ec2ee4a1f6f8e0a3a6b813b4bf00174ffa13d"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Major maps name 7 of the 53 courses these requirements name, with the same minimum grade. Official sources differ on 4 points, still open. An advisor has to check 8 rules. No reviewer has confirmed every rule against two sources.",
+  "discrepancy_ids": [
+    "geography-bs-grade-ebe420ba0a589c",
+    "geography-bs-term-be3c16def39a86",
+    "geography-bs-term-c8519a3f2670a9",
+    "geography-bs-term-edc8197bc1123a"
+  ]
+}
