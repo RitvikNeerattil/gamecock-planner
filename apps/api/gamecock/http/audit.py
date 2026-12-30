@@ -2,7 +2,7 @@
 
 from typing import cast
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.responses import JSONResponse
 
@@ -14,6 +14,7 @@ from gamecock.domain.results import AuditResult
 from gamecock.domain.student import AuditRequest
 from gamecock.http.bounded import BoundedRoute
 from gamecock.http.errors import ErrorDetail, error_response
+from gamecock.http.limits import limited, solver
 
 __all__ = ["router"]
 
@@ -24,7 +25,8 @@ router = APIRouter(route_class=BoundedRoute)
     "/api/v1/audit",
     response_model=AuditResult,
     operation_id="auditDegree",
-    responses={status: {"model": ErrorDetail} for status in (413, 422, 500, 503)},
+    responses={status: {"model": ErrorDetail} for status in (413, 422, 429, 500, 503)},
+    dependencies=[Depends(limited("compute")), Depends(solver, scope="function")],
 )
 def _post(body: AuditRequest, request: Request) -> AuditResult | JSONResponse:
     repo = cast(CatalogRepository, request.app.state.catalog)

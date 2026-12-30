@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from typing import cast
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.responses import JSONResponse
 
@@ -14,13 +14,17 @@ from gamecock.domain.results import PlanResult
 from gamecock.domain.student import PlanCheckRequest, PlanRequest
 from gamecock.http.bounded import BoundedRoute
 from gamecock.http.errors import ErrorDetail, error_response
+from gamecock.http.limits import limited, solver
 from gamecock.planner import check_plan, plan
 
 __all__ = ["router"]
 
-router = APIRouter(route_class=BoundedRoute)
+router = APIRouter(
+    route_class=BoundedRoute,
+    dependencies=[Depends(limited("compute")), Depends(solver, scope="function")],
+)
 _ERRORS: dict[int | str, dict[str, object]] = {
-    status: {"model": ErrorDetail} for status in (413, 422, 500, 503)
+    status: {"model": ErrorDetail} for status in (413, 422, 429, 500, 503)
 }
 
 

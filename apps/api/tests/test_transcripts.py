@@ -11,6 +11,7 @@ from reportlab.pdfgen.canvas import Canvas
 from tools.transcripts.generate import IDENTITY, SCENARIOS, draw, generate
 
 from gamecock import transcript
+from gamecock.http.limits import Limits
 from gamecock.http.transcripts import router
 from gamecock.transcript import parse_transcript
 from gamecock.transcript.rows import classify
@@ -22,6 +23,7 @@ URL = "/api/v1/transcripts/parse"
 @pytest.fixture
 def client() -> TestClient:
     app = FastAPI()
+    app.state.limits = Limits(0, 1)
     app.include_router(router)
     return TestClient(app)
 

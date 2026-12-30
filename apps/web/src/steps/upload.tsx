@@ -55,6 +55,11 @@ const PROBLEMS: Record<string, Problem> = {
     help: "Wait a few seconds and try again.",
     retry: true,
   },
+  "too-many-requests": {
+    title: "Too many transcripts were sent from your network",
+    help: "Wait a moment and try again, or enter your courses by hand.",
+    retry: true,
+  },
   "invalid-pdf": READ_FAILED,
   network: {
     title: "We could not reach the server",
