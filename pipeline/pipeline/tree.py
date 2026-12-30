@@ -101,6 +101,7 @@ _CHOOSE = re.compile(
 _LISTED = re.compile(r"\b(?:following|below)\b|:$", re.I)
 _PLACE = re.compile(r"(?:specialization|concentration) [A-Z\d]", re.I)
 _BANNED = re.compile(r"\b(?:cannot|(?:can|may|must|will|do|does) not)\b[^.]*:$", re.I)
+_INTRODUCTION = re.compile(r"[\w -]+ credit hours\b[^.:]* as follows:", re.I)
 _PREAMBLE = re.compile(r"in order to\b", re.I)
 _OPTIONAL_PATH = re.compile(
     r"\b(?:students|majors) may (?:choose to complete|pursue|complete|elect to complete)\b", re.I
@@ -945,6 +946,15 @@ class Tree:
             pool = _pooled(nodes, together=True)
             if pool is None:
                 return refused()
+            known = [self.reference.hours.get(code) for code in pool.courses]
+            if not (pool.ranges or pool.outcomes or None in known) and amount.amount > sum(
+                size.max for size in known if size
+            ):
+                return self.manual(
+                    title,
+                    "These courses reach the hours only when repeated. An advisor counts them.",
+                    hours=hours,
+                )
             return CreditsNode(
                 id=self.node_id(title),
                 label=title,
@@ -1097,7 +1107,9 @@ class Tree:
         if entry.codes:
             return self.alternatives(group, entry, index)
         amount = selection(entry.label, entry.hours)
-        if amount is None and _EVERYTHING.search(entry.label):
+        if _INTRODUCTION.fullmatch(entry.label) or (
+            amount is None and _EVERYTHING.search(entry.label)
+        ):
             return None, index
         choice = amount is not None or _CHOOSE.search(entry.label) is not None
         if _PREAMBLE.match(entry.label):

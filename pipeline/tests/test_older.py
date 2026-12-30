@@ -152,6 +152,15 @@ def test_a_course_under_two_components_is_required_once():
     assert shape(major) == "all(ask(DANC 177, 2 more)>=C)"
 
 
+def test_slots_that_share_choices_do_not_need_the_same_course():
+    # Seen in Music Education, with four slots for three ensembles.
+    either = ["MATH 142 or MATH 241", "4", "", "MR"]
+    third = ["MATH 141, MATH 142 or MATH 241", "4", "", "MR"]
+    nodes = older(one(either, either, third, ["MATH 141", "4", "", "MR"])).requirements[0].children
+    assert [node.type for node in nodes] == ["any", "any", "manual", "course"]
+    assert nodes[2].label.endswith("1 more")
+
+
 def test_a_concentration_may_print_a_shared_course_again():
     math, again = ["MATH 141", "4", "", "MR"], ["MATH 141", "4", "C", "MR"]
     program = older(

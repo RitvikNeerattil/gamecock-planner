@@ -215,9 +215,11 @@ class _Builder:
     def __init__(self, reference: Reference, *, fill: bool = True) -> None:
         self.reference = reference
         self.fill = fill
-        self.required: set[str] = set()
+        # The slot that each course fills so far, by its choices. A course fills one slot.
+        self.filled: dict[str, tuple[str, ...]] = {}
         self.substitutes: tuple[Substitute, ...] = ()
         self.seen: dict[str, int] = defaultdict(int)
+        self.fresh: dict[_Slot, int] = {}
 
     def node_id(self, label: str) -> str:
         base = slug(label)[:60].strip("-") or "rule"
@@ -234,12 +236,7 @@ class _Builder:
             # Credit for one course usually counts once, so more slots than courses is a rule
             # about repeating it, which the map does not explain. A map may print the same
             # course under two components.
-            options = self._options(slot, printed[0])
-            done = all(option.courses[0] in self.required for option in options)
-            new = 0 if done else len(options)
-            once, again = printed[:new], printed[new:]
-            if len(options) == 1:
-                self.required.update(options[0].courses)
+            once, again = printed[: self.fresh[slot]], printed[self.fresh[slot] :]
             nodes = [self._course(slot, hours) for hours in once]
             if again:
                 nodes.append(
@@ -283,6 +280,43 @@ class _Builder:
                 reason=_reason(slot),
             )
         ]
+
+    def _fills(self, choices: tuple[str, ...], asked: set[str]) -> bool:
+        """Give a slot a course of its own, moving other slots to another choice if needed."""
+        for code in choices:
+            if code in asked:
+                continue
+            asked.add(code)
+            if code not in self.filled or self._fills(self.filled[code], asked):
+                self.filled[code] = choices
+                return True
+        return False
+
+    def _place(self, slots: _Slots) -> None:
+        """Count the times each slot can have a course no other slot needs. The slots with the
+        fewest choices come first, so what repeats is the slot with the most."""
+        self.fresh = {}
+        placed: list[tuple[int, _Slot, list[HourRange]]] = []
+        for slot, printed in slots.items():
+            sure = [h for h in printed if h.min or not h.max]
+            if slot.courses and sure:
+                placed.append((len(self._options(slot, sure[0])), slot, sure))
+        for _, slot, sure in sorted(placed, key=lambda one: one[0]):
+            options = self._options(slot, sure[0])
+            choices = tuple(option.courses[0] for option in options)
+            self.fresh[slot] = 0
+            for _ in sure:
+                before = dict(self.filled)
+                if not all(self._fills(choices, set()) for _ in range(self._n(options, sure[0]))):
+                    self.filled = before
+                    break
+                self.fresh[slot] += 1
+
+    def _n(self, options: Sequence[_Option], hours: HourRange) -> int:
+        """ "EDEL 440, EDEL 450 or EDEL 460, 6 hours" is two of them when each has 3 hours."""
+        known = self.reference.hours
+        most = max(sum(known.get(code, hours).max for code in o.courses) for o in options)
+        return min(len(options), max(1, int(hours.min // most))) if most else 1
 
     def _if_needed(self, slot: _Slot, printed: list[HourRange]) -> ManualNode:
         return ManualNode(
@@ -353,10 +387,7 @@ class _Builder:
         )
         if len(choices) == 1:
             return choices[0].model_copy(update={"hours": hours})
-        # "EDEL 440, EDEL 450 or EDEL 460, 6 hours" is two of them when each has 3 hours.
-        known = self.reference.hours
-        most = max(sum(known.get(code, hours).max for code in o.courses) for o in options)
-        n = min(len(options), max(1, int(hours.min // most))) if most else 1
+        n = self._n(options, hours)
         return AnyNode(
             id=self.node_id("choose-a-course"),
             label=f"Choose {n} courses" if n > 1 else "Choose a course",
@@ -388,6 +419,7 @@ class _Builder:
 
     def blocks(self, slots: _Slots, sources: tuple[str, ...]) -> list[AllNode]:
         found: list[AllNode] = []
+        self._place(slots)
         for component in _ORDER:
             nodes = [
                 node
@@ -480,14 +512,14 @@ def older_program(
     roots: list[RequirementNode] = [*build.blocks(shared, tuple(sources))]
     roots.extend(build.extras(everyone, tuple(sources)))
     if len(maps) > 1:
-        paths, everywhere = [], frozenset(build.required)
+        paths, everywhere = [], dict(build.filled)
         for entry, left, own in zip(maps, rest, extras, strict=True):
             own = [extra for extra in own if extra not in everyone]
             if not left and entry.title:
                 own.append(_Extra("Rules of this concentration", _SAME_TERMS, component="major"))
             if not left and not own:
                 continue
-            build.required = set(everywhere)
+            build.filled = dict(everywhere)
             cited = (entry.evidence.source.id,)
             paths.append(
                 AllNode(

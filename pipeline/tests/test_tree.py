@@ -66,6 +66,14 @@ def test_an_opening_sentence_is_not_a_choice():
     assert shapes(f"## Major Requirements\n{rows}") == ["all(MATH 141, ask(GPA minimum))"]
 
 
+def test_a_short_list_that_must_be_repeated_is_for_an_advisor():
+    # Seen in Dance: four hours of three performance courses with one hour each.
+    rows = "> Select 4 hours from the following: |\n> CHEM 111L\n> MATH 141"
+    assert shapes(f"## Major Requirements\n{rows}") == ["all(4h of [CHEM 111L, MATH 141])"]
+    rows = "> Select 5 hours from the following: |\n> CHEM 111L\n> MATH 141"
+    assert shapes(f"## Major Requirements\n{rows}") == ["all(ask(Course options))"]
+
+
 def test_techniques_counted_in_semesters_stand_side_by_side():
     # Seen in Dance, where the first technique took in all the rows below it.
     rows = """> Ballet: 1 semester (3 credits) |
@@ -78,6 +86,12 @@ def test_techniques_counted_in_semesters_stand_side_by_side():
     ballet, modern, *after = major.children
     assert [shape(ballet), shape(modern)] == ["all(MATH 141)", "all(MATH 142, ask(More semesters))"]
     assert "MATH 241" in [shape(node) for node in after]
+
+
+def test_hours_as_follows_introduce_the_courses():
+    # Seen in the Russian minor, where the first courses are all required.
+    rows = "Eighteen credit hours above Russian 122 as follows: |\nMATH 141 | 3\nMATH 142 | 3"
+    assert shapes(f"## Major Requirements\n{rows}") == ["all(MATH 141, MATH 142)"]
 
 
 def test_a_small_band_ends_when_its_hours_are_filled():
