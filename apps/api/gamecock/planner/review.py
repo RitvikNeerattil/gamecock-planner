@@ -37,6 +37,7 @@ from gamecock.planner.pool import (
     PlanInputError,
     all_conflicts,
     assumed,
+    may_retake,
     offered,
     placeholder_unit,
 )
@@ -131,6 +132,10 @@ class _Review:
             },
         )
         bare = Problem(plain)
+        # The plan has settled every alternative, some of them on a grade still to be confirmed.
+        for s in bare.slots.values():
+            if isinstance(s.node, AnyNode):
+                bare.choices.update(self.assignment.active.intersection(s.children))
         check(bare, real, report(bare, real))
 
         for k, units in self.assignment.selected.items():
@@ -157,10 +162,13 @@ class _Review:
     # One planned course
 
     def credit(self, i: int, code: str) -> None:
+        ledger = self.problem.ledger
         names = self.index.aliases(code)
         if not self.index.equivalents(code):
             self.problems[i].append(f"{code} is not in this catalog.")
-        elif self.ids[i] not in self.problem.ledger.singles:
+        elif self.ids[i] not in ledger.singles or (
+            (old := ledger.retakes.get(self.ids[i])) and not may_retake(ledger.records[old])
+        ):
             twice = any(j != i and r.code in names for j, r in self.planned.items())
             self.problems[i].append(
                 f"{code} is planned more than once."
@@ -326,6 +334,8 @@ class _Review:
                         f"{p.title}: raise your {g.label} to {g.minimum:g}. "
                         "A plan cannot predict grades."
                     )
+                elif g.met is None and g.actual is not None:
+                    self.open.append(f"{p.title}: ask your advisor to confirm your {g.label}.")
 
     def terms(self) -> tuple[PlannedTerm, ...]:
         by_term: dict[str, list[PlannedItem]] = defaultdict(list)

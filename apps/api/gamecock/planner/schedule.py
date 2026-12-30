@@ -110,10 +110,6 @@ class _Plan(Model):
 
     def _credit_once(self) -> None:
         items = self.pool.items
-        for rid, item in items.items():
-            for old in item.replaces:
-                for flag in self.by_record.get(old, {}).values():
-                    self.m.add_implication(flag, ~self.taken[rid])
         rids = [r for r, i in items.items() if i.course]
         for n, a in enumerate(rids):
             names = self.pool.index.aliases(items[a].course or "")

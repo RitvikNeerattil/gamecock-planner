@@ -1,7 +1,7 @@
 """What a plan may contain: courses the requirements name, what those need first, and
 placeholders for choices that belong to the student."""
 
-from collections.abc import Iterable, Iterator
+from collections.abc import Collection, Iterable, Iterator
 from dataclasses import dataclass, field, replace
 
 from gamecock.audit.normalize import (
@@ -49,7 +49,8 @@ class Item:
     hours: int
     course: str | None = None
     leaf: str | None = None
-    replaces: tuple[str, ...] = ()
+    # A finished attempt at the same course. Only one of the two earns credit.
+    retakes: str | None = None
     seasons: frozenset[Season] = frozenset()
     lock: Placement | None = None
 
@@ -74,7 +75,12 @@ def assumed(problem: Problem) -> None:
         slot.undecided = []
 
 
-def extend(ledger: Ledger, items: Iterable[Item], units: dict[str, Unit]) -> Ledger:
+def may_retake(r: CourseRecord) -> bool:
+    """A retake earns no new credit, so it makes sense only after a grade below C."""
+    return r.status == "completed" and meets_minimum(r.grade or "", "C", r.origin, r.term) is False
+
+
+def extend(ledger: Ledger, items: Collection[Item], units: dict[str, Unit]) -> Ledger:
     records, singles = dict(ledger.records), dict(ledger.singles)
     for item in items:
         records[item.rid] = CourseRecord(
@@ -84,7 +90,10 @@ def extend(ledger: Ledger, items: Iterable[Item], units: dict[str, Unit]) -> Led
             status="in_progress",
         )
         singles[item.rid] = units[item.rid]
-    return replace(ledger, records=records, singles=singles, bundled=bundle(singles))
+    retakes = ledger.retakes | {i.rid: i.retakes for i in items if i.retakes}
+    return replace(
+        ledger, records=records, singles=singles, bundled=bundle(singles), retakes=retakes
+    )
 
 
 def placeholder_unit(rid: str, hours: int) -> Unit:
@@ -162,7 +171,7 @@ class Builder:
         code = code if code in index.courses else courses[0].code
         earlier = [i for i, u in self.base.singles.items() if u.codes & names]
         hours = ticks(index.courses[code].hours.min)
-        replaces: tuple[str, ...] = ()
+        retakes = None
         if any(c.repeatable for c in courses):
             caps = [ticks(c.max_degree_hours) for c in courses if c.max_degree_hours is not None]
             if caps:
@@ -171,24 +180,19 @@ class Builder:
                 if hours <= 0:
                     return None
         elif earlier:
-            # Retaking a course earns no new credit, so offer it only after a grade below C.
-            if any(
-                (r := self.base.records[i]).status == "in_progress"
-                or meets_minimum(r.grade or "", "C", r.origin, r.term) is not False
-                for i in earlier
-            ):
+            if not all(may_retake(self.base.records[i]) for i in earlier):
                 return None
-            replaces = tuple(earlier)
+            retakes = earlier[0]
         excluded = index.exclusions(code)
         if any(
             u.codes & excluded or any(names & index.exclusions(c) for c in u.codes)
             for i, u in self.base.singles.items()
-            if i not in replaces
+            if i != retakes
         ):
             return None
         rid = f"course {code}"
         self.items[rid] = Item(
-            rid, code, hours, course=code, replaces=replaces,
+            rid, code, hours, course=code, retakes=retakes,
             seasons=offered(index, code, self.map_items),
         )  # fmt: skip
         self.units[rid] = make_unit(index, rid, code, hours, None)

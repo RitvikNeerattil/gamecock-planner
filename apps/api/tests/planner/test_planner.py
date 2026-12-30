@@ -158,6 +158,23 @@ def test_a_low_grade_is_retaken():
     assert build([p], [course(A)], [record(A, grade="C")]).terms == ()
 
 
+def test_a_retake_for_a_prerequisite_keeps_the_finished_credit():
+    # A counts with a D, but B needs a C in it. The plan retakes A and adds no hours for it.
+    p = program(named("a", A), named("b", B), total=6)
+    courses = [course(A), course(B, prerequisites=needs(A, min_grade="C"))]
+    r = build([p], courses, [record(A, grade="D")])
+    assert layout(r) == {"Fall 2027": [A], "Spring 2028": [B]}
+    assert not r.unmet
+    assert not any(i.problems for t in r.terms for i in t.items)
+
+
+def test_an_alternative_that_rests_on_an_undecided_grade_is_left_open():
+    pick = node("pick", "any", children=[named("a", A, min_grade="C"), named("b", B)])
+    r = build([program(pick)], [course(A), course(B)], [record(A, grade="S")])
+    assert r.terms == ()
+    assert any("Confirm that your grade" in x for x in r.open_items)
+
+
 def test_the_official_map_outranks_a_prerequisite_it_does_not_meet():
     entry = dict(label=A, hours={"min": 3, "max": 3}, courses=[A])
     p = program(named("a", A), major_map=[dict(index=1, items=[entry])])
