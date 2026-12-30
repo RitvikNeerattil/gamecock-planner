@@ -8,7 +8,7 @@ import { useRequest } from "../api/use-request";
 import { formatHours, hoursText } from "../domain/courses";
 import {
   checkRequest, defaultPreferences, detailsOf, itemsOf, MAX_ITEMS, MAX_LOCKS, newItemId, openTerms,
-  OUTCOME, problemCount, shownTerms, toPlacement, waysOut, type ItemDetail, type PlanItem,
+  OUTCOME, problemCount, shownTerms, termRange, toPlacement, waysOut, type ItemDetail, type PlanItem,
 } from "../domain/plan";
 import { usePlanner } from "../planner-context";
 import { Icon } from "../ui/icons";
@@ -308,6 +308,18 @@ export function PlanStep() {
     if (locks.length > MAX_LOCKS) {
       setFailure({
         title: "Too many locks", text: `You can lock at most ${MAX_LOCKS} items. Unlock some.`,
+      });
+      return;
+    }
+    const allowed = termRange(preferences);
+    const outside = locks.filter((item) => !allowed.includes(item.term));
+    if (outside.length) {
+      setFailure({
+        title: "Some locks are outside your terms",
+        text: `Your limits allow ${allowed[0]} to ${allowed.at(-1)}` +
+          `${preferences.include_summers ? "" : ", without summers"}. These are locked elsewhere:`,
+        blockers: outside.map((item) => `${item.label}, ${item.term}`),
+        ways: ["Unlock or move them.", "Change the first term, the number of terms or summers."],
       });
       return;
     }

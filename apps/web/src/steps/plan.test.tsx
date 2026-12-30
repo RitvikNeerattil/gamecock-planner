@@ -215,6 +215,17 @@ test("when no plan fits, the reasons and ways out are shown and the old plan sta
   expect(term("Spring 2028")).toHaveTextContent("CSCE 240");
 });
 
+test("a lock outside the terms is named before anything is sent", async () => {
+  const app = await openBuilt();
+  await app.user.click(button("Lock CSCE 240, Spring 2028"));
+  await app.user.selectOptions(screen.getByLabelText("Most terms"), "1");
+  await app.user.click(button("Rebuild around my lock"));
+  const alert = await screen.findByRole("alert");
+  expect(alert).toHaveTextContent("Your limits allow Fall 2027 to Fall 2027, without summers.");
+  expect(within(alert).getByText("CSCE 240, Spring 2028")).toBeVisible();
+  expect(sent(app, "/api/v1/plan")).toHaveLength(1);
+});
+
 test.each([
   ["the work limit", planResult({ outcome: "search_limit" }), "We ran out of time"],
   ["a refusal", failure(422, "invalid-plan", "A locked course is outside the terms."), "outside the terms"],
