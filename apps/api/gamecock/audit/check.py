@@ -230,15 +230,13 @@ class _Verifier:
             codes = frozenset().union(*(v.codes for v in singles))
             outcomes = frozenset().union(*(v.outcomes for v in singles))
             _require(u.hours == sum(v.hours for v in singles), "unit hours")
-            if any(
-                (number_of(self.data.records[i].code) or 999)
-                <= self.data.catalog.regulations.max_remedial_number
-                for i in u.ids
-            ):
-                listed = {n.course} if isinstance(n, CourseNode) else set[str]()
-                if isinstance(n, CreditsNode | CountNode):
-                    listed.update(n.filter.courses)
-                _require(bool(codes & listed), "level")
+            listed = {n.course} if isinstance(n, CourseNode) else set[str]()
+            if isinstance(n, CreditsNode | CountNode):
+                listed.update(n.filter.courses)
+            for i in u.ids:
+                level = number_of(self.data.records[i].code) or 999
+                if level <= self.data.catalog.regulations.max_remedial_number:
+                    _require(bool(self.data.singles[i].codes & listed), "level")
             if isinstance(n, CourseNode):
                 _require(len(singles) == 1 and n.course in codes, "named course")
             elif isinstance(n, CreditsNode | CountNode):

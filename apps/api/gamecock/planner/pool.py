@@ -133,8 +133,10 @@ def is_open(slot: Slot, index: CourseIndex) -> bool:
         return not index.equivalents(n.course)
     if not isinstance(n, CountNode | CreditsNode):
         return False
+    # With "all", the named courses are the whole choice and the rest only narrows it.
+    named = n.filter.match == "all" and n.filter.courses
     return (
-        bool(n.filter.ranges or n.filter.outcomes)
+        bool((n.filter.ranges or n.filter.outcomes) and not named)
         or len(n.filter.courses) > SHORT_LIST
         or not any(index.equivalents(c) for c in n.filter.courses)
     )

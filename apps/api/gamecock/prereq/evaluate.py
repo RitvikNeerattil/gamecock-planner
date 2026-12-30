@@ -99,7 +99,10 @@ def evaluate(
 
         found = _judge(node, records, term, catalog, corequisite=corequisite)
         if found == "unmet" and isinstance(node, PrereqCourse) and _gone(node, catalog):
-            return "unresolved"  # Nobody can take it any more, so its rule is for an advisor.
+            # Nobody can take it any more, so its rule is for an advisor. But a student who is
+            # still taking it has to finish it first, like any other course.
+            waits = _judge(node, records, None, catalog, corequisite=False) != "unmet"
+            return "unmet" if waits else "unresolved"
         return found
 
     return visit(expr) if expr else "confirmed"

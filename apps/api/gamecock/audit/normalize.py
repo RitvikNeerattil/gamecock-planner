@@ -81,10 +81,15 @@ class Ledger:
     retakes: dict[str, str] = field(default_factory=dict)
 
     def fits_level(self, unit: Unit, node: RequirementNode) -> bool:
-        """A course below the degree credit level counts only for a rule that names it."""
+        """A course below the degree credit level counts only for a rule that names it. Its
+        companion being named, such as the lecture of a lab, is not enough."""
         lowest = self.catalog.regulations.max_remedial_number
-        low = any((number_of(self.records[i].code) or 999) <= lowest for i in unit.ids)
-        return not low or not unit.codes.isdisjoint(names(node))
+        codes = [self.records[i].code for i in unit.ids]
+        return all(
+            (number_of(code) or 999) > lowest
+            or not self.index.aliases(code).isdisjoint(names(node))
+            for code in codes
+        )
 
     def idle(self, used: set[str]) -> dict[str, str]:
         """The attempts that earn nothing because the other one counts, with the reason."""
