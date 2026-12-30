@@ -4,6 +4,8 @@ const config: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   devIndicators: false,
+  // `next dev` would otherwise write an AGENTS.md into the repository.
+  agentRules: false,
   async rewrites() {
     return {
       beforeFiles: [{ source: "/api/:path*", destination: "/api/forward/:path*" }],

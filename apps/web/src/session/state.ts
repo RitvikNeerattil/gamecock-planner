@@ -34,7 +34,7 @@ export type SessionAction =
   | { type: "issue-reviewed"; recordId: string; code: string }
   | { type: "general-issues-dismissed" }
   | { type: "year-chosen"; year: string }
-  | { type: "program-toggled"; id: string }
+  | { type: "program-toggled"; id: string; year: string }
   | { type: "attested"; key: string; value: boolean }
   | { type: "choice-made"; siblings: string[]; key: string | null }
   | { type: "answers-cleared" }
@@ -94,6 +94,7 @@ function change(session: Session, action: SessionAction): Session {
       const kept = (key: string) => programIds.includes(key.split("/", 1)[0]!);
       return {
         ...session,
+        year: action.year,
         programIds,
         attested: session.attested.filter(kept),
         choices: session.choices.filter(kept),

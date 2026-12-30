@@ -1,4 +1,7 @@
-import type { AuditRequest, AuditResult, ParsedTranscript } from "./types";
+import type {
+  AuditRequest, AuditResult, CourseDetail, GraphRequest, Meta, ParsedTranscript, PrereqGraph,
+  ProgramList,
+} from "./types";
 
 /** A failed request. `code` is the API's stable error code, or `network` if nothing answered. */
 export class ApiError extends Error {
@@ -62,4 +65,26 @@ export function parseTranscript(file: File, signal?: AbortSignal): Promise<Parse
 
 export function auditDegree(request: AuditRequest, signal?: AbortSignal): Promise<AuditResult> {
   return postJson("/api/v1/audit", request, signal);
+}
+
+export function buildGraph(request: GraphRequest, signal?: AbortSignal): Promise<PrereqGraph> {
+  return postJson("/api/v1/graph", request, signal);
+}
+
+export function getMeta(signal?: AbortSignal): Promise<Meta> {
+  return send("/api/v1/meta", { signal });
+}
+
+export function listPrograms(year: string, signal?: AbortSignal): Promise<ProgramList> {
+  return send(`/api/v1/programs?${new URLSearchParams({ year })}`, { signal });
+}
+
+/** Not cached: which courses a student looks up says something about their record. */
+export function getCourse(
+  code: string, year: string, signal?: AbortSignal,
+): Promise<CourseDetail> {
+  return send(
+    `/api/v1/courses/${encodeURIComponent(code)}?${new URLSearchParams({ year })}`,
+    { cache: "no-store", signal },
+  );
 }

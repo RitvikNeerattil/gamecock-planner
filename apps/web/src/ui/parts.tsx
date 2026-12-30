@@ -4,7 +4,7 @@ import { useId, useRef, type ReactNode } from "react";
 
 import { Icon, type IconName } from "./icons";
 
-export type Tone = "ok" | "progress" | "review" | "error" | "plain";
+export type Tone = "accent" | "ok" | "progress" | "review" | "error" | "plain";
 
 export function Badge({ tone, icon, children }: {
   tone: Tone; icon: IconName; children: ReactNode;

@@ -11,6 +11,7 @@ import {
 } from "../domain/audit";
 import { formatHours, hoursText } from "../domain/courses";
 import { usePlanner } from "../planner-context";
+import { CourseCode } from "../ui/course-details";
 import { Icon } from "../ui/icons";
 import { Badge, Disclosure, Notice } from "../ui/parts";
 import { CatalogDate, Sources } from "../ui/provenance";
@@ -30,7 +31,7 @@ function Applied({ uses }: { uses: readonly AppliedCourse[] }) {
     <ul className="applied" aria-label="Courses counted here">
       {uses.map((use) => (
         <li key={use.record_id}>
-          <span className="code">{use.code}</span>{" "}
+          <CourseCode code={use.code} />{" "}
           {use.counts_for_hours ? hoursText(use.hours) : "reused, adds 0 extra hours"}
           {use.in_progress && ", in progress"}
         </li>
@@ -168,9 +169,8 @@ function Requirement({ node: whole, programId, spare = false }: {
     <li className="requirement">
       <div className="requirement-line">
         <span className="requirement-label">
-          <span className={node.label === node.suggestions[0] || own ? "code" : undefined}>
-            {node.label}
-          </span>
+          {node.type === "course" && (own || node.label === node.suggestions[0])
+            ? <CourseCode code={node.label} /> : node.label}
           {own && (
             <span className="muted">
               {" "}{own.counts_for_hours ? hoursText(own.hours) : "reused, adds 0 extra hours"}
@@ -191,7 +191,7 @@ function Requirement({ node: whole, programId, spare = false }: {
         <p className="examples">
           For example{" "}
           {node.suggestions.map((code, index) => (
-            <span key={code}>{index > 0 && ", "}<span className="code">{code}</span></span>
+            <span key={code}>{index > 0 && ", "}<CourseCode code={code} /></span>
           ))}
         </p>
       )}
@@ -474,7 +474,7 @@ export function AuditStep() {
               <ul className="applied">
                 {data.unused.map((use) => (
                   <li key={use.record_id}>
-                    <span className="code">{use.code}</span> {hoursText(use.hours)}
+                    <CourseCode code={use.code} /> {hoursText(use.hours)}
                     {use.in_progress && ", in progress"}
                   </li>
                 ))}

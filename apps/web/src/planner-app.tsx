@@ -2,15 +2,19 @@
 
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 
+import { useCatalog } from "./api/use-catalog";
 import {
   PlannerContext, STEP_LABELS, STEPS, usePlanner, type Planner, type Step,
 } from "./planner-context";
 import { useSavedFile } from "./session/saved-file";
 import { emptySession, hasUnsavedWork, hasWork, sessionReducer } from "./session/state";
 import { AuditStep } from "./steps/audit";
+import { GraphStep } from "./steps/graph";
+import { ProgramsStep } from "./steps/programs";
 import { ReviewStep } from "./steps/review";
 import { UploadStep } from "./steps/upload";
 import { useConfirm } from "./ui/confirm";
+import { CourseDialog } from "./ui/course-details";
 import { FileButton, Notice } from "./ui/parts";
 
 const APP_NAME = "Gamecock Planner";
@@ -53,21 +57,24 @@ function StepContent({ step }: { step: Step }) {
   switch (step) {
     case "upload": return <UploadStep />;
     case "review": return <ReviewStep />;
-    case "programs": return null;
+    case "programs": return <ProgramsStep />;
     case "audit": return <AuditStep />;
-    case "graph": return null;
+    case "graph": return <GraphStep />;
   }
 }
 
 function SessionSummary() {
-  const { session, go } = usePlanner();
+  const { session, catalog, go } = usePlanner();
   const count = session.records.length;
+  const names = session.programIds.map(
+    (id) => catalog.programs?.find((program) => program.id === id)?.title ?? id,
+  );
   return (
     <p>
-      {session.year ?? "No catalog year yet"}, {session.programIds.join(", ") || "no programs yet"},{" "}
-      {count} {count === 1 ? "course" : "courses"}.{" "}
+      {session.year && names.length > 0 && <strong>{names.join(" + ")}, {session.year}. </strong>}
+      {count} {count === 1 ? "course" : "courses"} in your list.{" "}
       <button type="button" className="link" onClick={() => go("programs")}>
-        Change year or programs
+        {names.length ? "Change year or programs" : "Choose programs"}
       </button>
     </p>
   );
@@ -113,6 +120,8 @@ export function PlannerApp() {
   const [step, go] = useStep();
   const [status, setStatus] = useState({ text: "", visible: false });
   const [dialog, confirm] = useConfirm();
+  const [course, showCourse] = useState<string | null>(null);
+  const catalog = useCatalog(session.year);
   const unsaved = hasUnsavedWork(session);
 
   const announce = useCallback(
@@ -128,14 +137,16 @@ export function PlannerApp() {
 
   const planner = useMemo<Planner>(() => ({
     session,
+    catalog,
     dispatch,
+    showCourse,
     go: (next) => {
       setStatus({ text: "", visible: false });
       go(next);
     },
     announce,
     confirm,
-  }), [session, go, announce, confirm]);
+  }), [session, catalog, go, announce, confirm]);
 
   return (
     <PlannerContext value={planner}>
@@ -175,6 +186,7 @@ export function PlannerApp() {
         </p>
       </footer>
       {dialog}
+      {course && <CourseDialog key={course} code={course} onClose={() => showCourse(null)} />}
     </PlannerContext>
   );
 }

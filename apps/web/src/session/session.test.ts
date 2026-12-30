@@ -18,7 +18,7 @@ export const row = (change: Partial<CourseRecord> = {}): CourseRecord => ({
 test("changing the year clears what belongs to the old catalog", () => {
   const session = run(
     { type: "year-chosen", year: "2026-2027" },
-    { type: "program-toggled", id: "alpha" },
+    { type: "program-toggled", id: "alpha", year: "2026-2027" },
     { type: "attested", key: "alpha/placement", value: true },
     { type: "choice-made", siblings: ["alpha/a", "alpha/b"], key: "alpha/a" },
     { type: "record-saved", record: row() },
@@ -30,11 +30,11 @@ test("changing the year clears what belongs to the old catalog", () => {
 
 test("removing a program drops only its own confirmations and choices", () => {
   const session = run(
-    { type: "program-toggled", id: "alpha" },
-    { type: "program-toggled", id: "alpha-minor" },
+    { type: "program-toggled", id: "alpha", year: "2026-2027" },
+    { type: "program-toggled", id: "alpha-minor", year: "2026-2027" },
     { type: "attested", key: "alpha/x", value: true },
     { type: "attested", key: "alpha-minor/x", value: true },
-    { type: "program-toggled", id: "alpha" },
+    { type: "program-toggled", id: "alpha", year: "2026-2027" },
   );
   expect(session.attested).toEqual(["alpha-minor/x"]);
 });
@@ -76,7 +76,7 @@ test("a saved file opens to the same session, without unknown fields", () => {
   const session = run(
     { type: "record-saved", record: row() },
     { type: "year-chosen", year: "2026-2027" },
-    { type: "program-toggled", id: "alpha" },
+    { type: "program-toggled", id: "alpha", year: "2026-2027" },
     { type: "attested", key: "alpha/x", value: true },
     { type: "issue-reviewed", recordId: "r1", code: "possible-repeat" },
   );
