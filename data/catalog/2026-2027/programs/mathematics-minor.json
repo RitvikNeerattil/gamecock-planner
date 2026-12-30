@@ -58,6 +58,7 @@
       "id": "required-course",
       "label": "Required Course",
       "component": "minor",
+      "min_grade": "C",
       "optional": false,
       "co_satisfy": false,
       "fallback": false,
@@ -86,6 +87,7 @@
       "id": "additional-courses",
       "label": "Additional Courses",
       "component": "minor",
+      "min_grade": "C",
       "optional": false,
       "co_satisfy": false,
       "fallback": false,
@@ -145,6 +147,7 @@
       "id": "note",
       "label": "Note",
       "component": "minor",
+      "min_grade": "C",
       "optional": false,
       "co_satisfy": false,
       "fallback": false,
@@ -154,8 +157,8 @@
       "type": "all",
       "children": [
         {
-          "id": "published-condition",
-          "label": "Published condition",
+          "id": "limit-on-duplicate-credit",
+          "label": "Limit on duplicate credit",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
@@ -164,8 +167,8 @@
           "reason": "The bulletin sets a condition here that an advisor must check."
         },
         {
-          "id": "limit-on-duplicate-credit",
-          "label": "Limit on duplicate credit",
+          "id": "published-condition",
+          "label": "Published condition",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,

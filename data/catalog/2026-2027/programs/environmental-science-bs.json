@@ -1791,6 +1791,26 @@
               "source_ids": [],
               "type": "manual",
               "reason": "The listed courses exceed the published hours, so an advisor must confirm which are needed."
+            },
+            {
+              "id": "approval-needed",
+              "label": "Approval needed",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin sets a condition here that an advisor must check."
+            },
+            {
+              "id": "published-condition.2",
+              "label": "Published condition",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "manual",
+              "reason": "The bulletin sets a condition here that an advisor must check."
             }
           ]
         },
@@ -2807,7 +2827,7 @@
     }
   ],
   "trust": "ingested",
-  "trust_note": "Major maps name 15 of the 29 courses these requirements name, with the same minimum grade. Official sources differ on 5 points, still open. An advisor has to check 5 rules. No reviewer has confirmed every rule against two sources.",
+  "trust_note": "Major maps name 15 of the 29 courses these requirements name, with the same minimum grade. Official sources differ on 5 points, still open. An advisor has to check 7 rules. No reviewer has confirmed every rule against two sources.",
   "discrepancy_ids": [
     "environmental-science-bs-grade-ebe420ba0a589c",
     "environmental-science-bs-term-950b6ede610892",

@@ -607,8 +607,8 @@
           "course": "SOCY 101"
         },
         {
-          "id": "univ-101",
-          "label": "UNIV 101",
+          "id": "univ-101-or-transfer",
+          "label": "UNIV 101, unless you entered as a transfer student",
           "hours": {
             "min": 0.0,
             "max": 3.0
@@ -617,18 +617,30 @@
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "UNIV 101"
-        },
-        {
-          "id": "approved-alternatives",
-          "label": "Approved alternatives",
-          "optional": true,
-          "co_satisfy": false,
-          "fallback": false,
-          "source_ids": [],
-          "type": "manual",
-          "reason": "The bulletin allows exceptions that need approval."
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "univ-101",
+              "label": "UNIV 101",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "UNIV 101"
+            },
+            {
+              "id": "transfer-student",
+              "label": "Transfer student",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "attest",
+              "prompt": "Did you enter the University as a transfer student? Then UNIV 101 is not required."
+            }
+          ]
         }
       ]
     },

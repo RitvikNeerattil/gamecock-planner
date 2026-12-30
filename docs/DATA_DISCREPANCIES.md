@@ -57,11 +57,13 @@ The audit follows the bulletin, and every program below stays unverified.
 
 #### Criminology and Criminal Justice, B.A.
 
+- Course, open. The program page lists a course for the Carolina Core integrative requirement that the Carolina Core page does not list for this program: CRJU 551. ([source 1](https://academicbulletins.sc.edu/undergraduate/arts-sciences/criminology-criminal-justice/criminology-criminal-justice-ba/), [source 2](https://academicbulletins.sc.edu/undergraduate/carolina-core-courses/))
 - Grade, open. Minimum grade C in the bulletin's requirements and none in the major map: CRJU 101. ([source 1](https://academicbulletins.sc.edu/undergraduate/arts-sciences/criminology-criminal-justice/criminology-criminal-justice-ba/), [source 2](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_crju_map.pdf))
 
 #### Dance, B.A.
 
-- Grade, open. Minimum grade C in the bulletin's requirements and C+ in the major map: DANC 103 (in 1 of 2 maps), DANC 150 (in 1 of 2 maps), DANC 160A (in 1 of 2 maps), DANC 278, DANC 281 (in 1 of 2 maps), DANC 282 (in 1 of 2 maps), DANC 307, DANC 360 (in 1 of 2 maps), DANC 378, DANC 380, DANC 476. ([source 1](https://academicbulletins.sc.edu/undergraduate/arts-sciences/theatre-dance/dance-ba/), [source 2](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_danc-ed_map.pdf), [source 3](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_danc_map.pdf))
+- Grade, open. Minimum grade C+ in the bulletin's requirements and C in the major map: DANC 471, DANC 479. ([source 1](https://academicbulletins.sc.edu/undergraduate/arts-sciences/theatre-dance/dance-ba/), [source 2](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_danc-ed_map.pdf), [source 3](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_danc_map.pdf))
+- Grade, open. Minimum grade C in the bulletin's requirements and C+ in the major map: DANC 150 (in 1 of 2 maps), DANC 281 (in 1 of 2 maps), DANC 282 (in 1 of 2 maps). ([source 1](https://academicbulletins.sc.edu/undergraduate/arts-sciences/theatre-dance/dance-ba/), [source 2](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_danc-ed_map.pdf), [source 3](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_danc_map.pdf))
 
 #### Data Analytics, B.S.
 

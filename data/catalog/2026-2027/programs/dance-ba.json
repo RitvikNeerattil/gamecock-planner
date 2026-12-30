@@ -63,16 +63,6 @@
                 "exclude_courses": [],
                 "exclude_ranges": []
               }
-            },
-            {
-              "id": "published-condition",
-              "label": "Published condition",
-              "optional": false,
-              "co_satisfy": false,
-              "fallback": false,
-              "source_ids": [],
-              "type": "manual",
-              "reason": "The bulletin sets a condition here that an advisor must check."
             }
           ]
         },
@@ -1199,7 +1189,7 @@
                       }
                     },
                     {
-                      "id": "published-condition.2",
+                      "id": "published-condition",
                       "label": "Published condition",
                       "optional": false,
                       "co_satisfy": false,
@@ -1244,6 +1234,7 @@
                 "min": 70.0,
                 "max": 70.0
               },
+              "min_grade": "C+",
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
@@ -1405,7 +1396,7 @@
                   "reason": "The bulletin sets a condition here that an advisor must check."
                 },
                 {
-                  "id": "published-condition.3",
+                  "id": "published-condition.2",
                   "label": "Published condition",
                   "optional": false,
                   "co_satisfy": false,
@@ -1468,7 +1459,7 @@
               "reason": "The bulletin sets a condition here that an advisor must check."
             },
             {
-              "id": "published-condition.4",
+              "id": "published-condition.3",
               "label": "Published condition",
               "optional": false,
               "co_satisfy": false,
@@ -1490,7 +1481,7 @@
           "reason": "The bulletin sets a condition here that an advisor must check."
         },
         {
-          "id": "published-condition.5",
+          "id": "published-condition.4",
           "label": "Published condition",
           "optional": false,
           "co_satisfy": false,
@@ -1674,8 +1665,9 @@
     }
   ],
   "trust": "ingested",
-  "trust_note": "Major maps name 9 of the 22 courses these requirements name, with the same minimum grade. Official sources differ on 2 points, still open. An advisor has to check 15 rules. No reviewer has confirmed every rule against two sources.",
+  "trust_note": "Major maps name 10 of the 22 courses these requirements name, with the same minimum grade. Official sources differ on 3 points, still open. An advisor has to check 14 rules. No reviewer has confirmed every rule against two sources.",
   "discrepancy_ids": [
+    "dance-ba-grade-9bad6196e05ee6",
     "dance-ba-grade-c523c36ebb0d1a",
     "dance-ba-term-5525076dc7f688"
   ]

@@ -1544,8 +1544,8 @@
               "course": "THEA 370"
             },
             {
-              "id": "hours-not-listed",
-              "label": "Hours not listed",
+              "id": "course-options.3",
+              "label": "Course options",
               "hours": {
                 "min": 3.0,
                 "max": 3.0
@@ -1554,8 +1554,31 @@
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "manual",
-              "reason": "The bulletin asks for more hours here than the courses it lists."
+              "type": "credits",
+              "required_hours": 3.0,
+              "fill_to_total": false,
+              "filter": {
+                "courses": [
+                  "MUSC 130M"
+                ],
+                "ranges": [
+                  {
+                    "subject": "DANC",
+                    "min_number": 101,
+                    "max_number": 999
+                  },
+                  {
+                    "subject": "THEA",
+                    "min_number": 101,
+                    "max_number": 999
+                  }
+                ],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
             },
             {
               "id": "published-condition.2",

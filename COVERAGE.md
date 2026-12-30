@@ -23,7 +23,7 @@ Source data retrieved through 2026-12-29.
 - 155 fully structured corequisites and 17 with unresolved clauses.
 - 289 foundational Carolina Core courses, 97 integrative program entries, and 10 Founding Documents courses.
 - 209 of 216 bulletin programs ingested (7 not yet ingested).
-- 211 cross-source differences and 164 catalog validation findings.
+- 213 cross-source differences and 164 catalog validation findings.
 
 ### Majors
 
@@ -33,10 +33,10 @@ Source data retrieved through 2026-12-29.
 | Advertising, B.A.J.M.C. | ingested | 1 | 1 | 20 of 89 | 1 |
 | Aerospace Engineering, B.S.E. | ingested | 1 | 1 | 42 of 53 | 2 |
 | African American Studies, B.A. | ingested | 2 | 1 | 4 of 40 | 0 |
-| Anthropology, B.A. | ingested | 1 | 1 | 3 of 94 | 1 |
+| Anthropology, B.A. | ingested | 1 | 1 | 1 of 92 | 1 |
 | Applied Sport Psychology and Counseling, B.S. | ingested | 3 | 1 | 23 of 50 | 0 |
 | Art Education, B.F.A. | ingested | 3 | 1 | 18 of 59 | 0 |
-| Art History, B.A. | ingested | 1 | 1 | 4 of 4 | 1 |
+| Art History, B.A. | ingested | 1 | 1 | 1 of 1 | 1 |
 | Art Studio, B.A. | ingested | 2 | 1 | 5 of 12 | 1 |
 | Art Studio, B.F.A. | ingested | 16 | 7 | 34 of 47 | 8 |
 | Biochemistry and Molecular Biology, B.S. | ingested | 2 | 2 | 40 of 40 | 2 |
@@ -50,14 +50,14 @@ Source data retrieved through 2026-12-29.
 | Chemistry, B.S. | ingested | 5 | 1 | 25 of 25 | 0 |
 | Chemistry, B.S.C | ingested | 8 | 1 | 30 of 30 | 2 |
 | Civil Engineering, B.S.E. | ingested | 7 | 1 | 24 of 60 | 3 |
-| Communication, B.A. | ingested | 4 | 1 | 5 of 5 | 2 |
+| Communication, B.A. | ingested | 3 | 1 | 5 of 5 | 2 |
 | Computer Engineering, B.S.E. | ingested | 0 | 1 | 34 of 58 | 1 |
 | Computer Information Systems, B.S. | ingested | 1 | 1 | 28 of 50 | 2 |
 | Computer Science, B.S.C.S. | ingested | 0 | 1 | 26 of 48 | 2 |
-| Criminology and Criminal Justice, B.A. | ingested | 3 | 1 | 9 of 10 | 2 |
+| Criminology and Criminal Justice, B.A. | ingested | 2 | 1 | 9 of 10 | 3 |
 | Cyber Intelligence, B.S. | ingested | 2 | 0 | no map | 0 |
 | Cyber Policy and Ethics, B.S. | ingested | 4 | 1 | 15 of 143 | 1 |
-| Dance, B.A. | ingested | 15 | 2 | 9 of 22 | 2 |
+| Dance, B.A. | ingested | 14 | 2 | 10 of 22 | 3 |
 | Data Analytics, B.S. | ingested | 5 | 1 | 17 of 22 | 2 |
 | Data Science, B.S. | ingested | 2 | 1 | 25 of 27 | 2 |
 | Early Childhood Education, B.A. | ingested | 3 | 1 | 37 of 38 | 2 |
@@ -66,14 +66,14 @@ Source data retrieved through 2026-12-29.
 | Electrical Engineering, B.S.E. | ingested | 2 | 1 | 26 of 42 | 1 |
 | Elementary Education, B.A. | ingested | 3 | 1 | 33 of 36 | 2 |
 | English, B.A. | ingested | 18 | 4 | 2 of 83 | 0 |
-| Environmental Science, B.S. | ingested | 5 | 4 | 15 of 29 | 5 |
-| Environmental Studies, B.A. | ingested | 5 | 1 | 2 of 34 | 0 |
+| Environmental Science, B.S. | ingested | 7 | 4 | 15 of 29 | 5 |
+| Environmental Studies, B.A. | ingested | 7 | 1 | 2 of 34 | 0 |
 | Exercise Science, B.S. | ingested | 3 | 1 | 32 of 35 | 2 |
 | Psychology, B.A. | ingested | 2 | 1 | 10 of 31 | 1 |
 | Psychology, B.S. | ingested | 2 | 1 | 16 of 44 | 1 |
 | Finance, B.S.B.A. | ingested | 3 | 1 | 23 of 42 | 0 |
-| Geography, B.A. | ingested | 4 | 1 | 11 of 11 | 1 |
-| Geography, B.S. | ingested | 8 | 3 | 7 of 53 | 4 |
+| Geography, B.A. | ingested | 4 | 1 | 5 of 5 | 1 |
+| Geography, B.S. | ingested | 8 | 3 | 7 of 48 | 4 |
 | Geological Sciences, B.S. | ingested | 10 | 4 | 41 of 48 | 5 |
 | Global Studies, B.A. | ingested | 4 | 1 | 4 of 4 | 1 |
 | History, B.A. | ingested | 10 | 1 | 4 of 5 | 2 |
@@ -201,7 +201,7 @@ Source data retrieved through 2026-12-29.
 | Law and Society Interdisciplinary Minor | ingested | 1 |
 | Leadership Studies Minor | ingested | 3 |
 | Linguistics Minor | ingested | 0 |
-| Marine Science Minor | ingested | 1 |
+| Marine Science Minor | ingested | 2 |
 | Mass Communications Minor | ingested | 0 |
 | Mathematical Biology Minor | ingested | 0 |
 | Mathematics Minor | ingested | 3 |

@@ -1429,18 +1429,37 @@
               }
             },
             {
-              "id": "approval-needed",
-              "label": "Approval needed",
+              "id": "must-include",
+              "label": "Courses the selection must include",
               "optional": false,
-              "co_satisfy": false,
+              "co_satisfy": true,
               "fallback": false,
               "source_ids": [],
-              "type": "manual",
-              "reason": "The bulletin sets a condition here that an advisor must check."
+              "type": "count",
+              "n": 1,
+              "filter": {
+                "courses": [
+                  "CRJU 426",
+                  "CRJU 430",
+                  "CRJU 551",
+                  "CRJU 554",
+                  "CRJU 558",
+                  "CRJU 563",
+                  "CRJU 575",
+                  "CRJU 577",
+                  "CRJU 591"
+                ],
+                "ranges": [],
+                "outcomes": [],
+                "match": "any",
+                "bundle_companions": false,
+                "exclude_courses": [],
+                "exclude_ranges": []
+              }
             },
             {
-              "id": "published-condition",
-              "label": "Published condition",
+              "id": "approval-needed",
+              "label": "Approval needed",
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
@@ -1497,6 +1516,7 @@
       "source_ids": [
         "source-386aee6eb5b9faa04da6b63fddb9ea82dac2cb4f9be70de4c74114ca2dddde2e"
       ],
+      "note": "The program page also lists CRJU 551. Ask your advisor.",
       "type": "count",
       "n": 1,
       "filter": {
@@ -2155,8 +2175,9 @@
     }
   ],
   "trust": "ingested",
-  "trust_note": "Major maps name 9 of the 10 courses these requirements name, with the same minimum grade. Official sources differ on 2 points, still open. An advisor has to check 3 rules. No reviewer has confirmed every rule against two sources.",
+  "trust_note": "Major maps name 9 of the 10 courses these requirements name, with the same minimum grade. Official sources differ on 3 points, still open. An advisor has to check 2 rules. No reviewer has confirmed every rule against two sources.",
   "discrepancy_ids": [
+    "criminology-criminal-justice-ba-course-39480e2c798041",
     "criminology-criminal-justice-ba-grade-ec83f58d179636",
     "criminology-criminal-justice-ba-term-edc8197bc1123a"
   ]

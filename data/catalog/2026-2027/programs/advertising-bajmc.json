@@ -185,8 +185,8 @@
           "type": "all",
           "children": [
             {
-              "id": "course-options.2",
-              "label": "Course options",
+              "id": "core-with-lab",
+              "label": "Core SCI with a laboratory",
               "hours": {
                 "min": 7.0,
                 "max": 7.0
@@ -195,19 +195,60 @@
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "count",
-              "n": 2,
-              "filter": {
-                "courses": [],
-                "ranges": [],
-                "outcomes": [
-                  "SCI"
-                ],
-                "match": "any",
-                "bundle_companions": false,
-                "exclude_courses": [],
-                "exclude_ranges": []
-              }
+              "type": "all",
+              "children": [
+                {
+                  "id": "core-sci",
+                  "label": "Core SCI",
+                  "hours": {
+                    "min": 7.0,
+                    "max": 7.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 7.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [],
+                    "outcomes": [
+                      "SCI"
+                    ],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "lab-science",
+                  "label": "Laboratory science",
+                  "optional": false,
+                  "co_satisfy": true,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [],
+                    "outcomes": [
+                      "SCI"
+                    ],
+                    "match": "any",
+                    "course_hours": {
+                      "min": 4.0,
+                      "max": 4.0
+                    },
+                    "bundle_companions": true,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
             }
           ]
         },
@@ -291,7 +332,7 @@
           "type": "all",
           "children": [
             {
-              "id": "course-options.3",
+              "id": "course-options.2",
               "label": "Course options",
               "hours": {
                 "min": 3.0,
@@ -608,7 +649,7 @@
           "type": "all",
           "children": [
             {
-              "id": "course-options.4",
+              "id": "course-options.3",
               "label": "Course options",
               "hours": {
                 "min": 3.0,
@@ -770,7 +811,7 @@
           "type": "all",
           "children": [
             {
-              "id": "course-options.5",
+              "id": "course-options.4",
               "label": "Course options",
               "hours": {
                 "min": 3.0,
@@ -963,7 +1004,7 @@
           "type": "all",
           "children": [
             {
-              "id": "course-options.6",
+              "id": "course-options.5",
               "label": "Course options",
               "hours": {
                 "min": 3.0,
@@ -1428,7 +1469,7 @@
           "type": "all",
           "children": [
             {
-              "id": "course-options.7",
+              "id": "course-options.6",
               "label": "Course options",
               "hours": {
                 "min": 3.0,
@@ -2378,7 +2419,7 @@
               "course": "JOUR 391"
             },
             {
-              "id": "course-options.8",
+              "id": "course-options.7",
               "label": "Course options",
               "optional": false,
               "co_satisfy": false,
