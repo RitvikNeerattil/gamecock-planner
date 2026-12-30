@@ -247,6 +247,92 @@ def test_rules_we_could_not_structure_are_listed_not_met():
     assert any("3 more hours needed for degree hours" in x for x in r.open_items)
 
 
+def test_a_course_near_its_credit_cap_still_fills_its_term():
+    # Only 1 of the 3 hours counts for the degree, but the student sits through all 3.
+    p = program(credits("c", 4, {"courses": [A]}), named("b", B), total=7)
+    courses = [course(A, repeatable=True, max_degree_hours=4), course(B)]
+    r = build([p], courses, [record(A)], max_hours=4)
+    assert [t.hours for t in r.terms] == [3, 3]
+    assert r.outcome == "complete"
+
+
+def test_a_published_substitution_is_used_only_when_nothing_else_fits():
+    choice = node("choice", "any", children=[named("a", A), named("b", B, fallback=True)])
+    courses = [course(A, seasons=["fall"]), course(B)]
+    r = build([program(choice)], courses, start_term="Spring 2028")
+    assert layout(r) == {"Spring 2028": [], "Fall 2028": [A]}
+    r = build([program(choice)], courses, start_term="Spring 2028", max_terms=1)
+    assert layout(r) == {"Spring 2028": [B]}
+
+
+def test_a_substitution_is_not_made_to_save_a_term():
+    # B is needed anyway and could stand in for A, but A fits one term later.
+    choice = node("choice", "any", children=[named("a", A), named("s", B, fallback=True)])
+    other = program(named("b", B), pid="second", total=3)
+    r = build([program(choice), other], [course(A), course(B)], max_hours=3)
+    assert sorted(x for row in layout(r).values() for x in row) == [A, B]
+
+
+def test_a_required_course_cannot_be_locked_as_an_open_choice():
+    lock = Placement(requirement="main/demo-201", term="Fall 2027")
+    with pytest.raises(PlanInputError, match="Lock the course"):
+        build([in_all(A)], None, locked=[lock])
+
+
+def test_more_locked_choices_than_a_requirement_holds_are_named():
+    p = program(credits("aiu", 3, {"outcomes": ["AIU"]}, component="carolina_core"))
+    locks = [Placement(requirement="main/aiu", term=t) for t in ("Fall 2027", "Spring 2028")]
+    r = build([p], None, locked=locks)
+    assert r.outcome == "infeasible"
+    assert set(r.blockers) == {"aiu is locked in Fall 2027", "aiu is locked in Spring 2028"}
+
+
+def test_a_locked_choice_goes_before_a_course_that_could_fill_its_place():
+    p = program(credits("pick", 3, {"ranges": [dict(subject="DEMO")]}), named("a", A), total=6)
+    courses = [course(A, prerequisites=needs(B)), course(B)]
+    r = build([p], courses, locked=[Placement(requirement="main/pick", term="Fall 2027")])
+    assert layout(r) == {"Fall 2027": [B, "pick"], "Spring 2028": [A]}
+    assert not any(i.problems for t in r.terms for i in t.items)
+
+
+def test_the_map_outranks_a_prerequisite_but_not_a_corequisite():
+    entry = dict(label=A, hours={"min": 3, "max": 3}, courses=[A])
+    p = program(named("a", A), major_map=[dict(index=1, items=[entry])])
+    courses = [course(A, prerequisites=needs(B), corequisites=needs(C)), course(B), course(C)]
+    r = build([p], courses)
+    assert layout(r) == {"Fall 2027": [A, C]}
+    assert "official major map" in r.open_items[0]
+
+
+def test_a_prerequisite_that_names_a_range_adds_a_course_from_it():
+    span = dict(op="range", range=dict(subject="DEMO", min_number=202, max_number=204))
+    courses = [
+        course(A, prerequisites=span),
+        course(B, prerequisites=needs("DEMO 300")),
+        course(C),
+        course(D),
+        course("DEMO 300"),
+    ]
+    r = build([in_all(A)], courses)
+    assert layout(r) == {"Fall 2027": [C], "Spring 2028": [A]}
+    assert r.terms[0].items[0].options == (B, D)
+
+
+def test_a_pair_that_allows_an_equivalent_comes_first_when_both_are_planned():
+    pair = dict(op="all", items=[needs(A), needs(B)])
+    rule = dict(op="any", items=[pair, text("equivalent")])
+    courses = [course(A), course(B), course(C, prerequisites=rule)]
+    lock = Placement(course=C, term="Fall 2027")
+    r = build([in_all(A, B, C)], courses, locked=[lock], max_terms=3)
+    assert r.outcome == "infeasible"
+    r = build([in_all(A, B, C)], courses)
+    assert layout(r)["Spring 2028"] == [C]
+
+
+def test_a_plan_can_reach_the_last_year_a_term_can_name():
+    assert layout(build([in_all(A)], None, start_term="Fall 2099")) == {"Fall 2099": [A]}
+
+
 @pytest.mark.parametrize(
     "lock",
     [
@@ -302,6 +388,68 @@ def test_an_edited_plan_reports_overload_and_missing_requirements():
     r = edited([in_all(A, B, C)], None, [(A, FALL), (B, FALL)], max_hours=5)
     assert r.terms[0].problems == ("6 hours is over your limit of 5.",)
     assert any("Take DEMO 203" in x for x in r.unmet)
+
+
+@pytest.mark.parametrize("rules", [{}, {"mutually_exclusive_with": [C]}])
+def test_a_course_under_way_cannot_be_planned_again(rules):
+    now = record(C if rules else A, status="in_progress", grade=None, term=FALL)
+    courses = [course(A, **rules), course(B), course(C)]
+    r = edited([in_all(A, B)], courses, [(A, SPRING), (B, FALL)], [now])
+    assert r.outcome == "needs_changes"
+    assert "no new credit" in r.terms[1].items[0].problems[0]
+
+
+def test_a_corequisite_passes_its_grade_on():
+    courses = [course(A, corequisites=needs(B, min_grade="C")), course(B)]
+    r = edited([in_all(A, B)], courses, [(A, FALL), (B, FALL)])
+    assert r.terms[0].items[1].min_grade == "C"
+
+
+def checked(programs, courses, *placements):
+    request, catalog = ask(programs, courses)
+    return check_plan(
+        PlanCheckRequest(
+            audit=request.audit, preferences=request.preferences, placements=placements
+        ),
+        catalog,
+    )
+
+
+def test_missing_electives_are_not_excused_by_a_block_that_cannot_add_up():
+    short = node("block", "all", children=[named("a", A)], hours={"min": 6, "max": 6})
+    free = credits("free", 0, fill_to_total=True, component="elective")
+    programs, courses = [program(short, free, total=9)], [course(A), course(B)]
+    r = checked(programs, courses, Placement(course=A, term=FALL))
+    assert r.outcome == "needs_changes"
+    assert any("free" in x for x in r.unmet)
+
+
+def test_an_advisor_rule_excuses_only_the_block_it_is_in():
+    ask_first = node("m", "manual", reason="Portfolio review")
+    either = node("either", "any", children=[named("a", A), named("b", B)])
+    block = node("block", "all", children=[either], hours={"min": 6, "max": 6})
+    programs, courses = [program(block, ask_first, total=6)], [course(A), course(B, 6)]
+    r = checked(programs, courses, Placement(course=A, term=FALL))
+    assert r.outcome == "needs_changes"
+    assert any("block" in x for x in r.unmet)
+    r = checked(programs, courses, Placement(course=B, term=FALL))
+    assert r.outcome == "conditional"
+
+
+def test_a_choice_nobody_needs_is_reported():
+    wanted = Placement(requirement="main/aiu", term=FALL)
+    p = program(credits("aiu", 3, {"outcomes": ["AIU"]}, component="carolina_core"))
+    r = checked([p], None, wanted, wanted)
+    assert [i.problems for i in r.terms[0].items].count(()) == 1
+    r = checked([in_all(A)], None, Placement(requirement="main/demo-201", term=FALL))
+    assert f"Plan {A} itself" in r.terms[0].items[0].problems[0]
+
+
+def test_an_empty_plan_and_a_term_in_the_past_are_judged():
+    r = checked([in_all(A)], None)
+    assert (r.outcome, r.terms) == ("needs_changes", ())
+    r = checked([in_all(A)], None, Placement(course=A, term="Spring 2027"))
+    assert "before the start" in r.terms[0].problems[0]
 
 
 def test_a_built_plan_passes_the_check_unchanged():

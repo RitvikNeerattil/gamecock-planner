@@ -359,8 +359,8 @@ def test_an_approval_that_leaves_a_group_short_is_not_enough():
 
 def test_every_open_question_is_counted():
     rule = dict(label="Program GPA", minimum=2, scope="nodes", node_ids=["a"])
-    p = program(named("a", A), gpa_rules=[rule])
-    status, r = _status(p, [record(A, grade="TA", origin="transfer")])
+    p = program(named("a", A), named("b", B), total=6, gpa_rules=[rule])
+    status, r = _status(p, [record(A, grade="TA", origin="transfer"), record(B)])
     assert (status, r.programs[0].review_count) == ("needs_review", 2)
     assert any("No graded courses count toward Program GPA" in w for w in r.warnings)
 
@@ -467,3 +467,102 @@ def test_transfer_credit_replaced_by_a_retake_raises_no_residency_question():
     assert status == "in_progress"
     assert not any("last 25%" in w for w in r.warnings)
     assert filled(r)["a"] == [A]
+
+
+def test_a_question_about_one_program_survives_a_conflict_between_two_others():
+    ask = node("ask", "manual", reason="Approval")
+    both = {"courses": [B, D]}
+    either = node("either", "any", children=[node("two", "count", n=2, filter=both), ask])
+    limit = dict(
+        a={"component": "major", "where": "this"},
+        b={"component": "minor", "where": "others"},
+        max_courses=0,
+        note="Limit",
+        source_id="pub",
+    )
+    pair = node("pair", "count", n=2, filter=both)
+    programs = [
+        program(either, total=6, sharing=[limit]),
+        program(pair, pid="second", kind="minor", total=6),
+        program(named("c", C, min_grade="C"), pid="third", kind="minor", total=3),
+    ]
+    r = audit(*setup(programs, [record(B), record(D), record(C, grade="S")]))
+    assert [(p.status, p.review_count) for p in r.programs] == [
+        ("complete", 0),
+        ("not_started", 0),
+        ("needs_review", 1),
+    ]
+
+
+def test_free_electives_that_add_no_hours_ignore_the_group_around_them():
+    free = credits("free", 3, fill_to_total=True, co_satisfy=True)
+    block = node("block", "all", children=[named("a", A), free], hours={"min": 9, "max": 9})
+    assert _status(program(block), [record(A), record(B)])[0] == "partial"
+
+
+def test_fractions_of_an_hour_add_up_exactly():
+    p = program(named("a", A), named("b", B), total=2.6)
+    records = [record(A, credits=1.4), record(B, credits=1.2, grade=None, status="in_progress")]
+    courses = [course(A, 1.4), course(B, 1.2)]
+    assert _status(p, records, courses=courses)[0] == "in_progress"
+
+
+def test_an_ungraded_gpa_is_asked_about_when_an_approval_is_the_first_credit():
+    rule = dict(label="Major GPA", minimum=2, scope="nodes", node_ids=["a"])
+    p = program(named("a", A, min_grade="C"), gpa_rules=[rule])
+    assert _outcome(p, [record(A, grade="S")]) == ("needs_review", 2)
+
+
+LARGE = dict(
+    residency=[dict(total_hours={"min": 120, "max": 200}, minimum_hours=30)],
+)
+
+
+def test_the_last_quarter_in_residence_is_kept_when_a_finished_attempt_could_replace_it():
+    records = [
+        record(A, "exam", grade="S", origin="exam", credits=4),
+        record(A, "again", grade=None, status="in_progress", credits=4),
+        record(C, credits=30),
+        record(B, origin="exam", credits=94),
+    ]
+    p = program(named("a", A, min_grade="C"), named("c", C), named("b", B), total=128)
+    courses = [course(A, 4), course(B, 94), course(C, 30)]
+    r = audit(*setup([p], records, courses, regs=LARGE))
+    assert r.programs[0].status == "in_progress"
+    assert next(h for h in r.programs[0].hours if "Last 25%" in h.label).in_progress == 4
+
+
+def test_a_grade_to_confirm_can_settle_the_last_quarter_in_residence():
+    records = [
+        record(A, "exam", origin="exam", credits=4),
+        record(D, "usc", grade="S", credits=4),
+        record(C, credits=30),
+        record(B, origin="exam", credits=94),
+    ]
+    pick = node("pick", "any", children=[named("a", A), named("d", D, min_grade="C")])
+    p = program(pick, named("c", C), named("b", B), total=128)
+    courses = [course(A, 4), course(B, 94), course(C, 30), course(D, 4)]
+    r = audit(*setup([p], records, courses, regs=LARGE))
+    assert (r.programs[0].status, r.programs[0].review_count) == ("needs_review", 1)
+
+
+def test_a_transfer_retake_does_not_replace_finished_credit_to_avoid_the_residency_rule():
+    records = [
+        record(B, origin="exam", credits=16),
+        record(A, "old", credits=4),
+        record(A, "new", grade=None, origin="transfer", status="in_progress", credits=4),
+    ]
+    p = program(named("b", B), named("a", A), total=20)
+    r = audit(*setup([p], records, [course(A, 4), course(B, 16)]))
+    assert r.programs[0].status == "partial"
+    assert [x.record_id for x in r.programs[0].requirements[1].applied] == ["old"]
+
+
+def test_transfer_credit_turns_the_last_quarter_into_a_question_only_with_enough_hours():
+    p = program(named("a", A), named("b", B), total=16)
+    courses = [course(A, 4), course(B, 12)]
+    moved = record(B, origin="transfer", credits=12)
+    assert _status(p, [record(A, credits=4), moved], courses=courses)[0] == "needs_review"
+    courses[0] = course(A, 3)
+    p = program(named("a", A), named("b", B), total=15)
+    assert _status(p, [record(A), moved], courses=courses)[0] == "partial"

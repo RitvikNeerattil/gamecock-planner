@@ -1,6 +1,6 @@
 """Build the credit ledger independently of GPA attempts and requirement assignments."""
 
-from collections.abc import Iterable
+from collections.abc import Collection, Iterable
 from dataclasses import dataclass, field
 from datetime import datetime
 from itertools import combinations
@@ -101,11 +101,11 @@ def make_unit(index: CourseIndex, rid: str, code: str, hours: int, term: str | N
     )
 
 
-def _priority(r: CourseRecord) -> tuple[int, float, int, int, str]:
-    """Best finished attempt first, then attempts in progress."""
+def _priority(r: CourseRecord, planned: Collection[str]) -> tuple[int, float, int, int, str]:
+    """Best finished attempt first, then attempts in progress, then a plan's own courses."""
     year, season = term_key(r.term) if r.term else (0, 0)
     grade = normalize_grade(r.grade or "").removeprefix("T")
-    rank = 1 if r.status == "in_progress" else 0
+    rank = 2 if r.id in planned else 1 if r.status == "in_progress" else 0
     return rank, -GRADE_POINTS.get(grade, 0), -year, -season, r.id
 
 
@@ -146,7 +146,8 @@ def select_programs(request: AuditRequest, available: Iterable[Program]) -> tupl
     return programs
 
 
-def normalize(request: AuditRequest, catalog: Catalog) -> Ledger:
+def normalize(request: AuditRequest, catalog: Catalog, *, planned: Collection[str] = ()) -> Ledger:
+    """``planned`` names the records that are only a plan. They never displace a real one."""
     programs = select_programs(request, catalog.programs)
     if catalog.regulations.year != request.year or catalog.core.year != request.year:
         raise AuditInputError(UNAVAILABLE)
@@ -160,7 +161,7 @@ def normalize(request: AuditRequest, catalog: Catalog) -> Ledger:
 
     retakes: dict[str, str] = {}
     finished: dict[str, str] = {}
-    for r in sorted(records.values(), key=_priority):
+    for r in sorted(records.values(), key=lambda r: _priority(r, planned)):
         courses = index.equivalents(r.code)
         names = index.aliases(r.code)
         key = min(names)

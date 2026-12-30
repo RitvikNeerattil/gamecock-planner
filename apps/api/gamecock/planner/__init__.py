@@ -6,7 +6,7 @@ from gamecock.domain.results import PlanResult
 from gamecock.domain.student import Placement, PlanCheckRequest, PlanRequest
 from gamecock.planner.pool import Builder, PlanInputError
 from gamecock.planner.review import DISCLAIMER, review
-from gamecock.planner.schedule import hours_add_up, search
+from gamecock.planner.schedule import Outcome, as_full_as_possible, search
 from gamecock.planner.terms import term_range
 
 __all__ = ["PlanInputError", "PlanViolation", "check_plan", "plan"]
@@ -16,13 +16,26 @@ class PlanViolation(RuntimeError):
     """The scheduler proposed a plan its own review rejects. A bug, never a result."""
 
 
+def _find(request: PlanRequest, catalog: Catalog) -> Outcome:
+    prefs, terms = request.preferences, term_range(request.preferences)
+    base = normalize(request.audit, catalog)
+    pool = Builder(base, request).build()
+    more = pool.substitutes == "left out"
+    found = search(pool, prefs, terms, explain=not more)
+    if not more or found.kind == "search_limit" or (found.kind == "found" and not found.short):
+        return found
+    # Published substitutions are only for a student whom nothing else fits.
+    wider = search(Builder(base, request, substitutes=True).build(), prefs, terms)
+    if found.kind == "found" and not (wider.kind == "found" and wider.short < found.short):
+        return found
+    return wider
+
+
 def plan(request: PlanRequest, catalog: Catalog) -> PlanResult:
     prefs = request.preferences
-    terms = term_range(prefs)
-    if any(lock.term not in terms for lock in request.locked):
+    if any(lock.term not in term_range(prefs) for lock in request.locked):
         raise PlanInputError("A locked course is outside the terms this plan may use.")
-    pool = Builder(normalize(request.audit, catalog), request).build()
-    found = search(pool, prefs, terms)
+    found = _find(request, catalog)
     if found.kind != "found":
         return PlanResult(
             outcome="infeasible" if found.kind == "infeasible" else "search_limit",
@@ -47,7 +60,7 @@ def plan(request: PlanRequest, catalog: Catalog) -> PlanResult:
         )
     result = reviewed.result
     if result.outcome == "needs_changes":
-        if not (found.relaxed and reviewed.hours_only):
+        if not (found.short and reviewed.hours_only):
             raise PlanViolation("The proposed plan did not pass its review.")
         result = reviewed.excused()
     if not found.fewest_terms:
@@ -64,8 +77,7 @@ def check_plan(request: PlanCheckRequest, catalog: Catalog) -> PlanResult:
     if reviewed.hours_only:
         # The planner excuses hours that no plan could reach, so an edited plan is judged alike.
         fresh = PlanRequest(audit=request.audit, preferences=request.preferences)
-        if not hours_add_up(
-            Builder(normalize(fresh.audit, catalog), fresh).build(), fresh.preferences
-        ):
+        pool = Builder(normalize(request.audit, catalog), fresh, substitutes=True).build()
+        if as_full_as_possible(reviewed.problem, pool, request.preferences):
             return reviewed.excused()
     return reviewed.result

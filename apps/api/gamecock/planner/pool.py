@@ -3,6 +3,7 @@ placeholders for choices that belong to the student."""
 
 from collections.abc import Collection, Iterable, Iterator
 from dataclasses import dataclass, field, replace
+from itertools import islice
 
 from gamecock.audit.normalize import (
     SCALE,
@@ -26,7 +27,14 @@ from gamecock.domain.prerequisites import (
     PrereqOther,
     PrereqRange,
 )
-from gamecock.domain.requirements import CountNode, CourseNode, CreditsNode
+from gamecock.domain.requirements import (
+    AttestNode,
+    CountNode,
+    CourseNode,
+    CreditsNode,
+    ManualNode,
+    SubjectRange,
+)
 from gamecock.domain.student import CourseRecord, Placement, PlanRequest
 from gamecock.prereq.evaluate import evaluate
 from gamecock.prereq.map_conflicts import map_conflicts
@@ -47,6 +55,8 @@ class Item:
     rid: str
     label: str
     hours: int
+    """Degree credit. A course near its published credit cap earns less than it is long."""
+    load: int
     course: str | None = None
     leaf: str | None = None
     # A finished attempt at the same course. Only one of the two earns credit.
@@ -61,6 +71,8 @@ class Pool:
     items: dict[str, Item]
     problem: Problem
     conflicts: frozenset[str]
+    substitutes: str = "none"
+    """Published substitutions that no item was added for: "none", "left out" or "added"."""
     targets: dict[str, int] = field(default_factory=dict)
 
     @property
@@ -73,6 +85,19 @@ def assumed(problem: Problem) -> None:
     for slot in problem.slots.values():
         slot.candidates.extend(slot.undecided)
         slot.undecided = []
+
+
+def unsettled(problem: Problem, key: str) -> list[str]:
+    """Rules inside a block that only an advisor or the student can settle. While one of them is
+    in use, nobody knows how many of the block's published hours it covers."""
+    return [
+        k
+        for k, s in problem.slots.items()
+        if key in s.ancestors
+        and not s.optional
+        and isinstance(s.node, ManualNode | AttestNode)
+        and k not in problem.ledger.request.attested
+    ]
 
 
 def may_retake(r: CourseRecord) -> bool:
@@ -141,8 +166,12 @@ def all_conflicts(base: Ledger) -> frozenset[str]:
 
 
 class Builder:
-    def __init__(self, base: Ledger, request: PlanRequest) -> None:
+    """``substitutes`` also adds courses and choices for published substitutions, which a plan
+    uses only when nothing else fits."""
+
+    def __init__(self, base: Ledger, request: PlanRequest, *, substitutes: bool = False) -> None:
         self.base = base
+        self.substitutes = substitutes
         self.index = base.index
         self.request = request
         self.problem = Problem(base)
@@ -170,7 +199,7 @@ class Builder:
             return None
         code = code if code in index.courses else courses[0].code
         earlier = [i for i, u in self.base.singles.items() if u.codes & names]
-        hours = ticks(index.courses[code].hours.min)
+        hours = load = ticks(index.courses[code].hours.min)
         retakes = None
         if any(c.repeatable for c in courses):
             caps = [ticks(c.max_degree_hours) for c in courses if c.max_degree_hours is not None]
@@ -192,7 +221,7 @@ class Builder:
             return None
         rid = f"course {code}"
         self.items[rid] = Item(
-            rid, code, hours, course=code, retakes=retakes,
+            rid, code, hours, load, course=code, retakes=retakes,
             seasons=offered(index, code, self.map_items),
         )  # fmt: skip
         self.units[rid] = make_unit(index, rid, code, hours, None)
@@ -202,7 +231,7 @@ class Builder:
     def add_placeholders(self, slot: Slot, sizes: Iterable[int]) -> None:
         for i, hours in enumerate(sizes, len(self.reserved)):
             rid = f"choice {i:03}"
-            self.items[rid] = Item(rid, slot.node.label, hours, leaf=slot.key)
+            self.items[rid] = Item(rid, slot.node.label, hours, hours, leaf=slot.key)
             self.units[rid] = placeholder_unit(rid, hours)
             self.reserved[rid] = slot.key
 
@@ -218,8 +247,24 @@ class Builder:
                     yield from self._unmet_names(part, coreq)
             case PrereqCourse(course=code):
                 yield code
-            case PrereqRange() | PrereqOther():
+            case PrereqRange(range=wanted):
+                yield from self._in_range(wanted)
+            case PrereqOther():
                 return
+
+    def _in_range(self, wanted: SubjectRange) -> Iterator[str]:
+        """A few courses that would do. Those the student is ready for come first."""
+
+        def order(code: str) -> tuple[bool, int, str]:
+            c = self.index.courses[code]
+            waits = "unmet" in (
+                evaluate(c.prerequisites, self.records, index=self.index),
+                evaluate(c.corequisites, self.records, index=self.index, corequisite=True),
+            )
+            return waits, number_of(code) or 0, code
+
+        found = sorted(filter(wanted.matches, self.index.courses), key=order)
+        yield from islice(filter(self.add_course, found), SHORT_LIST)
 
     def _elective_sizes(self, slot: Slot, node: CreditsNode) -> list[int]:
         """Enough hours to fill the degree when everything else counts only once."""
@@ -236,6 +281,9 @@ class Builder:
 
     def build(self) -> Pool:
         slots = [s for s in self.problem.slots.values() if not s.optional]
+        published = [s for s in slots if _in_fallback(self.problem, s)]
+        if not self.substitutes:
+            slots = [s for s in slots if s not in published]
         majors = {p.id for p in self.base.programs if p.kind == "major"}
         slots.sort(key=lambda s: (s.program not in majors, s.key))
         for lock in self.request.locked:
@@ -245,9 +293,8 @@ class Builder:
                     "no new credit. Unlock it and try again."
                 )
         for slot in slots:
-            if not _in_fallback(self.problem, slot):
-                for code in _named(slot):
-                    self.add_course(code)
+            for code in _named(slot):
+                self.add_course(code)
         for unit in tuple(self.base.singles.values()):
             for code in sorted(unit.companions):
                 self.add_course(code)
@@ -255,16 +302,16 @@ class Builder:
         while todo := [i for r, i in self.items.items() if r not in done and i.course]:
             for item in todo:
                 done.add(item.rid)
-                if item.course in self.conflicts:
-                    continue
                 for c in self.index.equivalents(item.course or ""):
                     for expr, coreq in ((c.prerequisites, False), (c.corequisites, True)):
+                        if not coreq and item.course in self.conflicts:
+                            continue
                         for code in tuple(self._unmet_names(expr, coreq)):
                             self.add_course(code)
 
         for slot in slots:
             n = slot.node
-            if _in_fallback(self.problem, slot) or not is_open(slot, self.index):
+            if not is_open(slot, self.index):
                 continue
             if isinstance(n, CreditsNode) and n.fill_to_total:
                 self.add_placeholders(slot, self._elective_sizes(slot, n))
@@ -282,7 +329,8 @@ class Builder:
 
         problem = Problem(extend(self.base, self.items.values(), self.units), self.reserved)
         assumed(problem)
-        pool = Pool(self.base, self.items, problem, self.conflicts)
+        substitutes = "none" if not published else "added" if self.substitutes else "left out"
+        pool = Pool(self.base, self.items, problem, self.conflicts, substitutes)
         _aim(pool)
         return pool
 
@@ -299,6 +347,10 @@ class Builder:
                     slot.node, CourseNode | CountNode | CreditsNode
                 ):  # fmt: skip
                     raise PlanInputError("A locked choice does not belong to these programs.")
+                if isinstance(slot.node, CourseNode) and not is_open(slot, self.index):
+                    raise PlanInputError(
+                        f"{slot.node.course} is a required course, not a choice. Lock the course."
+                    )
                 hours = ticks(lock.hours) if lock.hours is not None else PLACEHOLDER_HOURS * SCALE
 
                 def free(hours: int = hours, key: str = slot.key) -> Item | None:
