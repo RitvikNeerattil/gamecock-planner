@@ -12,18 +12,19 @@ from gamecock.audit.solve import SearchLimit
 from gamecock.catalog.repository import CatalogRepository
 from gamecock.domain.results import AuditResult
 from gamecock.domain.student import AuditRequest
+from gamecock.http.bounded import BoundedRoute
 from gamecock.http.errors import ErrorDetail, error_response
 
 __all__ = ["router"]
 
-router = APIRouter()
+router = APIRouter(route_class=BoundedRoute)
 
 
 @router.post(
     "/api/v1/audit",
     response_model=AuditResult,
     operation_id="auditDegree",
-    responses={status: {"model": ErrorDetail} for status in (422, 500, 503)},
+    responses={status: {"model": ErrorDetail} for status in (413, 422, 500, 503)},
 )
 def _post(body: AuditRequest, request: Request) -> AuditResult | JSONResponse:
     repo = cast(CatalogRepository, request.app.state.catalog)

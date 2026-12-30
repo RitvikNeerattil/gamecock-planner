@@ -11,7 +11,7 @@ from gamecock.domain.grades import CreditOrigin
 
 # `unresolved`: the grade was not recognised. It earns nothing until the student confirms it.
 RecordStatus = Literal["completed", "in_progress", "withdrawn", "no_credit", "unresolved"]
-NodeRef = Annotated[str, Field(min_length=1, max_length=200)]
+NodeRef = Annotated[str, Field(min_length=1, max_length=200, description="'program-id/node-id'")]
 TermLabel = Annotated[str, Field(pattern=r"^(Spring|Summer|Fall) (19|20)\d{2}$")]
 
 
