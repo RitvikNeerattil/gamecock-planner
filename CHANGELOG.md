@@ -4,9 +4,9 @@ Changes that have been merged to `main`, by milestone. Nothing has been released
 
 ## Unreleased
 
-### In progress
+### M7: Coverage (2026-12-30)
 
-- M7: 209 of the 216 programs of the 2026-2027 bulletin, each major compared with its major maps.
+- 209 of the 216 programs of the 2026-2027 bulletin, each major compared with its major maps. The 213 differences are listed and none is resolved, so no program is marked verified.
 - Plans for every program: a new student in any of the 209 programs gets a plan, and the slowest plans take about half as long.
 
 ### Request limits (2026-12-30)
