@@ -375,7 +375,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 3 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -551,15 +551,37 @@
               ]
             },
             {
-              "id": "exsc-224",
-              "label": "EXSC 224",
-              "min_grade": "C",
+              "id": "exsc-224-with-lab",
+              "label": "EXSC 224 and EXSC 224L",
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "course",
-              "course": "EXSC 224"
+              "type": "all",
+              "children": [
+                {
+                  "id": "exsc-224",
+                  "label": "EXSC 224",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EXSC 224"
+                },
+                {
+                  "id": "exsc-224l",
+                  "label": "EXSC 224L",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "EXSC 224L"
+                }
+              ]
             }
           ]
         },
@@ -619,7 +641,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 4 there.",
           "places": {
             "n": 3
           }
@@ -652,7 +674,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 4 there.",
           "places": {
             "n": 4
           }
@@ -1027,7 +1049,7 @@
         "source-bb4b52c4228bf16983199c14ea1bd8921bae683892db4eb1db811b7eea303afd"
       ],
       "type": "manual",
-      "reason": "The 2021-2022 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+      "reason": "This list follows the 2021-2022 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
     }
   ],
   "gpa_rules": [
@@ -1685,6 +1707,7 @@
       }
     }
   ],
+  "concentration_maps": [],
   "sources": [
     {
       "id": "source-bb4b52c4228bf16983199c14ea1bd8921bae683892db4eb1db811b7eea303afd",

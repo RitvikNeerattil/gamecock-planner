@@ -99,19 +99,19 @@
         },
         {
           "id": "carolina-core-course",
-          "label": "Carolina Core course (2 courses)",
+          "label": "Carolina Core course",
           "hours": {
-            "min": 6.0,
-            "max": 6.0
+            "min": 3.0,
+            "max": 3.0
           },
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map suggests UNIV 101 for this slot. See note 3 there.",
           "places": {
-            "n": 2,
+            "n": 1,
             "filter": {
               "courses": [],
               "ranges": [],
@@ -146,7 +146,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 3 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -282,6 +282,34 @@
           ]
         },
         {
+          "id": "carolina-core-gss-course",
+          "label": "Carolina Core GSS course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map suggests POLI 201 for this slot.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "GSS"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
           "id": "choose-a-course.4",
           "label": "Choose a course",
           "hours": {
@@ -383,7 +411,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 3 and 5 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -583,7 +611,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 6 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -1189,7 +1217,11 @@
             },
             {
               "id": "chem-141-with-lab",
-              "label": "CHEM 141 and CHEM 141L",
+              "label": "CHEM 141, with CHEM 141L if it is separate",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
@@ -1211,7 +1243,7 @@
                   "id": "chem-141l",
                   "label": "CHEM 141L",
                   "min_grade": "C",
-                  "optional": false,
+                  "optional": true,
                   "co_satisfy": false,
                   "fallback": false,
                   "source_ids": [],
@@ -1271,7 +1303,11 @@
             },
             {
               "id": "chem-142-with-lab",
-              "label": "CHEM 142 and CHEM 142L",
+              "label": "CHEM 142, with CHEM 142L if it is separate",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
@@ -1293,7 +1329,7 @@
                   "id": "chem-142l",
                   "label": "CHEM 142L",
                   "min_grade": "C",
-                  "optional": false,
+                  "optional": true,
                   "co_satisfy": false,
                   "fallback": false,
                   "source_ids": [],
@@ -1447,7 +1483,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 7 there.",
           "places": {
             "n": 7
           }
@@ -1498,7 +1534,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 3 there.",
                   "places": {
                     "n": 2,
                     "filter": {
@@ -1535,7 +1571,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 3 there.",
                   "places": {
                     "n": 1,
                     "filter": {
@@ -1597,7 +1633,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 3 there.",
                   "places": {
                     "n": 2,
                     "filter": {
@@ -1634,7 +1670,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 3 there.",
                   "places": {
                     "n": 1,
                     "filter": {
@@ -1696,7 +1732,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 3 there.",
                   "places": {
                     "n": 2,
                     "filter": {
@@ -1733,7 +1769,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 3 there.",
                   "places": {
                     "n": 1,
                     "filter": {
@@ -1795,7 +1831,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 3 there.",
                   "places": {
                     "n": 2,
                     "filter": {
@@ -1832,7 +1868,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 3 there.",
                   "places": {
                     "n": 1,
                     "filter": {
@@ -1877,7 +1913,7 @@
         "source-afdf23e0417adf8662728ff3a8c07f469462ed87d8d2328f69d31144546159da"
       ],
       "type": "manual",
-      "reason": "The 2025-2026 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+      "reason": "This list follows the 2025-2026 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
     }
   ],
   "gpa_rules": [
@@ -2441,6 +2477,1688 @@
       "published_hours": {
         "min": 14.0,
         "max": 16.0
+      }
+    }
+  ],
+  "concentration_maps": [
+    {
+      "node_ids": [
+        "climate-energy"
+      ],
+      "terms": [
+        {
+          "index": 1,
+          "items": [
+            {
+              "label": "ENGL 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 101"
+              ],
+              "outcome": "CMW",
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "BIOL 101 or MSCI 101",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "BIOL 101",
+                "MSCI 101"
+              ],
+              "outcome": "SCI",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "ENVR 101 or GEOL 101 or GEOL 201 or GEOG 201",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "ENVR 101",
+                "GEOL 101",
+                "GEOL 201",
+                "GEOG 201"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "UNIV 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "UNIV 101"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 2,
+          "items": [
+            {
+              "label": "ENGL 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 102"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MATH 122 or MATH 141",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [
+                "MATH 122",
+                "MATH 141"
+              ],
+              "outcome": "ARP",
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "BIOL 102 or MSCI 102",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "BIOL 102",
+                "MSCI 102"
+              ],
+              "outcome": "SCI",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "POLI 201",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "POLI 201"
+              ],
+              "outcome": "GSS",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Foreign Language or other Carolina Core Req.3",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 3,
+          "items": [
+            {
+              "label": "MATH 142 or MATH 170 or MATH 172 or MATH 174",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [
+                "MATH 142",
+                "MATH 170",
+                "MATH 172",
+                "MATH 174"
+              ],
+              "outcome": "ARP",
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "ENVR 201",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "ENVR 201"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "CHEM 111 or CHEM 141",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "CHEM 111",
+                "CHEM 141"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Social Science",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Foreign Language or other Carolina Core Req.3",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 4,
+          "items": [
+            {
+              "label": "ENVR 202",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "ENVR 202"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "spring"
+              ]
+            },
+            {
+              "label": "CHEM 112 or CHEM 142",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "CHEM 112",
+                "CHEM 142"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "History",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Foreign Language or Carolina Core Req.3",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 5,
+          "items": [
+            {
+              "label": "Environmental Science Major Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "PHYS 201 or PHYS 211",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "PHYS 201",
+                "PHYS 211"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Environmental Science Major Course",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 14.0,
+            "max": 14.0
+          }
+        },
+        {
+          "index": 6,
+          "items": [
+            {
+              "label": "Environmental Science Major Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Environmental Science Major Course",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "CSCE 106 or MSCI 305 or MSCI 509",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "CSCE 106",
+                "MSCI 305",
+                "MSCI 509"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "STAT 515",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "STAT 515"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 16.0
+          }
+        },
+        {
+          "index": 7,
+          "items": [
+            {
+              "label": "Environmental Science Major Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Environmental Science Major Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Humanities or Fine Arts",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 15.0,
+            "max": 15.0
+          }
+        },
+        {
+          "index": 8,
+          "items": [
+            {
+              "label": "Environmental Science Major Course",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Elective (only if needed to meet hours to graduate)",
+              "hours": {
+                "min": 0.0,
+                "max": 2.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 14.0,
+            "max": 16.0
+          }
+        }
+      ],
+      "total_hours": {
+        "min": 128.0,
+        "max": 128.0
+      }
+    },
+    {
+      "node_ids": [
+        "conservation-ecology"
+      ],
+      "terms": [
+        {
+          "index": 1,
+          "items": [
+            {
+              "label": "ENGL 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 101"
+              ],
+              "outcome": "CMW",
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "BIOL 101 or MSCI 101",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "BIOL 101",
+                "MSCI 101"
+              ],
+              "outcome": "SCI",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "ENVR 101 or GEOL 101 or GEOL 201 or GEOG 201",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "ENVR 101",
+                "GEOL 101",
+                "GEOL 201",
+                "GEOG 201"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "UNIV 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "UNIV 101"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 2,
+          "items": [
+            {
+              "label": "ENGL 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 102"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MATH 122 or MATH 141",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [
+                "MATH 122",
+                "MATH 141"
+              ],
+              "outcome": "ARP",
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "BIOL 102 or MSCI 102",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "BIOL 102",
+                "MSCI 102"
+              ],
+              "outcome": "SCI",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "POLI 201",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "POLI 201"
+              ],
+              "outcome": "GSS",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or other Carolina Core Req.3",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 3,
+          "items": [
+            {
+              "label": "MATH 142 or MATH 170 or MATH 172 or MATH 174",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [
+                "MATH 142",
+                "MATH 170",
+                "MATH 172",
+                "MATH 174"
+              ],
+              "outcome": "ARP",
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "ENVR 201",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "ENVR 201"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "CHEM 111 or CHEM 141",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "CHEM 111",
+                "CHEM 141"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Social Science",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or other Carolina Core Req.3",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 4,
+          "items": [
+            {
+              "label": "ENVR 202",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "ENVR 202"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "spring"
+              ]
+            },
+            {
+              "label": "CHEM 112 or CHEM 142",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "CHEM 112",
+                "CHEM 142"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "History",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or Carolina Core Req.3",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 5,
+          "items": [
+            {
+              "label": "Environmental Science Major Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "PHYS 201 or PHYS 211",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "PHYS 201",
+                "PHYS 211"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Environmental Science Major Course",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 14.0,
+            "max": 14.0
+          }
+        },
+        {
+          "index": 6,
+          "items": [
+            {
+              "label": "Environmental Science Major Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Environmental Science Major Course",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "CSCE 106 or MSCI 305 or MSCI 509",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "CSCE 106",
+                "MSCI 305",
+                "MSCI 509"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "STAT 515",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "STAT 515"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 16.0
+          }
+        },
+        {
+          "index": 7,
+          "items": [
+            {
+              "label": "Environmental Science Major Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Environmental Science Major Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Humanities or Fine Arts",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 15.0,
+            "max": 15.0
+          }
+        },
+        {
+          "index": 8,
+          "items": [
+            {
+              "label": "Environmental Science Major Course",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Elective (only if needed to meet hours to graduate)",
+              "hours": {
+                "min": 0.0,
+                "max": 2.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 14.0,
+            "max": 16.0
+          }
+        }
+      ],
+      "total_hours": {
+        "min": 128.0,
+        "max": 128.0
+      }
+    },
+    {
+      "node_ids": [
+        "water-coasts"
+      ],
+      "terms": [
+        {
+          "index": 1,
+          "items": [
+            {
+              "label": "ENGL 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 101"
+              ],
+              "outcome": "CMW",
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "BIOL 101 or MSCI 101",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "BIOL 101",
+                "MSCI 101"
+              ],
+              "outcome": "SCI",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "ENVR 101 or GEOL 101 or GEOL 201 or GEOG 201",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "ENVR 101",
+                "GEOL 101",
+                "GEOL 201",
+                "GEOG 201"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "UNIV 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "UNIV 101"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 2,
+          "items": [
+            {
+              "label": "ENGL 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 102"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MATH 122 or MATH 141",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [
+                "MATH 122",
+                "MATH 141"
+              ],
+              "outcome": "ARP",
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "BIOL 102 or MSCI 102",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "BIOL 102",
+                "MSCI 102"
+              ],
+              "outcome": "SCI",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "POLI 201",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "POLI 201"
+              ],
+              "outcome": "GSS",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Foreign Language or other Carolina Core Req.3",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 3,
+          "items": [
+            {
+              "label": "MATH 142 or MATH 170 or MATH 172 or MATH 174",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [
+                "MATH 142",
+                "MATH 170",
+                "MATH 172",
+                "MATH 174"
+              ],
+              "outcome": "ARP",
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "ENVR 201",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "ENVR 201"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "CHEM 111 or CHEM 141",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "CHEM 111",
+                "CHEM 141"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Social Science",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Foreign Language or other Carolina Core Req.3",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 4,
+          "items": [
+            {
+              "label": "ENVR 202",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "ENVR 202"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "spring"
+              ]
+            },
+            {
+              "label": "CHEM 112 or CHEM 142",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "CHEM 112",
+                "CHEM 142"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "History",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Foreign Language or Carolina Core Req.3",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 5,
+          "items": [
+            {
+              "label": "Environmental Science Major Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "PHYS 201 or PHYS 211",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "PHYS 201",
+                "PHYS 211"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Environmental Science Major Course",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 14.0,
+            "max": 14.0
+          }
+        },
+        {
+          "index": 6,
+          "items": [
+            {
+              "label": "Environmental Science Major Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Environmental Science Major Course",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "CSCE 106 or MSCI 305 or MSCI 509",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "CSCE 106",
+                "MSCI 305",
+                "MSCI 509"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "STAT 515",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "STAT 515"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 16.0
+          }
+        },
+        {
+          "index": 7,
+          "items": [
+            {
+              "label": "Environmental Science Major Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Environmental Science Major Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Humanities or Fine Arts",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 15.0,
+            "max": 15.0
+          }
+        },
+        {
+          "index": 8,
+          "items": [
+            {
+              "label": "Environmental Science Major Course",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Elective (only if needed to meet hours to graduate)",
+              "hours": {
+                "min": 0.0,
+                "max": 2.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 14.0,
+            "max": 16.0
+          }
+        }
+      ],
+      "total_hours": {
+        "min": 128.0,
+        "max": 128.0
       }
     }
   ],

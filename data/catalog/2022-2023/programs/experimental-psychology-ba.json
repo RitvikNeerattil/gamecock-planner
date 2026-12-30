@@ -54,19 +54,19 @@
         },
         {
           "id": "carolina-core-course",
-          "label": "Carolina Core course (2 courses)",
+          "label": "Carolina Core course",
           "hours": {
-            "min": 6.0,
-            "max": 7.0
+            "min": 3.0,
+            "max": 4.0
           },
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map suggests MATH 111 or PSYC 220 for this slot. See notes 4 and 5 there.",
           "places": {
-            "n": 2,
+            "n": 1,
             "filter": {
               "courses": [],
               "ranges": [],
@@ -101,9 +101,46 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 5 there.",
           "places": {
             "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "carolina-core-course.2",
+          "label": "Carolina Core course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map suggests UNIV 101 for this slot. See note 5 there.",
+          "places": {
+            "n": 1,
             "filter": {
               "courses": [],
               "ranges": [],
@@ -154,7 +191,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 3 there.",
           "places": {
             "n": 8,
             "filter": {
@@ -186,7 +223,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 5 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -227,7 +264,11 @@
           "children": [
             {
               "id": "biol-101-with-lab",
-              "label": "BIOL 101 and BIOL 101L",
+              "label": "BIOL 101, with BIOL 101L if it is separate",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
@@ -247,7 +288,7 @@
                 {
                   "id": "biol-101l",
                   "label": "BIOL 101L",
-                  "optional": false,
+                  "optional": true,
                   "co_satisfy": false,
                   "fallback": false,
                   "source_ids": [],
@@ -258,7 +299,11 @@
             },
             {
               "id": "biol-102-with-lab",
-              "label": "BIOL 102 and BIOL 102L",
+              "label": "BIOL 102, with BIOL 102L if it is separate",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
@@ -278,7 +323,7 @@
                 {
                   "id": "biol-102l",
                   "label": "BIOL 102L",
-                  "optional": false,
+                  "optional": true,
                   "co_satisfy": false,
                   "fallback": false,
                   "source_ids": [],
@@ -299,7 +344,11 @@
             },
             {
               "id": "biol-120-with-lab",
-              "label": "BIOL 120 and BIOL 120L",
+              "label": "BIOL 120, with BIOL 120L if it is separate",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
@@ -319,7 +368,7 @@
                 {
                   "id": "biol-120l",
                   "label": "BIOL 120L",
-                  "optional": false,
+                  "optional": true,
                   "co_satisfy": false,
                   "fallback": false,
                   "source_ids": [],
@@ -330,7 +379,11 @@
             },
             {
               "id": "biol-243-with-lab",
-              "label": "BIOL 243 and BIOL 243L",
+              "label": "BIOL 243, with BIOL 243L if it is separate",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
@@ -350,7 +403,7 @@
                 {
                   "id": "biol-243l",
                   "label": "BIOL 243L",
-                  "optional": false,
+                  "optional": true,
                   "co_satisfy": false,
                   "fallback": false,
                   "source_ids": [],
@@ -361,7 +414,11 @@
             },
             {
               "id": "biol-244-with-lab",
-              "label": "BIOL 244 and BIOL 244L",
+              "label": "BIOL 244, with BIOL 244L if it is separate",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
@@ -381,7 +438,7 @@
                 {
                   "id": "biol-244l",
                   "label": "BIOL 244L",
-                  "optional": false,
+                  "optional": true,
                   "co_satisfy": false,
                   "fallback": false,
                   "source_ids": [],
@@ -430,7 +487,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 5 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -467,7 +524,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 9 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -512,7 +569,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 7 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -1089,7 +1146,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 8 there.",
           "places": {
             "n": 4,
             "filter": {
@@ -1151,7 +1208,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 8 and 9 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -1242,7 +1299,7 @@
         "source-6e88dfeb16c3488622d041a04c320c545197b44f4baac03aa6d46f2de89292ee"
       ],
       "type": "manual",
-      "reason": "The 2022-2023 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+      "reason": "This list follows the 2022-2023 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
     }
   ],
   "gpa_rules": [
@@ -1791,6 +1848,7 @@
       }
     }
   ],
+  "concentration_maps": [],
   "sources": [
     {
       "id": "source-6e88dfeb16c3488622d041a04c320c545197b44f4baac03aa6d46f2de89292ee",

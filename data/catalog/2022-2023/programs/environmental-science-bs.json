@@ -106,7 +106,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map suggests UNIV 101 for this slot. See note 3 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -244,7 +244,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 3 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -311,7 +311,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 3 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -363,7 +363,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 3 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -400,7 +400,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 3 and 7 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -491,7 +491,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 6 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -718,7 +718,11 @@
             },
             {
               "id": "chem-141-with-lab",
-              "label": "CHEM 141 and CHEM 141L",
+              "label": "CHEM 141, with CHEM 141L if it is separate",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
@@ -738,7 +742,7 @@
                 {
                   "id": "chem-141l",
                   "label": "CHEM 141L",
-                  "optional": false,
+                  "optional": true,
                   "co_satisfy": false,
                   "fallback": false,
                   "source_ids": [],
@@ -796,7 +800,11 @@
             },
             {
               "id": "chem-142-with-lab",
-              "label": "CHEM 142 and CHEM 142L",
+              "label": "CHEM 142, with CHEM 142L if it is separate",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
@@ -816,7 +824,7 @@
                 {
                   "id": "chem-142l",
                   "label": "CHEM 142L",
-                  "optional": false,
+                  "optional": true,
                   "co_satisfy": false,
                   "fallback": false,
                   "source_ids": [],
@@ -1046,7 +1054,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 8 there.",
           "places": {
             "n": 8
           }
@@ -1079,7 +1087,7 @@
         "source-11378e5d8aaf3643cea3f211a30a2ab2afae8b0dc26bd1652d9bba0464d65bbd"
       ],
       "type": "manual",
-      "reason": "The 2022-2023 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+      "reason": "This list follows the 2022-2023 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
     }
   ],
   "gpa_rules": [
@@ -1646,6 +1654,7 @@
       }
     }
   ],
+  "concentration_maps": [],
   "sources": [
     {
       "id": "source-11378e5d8aaf3643cea3f211a30a2ab2afae8b0dc26bd1652d9bba0464d65bbd",

@@ -63,7 +63,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 6 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -100,7 +100,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map suggests UNIV 101 for this slot. See note 6 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -225,7 +225,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 6 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -262,7 +262,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 6 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -403,7 +403,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 8 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -1018,8 +1018,8 @@
       "type": "all",
       "children": [
         {
-          "id": "chem-141-with-lab",
-          "label": "CHEM 141 and CHEM 141L",
+          "id": "choose-a-course.4",
+          "label": "Choose a course",
           "hours": {
             "min": 4.0,
             "max": 4.0
@@ -1028,35 +1028,84 @@
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "all",
+          "type": "any",
+          "n": 1,
           "children": [
             {
-              "id": "chem-141",
-              "label": "CHEM 141",
-              "min_grade": "C",
+              "id": "chem-141-with-lab",
+              "label": "CHEM 141, with CHEM 141L if it is separate",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "course",
-              "course": "CHEM 141"
+              "type": "all",
+              "children": [
+                {
+                  "id": "chem-141",
+                  "label": "CHEM 141",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 141"
+                },
+                {
+                  "id": "chem-141l",
+                  "label": "CHEM 141L",
+                  "min_grade": "C",
+                  "optional": true,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 141L"
+                }
+              ]
             },
             {
-              "id": "chem-141l",
-              "label": "CHEM 141L",
-              "min_grade": "C",
+              "id": "chem-111-with-lab",
+              "label": "CHEM 111 and CHEM 111L",
               "optional": false,
               "co_satisfy": false,
-              "fallback": false,
+              "fallback": true,
               "source_ids": [],
-              "type": "course",
-              "course": "CHEM 141L"
+              "type": "all",
+              "children": [
+                {
+                  "id": "chem-111",
+                  "label": "CHEM 111",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 111"
+                },
+                {
+                  "id": "chem-111l",
+                  "label": "CHEM 111L",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 111L"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "chem-142-with-lab",
-          "label": "CHEM 142 and CHEM 142L",
+          "id": "choose-a-course.5",
+          "label": "Choose a course",
           "hours": {
             "min": 4.0,
             "max": 4.0
@@ -1065,29 +1114,78 @@
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "all",
+          "type": "any",
+          "n": 1,
           "children": [
             {
-              "id": "chem-142",
-              "label": "CHEM 142",
-              "min_grade": "C",
+              "id": "chem-142-with-lab",
+              "label": "CHEM 142, with CHEM 142L if it is separate",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "course",
-              "course": "CHEM 142"
+              "type": "all",
+              "children": [
+                {
+                  "id": "chem-142",
+                  "label": "CHEM 142",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 142"
+                },
+                {
+                  "id": "chem-142l",
+                  "label": "CHEM 142L",
+                  "min_grade": "C",
+                  "optional": true,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 142L"
+                }
+              ]
             },
             {
-              "id": "chem-142l",
-              "label": "CHEM 142L",
-              "min_grade": "C",
+              "id": "chem-112-with-lab",
+              "label": "CHEM 112 and CHEM 112L",
               "optional": false,
               "co_satisfy": false,
-              "fallback": false,
+              "fallback": true,
               "source_ids": [],
-              "type": "course",
-              "course": "CHEM 142L"
+              "type": "all",
+              "children": [
+                {
+                  "id": "chem-112",
+                  "label": "CHEM 112",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 112"
+                },
+                {
+                  "id": "chem-112l",
+                  "label": "CHEM 112L",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 112L"
+                }
+              ]
             }
           ]
         },
@@ -1149,7 +1247,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 7 and 10 there.",
           "places": {
             "n": 4,
             "filter": {
@@ -1180,7 +1278,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 7 and 10 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -1304,7 +1402,7 @@
           "course": "CHEM 334L"
         },
         {
-          "id": "choose-a-course.4",
+          "id": "choose-a-course.6",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -1364,7 +1462,7 @@
           ]
         },
         {
-          "id": "choose-a-course.5",
+          "id": "choose-a-course.7",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -1402,7 +1500,7 @@
           ]
         },
         {
-          "id": "choose-a-course.6",
+          "id": "choose-a-course.8",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -1512,7 +1610,7 @@
         "source-a5b256fd80fabad46bce5eeeb7b68e11d9bc2e5a972ec32121c0e4c1095a916e"
       ],
       "type": "manual",
-      "reason": "The 2022-2023 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+      "reason": "This list follows the 2022-2023 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
     }
   ],
   "gpa_rules": [
@@ -2160,6 +2258,7 @@
       }
     }
   ],
+  "concentration_maps": [],
   "sources": [
     {
       "id": "source-a5b256fd80fabad46bce5eeeb7b68e11d9bc2e5a972ec32121c0e4c1095a916e",

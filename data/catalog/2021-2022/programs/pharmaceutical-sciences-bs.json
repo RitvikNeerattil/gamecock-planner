@@ -77,7 +77,7 @@
         },
         {
           "id": "biol-101-with-lab",
-          "label": "BIOL 101 and BIOL 101L",
+          "label": "BIOL 101, with BIOL 101L if it is separate",
           "hours": {
             "min": 4.0,
             "max": 4.0
@@ -103,7 +103,7 @@
               "id": "biol-101l",
               "label": "BIOL 101L",
               "min_grade": "C",
-              "optional": false,
+              "optional": true,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
@@ -140,7 +140,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map suggests UNIV 101 for this slot. See note 4 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -246,7 +246,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 6 and 4 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -343,7 +343,7 @@
         },
         {
           "id": "biol-102-with-lab",
-          "label": "BIOL 102 and BIOL 102L",
+          "label": "BIOL 102, with BIOL 102L if it is separate",
           "hours": {
             "min": 4.0,
             "max": 4.0
@@ -369,7 +369,7 @@
               "id": "biol-102l",
               "label": "BIOL 102L",
               "min_grade": "C",
-              "optional": false,
+              "optional": true,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
@@ -380,7 +380,7 @@
         },
         {
           "id": "chem-112-with-lab",
-          "label": "CHEM 112 and CHEM 112L",
+          "label": "CHEM 112, with CHEM 112L if it is separate",
           "hours": {
             "min": 4.0,
             "max": 4.0
@@ -406,7 +406,7 @@
               "id": "chem-112l",
               "label": "CHEM 112L",
               "min_grade": "C",
-              "optional": false,
+              "optional": true,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
@@ -431,19 +431,41 @@
           "course": "BIOL 243"
         },
         {
-          "id": "chem-333",
-          "label": "CHEM 333",
+          "id": "chem-333-with-lab",
+          "label": "CHEM 333 and CHEM 331L",
           "hours": {
             "min": 4.0,
             "max": 4.0
           },
-          "min_grade": "C",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "CHEM 333"
+          "type": "all",
+          "children": [
+            {
+              "id": "chem-333",
+              "label": "CHEM 333",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 333"
+            },
+            {
+              "id": "chem-331l",
+              "label": "CHEM 331L",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 331L"
+            }
+          ]
         },
         {
           "id": "phys-201",
@@ -506,19 +528,41 @@
           "course": "BIOL 250"
         },
         {
-          "id": "chem-334",
-          "label": "CHEM 334",
+          "id": "chem-334-with-lab",
+          "label": "CHEM 334 and CHEM 332L",
           "hours": {
             "min": 4.0,
             "max": 4.0
           },
-          "min_grade": "C",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "CHEM 334"
+          "type": "all",
+          "children": [
+            {
+              "id": "chem-334",
+              "label": "CHEM 334",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 334"
+            },
+            {
+              "id": "chem-332l",
+              "label": "CHEM 332L",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 332L"
+            }
+          ]
         }
       ]
     },
@@ -907,7 +951,7 @@
         "source-5b436e3308f1fd101bd76dc568208745b4d1364fac3cfda4a4264a1b989e5ddf"
       ],
       "type": "manual",
-      "reason": "The 2021-2022 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+      "reason": "This list follows the 2021-2022 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
     }
   ],
   "gpa_rules": [
@@ -1598,6 +1642,7 @@
       }
     }
   ],
+  "concentration_maps": [],
   "sources": [
     {
       "id": "source-5b436e3308f1fd101bd76dc568208745b4d1364fac3cfda4a4264a1b989e5ddf",

@@ -63,7 +63,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 5 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -90,19 +90,19 @@
         },
         {
           "id": "carolina-core-course",
-          "label": "Carolina Core course (2 courses)",
+          "label": "Carolina Core course",
           "hours": {
-            "min": 6.0,
-            "max": 6.0
+            "min": 3.0,
+            "max": 3.0
           },
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map suggests UNIV 101 for this slot. See note 5 there.",
           "places": {
-            "n": 2,
+            "n": 1,
             "filter": {
               "courses": [],
               "ranges": [],
@@ -178,7 +178,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 5 there.",
           "places": {
             "n": 3,
             "filter": {
@@ -215,7 +215,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 5 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -232,6 +232,34 @@
                 "INF",
                 "SCI",
                 "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "carolina-core-cms-course",
+          "label": "Carolina Core CMS course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map suggests SPCH 140 for this slot.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "CMS"
               ],
               "match": "any",
               "bundle_companions": false,
@@ -309,7 +337,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 8 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -529,7 +557,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 10 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -561,7 +589,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 11 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -728,7 +756,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 7 there.",
           "places": {
             "n": 4,
             "filter": {
@@ -759,7 +787,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 7 and 9 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -850,7 +878,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 6 there.",
           "places": {
             "n": 6,
             "filter": {
@@ -961,8 +989,8 @@
           "course": "JOUR 590"
         },
         {
-          "id": "course-of-your-choice",
-          "label": "Course of your choice",
+          "id": "jour-580",
+          "label": "JOUR 580",
           "hours": {
             "min": 3.0,
             "max": 3.0
@@ -972,25 +1000,8 @@
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
-          "places": {
-            "n": 1,
-            "filter": {
-              "courses": [],
-              "ranges": [
-                {
-                  "min_number": 101,
-                  "max_number": 999
-                }
-              ],
-              "outcomes": [],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
-            }
-          }
+          "type": "course",
+          "course": "JOUR 580"
         }
       ]
     },
@@ -1005,7 +1016,7 @@
         "source-f787d089216f792c87ed157a3a273df746c9628799543aad536ee7f229c119bf"
       ],
       "type": "manual",
-      "reason": "The 2019-2020 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+      "reason": "This list follows the 2019-2020 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
     }
   ],
   "gpa_rules": [
@@ -1581,6 +1592,7 @@
       }
     }
   ],
+  "concentration_maps": [],
   "sources": [
     {
       "id": "source-f787d089216f792c87ed157a3a273df746c9628799543aad536ee7f229c119bf",

@@ -105,19 +105,19 @@
         },
         {
           "id": "carolina-core-course",
-          "label": "Carolina Core course (2 courses)",
+          "label": "Carolina Core course",
           "hours": {
-            "min": 6.0,
-            "max": 6.0
+            "min": 3.0,
+            "max": 3.0
           },
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map suggests UNIV 101 for this slot. See notes 3 and 5 there.",
           "places": {
-            "n": 2,
+            "n": 1,
             "filter": {
               "courses": [],
               "ranges": [],
@@ -182,6 +182,43 @@
           }
         },
         {
+          "id": "carolina-core-course.2",
+          "label": "Carolina Core course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map suggests MATH 111 for this slot. See notes 3 and 5 there.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
           "id": "core-ghs",
           "label": "Core GHS",
           "hours": {
@@ -219,7 +256,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 3 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -290,7 +327,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 4 there.",
           "places": {
             "n": 3,
             "filter": {
@@ -403,7 +440,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 5 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -705,7 +742,7 @@
         "source-9d0a312e73b92a46f809415db176c5d5a483452a3e4f12b05be0432157dc7d4c"
       ],
       "type": "manual",
-      "reason": "The 2024-2025 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+      "reason": "This list follows the 2024-2025 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
     }
   ],
   "gpa_rules": [
@@ -1287,6 +1324,7 @@
       }
     }
   ],
+  "concentration_maps": [],
   "sources": [
     {
       "id": "source-9d0a312e73b92a46f809415db176c5d5a483452a3e4f12b05be0432157dc7d4c",

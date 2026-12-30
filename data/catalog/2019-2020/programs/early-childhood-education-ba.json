@@ -129,19 +129,19 @@
         },
         {
           "id": "carolina-core-course",
-          "label": "Carolina Core course (3 courses)",
+          "label": "Carolina Core course",
           "hours": {
-            "min": 9.0,
-            "max": 9.0
+            "min": 3.0,
+            "max": 3.0
           },
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map suggests UNIV 101 for this slot. See notes 3 and 5 there.",
           "places": {
-            "n": 3,
+            "n": 1,
             "filter": {
               "courses": [],
               "ranges": [],
@@ -191,7 +191,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 3 and 5 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -200,6 +200,34 @@
               "outcomes": [
                 "CMS",
                 "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "carolina-core-ghs-course",
+          "label": "Carolina Core GHS course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map suggests HIST 111 or HIST 112 for this slot.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "GHS"
               ],
               "match": "any",
               "bundle_companions": false,
@@ -220,7 +248,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 4 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -237,6 +265,34 @@
                 "INF",
                 "SCI",
                 "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "carolina-core-gss-course",
+          "label": "Carolina Core GSS course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map suggests GEOG 121 or GEOG 210 for this slot.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "GSS"
               ],
               "match": "any",
               "bundle_companions": false,
@@ -501,19 +557,41 @@
           "course": "EDEC 250"
         },
         {
-          "id": "edec-340",
-          "label": "EDEC 340",
+          "id": "edec-340-with-lab",
+          "label": "EDEC 340 and EDEC 340P",
           "hours": {
             "min": 4.0,
             "max": 4.0
           },
-          "min_grade": "C",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "EDEC 340"
+          "type": "all",
+          "children": [
+            {
+              "id": "edec-340",
+              "label": "EDEC 340",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "EDEC 340"
+            },
+            {
+              "id": "edec-340p",
+              "label": "EDEC 340P",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "EDEC 340P"
+            }
+          ]
         },
         {
           "id": "edpy-401",
@@ -652,19 +730,41 @@
           "course": "EDRD 345"
         },
         {
-          "id": "edec-342",
-          "label": "EDEC 342",
+          "id": "edec-342-with-lab",
+          "label": "EDEC 342 and EDEC 342P",
           "hours": {
             "min": 6.0,
             "max": 6.0
           },
-          "min_grade": "C",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "EDEC 342"
+          "type": "all",
+          "children": [
+            {
+              "id": "edec-342",
+              "label": "EDEC 342",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "EDEC 342"
+            },
+            {
+              "id": "edec-342p",
+              "label": "EDEC 342P",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "EDEC 342P"
+            }
+          ]
         },
         {
           "id": "choose-a-course.6",
@@ -837,7 +937,7 @@
         "source-b9cccb3633827de24a6a2a48a8b7586ea5649fafe74802cdaa836ac349fa156b"
       ],
       "type": "manual",
-      "reason": "The 2019-2020 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+      "reason": "This list follows the 2019-2020 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
     }
   ],
   "gpa_rules": [
@@ -1408,6 +1508,7 @@
       }
     }
   ],
+  "concentration_maps": [],
   "sources": [
     {
       "id": "source-b9cccb3633827de24a6a2a48a8b7586ea5649fafe74802cdaa836ac349fa156b",

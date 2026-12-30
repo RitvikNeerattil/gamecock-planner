@@ -99,7 +99,7 @@ The audit follows the bulletin, and every program below stays unverified.
 
 #### Geography, B.S.
 
-- Grade, open. Minimum grade none in the bulletin's requirements and C in the major map: GEOG 263, GEOG 341, GEOG 345, GEOG 495, GEOG 531, GEOG 551. ([source 1](https://academicbulletins.sc.edu/undergraduate/arts-sciences/geography/geography-bs/), [source 2](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_geog-bs_map.pdf), [source 3](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_geog-bs_gisc_map.pdf), [source 4](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_geog-bs_phys-env_map.pdf))
+- Grade, open. Minimum grade none in the bulletin's requirements and C in the major map: GEOG 103, GEOG 121, GEOG 201, GEOG 202, GEOG 210, GEOG 263, GEOG 341, GEOG 345, GEOG 495, GEOG 531, GEOG 551. ([source 1](https://academicbulletins.sc.edu/undergraduate/arts-sciences/geography/geography-bs/), [source 2](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_geog-bs_map.pdf), [source 3](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_geog-bs_gisc_map.pdf), [source 4](https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2026-2027/2026_geog-bs_phys-env_map.pdf))
 
 #### Geological Sciences, B.S.
 
@@ -759,28 +759,28 @@ The bulletin prints its own copy of most major maps, and these are the places wh
 
 ## 2025-2026
 
-Read from the major maps alone, so no two sources can be compared. Validation findings: 52 credit-total, 139 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2025-2026/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
+Read from the major maps alone, so no two sources can be compared. Validation findings: 45 credit-total, 141 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2025-2026/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
 
 ## 2024-2025
 
-Read from the major maps alone, so no two sources can be compared. Validation findings: 118 credit-total, 152 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2024-2025/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
+Read from the major maps alone, so no two sources can be compared. Validation findings: 111 credit-total, 154 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2024-2025/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
 
 ## 2023-2024
 
-Read from the major maps alone, so no two sources can be compared. Validation findings: 107 credit-total, 199 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2023-2024/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
+Read from the major maps alone, so no two sources can be compared. Validation findings: 100 credit-total, 201 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2023-2024/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
 
 ## 2022-2023
 
-Read from the major maps alone, so no two sources can be compared. Validation findings: 102 credit-total, 221 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2022-2023/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
+Read from the major maps alone, so no two sources can be compared. Validation findings: 93 credit-total, 224 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2022-2023/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
 
 ## 2021-2022
 
-Read from the major maps alone, so no two sources can be compared. Validation findings: 110 credit-total, 251 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2021-2022/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
+Read from the major maps alone, so no two sources can be compared. Validation findings: 100 credit-total, 254 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2021-2022/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
 
 ## 2020-2021
 
-Read from the major maps alone, so no two sources can be compared. Validation findings: 98 credit-total, 261 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2020-2021/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
+Read from the major maps alone, so no two sources can be compared. Validation findings: 87 credit-total, 263 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2020-2021/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
 
 ## 2019-2020
 
-Read from the major maps alone, so no two sources can be compared. Validation findings: 139 credit-total, 257 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2019-2020/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.
+Read from the major maps alone, so no two sources can be compared. Validation findings: 130 credit-total, 259 dangling-course, 2 prerequisite-cycle. Each is listed in `data/catalog/2019-2020/validation.json`. Most are terms of a map that do not add up to its printed total, or courses that have left the current bulletin.

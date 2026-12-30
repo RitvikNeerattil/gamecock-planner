@@ -102,7 +102,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 4 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -139,7 +139,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map suggests UNIV 101 for this slot. See notes 3 and 5 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -191,7 +191,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 3 and 5 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -246,7 +246,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 4 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -628,19 +628,41 @@
           "course": "EDFI 300"
         },
         {
-          "id": "edec-340",
-          "label": "EDEC 340",
+          "id": "edec-340-with-lab",
+          "label": "EDEC 340 and EDEC 340P",
           "hours": {
             "min": 4.0,
             "max": 4.0
           },
-          "min_grade": "C",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "EDEC 340"
+          "type": "all",
+          "children": [
+            {
+              "id": "edec-340",
+              "label": "EDEC 340",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "EDEC 340"
+            },
+            {
+              "id": "edec-340p",
+              "label": "EDEC 340P",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "EDEC 340P"
+            }
+          ]
         },
         {
           "id": "edpy-401",
@@ -954,6 +976,19 @@
       ]
     },
     {
+      "id": "b-or-better-in-edec-443",
+      "label": "B or better in EDEC 443",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-f13c56e5973b284d3a546c53bd5778e04946e30bf56da8ad5aa253dc36e1236e"
+      ],
+      "type": "manual",
+      "reason": "The notes of the major map ask for this grade before you may go on. Its table asks for less. Ask your advisor."
+    },
+    {
       "id": "full-rules",
       "label": "Full rules for 2025-2026",
       "component": "program",
@@ -964,7 +999,7 @@
         "source-f13c56e5973b284d3a546c53bd5778e04946e30bf56da8ad5aa253dc36e1236e"
       ],
       "type": "manual",
-      "reason": "The 2025-2026 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+      "reason": "This list follows the 2025-2026 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
     }
   ],
   "gpa_rules": [
@@ -1541,6 +1576,7 @@
       }
     }
   ],
+  "concentration_maps": [],
   "sources": [
     {
       "id": "source-f13c56e5973b284d3a546c53bd5778e04946e30bf56da8ad5aa253dc36e1236e",

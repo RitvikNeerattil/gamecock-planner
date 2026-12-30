@@ -162,7 +162,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map suggests UNIV 101 for this slot. See note 4 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -335,7 +335,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 6 and 4 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -520,19 +520,41 @@
           "course": "BIOL 243"
         },
         {
-          "id": "chem-333",
-          "label": "CHEM 333",
+          "id": "chem-333-with-lab",
+          "label": "CHEM 333 and CHEM 331L",
           "hours": {
             "min": 4.0,
             "max": 4.0
           },
-          "min_grade": "C",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "CHEM 333"
+          "type": "all",
+          "children": [
+            {
+              "id": "chem-333",
+              "label": "CHEM 333",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 333"
+            },
+            {
+              "id": "chem-331l",
+              "label": "CHEM 331L",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 331L"
+            }
+          ]
         },
         {
           "id": "phys-201",
@@ -595,19 +617,41 @@
           "course": "BIOL 250"
         },
         {
-          "id": "chem-334",
-          "label": "CHEM 334",
+          "id": "chem-334-with-lab",
+          "label": "CHEM 334 and CHEM 332L",
           "hours": {
             "min": 4.0,
             "max": 4.0
           },
-          "min_grade": "C",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "CHEM 334"
+          "type": "all",
+          "children": [
+            {
+              "id": "chem-334",
+              "label": "CHEM 334",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 334"
+            },
+            {
+              "id": "chem-332l",
+              "label": "CHEM 332L",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 332L"
+            }
+          ]
         }
       ]
     },
@@ -1041,7 +1085,7 @@
         "source-98d5f245b532f3184dcbadbc1fe1578ec96ac9119165911c359e128e99aea059"
       ],
       "type": "manual",
-      "reason": "The 2025-2026 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+      "reason": "This list follows the 2025-2026 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
     }
   ],
   "gpa_rules": [
@@ -1776,6 +1820,7 @@
       }
     }
   ],
+  "concentration_maps": [],
   "sources": [
     {
       "id": "source-98d5f245b532f3184dcbadbc1fe1578ec96ac9119165911c359e128e99aea059",

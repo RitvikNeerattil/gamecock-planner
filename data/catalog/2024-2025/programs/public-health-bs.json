@@ -191,7 +191,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 4 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -280,7 +280,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 4 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -317,7 +317,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 6 there.",
           "places": {
             "n": 3,
             "filter": {
@@ -541,7 +541,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 7 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -610,7 +610,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 8 there.",
           "places": {
             "n": 3,
             "filter": {
@@ -838,19 +838,41 @@
           "course": "HPEB 470"
         },
         {
-          "id": "exsc-224",
-          "label": "EXSC 224",
+          "id": "exsc-224-with-lab",
+          "label": "EXSC 224 and EXSC 224L",
           "hours": {
             "min": 4.0,
             "max": 4.0
           },
-          "min_grade": "C",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "EXSC 224"
+          "type": "all",
+          "children": [
+            {
+              "id": "exsc-224",
+              "label": "EXSC 224",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "EXSC 224"
+            },
+            {
+              "id": "exsc-224l",
+              "label": "EXSC 224L",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "EXSC 224L"
+            }
+          ]
         }
       ]
     },
@@ -865,7 +887,7 @@
         "source-1f79d5dd6e69813e9e5f96041127afff4d6cdc258220879665e4f1497a06de8a"
       ],
       "type": "manual",
-      "reason": "The 2024-2025 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+      "reason": "This list follows the 2024-2025 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
     }
   ],
   "gpa_rules": [
@@ -1429,6 +1451,7 @@
       }
     }
   ],
+  "concentration_maps": [],
   "sources": [
     {
       "id": "source-1f79d5dd6e69813e9e5f96041127afff4d6cdc258220879665e4f1497a06de8a",

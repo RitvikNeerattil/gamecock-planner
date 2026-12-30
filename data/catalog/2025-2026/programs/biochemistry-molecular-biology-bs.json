@@ -65,7 +65,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 6 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -162,7 +162,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 6 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -244,7 +244,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 6 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -281,7 +281,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 6 and 11 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -327,7 +327,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 8 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -981,8 +981,8 @@
           "course": "BIOL 101L"
         },
         {
-          "id": "chem-141-with-lab",
-          "label": "CHEM 141 and CHEM 141L",
+          "id": "choose-a-course",
+          "label": "Choose a course",
           "hours": {
             "min": 4.0,
             "max": 4.0
@@ -991,29 +991,78 @@
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "all",
+          "type": "any",
+          "n": 1,
           "children": [
             {
-              "id": "chem-141",
-              "label": "CHEM 141",
-              "min_grade": "C",
+              "id": "chem-141-with-lab",
+              "label": "CHEM 141, with CHEM 141L if it is separate",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "course",
-              "course": "CHEM 141"
+              "type": "all",
+              "children": [
+                {
+                  "id": "chem-141",
+                  "label": "CHEM 141",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 141"
+                },
+                {
+                  "id": "chem-141l",
+                  "label": "CHEM 141L",
+                  "min_grade": "C",
+                  "optional": true,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 141L"
+                }
+              ]
             },
             {
-              "id": "chem-141l",
-              "label": "CHEM 141L",
-              "min_grade": "C",
+              "id": "chem-111-with-lab",
+              "label": "CHEM 111 and CHEM 111L",
               "optional": false,
               "co_satisfy": false,
-              "fallback": false,
+              "fallback": true,
               "source_ids": [],
-              "type": "course",
-              "course": "CHEM 141L"
+              "type": "all",
+              "children": [
+                {
+                  "id": "chem-111",
+                  "label": "CHEM 111",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 111"
+                },
+                {
+                  "id": "chem-111l",
+                  "label": "CHEM 111L",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 111L"
+                }
+              ]
             }
           ]
         },
@@ -1048,8 +1097,8 @@
           "course": "BIOL 102L"
         },
         {
-          "id": "chem-142-with-lab",
-          "label": "CHEM 142 and CHEM 142L",
+          "id": "choose-a-course.2",
+          "label": "Choose a course",
           "hours": {
             "min": 4.0,
             "max": 4.0
@@ -1058,29 +1107,78 @@
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "all",
+          "type": "any",
+          "n": 1,
           "children": [
             {
-              "id": "chem-142",
-              "label": "CHEM 142",
-              "min_grade": "C",
+              "id": "chem-142-with-lab",
+              "label": "CHEM 142, with CHEM 142L if it is separate",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "course",
-              "course": "CHEM 142"
+              "type": "all",
+              "children": [
+                {
+                  "id": "chem-142",
+                  "label": "CHEM 142",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 142"
+                },
+                {
+                  "id": "chem-142l",
+                  "label": "CHEM 142L",
+                  "min_grade": "C",
+                  "optional": true,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 142L"
+                }
+              ]
             },
             {
-              "id": "chem-142l",
-              "label": "CHEM 142L",
-              "min_grade": "C",
+              "id": "chem-112-with-lab",
+              "label": "CHEM 112 and CHEM 112L",
               "optional": false,
               "co_satisfy": false,
-              "fallback": false,
+              "fallback": true,
               "source_ids": [],
-              "type": "course",
-              "course": "CHEM 142L"
+              "type": "all",
+              "children": [
+                {
+                  "id": "chem-112",
+                  "label": "CHEM 112",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 112"
+                },
+                {
+                  "id": "chem-112l",
+                  "label": "CHEM 112L",
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 112L"
+                }
+              ]
             }
           ]
         },
@@ -1205,7 +1303,7 @@
           "course": "CHEM 332L"
         },
         {
-          "id": "choose-a-course",
+          "id": "choose-a-course.3",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -1243,7 +1341,7 @@
           ]
         },
         {
-          "id": "choose-a-course.2",
+          "id": "choose-a-course.4",
           "label": "Choose a course",
           "hours": {
             "min": 1.0,
@@ -1326,7 +1424,7 @@
           "course": "CHEM 545"
         },
         {
-          "id": "choose-a-course.3",
+          "id": "choose-a-course.5",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -1439,7 +1537,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "reason": "The major map names this slot but not the courses that fill it. See notes 6 and 11 there.",
                   "places": {
                     "n": 1,
                     "filter": {
@@ -1530,7 +1628,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "reason": "The major map names this slot but not the courses that fill it. See note 10 there.",
                   "places": {
                     "n": 3,
                     "filter": {
@@ -1687,7 +1785,7 @@
         "source-a219dbfc2cb5ca7ead7c971a8285538a1e21844e37968cb39d36e290744fbb3a"
       ],
       "type": "manual",
-      "reason": "The 2025-2026 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+      "reason": "This list follows the 2025-2026 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
     }
   ],
   "gpa_rules": [
@@ -2379,6 +2477,708 @@
       "published_hours": {
         "min": 16.0,
         "max": 16.0
+      }
+    }
+  ],
+  "concentration_maps": [
+    {
+      "node_ids": [
+        "acs"
+      ],
+      "terms": [
+        {
+          "index": 1,
+          "items": [
+            {
+              "label": "ENGL 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 101"
+              ],
+              "outcome": "CMW",
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MATH 141",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "MATH 141"
+              ],
+              "outcome": "ARP",
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "BIOL 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "BIOL 101"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "BIOL 101L",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "BIOL 101L"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "CHEM 141",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "CHEM 141"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or other Carolina Core Req.6",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 18.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 2,
+          "items": [
+            {
+              "label": "ENGL 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 102"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MATH 142",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "MATH 142"
+              ],
+              "outcome": "ARP",
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "BIOL 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "BIOL 102"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "BIOL 102L",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "BIOL 102L"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "CHEM 142",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "CHEM 142"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or other Carolina Core Req.6",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 18.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 3,
+          "items": [
+            {
+              "label": "CHEM 333",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "CHEM 333"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "CHEM 331L",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "CHEM 331L"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "CHEM 322",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "CHEM 322"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "CHEM 322L",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "CHEM 322L"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "PHYS 211",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "PHYS 211"
+              ],
+              "outcome": "SCI",
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "PHYS 211L",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "PHYS 211L"
+              ],
+              "outcome": "SCI",
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or Carolina Core Req.6",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 15.0,
+            "max": 15.0
+          }
+        },
+        {
+          "index": 4,
+          "items": [
+            {
+              "label": "BIOL 302",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "BIOL 302"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "BIOL 302L",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "BIOL 302L"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "CHEM 334",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "CHEM 334"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "CHEM 332L",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "CHEM 332L"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "PHYS 212",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "PHYS 212"
+              ],
+              "outcome": "SCI",
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "PHYS 212L",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "PHYS 212L"
+              ],
+              "outcome": "SCI",
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MATH 241",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "MATH 241"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 15.0,
+            "max": 15.0
+          }
+        },
+        {
+          "index": 5,
+          "items": [
+            {
+              "label": "CHEM 555 or BIOL 545",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "CHEM 555",
+                "BIOL 545"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "CHEM 550L or BIOL 541L",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "CHEM 550L",
+                "BIOL 541L"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "CHEM 541",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "CHEM 541"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "CHEM 541L",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "CHEM 541L"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "BIOL 303",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "BIOL 303"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "History",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 15.0,
+            "max": 15.0
+          }
+        },
+        {
+          "index": 6,
+          "items": [
+            {
+              "label": "CHEM 545",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "CHEM 545"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "CHEM 556 or BIOL 546",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "CHEM 556",
+                "BIOL 546"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "STAT 201",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "STAT 201"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "CHEM 496",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "CHEM 496"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Social Science",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 18.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 7,
+          "items": [
+            {
+              "label": "BIOL 550",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "BIOL 550"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "BIOL 550L",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "BIOL 550L"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "CHEM 496",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "CHEM 496"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "CHEM 511",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "CHEM 511"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Humanities or Fine Arts",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 16.0
+          }
+        },
+        {
+          "index": 8,
+          "items": [
+            {
+              "label": "CHEM 621",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "CHEM 621"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "CHEM 621L",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "CHEM 621L"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "CSCE 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "CSCE 102"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Req.6 or Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Req.6 or Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 13.0,
+            "max": 13.0
+          }
+        }
+      ],
+      "total_hours": {
+        "min": 128.0,
+        "max": 128.0
       }
     }
   ],

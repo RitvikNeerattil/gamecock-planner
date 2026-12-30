@@ -65,7 +65,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map suggests MATH 111 or UNIV 101 for this slot. See notes 3 and 4 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -197,7 +197,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 4 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -298,7 +298,7 @@
       "children": [
         {
           "id": "biol-250-with-lab",
-          "label": "BIOL 250 and BIOL 250L",
+          "label": "BIOL 250, with BIOL 250L if it is separate",
           "hours": {
             "min": 4.0,
             "max": 4.0
@@ -324,7 +324,7 @@
               "id": "biol-250l",
               "label": "BIOL 250L",
               "min_grade": "C",
-              "optional": false,
+              "optional": true,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
@@ -364,7 +364,7 @@
       "children": [
         {
           "id": "biol-243-with-lab",
-          "label": "BIOL 243 and BIOL 243L",
+          "label": "BIOL 243, with BIOL 243L if it is separate",
           "hours": {
             "min": 4.0,
             "max": 4.0
@@ -390,7 +390,7 @@
               "id": "biol-243l",
               "label": "BIOL 243L",
               "min_grade": "C",
-              "optional": false,
+              "optional": true,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
@@ -401,7 +401,7 @@
         },
         {
           "id": "biol-244-with-lab",
-          "label": "BIOL 244 and BIOL 244L",
+          "label": "BIOL 244, with BIOL 244L if it is separate",
           "hours": {
             "min": 4.0,
             "max": 4.0
@@ -427,7 +427,7 @@
               "id": "biol-244l",
               "label": "BIOL 244L",
               "min_grade": "C",
-              "optional": false,
+              "optional": true,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
@@ -733,7 +733,7 @@
         "source-78a22ac3e69f66a1a77e92c088197d853cbcd5071c9ece41fb3b6be86a70448a"
       ],
       "type": "manual",
-      "reason": "The 2023-2024 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+      "reason": "This list follows the 2023-2024 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
     }
   ],
   "gpa_rules": [
@@ -1283,6 +1283,7 @@
       }
     }
   ],
+  "concentration_maps": [],
   "sources": [
     {
       "id": "source-78a22ac3e69f66a1a77e92c088197d853cbcd5071c9ece41fb3b6be86a70448a",

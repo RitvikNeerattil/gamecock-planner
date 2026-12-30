@@ -63,7 +63,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 6 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -100,7 +100,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map suggests UNIV 101 for this slot. See note 6 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -225,7 +225,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 6 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -262,7 +262,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 6 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -403,7 +403,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 8 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -1018,19 +1018,42 @@
       "type": "all",
       "children": [
         {
-          "id": "chem-111",
-          "label": "CHEM 111",
+          "id": "choose-a-course.4",
+          "label": "Choose a course",
           "hours": {
             "min": 3.0,
             "max": 3.0
           },
-          "min_grade": "C",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "CHEM 111"
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "chem-111",
+              "label": "CHEM 111",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 111"
+            },
+            {
+              "id": "chem-141",
+              "label": "CHEM 141",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": true,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 141"
+            }
+          ]
         },
         {
           "id": "chem-111l",
@@ -1048,19 +1071,42 @@
           "course": "CHEM 111L"
         },
         {
-          "id": "chem-112",
-          "label": "CHEM 112",
+          "id": "choose-a-course.5",
+          "label": "Choose a course",
           "hours": {
             "min": 3.0,
             "max": 3.0
           },
-          "min_grade": "C",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "CHEM 112"
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "chem-112",
+              "label": "CHEM 112",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 112"
+            },
+            {
+              "id": "chem-142",
+              "label": "CHEM 142",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": true,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 142"
+            }
+          ]
         },
         {
           "id": "chem-112l",
@@ -1135,7 +1181,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 7 and 10 there.",
           "places": {
             "n": 4,
             "filter": {
@@ -1166,7 +1212,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 7 and 10 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -1290,7 +1336,7 @@
           "course": "CHEM 334L"
         },
         {
-          "id": "choose-a-course.4",
+          "id": "choose-a-course.6",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -1350,7 +1396,7 @@
           ]
         },
         {
-          "id": "choose-a-course.5",
+          "id": "choose-a-course.7",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -1388,7 +1434,7 @@
           ]
         },
         {
-          "id": "choose-a-course.6",
+          "id": "choose-a-course.8",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -1498,7 +1544,7 @@
         "source-e18b902cca1adfc9265a12960740f7c6b67e1da78d8749179dd58bb93f86eb01"
       ],
       "type": "manual",
-      "reason": "The 2020-2021 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+      "reason": "This list follows the 2020-2021 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
     }
   ],
   "gpa_rules": [
@@ -2172,6 +2218,7 @@
       }
     }
   ],
+  "concentration_maps": [],
   "sources": [
     {
       "id": "source-e18b902cca1adfc9265a12960740f7c6b67e1da78d8749179dd58bb93f86eb01",

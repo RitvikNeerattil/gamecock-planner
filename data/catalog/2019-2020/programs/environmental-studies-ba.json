@@ -106,7 +106,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map suggests UNIV 101 for this slot. See note 3 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -265,7 +265,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 3 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -368,7 +368,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 3 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -405,7 +405,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 3 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -442,7 +442,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 3 and 9 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -487,7 +487,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 7 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -960,14 +960,35 @@
           "n": 1,
           "children": [
             {
-              "id": "envr-101",
-              "label": "ENVR 101",
+              "id": "envr-101-with-lab",
+              "label": "ENVR 101 and ENVR 101L",
               "optional": false,
               "co_satisfy": false,
               "fallback": false,
               "source_ids": [],
-              "type": "course",
-              "course": "ENVR 101"
+              "type": "all",
+              "children": [
+                {
+                  "id": "envr-101",
+                  "label": "ENVR 101",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ENVR 101"
+                },
+                {
+                  "id": "envr-101l",
+                  "label": "ENVR 101L",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "ENVR 101L"
+                }
+              ]
             },
             {
               "id": "geol-101",
@@ -1133,7 +1154,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 8 there.",
           "places": {
             "n": 7
           }
@@ -1166,7 +1187,7 @@
         "source-ff14807496152ec0d162bfe5085153aebe3d383edec172f751b0b3d8dbada05e"
       ],
       "type": "manual",
-      "reason": "The 2019-2020 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+      "reason": "This list follows the 2019-2020 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
     }
   ],
   "gpa_rules": [
@@ -1700,6 +1721,7 @@
       }
     }
   ],
+  "concentration_maps": [],
   "sources": [
     {
       "id": "source-ff14807496152ec0d162bfe5085153aebe3d383edec172f751b0b3d8dbada05e",

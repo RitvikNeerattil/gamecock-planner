@@ -54,19 +54,19 @@
         },
         {
           "id": "carolina-core-course",
-          "label": "Carolina Core course (3 courses)",
+          "label": "Carolina Core course",
           "hours": {
-            "min": 10.0,
-            "max": 11.0
+            "min": 3.0,
+            "max": 4.0
           },
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map suggests MATH 111 or PSYC 227 for this slot. See notes 4 and 5 there.",
           "places": {
-            "n": 3,
+            "n": 1,
             "filter": {
               "courses": [],
               "ranges": [],
@@ -101,9 +101,46 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 5 there.",
           "places": {
             "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "carolina-core-course.2",
+          "label": "Carolina Core course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map suggests UNIV 101 for this slot. See note 5 there.",
+          "places": {
+            "n": 1,
             "filter": {
               "courses": [],
               "ranges": [],
@@ -154,7 +191,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 3 there.",
           "places": {
             "n": 8,
             "filter": {
@@ -186,7 +223,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 5 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -249,7 +286,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 5 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -275,6 +312,34 @@
           }
         },
         {
+          "id": "carolina-core-sci-course",
+          "label": "Carolina Core SCI course",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map suggests BIOL 101 or BIOL 110 for this slot.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "SCI"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
           "id": "carolina-core-requirement-or-approved-elective",
           "label": "Carolina Core Requirement or Approved Elective (2 courses)",
           "hours": {
@@ -286,7 +351,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 9 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -709,7 +774,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 7 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -908,7 +973,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 8 there.",
           "places": {
             "n": 4,
             "filter": {
@@ -939,7 +1004,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 8 and 9 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -1061,7 +1126,7 @@
         "source-bb4a82ede44debbcde43e9f8768b332c8711081e4e70ffb1c9b54c2747c4aeb7"
       ],
       "type": "manual",
-      "reason": "The 2020-2021 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+      "reason": "This list follows the 2020-2021 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
     }
   ],
   "gpa_rules": [
@@ -1596,6 +1661,7 @@
       }
     }
   ],
+  "concentration_maps": [],
   "sources": [
     {
       "id": "source-bb4a82ede44debbcde43e9f8768b332c8711081e4e70ffb1c9b54c2747c4aeb7",

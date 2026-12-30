@@ -85,7 +85,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 3 and 4 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -112,19 +112,19 @@
         },
         {
           "id": "carolina-core-course",
-          "label": "Carolina Core course (2 courses)",
+          "label": "Carolina Core course",
           "hours": {
-            "min": 6.0,
-            "max": 6.0
+            "min": 3.0,
+            "max": 3.0
           },
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map suggests UNIV 101 for this slot. See note 4 there.",
           "places": {
-            "n": 2,
+            "n": 1,
             "filter": {
               "courses": [],
               "ranges": [],
@@ -177,6 +177,52 @@
           "course": "STAT 201"
         },
         {
+          "id": "choose-a-course.2",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "spch-140",
+              "label": "SPCH 140",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "SPCH 140"
+            },
+            {
+              "id": "spch-145",
+              "label": "SPCH 145",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "SPCH 145"
+            },
+            {
+              "id": "spch-230",
+              "label": "SPCH 230",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "SPCH 230"
+            }
+          ]
+        },
+        {
           "id": "carolina-core-requirement",
           "label": "Carolina Core Requirement (3 courses)",
           "hours": {
@@ -188,7 +234,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 4 there.",
           "places": {
             "n": 3,
             "filter": {
@@ -225,7 +271,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 6 there.",
           "places": {
             "n": 3,
             "filter": {
@@ -533,7 +579,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 5 there.",
           "places": {
             "n": 3
           }
@@ -629,7 +675,7 @@
           "course": "HRTM 481"
         },
         {
-          "id": "choose-a-course.2",
+          "id": "choose-a-course.3",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -679,7 +725,7 @@
         "source-e75b183c4abb3e49ddf8432d3d414234dc7ca502ae0e9736e0311f1c99666f61"
       ],
       "type": "manual",
-      "reason": "The 2023-2024 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+      "reason": "This list follows the 2023-2024 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
     }
   ],
   "gpa_rules": [
@@ -1251,6 +1297,7 @@
       }
     }
   ],
+  "concentration_maps": [],
   "sources": [
     {
       "id": "source-e75b183c4abb3e49ddf8432d3d414234dc7ca502ae0e9736e0311f1c99666f61",

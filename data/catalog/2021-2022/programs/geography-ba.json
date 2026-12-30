@@ -75,7 +75,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 3 and 4 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -112,7 +112,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 4 there.",
           "places": {
             "n": 4,
             "filter": {
@@ -149,7 +149,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map suggests UNIV 101 for this slot. See note 4 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -190,42 +190,97 @@
           "course": "ENGL 102"
         },
         {
-          "id": "carolina-core-course.2",
-          "label": "Carolina Core course",
+          "id": "choose-a-course",
+          "label": "Choose a course",
           "hours": {
             "min": 3.0,
             "max": 4.0
           },
-          "min_grade": "C",
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
-          "places": {
-            "n": 1,
-            "filter": {
-              "courses": [],
-              "ranges": [],
-              "outcomes": [
-                "AIU",
-                "ARP",
-                "CMS",
-                "CMW",
-                "GFL",
-                "GHS",
-                "GSS",
-                "INF",
-                "SCI",
-                "VSR"
-              ],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "geog-103",
+              "label": "GEOG 103",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "GEOG 103"
+            },
+            {
+              "id": "geog-104",
+              "label": "GEOG 104",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "GEOG 104"
+            },
+            {
+              "id": "geog-105",
+              "label": "GEOG 105",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "GEOG 105"
+            },
+            {
+              "id": "geog-121",
+              "label": "GEOG 121",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "GEOG 121"
+            },
+            {
+              "id": "geog-201",
+              "label": "GEOG 201",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "GEOG 201"
+            },
+            {
+              "id": "geog-202",
+              "label": "GEOG 202",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "GEOG 202"
+            },
+            {
+              "id": "geog-210",
+              "label": "GEOG 210",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "GEOG 210"
             }
-          }
+          ]
         },
         {
           "id": "foreign-language-or-carolina-core-requirement",
@@ -239,7 +294,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 3 and 4 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -276,7 +331,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 7 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -336,7 +391,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 5 there.",
           "places": {
             "n": 1,
             "filter": {
@@ -913,7 +968,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 6 there.",
           "places": {
             "n": 4,
             "filter": {
@@ -975,7 +1030,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 6 and 7 there.",
           "places": {
             "n": 2,
             "filter": {
@@ -1009,7 +1064,7 @@
       "type": "all",
       "children": [
         {
-          "id": "choose-a-course",
+          "id": "choose-a-course.2",
           "label": "Choose a course",
           "hours": {
             "min": 3.0,
@@ -1081,7 +1136,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it.",
+          "reason": "The major map names this slot but not the courses that fill it. See note 8 there.",
           "places": {
             "n": 6,
             "filter": {
@@ -1114,7 +1169,7 @@
         "source-10d579f0e7abb8d7df75f200b31725fe8718bf85f9a2f93eba636701f544d2ca"
       ],
       "type": "manual",
-      "reason": "The 2021-2022 bulletin is not available to this app. This list follows one source, the major map of that year, so ask your advisor for the full rules."
+      "reason": "This list follows the 2021-2022 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
     }
   ],
   "gpa_rules": [
@@ -1646,6 +1701,7 @@
       }
     }
   ],
+  "concentration_maps": [],
   "sources": [
     {
       "id": "source-10d579f0e7abb8d7df75f200b31725fe8718bf85f9a2f93eba636701f544d2ca",
