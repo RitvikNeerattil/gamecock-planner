@@ -145,8 +145,10 @@ def test_hand_worked_audit(path):
             pending = hours["Minor hours in residence"].in_progress
             assert pending == residency["minor_in_progress_usc_hours"]
         if "last_25_percent_advisor_review" in residency:
-            review = hours["Last 25% in residence"].met is None
+            review = any(p.title in w and "last 25%" in w for w in result.warnings)
             assert review == residency["last_25_percent_advisor_review"]
+            enough = residency["total_met"]
+            assert hours["Last 25% in residence"].met is (None if review and enough else enough)
 
         for title, section in want["sections"].items():
             if title not in SECTIONS:
