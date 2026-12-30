@@ -511,3 +511,36 @@ def test_an_ungraded_gpa_is_asked_about_when_an_approval_is_the_first_credit():
     rule = dict(label="Major GPA", minimum=2, scope="nodes", node_ids=["a"])
     p = program(named("a", A, min_grade="C"), gpa_rules=[rule])
     assert _outcome(p, [record(A, grade="S")]) == ("needs_review", 2)
+
+
+LARGE = dict(
+    residency=[dict(total_hours={"min": 120, "max": 200}, minimum_hours=30)],
+)
+
+
+def test_the_last_quarter_in_residence_is_kept_when_a_finished_attempt_could_replace_it():
+    records = [
+        record(A, "exam", grade="S", origin="exam", credits=4),
+        record(A, "again", grade=None, status="in_progress", credits=4),
+        record(C, credits=30),
+        record(B, origin="exam", credits=94),
+    ]
+    p = program(named("a", A, min_grade="C"), named("c", C), named("b", B), total=128)
+    courses = [course(A, 4), course(B, 94), course(C, 30)]
+    r = audit(*setup([p], records, courses, regs=LARGE))
+    assert r.programs[0].status == "in_progress"
+    assert next(h for h in r.programs[0].hours if "Last 25%" in h.label).in_progress == 4
+
+
+def test_a_grade_to_confirm_can_settle_the_last_quarter_in_residence():
+    records = [
+        record(A, "exam", origin="exam", credits=4),
+        record(D, "usc", grade="S", credits=4),
+        record(C, credits=30),
+        record(B, origin="exam", credits=94),
+    ]
+    pick = node("pick", "any", children=[named("a", A), named("d", D, min_grade="C")])
+    p = program(pick, named("c", C), named("b", B), total=128)
+    courses = [course(A, 4), course(B, 94), course(C, 30), course(D, 4)]
+    r = audit(*setup([p], records, courses, regs=LARGE))
+    assert (r.programs[0].status, r.programs[0].review_count) == ("needs_review", 1)
