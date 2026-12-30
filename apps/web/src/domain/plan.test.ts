@@ -98,6 +98,8 @@ test("each kind of blocker leads to something the student can change", () => {
     "Fall 2027 is locked",
   ], preferences);
   expect(ways).toHaveLength(6);
+  expect(waysOut(["GEOL 500 is offered only in summer, and this plan has no summer terms"], preferences))
+    .toEqual(["Use summer terms."]);
   expect(waysOut(["Finish in 18 terms, from A to B"], {
     ...preferences, max_terms: 18, include_summers: true,
   })).toEqual([expect.stringContaining("ask your advisor")]);
