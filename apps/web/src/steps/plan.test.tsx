@@ -168,6 +168,8 @@ test("a choice is filled with a suggestion, and a wrong code is explained", asyn
   await app.user.click(button("Use this course"));
   expect(await screen.findByText("This plan covers everything")).toBeVisible();
   expect(button("Change ARTS 103, Fall 2027")).toHaveFocus();
+  expect(button("Change ARTS 103, Fall 2027")).toHaveAttribute("aria-expanded", "false");
+  expect(screen.queryByRole("button", { name: "Use this course" })).toBeNull();
   expect(sent<PlanCheckRequest>(app, "/api/v1/plan/check").at(-1)!.placements)
     .toContainEqual({ course: "ARTS 103", term: "Fall 2027" });
 });
@@ -198,6 +200,35 @@ test("locks are sent when rebuilding, and need no check", async () => {
     { requirement: "alpha/core-aiu", hours: 3, term: "Fall 2027" },
     { course: "CSCE 240", term: "Spring 2028" },
   ]));
+});
+
+test("a locked term keeps what it holds and takes nothing new", async () => {
+  const held = planResult({ ...built, terms: built.terms.map((entry) => ({
+    ...entry, items: entry.items.map((item) => ({ ...item, locked: entry.term === "Fall 2027" })),
+  })) });
+  let calls = 0;
+  const app = await openBuilt({ plan: () => (++calls === 1 ? built : held) });
+  await app.user.click(button(/^Lock Core AIU/));
+  await app.user.click(button("Lock term Fall 2027"));
+  expect(button("Lock term Fall 2027")).toHaveAttribute("aria-pressed", "true");
+  expect(spoken()).toBe("Locked Fall 2027. Rebuilding leaves it as it is.");
+  expect(screen.queryByRole("button", { name: "Lock CSCE 146, Fall 2027" })).toBeNull();
+  expect(sent(app, "/api/v1/plan/check")).toEqual([]);
+
+  await app.user.click(button("Rebuild around my lock"));
+  await waitFor(() => expect(sent<PlanRequest>(app, "/api/v1/plan")).toHaveLength(2));
+  const request = sent<PlanRequest>(app, "/api/v1/plan")[1]!;
+  expect(request.preferences.locked_terms).toEqual(["Fall 2027"]);
+  expect(request.locked).toEqual([
+    { course: "CSCE 146", term: "Fall 2027" },
+    { requirement: "alpha/core-aiu", hours: 3, term: "Fall 2027" },
+  ]);
+
+  // Unlocking the term frees what only the term held.
+  await waitFor(() => expect(button("Lock term Fall 2027")).toBeEnabled());
+  await app.user.click(button("Lock term Fall 2027"));
+  expect(button("Lock CSCE 146, Fall 2027")).toHaveAttribute("aria-pressed", "false");
+  expect(button("Lock Core AIU, Fall 2027")).toHaveAttribute("aria-pressed", "true");
 });
 
 test("when no plan fits, the reasons and ways out are shown and the old plan stays", async () => {

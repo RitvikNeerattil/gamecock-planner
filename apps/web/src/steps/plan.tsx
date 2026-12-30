@@ -7,7 +7,7 @@ import type { PlannedTerm, PlanPreferences, PlanResult } from "../api/types";
 import { useRequest } from "../api/use-request";
 import { formatHours, hoursText } from "../domain/courses";
 import {
-  checkRequest, defaultPreferences, detailsOf, itemsOf, MAX_ITEMS, MAX_LOCKS, newItemId, openTerms,
+  checkRequest, defaultPreferences, detailsOf, inOrder, itemsOf, MAX_ITEMS, MAX_LOCKS, newItemId, openTerms,
   OUTCOME, problemCount, shownTerms, termRange, toPlacement, waysOut, type ItemDetail, type PlanItem,
 } from "../domain/plan";
 import { usePlanner } from "../planner-context";
@@ -82,10 +82,10 @@ function BuildFailure({ failure, kept }: { failure: Failure; kept: boolean }) {
   );
 }
 
-function Term({ term, items, answer, details, terms, actions, onDrop }: {
+function Term({ term, items, answer, details, terms, actions, locked, onLock, onDrop }: {
   term: string; items: readonly PlanItem[]; answer: PlannedTerm | undefined;
   details: ReadonlyMap<string, ItemDetail>; terms: readonly string[]; actions: ItemActions;
-  onDrop: (id: string) => void;
+  locked: boolean; onLock: () => void; onDrop: (id: string) => void;
 }) {
   const [over, setOver] = useState(false);
   const title = `term-${term.replace(" ", "-")}`;
@@ -107,7 +107,15 @@ function Term({ term, items, answer, details, terms, actions, onDrop }: {
         event.preventDefault();
         onDrop(id);
       }}>
-      <h3 id={title} tabIndex={-1}>{term} <span className="muted">{hoursText(hours)}</span></h3>
+      <div className="plan-term-head">
+        <h3 id={title} tabIndex={-1}>{term} <span className="muted">{hoursText(hours)}</span></h3>
+        <div className="plan-controls">
+          <button type="button" className="button quiet" aria-pressed={locked} onClick={onLock}>
+            <Icon name="lock" />Lock term <span className="sr-only">{term}</span>
+          </button>
+        </div>
+      </div>
+      {locked && <p className="muted">Rebuilding leaves this term as it is.</p>}
       {answer && answer.problems.length > 0 && (
         <ul className="plan-problems">
           {answer.problems.map((problem) => (
@@ -119,7 +127,7 @@ function Term({ term, items, answer, details, terms, actions, onDrop }: {
         <ul>
           {items.map((item) => (
             <PlanCard key={item.id} item={item} detail={details.get(item.id)} terms={terms}
-              actions={actions} />
+              actions={actions} termLocked={locked} />
           ))}
         </ul>
       ) : <p className="muted">Nothing planned</p>}
@@ -304,14 +312,15 @@ export function PlanStep() {
 
   const run = async () => {
     if (build.current) return;
-    const locks = (plan ?? []).filter((item) => item.locked);
+    const allowed = termRange(preferences);
+    const held = preferences.locked_terms.filter((term) => allowed.includes(term));
+    const locks = (plan ?? []).filter((item) => item.locked || held.includes(item.term));
     if (locks.length > MAX_LOCKS) {
       setFailure({
         title: "Too many locks", text: `You can lock at most ${MAX_LOCKS} items. Unlock some.`,
       });
       return;
     }
-    const allowed = termRange(preferences);
     const outside = locks.filter((item) => !allowed.includes(item.term));
     if (outside.length) {
       setFailure({
@@ -330,7 +339,11 @@ export function PlanStep() {
     announce("Building your plan.");
     try {
       const built = await buildPlan(
-        { audit, preferences, locked: locks.map(toPlacement) }, controller.signal,
+        {
+          audit, preferences: { ...preferences, locked_terms: held },
+          locked: locks.map(toPlacement),
+        },
+        controller.signal,
       );
       if (controller.signal.aborted) return;
       if (built.outcome === "infeasible" || built.outcome === "search_limit") {
@@ -345,7 +358,13 @@ export function PlanStep() {
         announce("");
         return;
       }
-      const items = itemsOf(built);
+      // Items held only by their term go free again when the term is unlocked.
+      const own = new Set(
+        locks.filter((item) => item.locked).map((item) => item.course ?? item.requirement),
+      );
+      const items = itemsOf(built).map((item) => ({
+        ...item, locked: item.locked && own.has(item.course ?? item.requirement),
+      }));
       if (plan) setHistory((past) => [...past.slice(1 - UNDO_STEPS), plan]);
       dispatch({
         type: "plan-built", preferences, plan: items, result: built,
@@ -431,7 +450,24 @@ export function PlanStep() {
     );
   };
 
-  const locks = items.filter((item) => item.locked).length;
+  const held = preferences.locked_terms;
+  const lockTerm = (term: string) => {
+    if (build.current) stop();
+    const locked = held.includes(term);
+    dispatch({
+      type: "preferences-set",
+      preferences: {
+        ...preferences,
+        locked_terms: locked ? held.filter((other) => other !== term) : inOrder([...held, term]),
+      },
+    });
+    announce(locked
+      ? `Unlocked ${term}.` : `Locked ${term}. Rebuilding leaves it as it is.`);
+  };
+
+  const shown = plan ? shownTerms(items, preferences) : [];
+  const locks = items.filter((item) => item.locked && !held.includes(item.term)).length +
+    shown.filter((term) => held.includes(term)).length;
   const terms = openTerms(items, preferences);
   const updated = result?.data_updated_at ??
     catalog.meta?.years.find((entry) => entry.year === year)?.updated_at;
@@ -460,7 +496,7 @@ export function PlanStep() {
         {plan && (
           <p className="muted">
             {locks
-              ? "Locked items stay in their term. Everything else may move."
+              ? "Locked items and terms stay as they are. Everything else may move."
               : "This replaces the plan below. Lock an item to keep it in its term."}
           </p>
         )}
@@ -497,8 +533,9 @@ export function PlanStep() {
               : <Summary result={result} items={items} details={details} />
           )}
           <div className="plan-terms">
-            {shownTerms(items, preferences).map((term) => (
+            {shown.map((term) => (
               <Term key={term} term={term} terms={terms} details={details} actions={actions}
+                locked={held.includes(term)} onLock={() => lockTerm(term)}
                 items={items.filter((item) => item.term === term)}
                 answer={stale ? undefined : result?.terms.find((entry) => entry.term === term)}
                 onDrop={(id) => {

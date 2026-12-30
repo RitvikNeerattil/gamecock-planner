@@ -86,7 +86,7 @@ test("a saved file opens to the same session, without unknown fields", () => {
 
 const preferences = {
   start_term: "Fall 2027", max_hours: 15, include_summers: true, max_summer_hours: 6,
-  max_terms: 8, locked_terms: [],
+  max_terms: 8, locked_terms: ["Spring 2028"],
 };
 const planItem = (id: string, change: Partial<PlanItem> = {}): PlanItem => ({
   id, course: "CSCE 146", requirement: null, label: "CSCE 146", hours: 4, term: "Fall 2027",

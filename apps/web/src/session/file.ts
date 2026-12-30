@@ -75,7 +75,7 @@ function preferences(value: unknown): PlanPreferences {
     include_summers: saved.include_summers === true,
     max_summer_hours: whole(saved.max_summer_hours, SUMMER_HOURS_RANGE),
     max_terms: whole(saved.max_terms, TERMS_RANGE),
-    locked_terms: [],
+    locked_terms: [...new Set(list(saved.locked_terms ?? [], TERMS_RANGE.max, term))],
   };
 }
 

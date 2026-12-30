@@ -67,6 +67,17 @@ test("a plan is built, edited, locked, rebuilt, saved and opened again", async (
     .toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText("This plan works once you settle a few points", { exact: true })).toBeVisible();
 
+  // Lock a whole term, and rebuild around it
+  const terms = plan(page).getByRole("region", { name: /^(Fall|Spring) \d{4}/ });
+  const held = terms.nth(1).getByRole("button", { name: /^Change / });
+  const kept = await held.allInnerTexts();
+  await terms.nth(1).getByRole("button", { name: /^Lock term/ }).click();
+  await expect(said(page)).toContainText("Rebuilding leaves it as it is.");
+  await expectAccessible(page);
+  await page.getByRole("button", { name: "Rebuild around my 2 locks" }).click();
+  await expect(said(page)).toContainText("Your plan is ready");
+  expect((await held.allInnerTexts()).sort()).toEqual(kept.sort());
+
   // Fill an open choice with a suggestion
   await expect(page.getByText("Choose 3 hours for Core AIU.")).toBeVisible();
   await page.getByRole("button", { name: /^Change Core AIU/ }).click();

@@ -42,9 +42,9 @@ export function CodeField({ label, value, error, onChange }: {
   );
 }
 
-function Editor({ item, detail, terms, actions, onClose }: {
+function Editor({ item, detail, terms, actions, onDone, onClose }: {
   item: PlanItem; detail: ItemDetail | undefined; terms: readonly string[]; actions: ItemActions;
-  onClose: () => void;
+  onDone: () => void; onClose: () => void;
 }) {
   const others = terms.filter((term) => term !== item.term);
   const [term, setTerm] = useState(() => terms[terms.indexOf(item.term) + 1] ?? others[0] ?? "");
@@ -63,15 +63,19 @@ function Editor({ item, detail, terms, actions, onClose }: {
     event.preventDefault();
     const course = readCode(code);
     setError(!course);
-    if (course) actions.replace(item, course);
-    else (event.currentTarget as HTMLFormElement).querySelector("input")?.focus();
+    if (course) {
+      onDone();
+      actions.replace(item, course);
+    } else (event.currentTarget as HTMLFormElement).querySelector("input")?.focus();
   };
 
   return (
     <div className="plan-editor">
       <form className="inline-form" onSubmit={(event) => {
         event.preventDefault();
-        if (term) actions.move(item, term);
+        if (!term) return;
+        onDone();
+        actions.move(item, term);
       }}>
         <label htmlFor={id}>Move to</label>
         <select ref={select} id={id} value={term} onChange={(event) => setTerm(event.target.value)}>
@@ -144,8 +148,9 @@ function Facts({ item, detail }: { item: PlanItem; detail: ItemDetail | undefine
   );
 }
 
-export function PlanCard({ item, detail, terms, actions }: {
+export function PlanCard({ item, detail, terms, actions, termLocked }: {
   item: PlanItem; detail: ItemDetail | undefined; terms: readonly string[]; actions: ItemActions;
+  termLocked: boolean;
 }) {
   const [editing, setEditing] = useState(false);
   const hours = detail?.item.hours ?? item.hours;
@@ -166,10 +171,12 @@ export function PlanCard({ item, detail, terms, actions }: {
           {!item.course && <Badge tone="progress" icon="choice">Your choice</Badge>}
         </p>
         <div className="plan-controls">
-          <button type="button" className="button quiet" aria-pressed={item.locked}
-            onClick={() => actions.lock(item)}>
-            <Icon name="lock" />Lock {name}
-          </button>
+          {!termLocked && (
+            <button type="button" className="button quiet" aria-pressed={item.locked}
+              onClick={() => actions.lock(item)}>
+              <Icon name="lock" />Lock {name}
+            </button>
+          )}
           <button type="button" id={change} className="button quiet" aria-expanded={editing}
             onClick={() => setEditing(!editing)}>
             Change {name}
@@ -177,7 +184,7 @@ export function PlanCard({ item, detail, terms, actions }: {
         </div>
       </div>
       <Facts item={item} detail={detail} />
-      {item.locked && <p className="print-only">Locked in this term</p>}
+      {item.locked && !termLocked && <p className="print-only">Locked in this term</p>}
       {problems.length > 0 && (
         <ul className="plan-problems">
           {problems.map((problem) => (
@@ -187,6 +194,7 @@ export function PlanCard({ item, detail, terms, actions }: {
       )}
       {editing && (
         <Editor item={item} detail={detail} terms={terms} actions={actions}
+          onDone={() => setEditing(false)}
           onClose={() => {
             setEditing(false);
             document.getElementById(change)?.focus();

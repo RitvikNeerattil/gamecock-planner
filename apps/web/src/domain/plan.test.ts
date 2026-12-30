@@ -66,7 +66,9 @@ test("an answer becomes editable items, and those the same placements again", ()
 test("locks do not change what is checked", () => {
   const audit = { year: "2026-2027", program_ids: ["alpha"], records: [], attested: [], choices: [] };
   expect(checkRequest(audit, preferences, [item("p1")]))
-    .toEqual(checkRequest(audit, preferences, [item("p9", { locked: true })]));
+    .toEqual(checkRequest(
+      audit, { ...preferences, locked_terms: ["Fall 2027"] }, [item("p9", { locked: true })],
+    ));
 });
 
 test("answers are matched to items by content, and an old term's problems are marked", () => {
@@ -93,8 +95,9 @@ test("each kind of blocker leads to something the student can change", () => {
   const ways = waysOut([
     "Finish in 3 terms, from Spring 2027 to Spring 2028", "CSCE 146 is locked in Spring 2027",
     "At most 16 hours in a fall or spring term", "At most 6 hours in a summer term",
+    "Fall 2027 is locked",
   ], preferences);
-  expect(ways).toHaveLength(5);
+  expect(ways).toHaveLength(6);
   expect(waysOut(["Finish in 18 terms, from A to B"], {
     ...preferences, max_terms: 18, include_summers: true,
   })).toEqual([expect.stringContaining("ask your advisor")]);

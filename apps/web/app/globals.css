@@ -544,7 +544,7 @@ main > .plan[aria-busy] { gap: 1.5rem; }
 .plan-terms { display: grid; align-items: start; gap: 1.25rem; }
 .plan-term { min-width: 0; padding: 0.875rem 1rem 0.5rem; border: 1px solid var(--rule); border-radius: 0.5rem; background: var(--surface); }
 .plan-term-over { border-color: var(--accent); outline: 2px solid var(--accent); }
-.plan-term h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; padding-bottom: 0.5rem; }
+.plan-term-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.5rem; padding-bottom: 0.5rem; }
 .plan-term h3:focus { outline: none; }
 .plan-term > .muted { padding-bottom: 0.5rem; }
 .plan-item { display: grid; gap: 0.25rem; margin-inline: -0.5rem; padding: 0.375rem 0.5rem; border-top: 1px solid var(--rule); }
@@ -624,7 +624,7 @@ main > .plan[aria-busy] { gap: 1.5rem; }
   .steps, .session-tools, .session-bar button, .next-step, .skip-link, .actions, .picker, .plan-settings, .plan-controls, .plan-editor, .plan-add, .undo, .building { display: none; }
   .print-only { display: block; }
   .plan-terms { grid-template-columns: 1fr 1fr; }
-  .plan-item, .plan-term h3 { break-inside: avoid; }
+  .plan-item, .plan-term-head { break-inside: avoid; }
   .site-header { background: none; color: #000; }
   .panel .requirements[hidden] { display: block; }
   .program { break-before: page; }

@@ -49,12 +49,16 @@ export function termRange(preferences: PlanPreferences): string[] {
   return terms;
 }
 
-/** Terms to show: from the start of the plan to its last item, empty ones included. */
+/** From the start of the plan to its last item or locked term, empty terms included. */
 export function shownTerms(items: readonly PlanItem[], preferences: PlanPreferences): string[] {
-  const used = inOrder(items.map((item) => item.term));
+  const range = termRange(preferences);
+  const used = inOrder([
+    ...items.map((item) => item.term),
+    ...preferences.locked_terms.filter((term) => range.includes(term)),
+  ]);
   if (!used.length) return [];
   const last = termOrder(used.at(-1))!;
-  return inOrder([...termRange(preferences).filter((term) => termOrder(term)! <= last), ...used]);
+  return inOrder([...range.filter((term) => termOrder(term)! <= last), ...used]);
 }
 
 /** Terms an item can go to: all the plan may use, and any other that already holds something. */
@@ -93,7 +97,10 @@ export function toPlacement(item: PlanItem): Placement {
 export function checkRequest(
   audit: AuditRequest, preferences: PlanPreferences, items: readonly PlanItem[],
 ): PlanCheckRequest {
-  return { audit, preferences, placements: items.map(toPlacement) };
+  // Locks matter only when a plan is built, so changing one needs no new check.
+  return {
+    audit, preferences: { ...preferences, locked_terms: [] }, placements: items.map(toPlacement),
+  };
 }
 
 export function itemsOf(result: PlanResult): PlanItem[] {
@@ -196,6 +203,7 @@ export function waysOut(blockers: readonly string[], preferences: PlanPreference
   const has = (pattern: RegExp) => blockers.some((blocker) => pattern.test(blocker));
   const ways: string[] = [];
   if (has(/ is locked in /)) ways.push("Unlock or move one of the locked items.");
+  if (has(/^\w+ \d{4} is locked$/)) ways.push("Unlock one of the locked terms.");
   if (has(/^At most .*fall or spring/)) ways.push("Allow more hours in a term.");
   if (has(/^At most .*summer/)) ways.push("Allow more hours in a summer.");
   if (has(/^Finish in /)) {
