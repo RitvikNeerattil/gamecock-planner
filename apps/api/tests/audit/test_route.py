@@ -57,6 +57,8 @@ def test_audit_route_errors_use_the_common_body(monkeypatch):
     assert code(422, year="2098-2099") == "unknown-year"
     assert code(422, year="next year") == "invalid-request"
     assert code(422, program_ids=["no-such-program"]) == "invalid-audit"
+    assert code(422, attested=["x" * 201]) == "invalid-request"
+    assert code(422, choices=["x" * 201]) == "invalid-request"
     route = importlib.import_module("gamecock.http.audit")
 
     def stall(*_):

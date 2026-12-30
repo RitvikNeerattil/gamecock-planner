@@ -150,13 +150,147 @@ def test_electives_use_enough_usc_credit_to_show_residency():
     assert next(h for h in r.hours if h.label == "Hours in residence").met
 
 
+def test_the_degree_total_comes_before_residency():
+    # Both electives together overshoot. The longer transfer course finishes the degree total,
+    # the shorter USC course would only close part of the residency gap.
+    p = program(
+        named("a", A),
+        credits("free", 0, fill_to_total=True, component="elective"),
+        total=7,
+    )
+    courses = [course(A), course(B, 3), course(C, 4)]
+    records = [record(A), record(B), record(C, credits=4, origin="transfer", grade="TA")]
+    regs = {"residency": [dict(total_hours={"min": 0, "max": 200}, minimum_hours=9)]}
+    r = audit(*setup([p], records, courses, regs=regs))
+    assert filled(r)["free"] == [C]
+    assert next(h for h in r.programs[0].hours if h.label == "Degree hours").met
+
+
+def test_a_group_reaches_its_published_hours():
+    # Any two courses fill the count, but only the three-hour ones reach six hours.
+    pick = node("two", "count", n=2, filter={"courses": [A, B, C]})
+    p = program(
+        node("block", "all", children=[pick], hours={"min": 6, "max": 6}),
+        credits("free", 0, fill_to_total=True, component="elective"),
+        total=7,
+    )
+    courses = [course(A, 1), course(B), course(C)]
+    r = audit(*setup([p], [record(A, credits=1), record(B), record(C)], courses))
+    assert filled(r) == {"two": [B, C], "free": [A]}
+    assert r.programs[0].status == "complete"
+
+
+def test_open_elective_hours_in_a_group_are_not_structured_work():
+    # The block is short only because its free electives are. A and B are equally far along, so
+    # nothing in the block may pull B away from the major's own choice.
+    free = credits("free", 3, fill_to_total=True, component="elective")
+    block = node("block", "all", children=[free], hours={"min": 3, "max": 9}, component="program")
+    p = program(block, credits("own", 3, {"courses": [A, B]}), total=6)
+    r = audit(*setup([p], [record(B)]))
+    assert filled(r) == {"own": [B]}
+
+
+def test_a_course_only_a_minor_names_goes_to_the_minor():
+    # The major still has another way to finish. The minor would never have one, because a
+    # passed course cannot be taken again.
+    major = program(node("pick", "any", children=[named("a", A), named("b", B)]))
+    rule = dict(
+        a={"component": "minor"},
+        b={"component": "major", "where": "others"},
+        max_courses=0,
+        note="Limit",
+        source_id="pub",
+    )
+    minor = program(named("only", A), pid="minor", kind="minor", sharing=[rule])
+    assert filled(audit(*setup([major, minor], [record(A)]))) == {"only": [A]}
+
+
+def test_finished_work_fills_the_requirement_and_pending_work_the_electives():
+    p = program(
+        credits("own", 3, {"courses": [A, B]}),
+        credits("free", 0, fill_to_total=True, component="elective"),
+        total=6,
+    )
+    r = audit(*setup([p], [record(A, grade=None, status="in_progress"), record(B)]))
+    assert filled(r) == {"own": [B], "free": [A]}
+
+
+def _retake(*records, minimum="C"):
+    extra = {"min_grade": minimum} if minimum else {}
+    p = program(named("named", A, **extra), total=3)
+    r = audit(*setup([p], [*records, record(A, "again", grade=None, status="in_progress")]))
+    return r.programs[0].requirements[0].status, any("Being retaken" in w for w in r.warnings)
+
+
 def test_a_course_being_retaken_counts_as_in_progress():
-    p = program(named("named", A, min_grade="C"), total=3)
-    old = record(A, "old", grade="D")
-    again = record(A, "again", grade=None, status="in_progress")
-    r = audit(*setup([p], [old, again]))
-    assert r.programs[0].requirements[0].status == "in_progress"
-    assert any("Being retaken" in w for w in r.warnings)
-    # A C already meets the rule, so the finished attempt keeps its credit.
-    r = audit(*setup([p], [record(A, "old", grade="C"), again]))
-    assert r.programs[0].requirements[0].status == "complete"
+    assert _retake(record(A, "old", grade="D")) == ("in_progress", True)
+
+
+def test_a_retake_does_not_replace_a_grade_that_is_good_enough():
+    assert _retake(record(A, "old", grade="C")) == ("complete", False)
+    assert _retake(record(A, "old", grade="D"), minimum=None) == ("complete", False)
+    both = (record(A, "old", grade="D"), record(A, "better", grade="B"))
+    assert _retake(*both) == ("complete", False)
+
+
+def _status(p, records, **kwargs):
+    r = audit(*setup([p], records, **kwargs))
+    return r.programs[0].status, r
+
+
+def test_an_undecided_grade_does_not_hide_a_gap_it_cannot_close():
+    p = program(credits("x", 9, {"courses": [A, B, C]}, min_grade="C"), total=9)
+    assert _status(p, [record(A, grade="S"), record(B)])[0] == "partial"
+    assert _status(p, [record(A, grade="S"), record(B), record(C)])[0] == "needs_review"
+
+
+def test_an_advisor_item_in_an_alternative_does_not_hide_a_gap():
+    ask = node("ask", "manual", reason="Approval")
+    pair = node("pair", "all", children=[ask, named("b", B)])
+    p = program(node("two", "any", n=2, children=[named("a", A), pair]), total=3)
+    assert _status(p, [record(A)])[0] == "partial"
+    assert _status(p, [record(A), record(B)])[0] == "needs_review"
+
+    # The student chose C, so the advisor item cannot stand in for it.
+    children = [named("a", A), ask, named("c", C)]
+    p = program(node("two", "any", n=2, children=children), total=3)
+    assert _status(p, [record(A)])[0] == "needs_review"
+    assert _status(p, [record(A)], choices=["main/c"])[0] == "partial"
+
+
+def test_a_finished_program_without_graded_courses_needs_review():
+    rule = dict(label="Program GPA", minimum=2, scope="nodes", node_ids=["a"])
+    p = program(named("a", A), gpa_rules=[rule])
+    status, r = _status(p, [record(A, grade="S")])
+    assert (status, r.programs[0].review_count) == ("needs_review", 1)
+    assert any("No graded courses count toward Program GPA" in w for w in r.warnings)
+
+
+def test_a_gpa_that_depends_on_left_out_courses_is_for_an_advisor():
+    rule = dict(label="Program GPA", minimum=2, scope="nodes", node_ids=["x"])
+    p = program(credits("x", 3, {"ranges": [{"subject": "DEMO"}]}), gpa_rules=[rule])
+    failed = record(B, grade="F", status="no_credit")
+    status, r = _status(p, [record(A, grade="C"), failed])
+    assert r.programs[0].gpa[0].met is None
+    assert r.programs[0].gpa[0].actual == 2
+    assert (status, r.programs[0].review_count) == ("needs_review", 1)
+    # An A leaves room for the F, so the answer does not depend on it.
+    assert _status(p, [record(A), failed])[0] == "complete"
+
+
+def test_credit_in_the_prerequisites_alone_is_a_start():
+    before = node("before", "all", children=[named("a", A)])
+    p = program(named("b", B), prerequisites=before)
+    assert _status(p, [record(A)])[0] == "partial"
+
+
+def test_core_rule_without_hours_of_its_own_uses_an_overlay():
+    # As with ENGL 102, which meets the written outcome and information literacy.
+    p = program(
+        named("written", A, component="carolina_core"),
+        named("literacy", A, component="carolina_core", co_satisfy=True),
+    )
+    r = audit(*setup([p], [record(A)])).programs[0]
+    assert (r.overlays_used, r.status) == (1, "complete")
+    r = audit(*setup([p], [record(A)], core={"max_overlays": 0})).programs[0]
+    assert (r.overlays_used, r.status) == (0, "partial")

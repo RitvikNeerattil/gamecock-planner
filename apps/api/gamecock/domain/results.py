@@ -52,7 +52,10 @@ class GpaResult(Model):
     label: str
     minimum: float
     actual: float | None
-    met: bool | None = Field(description="None when no graded courses are in scope yet.")
+    met: bool | None = Field(
+        description="None when no graded courses are in scope yet, or when it depends on "
+        "courses an advisor must place."
+    )
 
 
 class HoursResult(Model):
