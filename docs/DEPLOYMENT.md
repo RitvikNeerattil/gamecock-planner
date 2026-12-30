@@ -95,7 +95,7 @@ The API limits how many requests one address may send. `FORWARDED_HOPS` says how
 
 ## Check it
 
-Use the invented transcripts in `apps/web/e2e/pdf`, never a real one.
+Use `demo/invented-transcript.pdf`, never a real transcript.
 
 1. `curl -s http://127.0.0.1:8000/healthz` on the server answers `{"status":"ok","database":"ok"}`.
 2. The site opens over HTTPS, and `http://` redirects to it.

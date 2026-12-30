@@ -62,7 +62,7 @@ cd gamecock-planner
 docker compose up --build
 ```
 
-Open http://localhost:3000. The catalog is in the repository, so the first start fills the database by itself. To try the app without a transcript of your own, use one of the invented ones in `apps/web/e2e/pdf`.
+Open http://localhost:3000. The catalog is in the repository, so the first start fills the database by itself. To try the app without a transcript of your own, upload [demo/invented-transcript.pdf](demo/invented-transcript.pdf) and choose Computer Science, B.S.C.S.
 
 Without Docker you need Python 3.14 and Node 24. Create a virtual environment and start the API on the catalog files:
 
@@ -102,7 +102,7 @@ GitHub Actions runs all of these on every pull request, along with linting, type
 - Your courses and plan stay in the memory of the browser tab. Closing it clears them. You can save them to a file on your own computer, without your name or ID.
 - For an audit, a graph or a plan, the browser sends your course list to the server, which computes the answer and keeps nothing.
 - There are no accounts, cookies, analytics or third-party scripts.
-- Tests, screenshots and demo files use invented students only. Never add a real transcript to an issue or a pull request.
+- Tests, screenshots and the demo transcript use invented students only. Never add a real transcript to an issue or a pull request.
 
 ## Data sources
 
