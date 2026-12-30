@@ -432,10 +432,19 @@ def _read(plan: _Plan, values: list[int], terms: tuple[TermLabel, ...]) -> Place
 
 
 def blockers(
-    pool: Pool, prefs: PlanPreferences, terms: tuple[TermLabel, ...] | None, *, strict: bool = True
+    pool: Pool,
+    prefs: PlanPreferences,
+    terms: tuple[TermLabel, ...] | None,
+    *,
+    short: int | None = 0,
 ) -> tuple[str, ...]:
-    """The student's own settings that cannot all hold, as few as we can show."""
-    plan = _Plan(pool, prefs, terms, strict=strict, explain=True)
+    """The student's own settings that cannot all hold, as few as we can show.
+
+    ``short`` is how many published hours a plan may miss, and ``None`` sets no limit.
+    """
+    plan = _Plan(pool, prefs, terms, strict=short == 0, explain=True)
+    if short:
+        plan.m.add(add_up(plan.shortfalls) <= short)
     solver = _solver(SEARCH_LIMIT)
 
     def conflict(guards: list[int]) -> bool:
@@ -499,7 +508,7 @@ def search(
             need.m.minimize(need.effort())
             answer = _solve(need.m, SEARCH_LIMIT)
     if answer.status == cp.INFEASIBLE:
-        named = blockers(pool, prefs, None, strict=False) if explain else ()
+        named = blockers(pool, prefs, None, short=None) if explain else ()
         return Outcome(
             "infeasible", blockers=named or ("The published requirements themselves conflict",)
         )
