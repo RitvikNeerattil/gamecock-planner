@@ -25,7 +25,7 @@ from gamecock.domain.prerequisites import (
 )
 from gamecock.domain.requirements import AllNode, AnyNode, AttestNode, ManualNode
 from gamecock.domain.student import CourseRecord, PlanPreferences, TermLabel
-from gamecock.planner.pool import Item, Pool
+from gamecock.planner.pool import Item, Pool, unsettled
 from gamecock.planner.terms import limit_for, season_of
 from gamecock.prereq.evaluate import evaluate
 
@@ -46,11 +46,32 @@ class Outcome:
     placed: Placed = ()
     blockers: tuple[str, ...] = ()
     fewest_terms: bool = False
-    relaxed: bool = False
+    short: int = 0
+    """Published hours the plan does not reach because its courses cannot add up to them."""
 
 
 def current_load(records: tuple[CourseRecord, ...], term: TermLabel) -> int:
     return sum(ticks(r.hours) for r in records if r.status == "in_progress" and r.term == term)
+
+
+def shortfalls(model: Model) -> list[cp.IntVar]:
+    """Require every course and choice. The gaps in published hours that can remain are
+    returned, because some programs print hours that their own rules do not add up to."""
+    found: list[cp.IntVar] = []
+    for k, s in model.slots.items():
+        if s.optional or isinstance(s.node, ManualNode | AttestNode):
+            continue
+        if not isinstance(s.node, AllNode | AnyNode):
+            model.m.add(model.complete[k] >= model.active[k])
+        elif k in model.block_gaps:
+            gap = model.block_gaps[k]
+            if unknown := unsettled(model.problem, k):
+                known = model.m.new_int_var(0, 1 << 51, "")
+                model.m.add(known >= gap).only_enforce_if([~model.active[u] for u in unknown])
+                gap = known
+            found.append(gap)
+    found.extend(gap for gap, _, _ in model.policy_gaps)
+    return [*found, *model.degree_gaps, *model.residency_gaps]
 
 
 class _Plan(Model):
@@ -78,35 +99,20 @@ class _Plan(Model):
         self.by = {rid: [self.m.new_bool_var("") for _ in steps] for rid in pool.items}
         self.taken = {rid: row[-1] for rid, row in self.by.items()}
         self.escapes: list[cp.IntVar] = []
-        self.shortfalls: list[cp.IntVar] = []
         for rid, row in self.by.items():
             for a, b in pairwise(row):
                 self.m.add_implication(a, b)
             for flag in self.by_record.get(rid, {}).values():
                 self.m.add_implication(flag, self.taken[rid])
-        self._goals(strict)
-        self._credit_once()
-        for rid, item in pool.items.items():
-            if item.course and item.course not in pool.conflicts:
-                self._requirements_of(rid, item.course)
-        self._time()
-
-    # What the degree needs
-
-    def _goals(self, strict: bool) -> None:
-        for k, s in self.slots.items():
-            if s.optional or isinstance(s.node, ManualNode | AttestNode):
-                continue
-            if not isinstance(s.node, AllNode | AnyNode):
-                self.m.add(self.complete[k] >= self.active[k])
-            elif k in self.block_gaps and not open_ended(self.problem, k):
-                self.shortfalls.append(self.block_gaps[k])
-        self.shortfalls.extend(gap for gap, _, _ in self.policy_gaps)
-        self.shortfalls.extend(self.degree_gaps)
-        self.shortfalls.extend(self.residency_gaps)
+        self.shortfalls = shortfalls(self)
         if strict:
             for gap in self.shortfalls:
                 self.m.add(gap == 0)
+        self._credit_once()
+        for rid, item in pool.items.items():
+            if item.course:
+                self._requirements_of(rid, item.course)
+        self._time()
 
     def _credit_once(self) -> None:
         items = self.pool.items
@@ -136,7 +142,8 @@ class _Plan(Model):
     def _requirements_of(self, rid: str, code: str) -> None:
         for c in self.pool.index.equivalents(code):
             for expr, coreq in ((c.prerequisites, False), (c.corequisites, True)):
-                if expr is None:
+                # The official map can outrank a prerequisite, never a corequisite.
+                if expr is None or (not coreq and code in self.pool.conflicts):
                     continue
                 escapes: dict[int, cp.IntVar] = {}
                 for t, var in enumerate(self.by[rid]):
@@ -194,9 +201,8 @@ class _Plan(Model):
                     way_out = escapes[id(expr)] = self.m.new_bool_var("")
                     self.escapes.append(way_out)
                     for e in readable:
-                        if not isinstance(e, PrereqAll | PrereqAny):
-                            for other in self._matches(e, rid):
-                                self.m.add_implication(way_out, ~self.taken[other])
+                        held = self._held(e, rid)
+                        self.m.add(way_out + held <= 1)
                 options.append(escapes[id(expr)])
             return self._either(options)
         if self._recorded(expr, t, coreq):
@@ -205,6 +211,28 @@ class _Plan(Model):
         if step < 0:
             return False
         return self._either([self.by[other][step] for other in self._matches(expr, rid)])
+
+    def _held(self, expr: PrereqExpr, rid: str) -> cp.IntVar | int:
+        """At least 1 when the plan holds courses that meet a condition, in whatever term."""
+        if isinstance(expr, PrereqOther):
+            return 1
+        parts: list[cp.IntVar | int]
+        if isinstance(expr, PrereqAll | PrereqAny):
+            items = expr.items
+            if isinstance(expr, PrereqAny):
+                items = tuple(e for e in items if not isinstance(e, PrereqOther))
+            parts = [self._held(e, rid) for e in items]
+        elif evaluate(expr, self.records, index=self.pool.index) != "unmet":
+            return 1
+        else:
+            parts = [self.taken[other] for other in self._matches(expr, rid)]
+        held = self.m.new_bool_var("")
+        if isinstance(expr, PrereqAll):
+            self.m.add(held >= sum(parts) - len(parts) + 1)
+        else:
+            for p in parts:
+                self.m.add(held >= p)
+        return held
 
     def _either(self, options: list[cp.IntVar]) -> cp.IntVar | bool:
         if len(options) < 2:
@@ -235,9 +263,11 @@ class _Plan(Model):
         items = self.pool.items
         for rid, item in items.items():
             if item.lock:
-                self.m.add(self.taken[rid] == 1).only_enforce_if(
-                    self._when(f"{item.label} is locked in {item.lock.term}")
-                )
+                when = self._when(f"{item.label} is locked in {item.lock.term}")
+                self.m.add(self.taken[rid] == 1).only_enforce_if(when)
+                if item.leaf:
+                    # More choices than the requirement has places for would mean nothing.
+                    self.m.add_bool_or(self.by_record[rid].values()).only_enforce_if(when)
         if not self.terms:
             return
         load: list[list[cp.LinearExpr]] = [[] for _ in self.terms]
@@ -246,7 +276,7 @@ class _Plan(Model):
             row = self.by[rid]
             for t, term in enumerate(self.terms):
                 here = row[t] - row[t - 1] if t else row[t] + 0
-                load[t].append(item.hours * here)
+                load[t].append(item.load * here)
                 if item.lock:
                     self.m.add(here == (term == item.lock.term)).only_enforce_if(
                         self._when(f"{item.label} is locked in {item.lock.term}")
@@ -271,15 +301,16 @@ class _Plan(Model):
     def effort(self) -> cp.LinearExpr:
         """Fewest substitutions, then hours, then prerequisites the student has to prove, then
         courses picked for the student where a placeholder would leave the choice open."""
-        items = self.pool.items
-        hours = add_up(item.hours * self.taken[rid] for rid, item in items.items())
-        picked = add_up(self.taken[rid] for rid, item in items.items() if item.course)
+        picked = add_up(self.taken[r] for r, item in self.pool.items.items() if item.course)
         return (
             -add_up(self.substitutions) * SUBSTITUTION
-            + hours * HOUR_TICK
+            + self.total() * HOUR_TICK
             + add_up(self.escapes) * 1000
             + picked
         )
+
+    def total(self) -> cp.LinearExpr:
+        return add_up(item.load * self.taken[rid] for rid, item in self.pool.items.items())
 
     def map_terms(self) -> dict[str, int]:
         """With fewer terms than the map has left, keep its order and close the gaps."""
@@ -335,14 +366,6 @@ class _Plan(Model):
         return top
 
 
-def open_ended(problem: Problem, key: str) -> bool:
-    """True when part of a block is a rule we could not structure, so its hours are unknown."""
-    return any(
-        key in s.ancestors and not s.optional and isinstance(s.node, ManualNode | AttestNode)
-        for s in problem.slots.values()
-    )
-
-
 @dataclass(frozen=True)
 class Answer:
     status: cp.CpSolverStatus
@@ -353,6 +376,13 @@ class Answer:
     @property
     def found(self) -> bool:
         return self.status in SOLVED
+
+    @property
+    def least(self) -> int:
+        """A whole number that no answer is below. The solver reports large ones inexactly."""
+        if self.status == cp.OPTIMAL:
+            return round(self.objective)
+        return max(0, math.floor(self.bound)) if self.found else 0
 
 
 def _solver(limit: float, seed: int = 0) -> cp.CpSolver:
@@ -401,9 +431,11 @@ def _read(plan: _Plan, values: list[int], terms: tuple[TermLabel, ...]) -> Place
     return tuple(placed)
 
 
-def _blockers(pool: Pool, prefs: PlanPreferences, terms: tuple[TermLabel, ...]) -> tuple[str, ...]:
+def _blockers(
+    pool: Pool, prefs: PlanPreferences, terms: tuple[TermLabel, ...] | None, *, strict: bool = True
+) -> tuple[str, ...]:
     """The student's own settings that cannot all hold, as few as we can show."""
-    plan = _Plan(pool, prefs, terms, explain=True)
+    plan = _Plan(pool, prefs, terms, strict=strict, explain=True)
     solver = _solver(SEARCH_LIMIT)
 
     def conflict(guards: list[int]) -> bool:
@@ -433,12 +465,19 @@ def _start_on_the_map(plan: _Plan, values: list[int]) -> None:
     _keep(plan, hint)
 
 
-def hours_add_up(pool: Pool, prefs: PlanPreferences) -> bool:
-    """False only when it is proven that no set of courses reaches the published hours."""
-    return _solve(_Plan(pool, prefs, None).m, SEARCH_LIMIT).status != cp.INFEASIBLE
+def as_full_as_possible(problem: Problem, pool: Pool, prefs: PlanPreferences) -> bool:
+    """Whether a plan that misses published hours is proven to come as close as any can."""
+    ideal = _Plan(pool, prefs, None, strict=False)
+    ideal.m.minimize(add_up(ideal.shortfalls))
+    here = Model(problem)
+    here.m.minimize(add_up(shortfalls(here)))
+    least, ours = _solve(ideal.m, SEARCH_LIMIT), _solve(here.m, SEARCH_LIMIT)
+    return least.found and ours.found and 0 < round(ours.objective) <= least.least
 
 
-def search(pool: Pool, prefs: PlanPreferences, terms: tuple[TermLabel, ...]) -> Outcome:
+def search(
+    pool: Pool, prefs: PlanPreferences, terms: tuple[TermLabel, ...], *, explain: bool = True
+) -> Outcome:
     # Which courses are needed at all? This bounds the number of terms from below.
     strict = True
     need = _Plan(pool, prefs, None)
@@ -455,15 +494,24 @@ def search(pool: Pool, prefs: PlanPreferences, terms: tuple[TermLabel, ...]) -> 
             need.m.minimize(need.effort())
             answer = _solve(need.m, SEARCH_LIMIT)
     if answer.status == cp.INFEASIBLE:
-        return Outcome("infeasible", blockers=("The published requirements themselves conflict",))
+        reasons = _blockers(pool, prefs, None, strict=False) if explain else ()
+        return Outcome(
+            "infeasible", blockers=reasons or ("The published requirements themselves conflict",)
+        )
     if not answer.found:
         return Outcome("search_limit")
-    least = math.ceil(answer.bound - 1e-6)
+    least = answer.least
     short = sum(answer.values[gap.index] for gap in need.shortfalls)
     base = answer.values[: need.shared]
+    substituted = round(answer.objective) // SUBSTITUTION
     chosen = {rid: answer.values[v.index] for rid, v in need.taken.items()}
 
     hours = least % SUBSTITUTION // HOUR_TICK
+    if pool.substitutes == "added" or answer.status != cp.OPTIMAL:
+        # Then the fewest hours are not part of what was just proven.
+        _keep(need, answer.values)
+        need.m.minimize(need.total())
+        hours = _solve(need.m, SEARCH_LIMIT).least
     locks = [terms.index(i.lock.term) + 1 for i in pool.items.values() if i.lock]
     records = tuple(pool.base.records.values())
     count, room = 0, 0
@@ -476,6 +524,9 @@ def search(pool: Pool, prefs: PlanPreferences, terms: tuple[TermLabel, ...]) -> 
         plan = _Plan(pool, prefs, terms[:used], strict=strict)
         if not strict:
             plan.m.add(add_up(plan.shortfalls) <= short)
+        if pool.substitutes == "left out":
+            # Saving a term is no reason to ask an advisor for a substitution.
+            plan.m.add(-add_up(plan.substitutions) <= substituted)
         for i, value in enumerate(base):
             plan.m.add_hint(plan.m.get_int_var_from_proto_index(i), value)
         for rid, value in chosen.items():
@@ -507,11 +558,11 @@ def search(pool: Pool, prefs: PlanPreferences, terms: tuple[TermLabel, ...]) -> 
             "found",
             _read(plan, values, terms),
             fewest_terms=proven,
-            relaxed=not strict,
+            short=short,
         )
     if not proven:
         return Outcome("search_limit")
     blockers: tuple[str, ...] = (f"Finish in {len(terms)} terms, from {terms[0]} to {terms[-1]}",)
-    if strict:
+    if strict and explain:
         blockers += _blockers(pool, prefs, terms)
     return Outcome("infeasible", blockers=blockers)

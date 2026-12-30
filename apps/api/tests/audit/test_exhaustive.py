@@ -240,7 +240,9 @@ class Search:
                 return False
         for p in self.programs:
             used = {i for i, keys in chosen.items() if any(self.counts(p, k) for k in keys)}
-            away = any(r.origin == "transfer" for r in self.records.values())
+            counted = {i for i, keys in chosen.items() if keys}
+            idle = {i for pair in self.repeats if counted & set(pair) for i in pair} - counted
+            away = any(r.origin == "transfer" for i, r in self.records.items() if i not in idle)
             here = self.hours({i for i in used if self.records[i].origin == "usc"})
             if p["kind"] == "major" and not away and here < Fraction(p["total_hours"]["min"]) / 4:
                 return False

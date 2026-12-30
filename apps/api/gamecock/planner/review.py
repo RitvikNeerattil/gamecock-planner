@@ -5,22 +5,24 @@ read again from the catalog and the student's record.
 """
 
 from collections import Counter, defaultdict
-from collections.abc import Iterator, Sequence
+from collections.abc import Collection, Iterator, Sequence
 from dataclasses import replace
 from typing import NamedTuple
 
 from gamecock.audit.check import check
 from gamecock.audit.evaluate import evaluate as report
 from gamecock.audit.guidance import describe, suggestions
-from gamecock.audit.normalize import Catalog, Ledger, bundle, normalize, ticks
+from gamecock.audit.normalize import SCALE, Catalog, Ledger, bundle, normalize, ticks
 from gamecock.audit.problem import Assignment, Problem, Slot
 from gamecock.audit.solve import solve
 from gamecock.courses import CourseIndex, term_key
 from gamecock.domain.grades import GRADE_POINTS, MinGrade
 from gamecock.domain.prerequisites import (
     PrereqAll,
+    PrereqCourse,
     PrereqExpr,
-    iter_prereq_courses,
+    PrereqRange,
+    iter_prereq_nodes,
 )
 from gamecock.domain.requirements import AnyNode, CountNode, CourseNode, CreditsNode
 from gamecock.domain.results import (
@@ -41,6 +43,7 @@ from gamecock.planner.pool import (
     may_retake,
     offered,
     placeholder_unit,
+    unsettled,
 )
 from gamecock.planner.terms import in_order, limit_for, season_of, term_range
 from gamecock.prereq.evaluate import evaluate
@@ -64,8 +67,15 @@ def open_conditions(
         yield describe_prerequisite(expr)
 
 
+def _names(leaf: PrereqCourse | PrereqRange, codes: Collection[str]) -> bool:
+    if isinstance(leaf, PrereqCourse):
+        return leaf.course in codes
+    return any(leaf.range.matches(c) for c in codes)
+
+
 class Review(NamedTuple):
     result: PlanResult
+    problem: Problem
     hours_only: bool
     """Nothing is wrong except published hours that the plan does not reach."""
 
@@ -125,6 +135,7 @@ class _Review:
         plain = normalize(
             request.model_copy(update={"records": (*request.records, *self.planned.values())}),
             catalog,
+            planned=self.ids,
         )
         reserved = {
             self.ids[i]: p.requirement for i, p in enumerate(self.placements) if p.requirement
@@ -192,8 +203,8 @@ class _Review:
             self.problems[i].append(
                 f"{code} is planned more than once."
                 if twice
-                else f"{code} earns no new credit. You already have it, or a course that cannot "
-                "be combined with it."
+                else f"{code} earns no new credit. You have it, are taking it, or have a course "
+                "that cannot be combined with it."
             )
 
     def readiness(self, i: int, code: str, term: str) -> PrereqStatus:
@@ -215,7 +226,7 @@ class _Review:
                 parts = "; ".join(
                     dict.fromkeys(open_conditions(expr, records, term, self.index, coreq))
                 )
-                if status == "unmet" and code in self.conflicts:
+                if status == "unmet" and not coreq and code in self.conflicts:
                     status = "unresolved"
                     self.open.append(
                         f"{code}: the bulletin asks for {parts}, but the official major map "
@@ -233,19 +244,30 @@ class _Review:
         names = self.index.aliases(r.code)
         grades = [s.minimum for s in used if s.minimum]
         for other in self.planned.values():
-            for c in self.index.equivalents(other.code):
-                if other is not r and other.code not in self.conflicts:
-                    grades.extend(
-                        leaf.min_grade
-                        for leaf in iter_prereq_courses(c.prerequisites)
-                        if leaf.course in names and leaf.min_grade
-                    )
+            for c in self.index.equivalents(other.code) if other is not r else ():
+                before = None if other.code in self.conflicts else c.prerequisites
+                grades.extend(
+                    leaf.min_grade
+                    for expr in (before, c.corequisites)
+                    for leaf in iter_prereq_nodes(expr)
+                    if isinstance(leaf, PrereqCourse | PrereqRange)
+                    and leaf.min_grade
+                    and _names(leaf, names)
+                )
         return max(grades, key=lambda g: GRADE_POINTS[g], default=None)
 
-    def alternatives(self, used: Sequence[Slot]) -> tuple[str, ...]:
+    def alternatives(self, i: int, used: Sequence[Slot]) -> tuple[str, ...]:
         """Other named courses for the same place, when the published rule gives a choice."""
         taken = {c for u in self.problem.ledger.singles.values() for c in u.codes}
         found: set[str] = set()
+        if not used:
+            # Planned for a later course that accepts any course in a range.
+            names = self.index.aliases(self.planned[i].code)
+            for other in self.planned.values():
+                for c in self.index.equivalents(other.code):
+                    for leaf in iter_prereq_nodes(c.prerequisites):
+                        if isinstance(leaf, PrereqRange) and _names(leaf, names):
+                            found.update(filter(leaf.range.matches, self.index.courses))
         for s in used:
             if isinstance(s.node, CourseNode):
                 for k in reversed(s.ancestors):
@@ -274,6 +296,8 @@ class _Review:
             hours = p.hours if p.hours is not None else PLACEHOLDER_HOURS
             if not used:
                 self.problems[i].append("This requirement does not need another course.")
+            if isinstance(node, CourseNode) and self.index.equivalents(node.course):
+                self.problems[i].append(f"This is not a choice. Plan {node.course} itself.")
             wanted = describe(node.filter) if isinstance(node, CountNode | CreditsNode) else ""
             label = node.label if not wanted or wanted in node.label else f"{node.label}: {wanted}"
             self.open.append(f"Choose {hours:g} hour{'s' if hours != 1 else ''} for {label}.")
@@ -303,7 +327,7 @@ class _Review:
             course=code,
             hours=self.course_hours(code),
             satisfies=satisfies,
-            options=self.alternatives(used),
+            options=self.alternatives(i, used),
             min_grade=self.grade_needed(i, used),
             offering="unknown" if not seasons else "matches" if fits else "conflict",
             prerequisites=status,
@@ -315,39 +339,31 @@ class _Review:
 
     def gaps(self, result: AuditResult) -> None:
         for p in result.programs:
-            unclear = any(
-                s.program == p.program_id
-                and not s.optional
-                and s.key in self.assignment.active
-                and s.node.type in ("manual", "attest")
-                and s.key not in self.base.request.attested
-                for s in self.problem.slots.values()
-            )
 
-            def visit(n: AuditNode, p_id: str, title: str, unclear: bool) -> bool:
+            def visit(n: AuditNode, p_id: str, title: str) -> bool:
                 """Report what is open under a node. True when there was something."""
                 if n.optional or n.status in _SATISFIED:
                     return False
                 if n.children:
                     active = [c for c in n.children if f"{p_id}/{c.id}" in self.assignment.active]
-                    if any([visit(c, p_id, title, unclear) for c in active]):
+                    if any([visit(c, p_id, title) for c in active]):
                         return True
                 line = f"{title}, {n.label}: {n.remaining or 'Not met.'}"
-                undecided = n.type in ("manual", "attest") or (bool(n.children) and unclear)
+                undecided = n.type in ("manual", "attest") or not self.assignment.active.isdisjoint(
+                    unsettled(self.problem, f"{p_id}/{n.id}")
+                )
                 (self.open if undecided else self.unmet).append(line)
-                rule = self.problem.slots[f"{p_id}/{n.id}"].node
-                if not n.children and not (isinstance(rule, CreditsNode) and rule.fill_to_total):
-                    self.hours_only = undecided and self.hours_only
+                self.hours_only = self.hours_only and (undecided or bool(n.children))
                 return True
 
             for root in p.requirements:
-                visit(root, p.program_id, p.title, unclear)
+                visit(root, p.program_id, p.title)
             for h in p.hours:
                 short = round(h.required - h.earned - h.in_progress, 3)
                 if h.met is None:
                     self.open.append(f"{p.title}: ask your advisor to confirm {h.label.lower()}.")
                 elif short > 0:
-                    (self.open if unclear else self.unmet).append(
+                    self.unmet.append(
                         f"{p.title}: {short:g} more hours needed for {h.label.lower()}."
                     )
             for g in p.gpa:
@@ -370,20 +386,22 @@ class _Review:
         out = []
         for term in in_order(shown | set(by_term)):
             items = sorted(by_term.get(term, ()), key=lambda x: (x.course is None, x.label))
-            hours = round(sum(x.hours for x in items), 3)
-            now = sum(
-                r.hours
+            hours = sum(ticks(x.hours) for x in items)
+            load = hours + sum(
+                ticks(r.hours)
                 for r in self.base.records.values()
                 if r.status == "in_progress" and r.term == term
             )
             limit = limit_for(term, self.prefs)
             problems = []
-            if items and hours + now > limit:
-                problems.append(f"{hours + now:g} hours is over your limit of {limit}.")
+            if items and load > limit * SCALE:
+                problems.append(f"{load / SCALE:g} hours is over your limit of {limit}.")
             if term_key(term) < term_key(self.prefs.start_term):
                 problems.append("This term is before the start of the plan.")
             out.append(
-                PlannedTerm(term=term, hours=hours, items=tuple(items), problems=tuple(problems))
+                PlannedTerm(
+                    term=term, hours=hours / SCALE, items=tuple(items), problems=tuple(problems)
+                )
             )
         return tuple(out)
 
@@ -417,7 +435,7 @@ class _Review:
             data_updated_at=self.base.catalog.updated_at,
             disclaimer=DISCLAIMER,
         )
-        return Review(result, bool(self.unmet) and self.hours_only and not broken)
+        return Review(result, self.problem, bool(self.unmet) and self.hours_only and not broken)
 
 
 def review(

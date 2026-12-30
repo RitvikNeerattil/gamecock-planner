@@ -4,6 +4,7 @@ from gamecock.courses import term_key
 from gamecock.domain.catalog import Season
 from gamecock.domain.student import PlanPreferences, TermLabel
 
+_LAST_YEAR = 2099  # The last one a term label can hold.
 _NEXT = {"Spring": "Summer", "Summer": "Fall", "Fall": "Spring"}
 
 
@@ -26,7 +27,7 @@ def term_range(prefs: PlanPreferences) -> tuple[TermLabel, ...]:
     """``max_terms`` terms from the first one. A summer the student starts in is kept."""
     terms: list[TermLabel] = []
     term = prefs.start_term
-    while len(terms) < prefs.max_terms:
+    while len(terms) < prefs.max_terms and int(term.split()[1]) <= _LAST_YEAR:
         if term == prefs.start_term or prefs.include_summers or season_of(term) != "summer":
             terms.append(term)
         term = following(term)
