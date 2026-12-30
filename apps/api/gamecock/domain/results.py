@@ -95,8 +95,8 @@ class GraphGroup(Model):
     text: str = Field(description="Every alternative, including text we could not structure.")
     status: PrereqStatus = Field(description="From the student's own records.")
     drawn: bool = Field(
-        description="True when every course in the group has a node and an edge. Otherwise the "
-        "group has no edges at all, so a partly drawn group never looks complete."
+        description="True when the group has edges, one for each course in it. False when it has "
+        "none, because it names no course or one of its courses is left out of the graph."
     )
 
 
