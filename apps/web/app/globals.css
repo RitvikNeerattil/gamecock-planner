@@ -78,6 +78,8 @@ button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 table { width: 100%; border-collapse: collapse; }
+/* System fonts differ in width, so a long word must be able to break before a table overflows. */
+tbody th { overflow-wrap: anywhere; hyphens: auto; }
 caption { text-align: left; }
 th { font-weight: 600; text-align: left; }
 th, td { padding: 0.5rem 0.75rem 0.5rem 0; vertical-align: top; border-bottom: 1px solid var(--rule); }
@@ -554,6 +556,10 @@ main > [aria-busy] { display: grid; gap: 2.5rem; }
 
 @media (max-width: 40rem) {
   .rules .number .muted { display: block; }
+  th, td { padding-right: 0.5rem; }
+  thead th { font-size: 0.8125rem; }
+  .row-actions { padding-right: 0; }
+  .row-actions .button { padding-inline: 0.5rem; }
   .totals .badge { display: flex; width: fit-content; margin: 0.25rem 0 0 auto; }
 }
 
