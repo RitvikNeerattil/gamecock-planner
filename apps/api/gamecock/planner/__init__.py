@@ -33,7 +33,8 @@ def _find(request: PlanRequest, catalog: Catalog) -> Outcome:
         # Hours that only the student's own locks put out of reach are not for an advisor.
         free = _find(request.model_copy(update={"locked": ()}), catalog)
         if free.kind == "found" and free.short < found.short:
-            return Outcome("infeasible", blockers=blockers(pool, prefs, terms))
+            named = blockers(pool, prefs, terms, short=free.short)
+            return Outcome("infeasible", blockers=named) if named else Outcome("search_limit")
     return found
 
 
@@ -50,7 +51,7 @@ def _unavoidable(problem: Problem, request: PlanRequest, catalog: Catalog) -> bo
         return True
     # A substitution would do better. It counts only if it fits into the terms.
     found = _find(request, catalog)
-    return found.kind != "found" or ours <= found.short
+    return found.kind == "infeasible" or (found.kind == "found" and ours <= found.short)
 
 
 def plan(request: PlanRequest, catalog: Catalog) -> PlanResult:

@@ -3,6 +3,7 @@
 import pytest
 from audit.fixtures import A, B, C, D, course, credits, named, node, program, record, setup
 
+import gamecock.planner as planner
 import gamecock.planner.schedule as schedule
 from gamecock.domain.student import (
     AuditRequest,
@@ -476,6 +477,34 @@ def test_hours_that_only_a_lock_puts_out_of_reach_are_not_excused():
     lock = Placement(course=A, term=FALL)
     r = build([program(block, total=6)], courses, locked=[lock])
     assert (r.outcome, r.blockers) == ("infeasible", (f"{A} is locked in {FALL}",))
+
+
+def test_a_lock_that_worsens_an_unavoidable_shortfall_is_named():
+    lone = node("lone", "all", children=[named("c", C)], hours={"min": 6, "max": 6})
+    either = node("either", "any", children=[named("a", A), named("b", B)])
+    block = node("block", "all", children=[either], hours={"min": 6, "max": 6})
+    courses = [course(A, mutually_exclusive_with=[B]), course(B, 6), course(C)]
+    programs = [program(lone, block, total=6)]
+    assert build(programs, courses).outcome == "conditional"
+    r = build(programs, courses, locked=[Placement(course=A, term=FALL)])
+    assert (r.outcome, r.blockers) == ("infeasible", (f"{A} is locked in {FALL}",))
+
+
+def test_a_shortfall_is_not_excused_when_the_search_ran_out(monkeypatch):
+    first = node("first", "all", children=[named("a", A)], hours={"min": 6, "max": 6})
+    pair = [named("b", B), named("c", C)]
+    other = node("other", "all", children=pair, hours={"min": 6, "max": 6}, fallback=True)
+    p = program(node("pick", "any", children=[first, other]))
+    courses = [course(A), course(B, seasons=["fall"]), course(C)]
+    request, catalog = ask([p], courses, start_term=SPRING, max_terms=1)
+    sent = PlanCheckRequest(
+        audit=request.audit,
+        preferences=request.preferences,
+        placements=[Placement(course=A, term=SPRING)],
+    )
+    assert check_plan(sent, catalog).outcome == "conditional"
+    monkeypatch.setattr(planner, "_find", lambda *_: schedule.Outcome("search_limit"))
+    assert check_plan(sent, catalog).outcome == "needs_changes"
 
 
 def test_a_choice_nobody_needs_is_reported():
