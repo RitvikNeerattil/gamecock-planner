@@ -112,7 +112,7 @@ Matching courses to requirements is an assignment problem. CSCE 146 may fit thre
    - `fill_to_total` leaves are not counted here. Such a leaf takes what is still needed for the degree total, or for the published hours of a group around it.
 3. Least structured work left in majors, when the student also has a minor. If one course could finish either, it finishes the degree, so a minor never undoes a finished major.
 4. Least hours short: of the degree total, plus the free electives still to take. The second part matters when a group's published hours ask for more free electives than the degree total does.
-5. Least hours short of the degree's residency minimum. When both finished USC and transfer credit could fill the electives, enough USC credit is applied to show the residency the student really has. This is a level of its own, because one hour of each is not a fair trade: a short USC course would push out the transfer course that finishes the degree total.
+5. Least hours short of the degree's residency minimum, or of a quarter of the degree when that is more and no transfer credit counts. When both finished USC and transfer credit could fill the electives, enough USC credit is applied to show the residency the student really has. This is a level of its own, because one hour of each is not a fair trade: a short USC course would push out the transfer course that finishes the degree total.
 6. Fewest published substitutions.
 7. Least use of in-progress courses, counted double outside free electives. Finished work fills the requirements and pending work the electives.
 8. The most specific leaves. Free electives score nothing: rewarding them would pack in as many short courses as fit, which means nothing to a student and is slow to prove.

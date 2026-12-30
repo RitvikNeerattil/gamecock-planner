@@ -40,6 +40,10 @@ def _course(data: Ledger, rid: str, counts: bool) -> AppliedCourse:
     )
 
 
+def _uses(n: AuditNode) -> bool:
+    return bool(n.applied) or any(map(_uses, n.children))
+
+
 def _met(p: ProgramAudit) -> bool:
     """Whether finished and current work covers every requirement and every hours rule."""
     return all(n.status in _SATISFIED for n in p.requirements if not n.optional) and all(
@@ -328,7 +332,7 @@ class _Report:
             pending = pending or any(h.met is False for h in done.hours)
             # With no grades to come, a GPA without graded courses is a question too.
             ungraded = [g.label for g in grades if g.met is None and g.actual is None]
-            taken = started or done.hours[0].earned + done.hours[0].in_progress > 0
+            taken = started or any(map(_uses, done.requirements))
             if ungraded and taken and not pending:
                 count += len(ungraded)
                 self.warnings.append(
