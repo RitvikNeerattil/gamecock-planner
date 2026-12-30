@@ -1,6 +1,6 @@
 """Render the hand-worked synthetic transcripts as PDFs, for the browser tests.
 
-    python -m tools.transcripts.render OUTPUT_DIRECTORY
+python -m tools.transcripts.render OUTPUT_DIRECTORY
 """
 
 import argparse

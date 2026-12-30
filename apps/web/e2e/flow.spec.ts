@@ -144,8 +144,9 @@ test("a refused file leads to entry by hand", async ({ page }) => {
   await expect(page.getByRole("button", { name: "CSCE 145" }).first()).toBeVisible();
   await goTo(page, "Graph");
   await page.getByRole("group", { name: "View" }).getByRole("button", { name: "Table" }).click();
-  await expect(page.getByRole("row", { name: /^CSCE 145/ })).toContainText("Met");
-  await expect(page.getByRole("row", { name: /^CSCE 146/ })).toContainText("Eligible next");
+  await expect(page.getByRole("row", { name: /^CSCE 145/ })).toContainText("Completed");
+  await expect(page.getByRole("row", { name: /^CSCE 146/ }))
+    .toContainText("CSCE 145 (C or better) or CSCE 106 (C or better) Met");
 });
 
 test("work is saved to a file, cleared and opened again", async ({ page }) => {
@@ -173,6 +174,7 @@ test("work is saved to a file, cleared and opened again", async ({ page }) => {
   await expect(title(page, "See what is left in your degree")).toBeFocused();
   await goTo(page, "Review");
   await expect(rows).toHaveCount(0);
+  await goTo(page, "Upload");
 
   await page.getByLabel("Open a saved file").setInputFiles({
     name: "plan.json", mimeType: "application/json", buffer: Buffer.from(saved),
@@ -195,10 +197,10 @@ test("Back returns to the last step, and leaving unsaved work asks first", async
   expect(new URL(page.url()).pathname).toBe("/");
 
   const asked = page.waitForEvent("dialog");
-  const reload = page.reload().catch(() => undefined);
+  // Never settles once the dialog is dismissed, because the page stays.
+  void page.reload().catch(() => undefined);
   const dialog = await asked;
   expect(dialog.type()).toBe("beforeunload");
   await dialog.dismiss();
-  await reload;
   await expect(page.getByRole("button", { name: /^Edit CSCE 145/ })).toBeVisible();
 });

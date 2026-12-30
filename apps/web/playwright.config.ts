@@ -16,13 +16,14 @@ export default defineConfig({
   workers: 2,
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
-  timeout: 60_000,
-  expect: { timeout: 15_000 },
+  timeout: 45_000,
+  expect: { timeout: 10_000 },
   reporter: "list",
   use: {
     baseURL: stack ?? `http://127.0.0.1:${WEB_PORT}`,
     browserName: "chromium",
     contextOptions: { reducedMotion: "reduce" },
+    actionTimeout: 10_000,
     trace: "retain-on-failure",
   },
   projects: [

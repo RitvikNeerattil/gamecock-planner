@@ -70,8 +70,6 @@ export default function GraphCanvas({ graph, courses, selected, onSelect }: {
     selected: course.code === selected,
     className: `node-${course.status}${chain && !chain.has(course.code) ? " dimmed" : ""}`,
     ariaRole: "button",
-    ariaLabel: `${course.code}, ${course.title}, ${GRAPH_STATUS[course.status].label}` +
-      `${course.required ? ", required" : ""}`,
     domAttributes: { "aria-pressed": course.code === selected },
   })), [courses, positions, selected, chain]);
 

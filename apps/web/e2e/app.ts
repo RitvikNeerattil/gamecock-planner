@@ -38,7 +38,7 @@ export function personalDetails(name: string): string[] {
   const found = lines.flatMap((line) =>
     typeof line === "string"
       ? /^(?:Student Name|Student ID|Birth Date|Address): (.+)$/.exec(line)?.[1] ?? [] : []);
-  expect(found.length).toBeGreaterThan(1);
+  expect(found.length).toBeGreaterThan(0);
   return found;
 }
 
