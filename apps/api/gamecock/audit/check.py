@@ -41,7 +41,7 @@ def _short(p: ProgramAudit) -> bool:
     """Whether finished and current work leaves a requirement or an hours rule open."""
     return any(
         n.status not in ("complete", "in_progress") for n in p.requirements if not n.optional
-    ) or any(h.met is False and h.earned + h.in_progress < h.required for h in p.hours)
+    ) or any(h.met is False and round(h.earned + h.in_progress, 3) < h.required for h in p.hours)
 
 
 def _ledger(data: Ledger) -> None:
@@ -101,9 +101,9 @@ class _Verifier:
             easier = problem.best_case()
             ideal = evaluate(easier, assignment.best)
             check(easier, assignment.best, ideal)
-            pairs = list(zip(result.programs, ideal.programs, strict=True))
-            if not any(_short(p) < _short(q) for p, q in pairs):
-                self.best = {q.program_id: q for _, q in pairs}
+            for now, then in zip(result.programs, ideal.programs, strict=True):
+                _require(_short(now) or not _short(then), "best case undoes a program")
+                self.best[then.program_id] = then
         self.nodes: dict[str, AuditNode] = {}
 
         def register(pid: str, n: AuditNode) -> None:
@@ -485,16 +485,18 @@ class _Verifier:
         work_left = (_short(result) and not advised) or any(g.met is False for g in result.gpa)
         if advised:
             doubts = max(doubts, 1)
-        waiting = current(best if advised and best else result)
+        done = best if advised and best else result
+        waiting = current(done)
+        taken = applied or done.hours[0].earned + done.hours[0].in_progress > 0
         ungraded = sum(g.met is None and g.actual is None for g in result.gpa)
-        if applied and not work_left and not waiting:
+        if taken and not work_left and not waiting:
             doubts += ungraded
         _require(result.review_count == doubts, "review count")
         if work_left:
             expected = "partial" if applied else "not_started"
         elif doubts:
             expected = "needs_review"
-        elif ungraded and not applied:
+        elif ungraded and not taken:
             expected = "not_started"
         else:
             expected = "in_progress" if waiting else "complete"

@@ -46,14 +46,16 @@ class _Model:
         # Always-required named courses of the majors, or of the minors when there is no major.
         self.named: list[cp.LinearExpr] = []
         self.gaps: dict[str, cp.LinearExpr] = {}
-        self.policy_gaps: list[tuple[cp.LinearExpr, int, bool]] = []
+        self.policy_gaps: list[tuple[cp.IntVar, int, bool]] = []
         self.free_gaps: dict[str, cp.LinearExpr] = {}
-        self.degree_gaps: list[cp.LinearExpr] = []
-        self.residency_gaps: list[cp.LinearExpr] = []
+        self.degree_gaps: list[cp.IntVar] = []
+        self.residency_gaps: list[cp.IntVar] = []
         self.pending: list[cp.LinearExpr] = []
         self.specific: list[cp.LinearExpr] = []
         self.substitutions: list[cp.LinearExpr] = []
         self.spent = 0.0
+        # Per program: required rules, and gaps that are zero once nothing is left to take.
+        self.goals: dict[str, tuple[list[cp.IntVar], list[cp.IntVar]]] = {}
         for k, s in self.slots.items():
             if k in problem.choices or not s.ancestors:
                 self.m.add(self.active[k] == 1)
@@ -181,6 +183,12 @@ class _Model:
 
     def _policies(self, p: Program) -> None:
         self._atomic(p)
+        rules = [
+            self.complete[k]
+            for k, s in self.slots.items()
+            if s.program == p.id and not s.ancestors and not s.optional
+        ]
+        before = len(self.policy_gaps), len(self.residency_gaps)
         for rule in p.sharing:
             a, b = self._scope(p.id, rule.a), self._scope(p.id, rule.b)
             shared = []
@@ -192,6 +200,8 @@ class _Model:
             self.m.add(_sum(shared) <= rule.max_courses)
         all_credit = {k for k, s in self.slots.items() if s.program == p.id and not s.prerequisite}
         self.degree_gaps.append(self._positive(ticks(p.total_hours.min) - self._hours(all_credit)))
+        gaps = [self.degree_gaps[-1]]
+        self.goals[p.id] = rules, gaps
         if p.kind == "major" and (band := self.data.catalog.regulations.residency_for(p)):
             self.residency_gaps.append(
                 self._positive(ticks(band) - self._hours(all_credit, resident=True))
@@ -232,6 +242,8 @@ class _Model:
             from_transfer = int(denominator * ratio) * (total - resident)
             gap = self._positive(floor - covered, from_transfer - covered)
             self.policy_gaps.append((gap, denominator, p.kind == "major"))
+        gaps += [gap for gap, _, _ in self.policy_gaps[before[0] :]]
+        gaps += self.residency_gaps[before[1] :]
 
     def _goal(self, s: Slot) -> cp.LinearExpr:
         """Published hours of an active group, unless a rule inside has hours nobody knows."""
@@ -309,7 +321,7 @@ class _Model:
                     }
                     total = ticks(p.total_hours.min)
                     goals: list[tuple[int | cp.LinearExpr, set[str]]] = [(total, others)]
-                    for a in s.ancestors:
+                    for a in () if s.reuse else s.ancestors:
                         inside = self._inside(self.slots[a]) - {k}
                         goals.append((self._goal(self.slots[a]), inside))
                     most = max(total, *(self.slots[a].block_minimum for a in (*s.ancestors, k)))
@@ -414,7 +426,9 @@ class _Model:
         # Every remaining assignment is equally good by the rules above, so this only picks one
         # of them the same way each time. No proof is needed: the search is deterministic, and
         # its best answer within the limit is kept.
-        solver.parameters.max_deterministic_time = min(limit, TIE_BREAK_LIMIT)
+        solver.parameters.max_deterministic_time = max(
+            0.0, min(limit - self.spent, TIE_BREAK_LIMIT)
+        )
         ordered = [vs[k] for _, vs in sorted(self.by_record.items()) for k in sorted(vs)]
         for block in batched(ordered, 40, strict=False):
             self.m.maximize(_sum((1 << i) * v for i, v in enumerate(reversed(block))))
@@ -422,6 +436,11 @@ class _Model:
                 keep()
             for v in block:
                 self.m.add(v == values[v.index])
+        self.finished = [
+            pid
+            for pid, (rules, gaps) in self.goals.items()
+            if all(values[v.index] for v in rules) and not any(values[v.index] for v in gaps)
+        ]
         return Assignment(
             frozenset(k for k, x in self.active.items() if values[x.index]),
             {k: tuple(u for u, v in pairs if values[v.index]) for k, pairs in self.vars.items()},
@@ -435,5 +454,12 @@ def solve(problem: Problem, *, work_limit: float = 5.0) -> Assignment:
         return found
     # Whether advisor decisions are all that is left cannot be read off one rule at a time:
     # one course may be wanted in two places. So the best case is solved like any other audit.
-    best = _Model(problem.best_case()).optimize(work_limit - model.spent)
-    return replace(found, best=best)
+    # A program that is finished today must stay finished, or the promise would be empty.
+    easier = _Model(problem.best_case())
+    for pid in model.finished:
+        rules, gaps = easier.goals[pid]
+        for rule in rules:
+            easier.m.add(rule == 1)
+        for gap in gaps:
+            easier.m.add(gap == 0)
+    return replace(found, best=easier.optimize(work_limit - model.spent))

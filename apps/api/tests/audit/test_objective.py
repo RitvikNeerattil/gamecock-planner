@@ -467,3 +467,47 @@ def test_transfer_credit_replaced_by_a_retake_raises_no_residency_question():
     assert status == "in_progress"
     assert not any("last 25%" in w for w in r.warnings)
     assert filled(r)["a"] == [A]
+
+
+def test_a_question_about_one_program_survives_a_conflict_between_two_others():
+    ask = node("ask", "manual", reason="Approval")
+    both = {"courses": [B, D]}
+    either = node("either", "any", children=[node("two", "count", n=2, filter=both), ask])
+    limit = dict(
+        a={"component": "major", "where": "this"},
+        b={"component": "minor", "where": "others"},
+        max_courses=0,
+        note="Limit",
+        source_id="pub",
+    )
+    pair = node("pair", "count", n=2, filter=both)
+    programs = [
+        program(either, total=6, sharing=[limit]),
+        program(pair, pid="second", kind="minor", total=6),
+        program(named("c", C, min_grade="C"), pid="third", kind="minor", total=3),
+    ]
+    r = audit(*setup(programs, [record(B), record(D), record(C, grade="S")]))
+    assert [(p.status, p.review_count) for p in r.programs] == [
+        ("complete", 0),
+        ("not_started", 0),
+        ("needs_review", 1),
+    ]
+
+
+def test_free_electives_that_add_no_hours_ignore_the_group_around_them():
+    free = credits("free", 3, fill_to_total=True, co_satisfy=True)
+    block = node("block", "all", children=[named("a", A), free], hours={"min": 9, "max": 9})
+    assert _status(program(block), [record(A), record(B)])[0] == "partial"
+
+
+def test_fractions_of_an_hour_add_up_exactly():
+    p = program(named("a", A), named("b", B), total=2.6)
+    records = [record(A, credits=1.4), record(B, credits=1.2, grade=None, status="in_progress")]
+    courses = [course(A, 1.4), course(B, 1.2)]
+    assert _status(p, records, courses=courses)[0] == "in_progress"
+
+
+def test_an_ungraded_gpa_is_asked_about_when_an_approval_is_the_first_credit():
+    rule = dict(label="Major GPA", minimum=2, scope="nodes", node_ids=["a"])
+    p = program(named("a", A, min_grade="C"), gpa_rules=[rule])
+    assert _outcome(p, [record(A, grade="S")]) == ("needs_review", 2)
