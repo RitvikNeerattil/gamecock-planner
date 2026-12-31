@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+import base64
 import json
+import re
 import sys
+import zlib
 from pathlib import Path
 from typing import Any
 
@@ -83,11 +86,25 @@ def _coerce_draw_lines(lines: list[Any]) -> list[str | dict[int, str] | None]:
     return coerced
 
 
+def _unpacked(pdf: bytes) -> bytes:
+    """The whole file with its page streams unpacked.
+
+    How well zlib packs differs by platform, and with it the packed lengths and offsets.
+    """
+    pdf = re.sub(
+        rb"stream\n(.*?)endstream",
+        lambda m: zlib.decompress(base64.a85decode(m[1].strip().removesuffix(b"~>"))),
+        pdf,
+        flags=re.S,
+    )
+    return re.sub(rb"/Length \d+|\b\d{10}(?= \d{5} n)|(?<=startxref\n)\d+", b"", pdf)
+
+
 def test_the_demo_transcript_is_the_invented_student() -> None:
     demo = Path(__file__).resolve().parents[4] / "demo" / "invented-transcript.pdf"
     fixture = render.FIXTURES / "01_plain_student.json"
-    # Byte for byte, so that no other transcript can ever take its place unnoticed.
-    assert demo.read_bytes() == render.render(fixture)
+    # All of its content, so that no other transcript can ever take its place unnoticed.
+    assert _unpacked(demo.read_bytes()) == _unpacked(render.render(fixture))
 
 
 def test_fixture_directory_has_independent_fixtures() -> None:
