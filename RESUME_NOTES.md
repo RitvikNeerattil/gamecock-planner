@@ -27,16 +27,16 @@ Gamecock Planner is a web app for undergraduates at the University of South Caro
 
 | What | Number | How and when |
 |---|---|---|
-| Automated tests | 610 API and tools, 201 pipeline, 142 web unit, 9 browser tests at 2 screen sizes | Collected on 2026-12-30 |
-| Line coverage | 96% of the API and tools, 74% of the pipeline | pytest-cov, 2026-12-30. The web app was not measured |
+| Automated tests | 620 API and tools, 274 pipeline, 142 web unit, 9 browser tests at 2 screen sizes | Collected on 2026-12-31 |
+| Line coverage | 96% of the API and tools, 75% of the pipeline | pytest-cov, 2026-12-31. The web app was not measured |
 | Programs, 2026-2027 | 209 of 216 majors and minors | [COVERAGE.md](COVERAGE.md) |
 | Catalog years | 8. The seven older ones hold 85 to 96 majors each, 629 in all, and no minors | COVERAGE.md |
 | Course records | 5,093 | COVERAGE.md |
 | Programs marked `verified` | 0. All are `ingested` | COVERAGE.md |
 | Differences found between official sources | 213, all open | [docs/DATA_DISCREPANCIES.md](docs/DATA_DISCREPANCIES.md) |
 | Audit accuracy | 15 of 15 audits, worked out by hand by a different model, matched | `apps/api/tests/audit/test_official_cases.py`. They cover Computer Science B.S.C.S., the Data Science minor and the Cybersecurity Operations minor |
-| Plans | 830 of 838 programs across 8 years. The other 8 are Geological Sciences in each year, which needs a summer term | A new student in each program with default settings, which leave out summers, 2026-12-30 |
-| Plan time, 2026-2027 | median 4.0 s, 90th percentile 7.0 s, slowest 21.1 s | 209 programs on the computer below, several at once |
+| Plans | 830 of 838 programs across 8 years. The other 8 are Geological Sciences in each year, which needs a summer term | A new student in each program with default settings, which leave out summers, 2026-12-31. A minor was planned together with the History major |
+| Plan time, 2026-2027 | median 4.7 s, 90th percentile 8.0 s, slowest 23.6 s | `python -m tools.measure_plans --year 2026-2027 --workers 6`, 2026-12-31, on the computer below while it also ran other checks |
 | Transcript parsing | 200 of 200 invented transcripts and 1,142 of 1,142 course records read exactly | `python -m tools.transcripts.measure -n 200 --workers 2`, 2026-12-30 |
 | Transcript time | median 2.9 s, 95th percentile 4.3 s | The same run, with one new process for each PDF. The run in PR 4 on the same computer, with 8 at once, took 0.549 s and 0.679 s |
 
