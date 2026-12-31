@@ -130,6 +130,9 @@ def assumed(
                     if rule
                     else planned and not any(i in explained for i in unit.ids)
                 )
+                if likely and rule and len(unit.ids) > 1:
+                    # A list with "BIOL 101 & 101L" says nothing about the lab of another course.
+                    likely = all(rule.names(ledger.singles[i].codes) for i in unit.ids)
                 fits = (
                     unit.hours >= whole
                     and likely
