@@ -32,6 +32,7 @@ from gamecock.domain.requirements import (
     AnyNode,
     AttestNode,
     CountNode,
+    CourseFilter,
     CourseNode,
     CreditsNode,
     ManualNode,
@@ -90,6 +91,16 @@ def least_hours(node: RequirementNode) -> int:
     return max(1, int(node.hours.min // node.places.n))
 
 
+def _printed(rule: CourseFilter, parts: Collection[frozenset[str]]) -> bool:
+    """Whether a rule means this lecture and lab together. A list prints the pairs it means as
+    "BIOL 101 & 101L", so the companion in the catalog must be the same lab."""
+    if not all(rule.names(codes) for codes in parts):
+        return False
+    names = {code for codes in parts for code in codes}.intersection(rule.courses)
+    listed = [codes for codes in parts if codes & names]
+    return len(listed) < len(parts) or any(f"{code}L" in names for code in names)
+
+
 def assumed(
     problem: Problem,
     new: Collection[str] = (),
@@ -131,8 +142,7 @@ def assumed(
                     else planned and not any(i in explained for i in unit.ids)
                 )
                 if likely and rule and len(unit.ids) > 1:
-                    # A list with "BIOL 101 & 101L" says nothing about the lab of another course.
-                    likely = all(rule.names(ledger.singles[i].codes) for i in unit.ids)
+                    likely = _printed(rule, [ledger.singles[i].codes for i in unit.ids])
                 fits = (
                     unit.hours >= whole
                     and likely

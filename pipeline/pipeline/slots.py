@@ -1,7 +1,8 @@
 """What could fill a slot of a major map that names no course, as far as its wording tells.
 
 A hint has two parts. ``filter`` is what the student may put there. ``assume`` is credit that a
-plan may count for the slot by itself, and that needs a name without a word left to explain.
+plan may count for the slot by itself. That needs a name without a word left to explain, and no
+note beside it that says more than the name.
 "Music Elective" is clear. "Music Technology Elective" is for some MUSC courses only, and
 "Risk Management Elective" has nothing to do with the subject called Management.
 """
@@ -11,6 +12,7 @@ from __future__ import annotations
 import re
 from typing import get_args
 
+from gamecock.domain.base import number_of, subject_of
 from gamecock.domain.requirements import Component, CoreOutcome, CourseFilter, SubjectRange
 
 from pipeline.phrases import Reference
@@ -38,7 +40,6 @@ _WITH_LAB = re.compile(r"\band lab\b", re.I)
 # Words that leave no question open, by the kind of slot.
 _PLAIN = r"courses?|electives?|major|additional|approved|other|any|or|and|requiremen\w*"
 _CORE_WORDS = rf"carolin[ae] core|cc|{'|'.join(_OUTCOMES)}"
-_ADVISED_WORDS = r"cognate|minor|in|second|directed|coursework|optional|program"
 _LISTED_WORDS = r"social|behavioral|sciences?|humanities|fine arts"
 _SCIENCE_WORDS = r"life|physical|earth|laboratory|sciences?"
 _BESIDE = re.compile(r"/ concentration course", re.I)
@@ -89,6 +90,17 @@ def _core(label: str, reference: Reference) -> tuple[CourseFilter, bool]:
     return takes, not _left(others, *explained)
 
 
+def _from(level: int, takes: CourseFilter) -> CourseFilter:
+    """The courses of a list from one level up."""
+    ranges = tuple(
+        r.model_copy(update={"min_number": max(level, r.min_number)})
+        for r in takes.ranges
+        if r.max_number >= level
+    )
+    courses = tuple(c for c in takes.courses if (number_of(c) or 0) >= level)
+    return takes.model_copy(update={"courses": courses, "ranges": ranges})
+
+
 def hint(
     label: str,
     reference: Reference,
@@ -100,11 +112,23 @@ def hint(
 ) -> tuple[CourseFilter | None, CourseFilter | None]:
     """``filter`` and ``assume`` for the label of a slot. ``area`` is the Core area printed
     beside it, ``level`` the lowest course number, and ``noted`` says that a note adds to it."""
+    takes, assume = _hint(label, reference, component, area, level)
+    return takes, None if noted else assume
+
+
+def _hint(
+    label: str,
+    reference: Reference,
+    component: Component,
+    area: CoreOutcome | None,
+    level: int | None,
+) -> tuple[CourseFilter | None, CourseFilter | None]:
     core = component == "carolina_core"
     if _FREE.search(label):
         return _ANY_COURSE, _ANY_COURSE
     if _ADVISED.search(label):
-        return _ANY_COURSE, None if _left(label, _ADVISED_WORDS) else _ANY_COURSE
+        # An advisor approves a cognate or minor as a whole, so no single course is certain.
+        return _from(level or 0, _ANY_COURSE), None
     if CORE.search(label):
         takes, sure = _core(label, reference)
         return takes, takes if sure else None
@@ -117,7 +141,8 @@ def hint(
     if len(lists) == 1:
         # The list for fine arts and humanities does not say which is which.
         sure = not _left(label, _LISTED_WORDS) and not re.fullmatch(r"fine arts\b.*", label, re.I)
-        return lists[0], lists[0] if sure else None
+        takes = _from(level or 0, lists[0])
+        return takes, takes if sure else None
     subjects, others = _subjects(label, reference)
     if subjects:
         rest = _left(others, "languages?", *(("level|above|higher",) if level else ()))
@@ -125,6 +150,8 @@ def hint(
             return None, None  # Another way to fill the slot is not a subject.
         spelled = not re.search(rf"\b(?:{'|'.join(subjects)})\b", label)
         lowest = level or SubjectRange().min_number
+        if level and area == "GFL":
+            area = None  # The Core area is for beginners, and a note gives this slot a level.
         takes = CourseFilter(
             ranges=tuple(SubjectRange(subject=s, min_number=lowest) for s in subjects),
             outcomes=(area,) if core and area else (),
@@ -141,14 +168,21 @@ def hint(
         by_major = spelled and re.search(r"\bmajor\b", label, re.I) is not None
         return None if by_major else takes, None if rest else assume
     if re.search(r"\blanguages?\b", label, re.I):
+        plain = not _left(label, "foreign", "languages?", *(("level",) if level else ()))
+        spoken = dict.fromkeys(subject_of(c) for some in reference.languages.values() for c in some)
+        if not plain or (level and not spoken):
+            return None, None
+        if level:
+            return CourseFilter(
+                ranges=tuple(SubjectRange(subject=s, min_number=level) for s in spoken)
+            ), None
         beginner = CourseFilter(outcomes=("GFL",))
-        plain = not level and not _left(label, "foreign", "languages?")
-        return (beginner, beginner) if plain else (None, None)
+        return beginner, beginner
     if _SCIENCE.search(label):
         science = CourseFilter(outcomes=("SCI",))
-        sure = area is not None and not noted and not _left(label, _SCIENCE_WORDS)
+        sure = area is not None and not _left(label, _SCIENCE_WORDS)
         return science, science if sure else None
     if not core:
         return None, None
     takes = CourseFilter(outcomes=(area,) if area else _OUTCOMES)
-    return takes, takes if area and not noted and not _left(label) else None
+    return takes, takes if area and not _left(label) else None

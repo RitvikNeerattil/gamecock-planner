@@ -98,26 +98,6 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
-            },
-            "assume": {
-              "courses": [],
-              "ranges": [],
-              "outcomes": [
-                "AIU",
-                "ARP",
-                "CMS",
-                "CMW",
-                "GFL",
-                "GHS",
-                "GSS",
-                "INF",
-                "SCI",
-                "VSR"
-              ],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
             }
           }
         },
@@ -303,26 +283,6 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
-            },
-            "assume": {
-              "courses": [],
-              "ranges": [],
-              "outcomes": [
-                "AIU",
-                "ARP",
-                "CMS",
-                "CMW",
-                "GFL",
-                "GHS",
-                "GSS",
-                "INF",
-                "SCI",
-                "VSR"
-              ],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
             }
           }
         },
@@ -411,20 +371,6 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
-            },
-            "assume": {
-              "courses": [],
-              "ranges": [
-                {
-                  "min_number": 101,
-                  "max_number": 999
-                }
-              ],
-              "outcomes": [],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
             }
           }
         }
@@ -459,21 +405,6 @@
           "places": {
             "n": 1,
             "filter": {
-              "courses": [],
-              "ranges": [
-                {
-                  "subject": "HIST",
-                  "min_number": 101,
-                  "max_number": 999
-                }
-              ],
-              "outcomes": [],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
-            },
-            "assume": {
               "courses": [],
               "ranges": [
                 {
@@ -1243,7 +1174,72 @@
           "type": "manual",
           "reason": "The major map names this slot but not the courses that fill it. See note 3 there.",
           "places": {
-            "n": 2
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "FREN",
+                  "min_number": 200,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GERM",
+                  "min_number": 200,
+                  "max_number": 999
+                },
+                {
+                  "subject": "LATN",
+                  "min_number": 200,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SPAN",
+                  "min_number": 200,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARAB",
+                  "min_number": 200,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CHIN",
+                  "min_number": 200,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GREK",
+                  "min_number": 200,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ITAL",
+                  "min_number": 200,
+                  "max_number": 999
+                },
+                {
+                  "subject": "JAPA",
+                  "min_number": 200,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PORT",
+                  "min_number": 200,
+                  "max_number": 999
+                },
+                {
+                  "subject": "RUSS",
+                  "min_number": 200,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
           }
         }
       ]
@@ -1278,20 +1274,6 @@
           "places": {
             "n": 4,
             "filter": {
-              "courses": [],
-              "ranges": [
-                {
-                  "min_number": 101,
-                  "max_number": 999
-                }
-              ],
-              "outcomes": [],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
-            },
-            "assume": {
               "courses": [],
               "ranges": [
                 {
@@ -1366,20 +1348,6 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
-            },
-            "assume": {
-              "courses": [],
-              "ranges": [
-                {
-                  "min_number": 101,
-                  "max_number": 999
-                }
-              ],
-              "outcomes": [],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
             }
           }
         }
@@ -1413,22 +1381,7 @@
           "type": "manual",
           "reason": "The major map names this slot but not the courses that fill it. See note 6 there.",
           "places": {
-            "n": 6,
-            "assume": {
-              "courses": [],
-              "ranges": [
-                {
-                  "subject": "GLST",
-                  "min_number": 300,
-                  "max_number": 999
-                }
-              ],
-              "outcomes": [],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
-            }
+            "n": 6
           }
         },
         {
@@ -1446,10 +1399,89 @@
           "type": "manual",
           "reason": "The major map names this slot but not the courses that fill it. See note 3 there.",
           "places": {
-            "n": 2
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "FREN",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GERM",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "LATN",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SPAN",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARAB",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CHIN",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GREK",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ITAL",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "JAPA",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PORT",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "RUSS",
+                  "min_number": 300,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
           }
         }
       ]
+    },
+    {
+      "id": "language-6-hours-at-the-300-level-or-higher",
+      "label": "Language, 6 hours at the 300 level or higher",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-e4f6de5a4288bc00783a7ccb4b59b16c0aa1c284177b12cd9caffb70ea1f15a7",
+        "source-d5bf2e25aa7822209cd133f16ba06d31e0f25806270c6a002d6260a114a3cf6c"
+      ],
+      "type": "manual",
+      "reason": "A note of the major map asks for this, all in one language. Ask your advisor which courses count."
     },
     {
       "id": "choose-a-concentration",
@@ -1762,22 +1794,7 @@
                   "type": "manual",
                   "reason": "The major map names this slot but not the courses that fill it. See note 6 there.",
                   "places": {
-                    "n": 2,
-                    "assume": {
-                      "courses": [],
-                      "ranges": [
-                        {
-                          "subject": "GLST",
-                          "min_number": 300,
-                          "max_number": 999
-                        }
-                      ],
-                      "outcomes": [],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    }
+                    "n": 2
                   }
                 }
               ]

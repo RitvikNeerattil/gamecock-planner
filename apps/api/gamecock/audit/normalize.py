@@ -8,7 +8,7 @@ from math import isclose
 
 from gamecock.catalog.repository import Catalog as Snapshot
 from gamecock.courses import CourseIndex, term_key
-from gamecock.domain.base import number_of
+from gamecock.domain.base import HourRange, number_of
 from gamecock.domain.catalog import CarolinaCore, Course, Program, Regulations
 from gamecock.domain.grades import GRADE_POINTS, earns_credit, normalize_grade
 from gamecock.domain.requirements import (
@@ -212,13 +212,41 @@ def _with_own_map(program: Program, choices: frozenset[str]) -> Program:
         if all(f"{program.id}/{node}" in choices for node in entry.node_ids)
     ]
     if not own:
-        return program
+        total = _shared_total(program, choices)
+        return program.model_copy(update={"total_hours": total}) if total else program
     closest = max(own, key=lambda entry: len(entry.node_ids))
     own_map = {
         "major_map": closest.terms,
         "total_hours": closest.total_hours or program.total_hours,
     }
     return program.model_copy(update=own_map)
+
+
+def _shared_total(program: Program, choices: frozenset[str]) -> HourRange | None:
+    """The hours of every map that the student's choices still allow. None when one of the
+    options left has no map."""
+    known = {
+        entry.node_ids[0]: entry.total_hours or program.total_hours
+        for entry in program.concentration_maps
+        if len(entry.node_ids) == 1
+    }
+
+    def read(node: RequirementNode) -> list[HourRange]:
+        if isinstance(node, AnyNode) and not node.optional:
+            picked = [c for c in node.children if f"{program.id}/{c.id}" in choices]
+            parts = [read(child) for child in picked or node.children]
+            if all(parts):
+                return [total for part in parts for total in part]
+        elif isinstance(node, AllNode):
+            for child in node.children:
+                if found := read(child):
+                    return found
+        return [known[node.id]] if node.id in known else []
+
+    totals = next(filter(None, map(read, program.requirements)), None)
+    if not totals:
+        return None
+    return HourRange(min=min(t.min for t in totals), max=max(t.max for t in totals))
 
 
 def names(node: RequirementNode) -> tuple[str, ...]:

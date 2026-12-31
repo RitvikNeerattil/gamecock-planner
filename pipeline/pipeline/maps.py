@@ -155,6 +155,23 @@ class NoteList(Model):
     filter: CourseFilter
 
 
+class NoteLevel(Model):
+    """The lowest level that a numbered note allows for every slot marked with its number."""
+
+    mark: str
+    level: int = Field(ge=100, le=999)
+
+
+class LanguageNote(Model):
+    """Language courses that a note asks for, apart from the slots of the map."""
+
+    courses: int | None = Field(default=None, ge=1)
+    hours: int | None = Field(default=None, ge=1)
+    level: int = Field(ge=100, le=999)
+    one_language: bool = False
+    mark: str
+
+
 class MapEvidence(Model):
     source: SourceRef
     terms: tuple[MapTerm, ...] = Field(min_length=1)
@@ -167,6 +184,13 @@ class MapEvidence(Model):
     substitutes: tuple[Substitute, ...] = ()
     progress_grades: tuple[ProgressGrade, ...] = ()
     lists: tuple[NoteList, ...] = ()
+    levels: tuple[NoteLevel, ...] = ()
+    languages: tuple[LanguageNote, ...] = ()
+    general: tuple[str, ...] = Field(
+        default=(),
+        description="Marks of the notes that only describe the Core or ask for proficiency in a "
+        "language. They do not change what fills a slot.",
+    )
     required: tuple[str, ...] = Field(
         default=(), description="Marks of the notes that ask something of every student."
     )
@@ -379,8 +403,11 @@ def _plans(table: Sequence[Sequence[str]]) -> bool:
     return any((found := _cells(row)) and found.hours is not None for row in table)
 
 
-# A mark after a word, as in "Elective5" or "Principles of Chemistry I4".
-_MARKS = re.compile(r"(?:(?<=[A-Za-z.)])|(?<=\b[A-Z]{4} \d{3}))(\d{1,2})(?=$|[\s,&/)])")
+# A mark after a word, as in "Elective5", "Principles of Chemistry I4" or "Ensemble3 & 10".
+_MARKS = re.compile(
+    r"(?:(?<=[A-Za-z.)])|(?<=\b[A-Z]{4} \d{3}))"
+    r"(\d{1,2}(?:\s*[&,]\s*\d{1,2}(?!\d))*)(?=$|[\s,&/)]|or\b)"
+)
 _CODE_MARK = re.compile(r"\b([A-Z]{4} \d{3})\d{1,2}(?=$|[\s,&/)])")
 _APPROVED = re.compile(r"\bpre-?approved\b", re.I)
 
@@ -456,6 +483,101 @@ def _listed_courses(body: str) -> CourseFilter | None:
     return None
 
 
+_UP = r"(\d00)-level or (?:higher|above)"
+# "300-level or higher course in Social or Behavioral Sciences (3 hours): any course from AFAM
+# (African American Studies); ... or any one of the following JOUR courses: JOUR 243, 285".
+_FROM_SUBJECTS = re.compile(
+    rf"(?:Three hours of a |Business Electives must be )?(?:{_UP} )?"
+    r"(?:business courses? |course )?(?:in ?)?(?:Social or Behavioral Sciences? )?"
+    r"(?:\(3 hours\): any course )?(?:from:? )?"
+    r"(?P<subjects>[A-Z]{4}(?: \([^)]*\))?(?:[;,]? (?:or )?[A-Z]{4}(?: \([^)]*\))?(?= |[;,.]|$))+)"
+    r"(?: or any one of the following [A-Z]{4} courses: (?P<courses>[^.:;]+))?"
+    r"\.?(?: Students must meet prerequisites [^.]*\.)?"
+)
+_SUBJECT = re.compile(r"([A-Z]{4})(?: \(([^)]*)\))?(?:[;,]? (?:or )?|$)")
+_EXCEPT = re.compile(r"except (.+)")
+
+
+def _subject_list(note: str) -> CourseFilter | None:
+    """A note that names whole subjects, often from one level up."""
+    if (match := _FROM_SUBJECTS.fullmatch(note)) is None:
+        return None
+    lowest = int(match[1]) if match[1] else SubjectRange().min_number
+    ranges: list[SubjectRange] = []
+    without: list[str] = []
+    for subject, name in _SUBJECT.findall(match["subjects"]):
+        ranges.append(SubjectRange(subject=subject, min_number=lowest))
+        if "except" in name:
+            left_out = _EXCEPT.search(name)
+            listed = _listed_courses(left_out[1]) if left_out else None
+            if listed is None or listed.ranges:
+                return None
+            without.extend(listed.courses)
+    named = _listed_courses(match["courses"]) if match["courses"] else None
+    if match["courses"] and named is None:
+        return None
+    return CourseFilter(
+        courses=named.courses if named else (),
+        ranges=(*ranges, *(named.ranges if named else ())),
+        exclude_courses=tuple(without),
+    )
+
+
+# Only sentences about every course of the slot. "At least 2 courses from the major must be from
+# the 500-level" is a rule about some of them, and stays with an advisor.
+_LEVELS = re.compile(
+    rf"(?:^|[.:] )(?:Courses must be {_UP}"  # noqa: S608 - no SQL
+    rf"|Select \w+ courses at the {_UP}"
+    r"|Select \w+ courses from [A-Z]{4} (\d00) or above)"
+    rf"|\bmust select \d+ hours of [A-Z][\w ]+ courses {_UP}"
+)
+_LANGUAGE = re.compile(
+    rf"\bcomplete (?:a minimum of |at least )?(?:(?P<n>{'|'.join(_ORDINALS)}) "
+    r"(\d00)-level or higher "
+    r"(?P<courses>(?:[A-Z]\w+ (?:or [A-Z]\w+ )?language )?courses(?: in [^.]*)?)"
+    r"|(?P<hours>\d+) hours of (?P<one>a )?foreign language at the (\d00)-level or higher)"
+)
+_ONE_LANGUAGE = re.compile(r"\bin (?:an? (?:\w+ ){0,3}language\b|either\b)")
+
+
+def _languages(notes: str) -> tuple[LanguageNote, ...]:
+    found: list[LanguageNote] = []
+    for mark, note in _numbered(notes):
+        # A map for one language names it. The others may not say that one is meant.
+        if (match := _LANGUAGE.search(note)) is None or "anguage" not in note:
+            continue
+        n, body = match["n"], match["courses"] or ""
+        named = re.match(r"[A-Z]\w+ language", body) is not None
+        found.append(
+            LanguageNote(
+                mark=mark,
+                courses=_ORDINALS.index(n) + 1 if n else None,
+                hours=int(match["hours"]) if match["hours"] else None,
+                level=int(match[2] or match[6]),
+                one_language=named or bool(match["one"]) or _ONE_LANGUAGE.search(body) is not None,
+            )
+        )
+    return tuple(found)
+
+
+# Sentences that take no course away from a slot.
+_GENERAL = re.compile(
+    r"(?:(?:The Carolina Core provides the common core of knowledge[^.]*"
+    r"|(?:Students in|College of) [^.:]+? (?:are required to|must) demonstrate proficiency in "
+    r"(?:one|a) foreign language\b[^.]*"
+    r"|Students who do not (?:start at the|place out of the) [^.]+ may need to take [^.]*"
+    r")\.(?: |$))+"
+)
+
+
+def _note_levels(notes: str) -> tuple[NoteLevel, ...]:
+    return tuple(
+        NoteLevel(mark=mark, level=int(next(filter(None, found.groups()))))
+        for mark, note in _numbered(notes)
+        if (found := _LEVELS.search(note))
+    )
+
+
 _EVERYONE = re.compile(
     r"(?:all|every|each) (?:[\w&]+ ){0,4}?(?:majors?|students?) (?:are|is|must)\b", re.I
 )
@@ -465,7 +587,7 @@ def _numbered(notes: str) -> Iterator[tuple[str, str]]:
     """The notes under a map with their marks."""
     marks: list[re.Match[str]] = []
     # Notes count up from 1, which tells them from other numbers in the text.
-    while found := re.compile(rf"(?:^|\s)({len(marks) + 1})\. (?=[A-Z])").search(
+    while found := re.compile(rf"(?:^|\s)({len(marks) + 1})\. (?=[A-Z]|\d00-level )").search(
         notes, marks[-1].end() if marks else 0
     ):
         marks.append(found)
@@ -480,7 +602,8 @@ def _note_lists(notes: str) -> tuple[NoteList, ...]:
     return tuple(
         NoteList(mark=mark, filter=courses)
         for mark, note in _numbered(notes)
-        if (body := _LIST.fullmatch(note)) and (courses := _listed_courses(body[1]))
+        if (courses := _subject_list(note))
+        or ((body := _LIST.fullmatch(note)) and (courses := _listed_courses(body[1])))
     )
 
 
@@ -555,7 +678,11 @@ def parse_map_tables(
                     suggested=_is_suggested(name),
                     together=_together(name),
                     approved=_APPROVED.search(name) is not None,
-                    footnotes=tuple(_MARKS.findall(found.name)),
+                    footnotes=tuple(
+                        mark
+                        for marks in _MARKS.findall(found.name)
+                        for mark in re.findall(r"\d+", marks)
+                    ),
                 )
             )
     if not any(terms.values()):
@@ -598,6 +725,11 @@ def parse_pdf_map(response: Response, *, year: str) -> MapEvidence:
                 "mentioned": others,
                 "substitutes": _substitutes(notes),
                 "lists": _note_lists(notes),
+                "levels": _note_levels(notes),
+                "languages": _languages(notes),
+                "general": tuple(
+                    mark for mark, note in _numbered(notes) if _GENERAL.fullmatch(note)
+                ),
                 "required": tuple(mark for mark, note in _numbered(notes) if _EVERYONE.match(note)),
                 "progress_grades": tuple(
                     ProgressGrade.model_validate({"course": code, "grade": grade})

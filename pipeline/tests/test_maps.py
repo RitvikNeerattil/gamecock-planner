@@ -7,8 +7,11 @@ from helpers import BULLETIN, course, hours, page, response, table
 from pipeline.crosscheck import compare_integrative, compare_maps, confirmed_courses, manual_rules
 from pipeline.discover import MapLink
 from pipeline.maps import (
+    _GENERAL,
     NamedMap,
+    _languages,
     _listed_courses,
+    _note_levels,
     _note_lists,
     parse_bulletin_maps,
     parse_map_tables,
@@ -382,6 +385,121 @@ def test_a_mark_after_a_course_number_is_not_part_of_it():
     ((item,), (found,)) = row.evidence.terms[0].items, row.evidence.rows
     assert item.courses == ("MSCI 460",)
     assert (found.footnotes, found.approved) == (("5",), True)
+
+
+SUBJECTS = (
+    "AFAM (African American Studies); GEOG (Geography \u2013 except GEOG 545 & 546); PSYC (Mind)"
+)
+
+
+@pytest.mark.parametrize(
+    ("note", "lowest", "courses"),
+    [
+        (
+            f"Three hours of a 300-level or higher course in Social or Behavioral Sciences from: "
+            f"{SUBJECTS}.",
+            300,
+            (),
+        ),
+        (
+            f"300-level or higher course inSocial or Behavioral Sciences (3 hours): any course "
+            f"from {SUBJECTS} or any one of the following JOUR courses: JOUR 243, 285.",
+            300,
+            ("JOUR 243", "JOUR 285"),
+        ),
+        (
+            f"Social or Behavioral Sciences (3 hours): any course from {SUBJECTS}.",
+            101,
+            (),
+        ),
+    ],
+)
+def test_a_note_can_name_whole_subjects(note, lowest, courses):
+    # The number of the note stands before a digit in one map.
+    (found,) = _note_lists(f"1. See your advisor. 2. {note}")
+    assert found.mark == "2"
+    assert [(r.subject, r.min_number) for r in found.filter.ranges] == [
+        ("AFAM", lowest),
+        ("GEOG", lowest),
+        ("PSYC", lowest),
+    ]
+    assert found.filter.courses == courses
+    assert found.filter.exclude_courses == ("GEOG 545", "GEOG 546")
+
+
+@pytest.mark.parametrize(
+    "note",
+    [
+        "Business Electives must be 300-level or higher business courses in ACCT, FINA, or MGMT "
+        "with approval.",
+        "Any course from AFAM (African American Studies; except those of the first year); ANTH.",
+        "Three courses from POLI, SOCY or a related subject.",
+    ],
+)
+def test_a_note_with_one_more_condition_is_no_list(note):
+    assert _note_lists(f"1. {note}") == ()
+
+
+@pytest.mark.parametrize(
+    ("note", "level"),
+    [
+        ("A cognate of 12 hours. Courses must be 300-level or above and may be spread.", 300),
+        ("Electives (6 credit hours): Select 2 courses at the 200-level or above.", 200),
+        ("Select seven courses from POLI 300 or above. Note: One of them is POLI 315.", 300),
+        ("Majors must select 13 hours of Biological Sciences courses 300-level or higher.", 300),
+        # These are about some of the courses only.
+        ("At least 2 courses from the major must be from the 500-level.", None),
+        ("Select 27 hours, with at least 15 hours at the 400-level or above.", None),
+        ("Students intending to take any other 500-level STAT courses should take STAT 515.", None),
+    ],
+)  # fmt: skip
+def test_a_level_is_read_only_when_it_holds_for_every_course(note, level):
+    assert [x.level for x in _note_levels(f"1. {note}")] == ([level] if level else [])
+
+
+@pytest.mark.parametrize(
+    ("note", "expected"),
+    [
+        ("majors are required to complete four 300-level or higher courses in a foreign language.",
+         (4, None, 300, True)),
+        ("majors must complete a minimum of four 300-level or higher Arabic language courses.",
+         (4, None, 300, True)),
+        ("majors must complete four 300-level or higher Portuguese or Spanish language courses.",
+         (4, None, 300, False)),
+        ("majors complete four 300-level or higher courses in either French, German, or Italian. "
+         "The language placement test decides where they begin.", (4, None, 300, True)),
+        ("majors must complete four 300-level or higher courses. Languages may be required.",
+         (4, None, 300, False)),
+        ("students are required to complete 6 hours of a foreign language at the 300-level or "
+         "higher.", (None, 6, 300, True)),
+        ("majors must complete four 300-level or higher courses in chemistry.", None),
+    ],
+)  # fmt: skip
+def test_a_note_can_ask_for_courses_in_a_language(note, expected):
+    found = [(x.courses, x.hours, x.level, x.one_language) for x in _languages(f"1. All {note}")]
+    assert found == ([expected] if expected else [])
+
+
+CORE_NOTE = (
+    "The Carolina Core provides the common core of knowledge, skill and academic experience for "
+    "all Carolina undergraduate students."
+)
+
+
+@pytest.mark.parametrize(
+    ("note", "general"),
+    [
+        (CORE_NOTE, True),
+        (f"{CORE_NOTE} Students in the College of Demos are required to demonstrate proficiency "
+         "in one foreign language equivalent to the 121 course by 1) a score of two; or 2) "
+         "completion of the 109 and 110 courses.", True),
+        (f"{CORE_NOTE} The Carolina Core AIU course must not be an MUSC course.", False),
+        ("Students in the College of Demos must demonstrate proficiency in a foreign language. "
+         "A minor must have 18 hours.", False),
+    ],
+)  # fmt: skip
+def test_a_general_note_leaves_its_slots_as_they_are(note, general):
+    assert bool(_GENERAL.fullmatch(note)) == general
 
 
 def test_lists_keep_the_number_of_their_note():

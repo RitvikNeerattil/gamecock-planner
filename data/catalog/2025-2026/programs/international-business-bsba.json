@@ -440,20 +440,6 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
-            },
-            "assume": {
-              "courses": [],
-              "ranges": [
-                {
-                  "min_number": 101,
-                  "max_number": 999
-                }
-              ],
-              "outcomes": [],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
             }
           }
         }
@@ -508,21 +494,64 @@
                     "n": 2,
                     "filter": {
                       "courses": [],
-                      "ranges": [],
-                      "outcomes": [
-                        "GFL"
+                      "ranges": [
+                        {
+                          "subject": "FREN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "GERM",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "LATN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "SPAN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ARAB",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "CHIN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "GREK",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ITAL",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "JAPA",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "PORT",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "RUSS",
+                          "min_number": 101,
+                          "max_number": 999
+                        }
                       ],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    },
-                    "assume": {
-                      "courses": [],
-                      "ranges": [],
-                      "outcomes": [
-                        "GFL"
-                      ],
+                      "outcomes": [],
                       "match": "any",
                       "bundle_companions": false,
                       "exclude_courses": [],
@@ -660,20 +689,6 @@
                   "places": {
                     "n": 2,
                     "filter": {
-                      "courses": [],
-                      "ranges": [
-                        {
-                          "min_number": 101,
-                          "max_number": 999
-                        }
-                      ],
-                      "outcomes": [],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    },
-                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -870,21 +885,64 @@
                     "n": 2,
                     "filter": {
                       "courses": [],
-                      "ranges": [],
-                      "outcomes": [
-                        "GFL"
+                      "ranges": [
+                        {
+                          "subject": "FREN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "GERM",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "LATN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "SPAN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ARAB",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "CHIN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "GREK",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ITAL",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "JAPA",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "PORT",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "RUSS",
+                          "min_number": 101,
+                          "max_number": 999
+                        }
                       ],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    },
-                    "assume": {
-                      "courses": [],
-                      "ranges": [],
-                      "outcomes": [
-                        "GFL"
-                      ],
+                      "outcomes": [],
                       "match": "any",
                       "bundle_companions": false,
                       "exclude_courses": [],
@@ -908,20 +966,6 @@
                   "places": {
                     "n": 2,
                     "filter": {
-                      "courses": [],
-                      "ranges": [
-                        {
-                          "min_number": 101,
-                          "max_number": 999
-                        }
-                      ],
-                      "outcomes": [],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    },
-                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -1053,6 +1097,19 @@
                   "reason": "The major map lists this for students who still need it. See note 10 there. Ask your advisor."
                 }
               ]
+            },
+            {
+              "id": "language-four-courses-at-the-300-level-or-higher",
+              "label": "Language, four courses at the 300 level or higher",
+              "component": "program",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-c15114b6333cf02073724a261da6a332518a5707d6cbe13e5ce3dcf5251adaf9"
+              ],
+              "type": "manual",
+              "reason": "A note of the major map asks for this, all in one language. Ask your advisor which courses count."
             }
           ]
         },
@@ -1101,27 +1158,8 @@
                           "max_number": 999
                         }
                       ],
-                      "outcomes": [
-                        "GFL"
-                      ],
-                      "match": "all",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    },
-                    "assume": {
-                      "courses": [],
-                      "ranges": [
-                        {
-                          "subject": "CHIN",
-                          "min_number": 101,
-                          "max_number": 999
-                        }
-                      ],
-                      "outcomes": [
-                        "GFL"
-                      ],
-                      "match": "all",
+                      "outcomes": [],
+                      "match": "any",
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
@@ -1201,26 +1239,6 @@
                   "places": {
                     "n": 1,
                     "filter": {
-                      "courses": [],
-                      "ranges": [],
-                      "outcomes": [
-                        "AIU",
-                        "ARP",
-                        "CMS",
-                        "CMW",
-                        "GFL",
-                        "GHS",
-                        "GSS",
-                        "INF",
-                        "SCI",
-                        "VSR"
-                      ],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    },
-                    "assume": {
                       "courses": [],
                       "ranges": [],
                       "outcomes": [
@@ -1389,20 +1407,6 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
-                    },
-                    "assume": {
-                      "courses": [],
-                      "ranges": [
-                        {
-                          "min_number": 101,
-                          "max_number": 999
-                        }
-                      ],
-                      "outcomes": [],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
                     }
                   }
                 },
@@ -1422,21 +1426,6 @@
                   "places": {
                     "n": 1,
                     "filter": {
-                      "courses": [],
-                      "ranges": [
-                        {
-                          "subject": "CHIN",
-                          "min_number": 101,
-                          "max_number": 999
-                        }
-                      ],
-                      "outcomes": [],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    },
-                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -1569,6 +1558,19 @@
                   "reason": "The major map lists this for students who still need it. See note 9 there. Ask your advisor."
                 }
               ]
+            },
+            {
+              "id": "language-four-courses-at-the-300-level-or-higher.2",
+              "label": "Language, four courses at the 300 level or higher",
+              "component": "program",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-08f7db700f4ab8464c7b1a3d1129d81d98d43102f350ed18252139dc2252db9b"
+              ],
+              "type": "manual",
+              "reason": "A note of the major map asks for this, all in one language. Ask your advisor which courses count."
             }
           ]
         },
@@ -1794,21 +1796,6 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
-                    },
-                    "assume": {
-                      "courses": [],
-                      "ranges": [
-                        {
-                          "subject": "FREN",
-                          "min_number": 300,
-                          "max_number": 999
-                        }
-                      ],
-                      "outcomes": [],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
                     }
                   }
                 },
@@ -1884,7 +1871,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it. See note 7 there.",
+                  "reason": "The major map names this slot but not the courses that fill it. See notes 7 and 8 there.",
                   "places": {
                     "n": 2
                   }
@@ -1941,6 +1928,19 @@
                   }
                 }
               ]
+            },
+            {
+              "id": "language-four-courses-at-the-300-level-or-higher.3",
+              "label": "Language, four courses at the 300 level or higher",
+              "component": "program",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-17dd22b5da0bc30893809d3294bd2fe42a13b96096dd58dad23bd0fcaafcc82f"
+              ],
+              "type": "manual",
+              "reason": "A note of the major map asks for this, all in one language. Ask your advisor which courses count."
             }
           ]
         },
@@ -1982,21 +1982,64 @@
                     "n": 2,
                     "filter": {
                       "courses": [],
-                      "ranges": [],
-                      "outcomes": [
-                        "GFL"
+                      "ranges": [
+                        {
+                          "subject": "FREN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "GERM",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "LATN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "SPAN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ARAB",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "CHIN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "GREK",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ITAL",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "JAPA",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "PORT",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "RUSS",
+                          "min_number": 101,
+                          "max_number": 999
+                        }
                       ],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    },
-                    "assume": {
-                      "courses": [],
-                      "ranges": [],
-                      "outcomes": [
-                        "GFL"
-                      ],
+                      "outcomes": [],
                       "match": "any",
                       "bundle_companions": false,
                       "exclude_courses": [],
@@ -2134,20 +2177,6 @@
                   "places": {
                     "n": 1,
                     "filter": {
-                      "courses": [],
-                      "ranges": [
-                        {
-                          "min_number": 101,
-                          "max_number": 999
-                        }
-                      ],
-                      "outcomes": [],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    },
-                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -2299,21 +2328,64 @@
                     "n": 2,
                     "filter": {
                       "courses": [],
-                      "ranges": [],
-                      "outcomes": [
-                        "GFL"
+                      "ranges": [
+                        {
+                          "subject": "FREN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "GERM",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "LATN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "SPAN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ARAB",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "CHIN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "GREK",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ITAL",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "JAPA",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "PORT",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "RUSS",
+                          "min_number": 101,
+                          "max_number": 999
+                        }
                       ],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    },
-                    "assume": {
-                      "courses": [],
-                      "ranges": [],
-                      "outcomes": [
-                        "GFL"
-                      ],
+                      "outcomes": [],
                       "match": "any",
                       "bundle_companions": false,
                       "exclude_courses": [],
@@ -2326,7 +2398,7 @@
                   "label": "Foreign language, if needed",
                   "hours": {
                     "min": 0.0,
-                    "max": 6.0
+                    "max": 3.0
                   },
                   "optional": false,
                   "co_satisfy": false,
@@ -2334,6 +2406,20 @@
                   "source_ids": [],
                   "type": "manual",
                   "reason": "The major map lists this for students who still need it. See note 5 there. Ask your advisor."
+                },
+                {
+                  "id": "foreign-language-if-needed.2",
+                  "label": "Foreign language, if needed",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map lists this for students who still need it. Ask your advisor."
                 },
                 {
                   "id": "foreign-language-or-elective.2",
@@ -2351,20 +2437,6 @@
                   "places": {
                     "n": 2,
                     "filter": {
-                      "courses": [],
-                      "ranges": [
-                        {
-                          "min_number": 101,
-                          "max_number": 999
-                        }
-                      ],
-                      "outcomes": [],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    },
-                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -2464,6 +2536,19 @@
                   "reason": "The major map lists this for students who still need it. See note 8 there. Ask your advisor."
                 }
               ]
+            },
+            {
+              "id": "language-four-courses-at-the-300-level-or-higher.4",
+              "label": "Language, four courses at the 300 level or higher",
+              "component": "program",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-023031817a13765f97b77299929c67b7117f0707f66785b24c453c96c2ea8e44"
+              ],
+              "type": "manual",
+              "reason": "A note of the major map asks for this. Ask your advisor which courses count."
             }
           ]
         },
@@ -2505,21 +2590,64 @@
                     "n": 2,
                     "filter": {
                       "courses": [],
-                      "ranges": [],
-                      "outcomes": [
-                        "GFL"
+                      "ranges": [
+                        {
+                          "subject": "FREN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "GERM",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "LATN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "SPAN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ARAB",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "CHIN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "GREK",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ITAL",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "JAPA",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "PORT",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "RUSS",
+                          "min_number": 101,
+                          "max_number": 999
+                        }
                       ],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    },
-                    "assume": {
-                      "courses": [],
-                      "ranges": [],
-                      "outcomes": [
-                        "GFL"
-                      ],
+                      "outcomes": [],
                       "match": "any",
                       "bundle_companions": false,
                       "exclude_courses": [],
@@ -2657,20 +2785,6 @@
                   "places": {
                     "n": 1,
                     "filter": {
-                      "courses": [],
-                      "ranges": [
-                        {
-                          "min_number": 101,
-                          "max_number": 999
-                        }
-                      ],
-                      "outcomes": [],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    },
-                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -2822,21 +2936,64 @@
                     "n": 2,
                     "filter": {
                       "courses": [],
-                      "ranges": [],
-                      "outcomes": [
-                        "GFL"
+                      "ranges": [
+                        {
+                          "subject": "FREN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "GERM",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "LATN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "SPAN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ARAB",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "CHIN",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "GREK",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ITAL",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "JAPA",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "PORT",
+                          "min_number": 101,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "RUSS",
+                          "min_number": 101,
+                          "max_number": 999
+                        }
                       ],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    },
-                    "assume": {
-                      "courses": [],
-                      "ranges": [],
-                      "outcomes": [
-                        "GFL"
-                      ],
+                      "outcomes": [],
                       "match": "any",
                       "bundle_companions": false,
                       "exclude_courses": [],
@@ -2845,7 +3002,7 @@
                   }
                 },
                 {
-                  "id": "foreign-language-if-needed.2",
+                  "id": "foreign-language-if-needed.3",
                   "label": "Foreign Language, if needed",
                   "hours": {
                     "min": 0.0,
@@ -2874,20 +3031,6 @@
                   "places": {
                     "n": 2,
                     "filter": {
-                      "courses": [],
-                      "ranges": [
-                        {
-                          "min_number": 101,
-                          "max_number": 999
-                        }
-                      ],
-                      "outcomes": [],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    },
-                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -2987,6 +3130,19 @@
                   }
                 }
               ]
+            },
+            {
+              "id": "language-four-courses-at-the-300-level-or-higher.5",
+              "label": "Language, four courses at the 300 level or higher",
+              "component": "program",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-9dc7802184f2913bc7a3abac47b05e4d02cba01631b728187a626e4497161d48"
+              ],
+              "type": "manual",
+              "reason": "A note of the major map asks for this, all in one language. Ask your advisor which courses count."
             }
           ]
         },
@@ -3035,27 +3191,8 @@
                           "max_number": 999
                         }
                       ],
-                      "outcomes": [
-                        "GFL"
-                      ],
-                      "match": "all",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    },
-                    "assume": {
-                      "courses": [],
-                      "ranges": [
-                        {
-                          "subject": "ARAB",
-                          "min_number": 101,
-                          "max_number": 999
-                        }
-                      ],
-                      "outcomes": [
-                        "GFL"
-                      ],
-                      "match": "all",
+                      "outcomes": [],
+                      "match": "any",
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
@@ -3241,20 +3378,6 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
-                    },
-                    "assume": {
-                      "courses": [],
-                      "ranges": [
-                        {
-                          "min_number": 101,
-                          "max_number": 999
-                        }
-                      ],
-                      "outcomes": [],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
                     }
                   }
                 }
@@ -3360,21 +3483,6 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
-                    },
-                    "assume": {
-                      "courses": [],
-                      "ranges": [
-                        {
-                          "subject": "ARAB",
-                          "min_number": 101,
-                          "max_number": 999
-                        }
-                      ],
-                      "outcomes": [],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
                     }
                   }
                 },
@@ -3408,21 +3516,6 @@
                   "places": {
                     "n": 1,
                     "filter": {
-                      "courses": [],
-                      "ranges": [
-                        {
-                          "subject": "ARAB",
-                          "min_number": 101,
-                          "max_number": 999
-                        }
-                      ],
-                      "outcomes": [],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    },
-                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -3518,24 +3611,23 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
-                    },
-                    "assume": {
-                      "courses": [],
-                      "ranges": [
-                        {
-                          "min_number": 101,
-                          "max_number": 999
-                        }
-                      ],
-                      "outcomes": [],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
                     }
                   }
                 }
               ]
+            },
+            {
+              "id": "language-four-courses-at-the-300-level-or-higher.6",
+              "label": "Language, four courses at the 300 level or higher",
+              "component": "program",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-081d6444d1cffdcc12dc692572150ef6c1a4b8e8ee578fc8a38aee01cd296ff6"
+              ],
+              "type": "manual",
+              "reason": "A note of the major map asks for this, all in one language. Ask your advisor which courses count."
             }
           ]
         },
@@ -3589,32 +3681,8 @@
                           "max_number": 999
                         }
                       ],
-                      "outcomes": [
-                        "GFL"
-                      ],
-                      "match": "all",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    },
-                    "assume": {
-                      "courses": [],
-                      "ranges": [
-                        {
-                          "subject": "PORT",
-                          "min_number": 101,
-                          "max_number": 999
-                        },
-                        {
-                          "subject": "SPAN",
-                          "min_number": 101,
-                          "max_number": 999
-                        }
-                      ],
-                      "outcomes": [
-                        "GFL"
-                      ],
-                      "match": "all",
+                      "outcomes": [],
+                      "match": "any",
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
@@ -3694,26 +3762,6 @@
                   "places": {
                     "n": 2,
                     "filter": {
-                      "courses": [],
-                      "ranges": [],
-                      "outcomes": [
-                        "AIU",
-                        "ARP",
-                        "CMS",
-                        "CMW",
-                        "GFL",
-                        "GHS",
-                        "GSS",
-                        "INF",
-                        "SCI",
-                        "VSR"
-                      ],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    },
-                    "assume": {
                       "courses": [],
                       "ranges": [],
                       "outcomes": [
@@ -3990,26 +4038,6 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
-                    },
-                    "assume": {
-                      "courses": [],
-                      "ranges": [
-                        {
-                          "subject": "PORT",
-                          "min_number": 101,
-                          "max_number": 999
-                        },
-                        {
-                          "subject": "SPAN",
-                          "min_number": 101,
-                          "max_number": 999
-                        }
-                      ],
-                      "outcomes": [],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
                     }
                   }
                 },
@@ -4043,20 +4071,6 @@
                   "places": {
                     "n": 1,
                     "filter": {
-                      "courses": [],
-                      "ranges": [
-                        {
-                          "min_number": 101,
-                          "max_number": 999
-                        }
-                      ],
-                      "outcomes": [],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
-                    },
-                    "assume": {
                       "courses": [],
                       "ranges": [
                         {
@@ -4169,24 +4183,23 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
-                    },
-                    "assume": {
-                      "courses": [],
-                      "ranges": [
-                        {
-                          "min_number": 101,
-                          "max_number": 999
-                        }
-                      ],
-                      "outcomes": [],
-                      "match": "any",
-                      "bundle_companions": false,
-                      "exclude_courses": [],
-                      "exclude_ranges": []
                     }
                   }
                 }
               ]
+            },
+            {
+              "id": "language-four-courses-at-the-300-level-or-higher.7",
+              "label": "Language, four courses at the 300 level or higher",
+              "component": "program",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-dd0945e939e94b24b9b2f39691466a8b05136e88cd09e306f5c7a77033689004"
+              ],
+              "type": "manual",
+              "reason": "A note of the major map asks for this. Ask your advisor which courses count."
             }
           ]
         }

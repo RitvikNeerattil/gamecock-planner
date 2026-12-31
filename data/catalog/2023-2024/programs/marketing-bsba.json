@@ -306,20 +306,6 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
-            },
-            "assume": {
-              "courses": [],
-              "ranges": [
-                {
-                  "min_number": 101,
-                  "max_number": 999
-                }
-              ],
-              "outcomes": [],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
             }
           }
         },
@@ -685,20 +671,6 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
-            },
-            "assume": {
-              "courses": [],
-              "ranges": [
-                {
-                  "min_number": 101,
-                  "max_number": 999
-                }
-              ],
-              "outcomes": [],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
             }
           }
         },
@@ -719,20 +691,6 @@
           "places": {
             "n": 2,
             "filter": {
-              "courses": [],
-              "ranges": [
-                {
-                  "min_number": 101,
-                  "max_number": 999
-                }
-              ],
-              "outcomes": [],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
-            },
-            "assume": {
               "courses": [],
               "ranges": [
                 {
@@ -778,24 +736,6 @@
           "source_ids": [],
           "type": "course",
           "course": "MKTG 352"
-        },
-        {
-          "id": "business-elective",
-          "label": "Business Elective",
-          "hours": {
-            "min": 3.0,
-            "max": 3.0
-          },
-          "min_grade": "C",
-          "optional": false,
-          "co_satisfy": false,
-          "fallback": false,
-          "source_ids": [],
-          "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it. See note 10 there.",
-          "places": {
-            "n": 1
-          }
         },
         {
           "id": "mktg-465",
@@ -947,10 +887,103 @@
                       "bundle_companions": false,
                       "exclude_courses": [],
                       "exclude_ranges": []
+                    }
+                  }
+                },
+                {
+                  "id": "business-elective",
+                  "label": "Business Elective (2 courses)",
+                  "hours": {
+                    "min": 6.0,
+                    "max": 6.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The notes of the major map list the courses that fill this slot. See note 10 there.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "ACCT",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ECON",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "FINA",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "IBUS",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MGMT",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MGSC",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MKTG",
+                          "min_number": 300,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
                     },
                     "assume": {
                       "courses": [],
                       "ranges": [
+                        {
+                          "subject": "ACCT",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ECON",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "FINA",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "IBUS",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MGMT",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MGSC",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
                         {
                           "subject": "MKTG",
                           "min_number": 300,
@@ -963,24 +996,6 @@
                       "exclude_courses": [],
                       "exclude_ranges": []
                     }
-                  }
-                },
-                {
-                  "id": "business-elective.2",
-                  "label": "Business Elective",
-                  "hours": {
-                    "min": 3.0,
-                    "max": 3.0
-                  },
-                  "min_grade": "C",
-                  "optional": false,
-                  "co_satisfy": false,
-                  "fallback": false,
-                  "source_ids": [],
-                  "type": "manual",
-                  "reason": "The major map names this slot but not the courses that fill it. See note 10 there.",
-                  "places": {
-                    "n": 1
                   }
                 }
               ]
@@ -1111,6 +1126,124 @@
                   "places": {
                     "n": 3
                   }
+                },
+                {
+                  "id": "business-elective.2",
+                  "label": "Business Elective",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The notes of the major map list the courses that fill this slot. See note 10 there.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "ACCT",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "BADM",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ECON",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "FINA",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "IBUS",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MGMT",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MGSC",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MKTG",
+                          "min_number": 300,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "ACCT",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "BADM",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ECON",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "FINA",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "IBUS",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MGMT",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MGSC",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MKTG",
+                          "min_number": 300,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
                 }
               ]
             }
@@ -1239,6 +1372,124 @@
                   "reason": "The major map names this slot but not the courses that fill it. See note 9 there.",
                   "places": {
                     "n": 3
+                  }
+                },
+                {
+                  "id": "business-elective.3",
+                  "label": "Business Elective",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The notes of the major map list the courses that fill this slot. See note 10 there.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "ACCT",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "BADM",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ECON",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "FINA",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "IBUS",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MGMT",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MGSC",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MKTG",
+                          "min_number": 300,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "ACCT",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "BADM",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "ECON",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "FINA",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "IBUS",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MGMT",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MGSC",
+                          "min_number": 300,
+                          "max_number": 999
+                        },
+                        {
+                          "subject": "MKTG",
+                          "min_number": 300,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
                   }
                 }
               ]
