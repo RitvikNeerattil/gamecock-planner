@@ -3310,30 +3310,51 @@
                       ]
                     },
                     {
-                      "id": "after-placement",
+                      "id": "after-placement-path",
                       "label": "Higher courses after placement",
                       "optional": false,
                       "co_satisfy": false,
                       "fallback": true,
                       "source_ids": [],
                       "note": "For students who placed out of SPAN 302.",
-                      "type": "count",
-                      "n": 1,
-                      "filter": {
-                        "courses": [],
-                        "ranges": [
-                          {
-                            "subject": "SPAN",
-                            "min_number": 303,
-                            "max_number": 999
+                      "type": "all",
+                      "children": [
+                        {
+                          "id": "placed-out",
+                          "label": "Placed out of SPAN 302",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "attest",
+                          "prompt": "Did you place out of SPAN 302? Then you take other SPAN courses instead. They have to be at your placement level or above."
+                        },
+                        {
+                          "id": "after-placement",
+                          "label": "Higher courses after placement",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "count",
+                          "n": 1,
+                          "filter": {
+                            "courses": [],
+                            "ranges": [
+                              {
+                                "subject": "SPAN",
+                                "min_number": 303,
+                                "max_number": 999
+                              }
+                            ],
+                            "outcomes": [],
+                            "match": "any",
+                            "bundle_companions": false,
+                            "exclude_courses": [],
+                            "exclude_ranges": []
                           }
-                        ],
-                        "outcomes": [],
-                        "match": "any",
-                        "bundle_companions": false,
-                        "exclude_courses": [],
-                        "exclude_ranges": []
-                      }
+                        }
+                      ]
                     }
                   ]
                 },

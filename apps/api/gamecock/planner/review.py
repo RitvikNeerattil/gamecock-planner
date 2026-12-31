@@ -153,7 +153,8 @@ class _Review:
             if key not in problem.slots or not may_choose(problem.slots[key].node):
                 raise PlanInputError("A planned choice does not belong to these programs.")
         certain = {(k, u) for k, s in problem.slots.items() for u in s.candidates}
-        assumed(problem, {self.ids[i] for i in self.planned})
+        explained = {self.ids[i] for i in self.planned if any(self._needed_by_others(i))}
+        assumed(problem, {self.ids[i] for i in self.planned}, explained=explained)
         unsure = {(k, u) for k, s in problem.slots.items() for u in s.candidates} - certain
         self.problem = problem
         self.assignment = finished(problem) or solve(problem, work_only=True)
@@ -195,7 +196,8 @@ class _Review:
                     if isinstance(slot.node, ManualNode):
                         if not reserved.keys() & u.ids:
                             self.open.append(
-                                f"This plan assumes that {codes} counts for {slot.node.label}. "
+                                f"This plan assumes that {codes} count{'s' * (len(u.ids) == 1)} "
+                                f"for {slot.node.label}. "
                                 "Ask your advisor."
                             )
                         continue
@@ -265,21 +267,21 @@ class _Review:
                 worst = max(worst, status, key=order.index)
         return worst
 
-    def grade_needed(self, i: int, used: Sequence[Slot]) -> MinGrade | None:
+    def _needed_by_others(self, i: int) -> Iterator[PrereqCourse | PrereqRange]:
+        """The conditions of other planned courses that this one can meet."""
         r = self.planned[i]
         names = self.index.aliases(r.code)
-        grades = [s.minimum for s in used if s.minimum]
         for other in self.planned.values():
             for c in self.index.equivalents(other.code) if other is not r else ():
                 before = None if other.code in self.conflicts else c.prerequisites
-                grades.extend(
-                    leaf.min_grade
-                    for expr in (before, c.corequisites)
-                    for leaf in iter_prereq_nodes(expr)
-                    if isinstance(leaf, PrereqCourse | PrereqRange)
-                    and leaf.min_grade
-                    and _names(leaf, names)
-                )
+                for expr in (before, c.corequisites):
+                    for leaf in iter_prereq_nodes(expr):
+                        if isinstance(leaf, PrereqCourse | PrereqRange) and _names(leaf, names):
+                            yield leaf
+
+    def grade_needed(self, i: int, used: Sequence[Slot]) -> MinGrade | None:
+        grades = [s.minimum for s in used if s.minimum]
+        grades.extend(leaf.min_grade for leaf in self._needed_by_others(i) if leaf.min_grade)
         return max(grades, key=lambda g: GRADE_POINTS[g], default=None)
 
     def alternatives(self, i: int, used: Sequence[Slot]) -> tuple[str, ...]:

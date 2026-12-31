@@ -771,6 +771,32 @@ def test_a_slot_without_a_hint_takes_only_what_the_student_plans():
     assert any(f"assumes that {D} counts" in line for line in checked.open_items)
 
 
+def test_a_course_planned_for_another_one_does_not_fill_a_slot_without_a_hint():
+    # Seen in Elementary Education: the seminar beside an internship is no science course.
+    p = program(named("a", A), slot("theory", 1, filter=None), total=6)
+    request, catalog = ask([p], [course(A, corequisites=needs(B)), course(B)])
+    placed = [Placement(course=x, term="Fall 2027") for x in (A, B)]
+    sent = PlanCheckRequest(
+        audit=request.audit, preferences=request.preferences, placements=placed
+    )  # fmt: skip
+    checked = check_plan(sent, catalog)
+    assert checked.outcome == "needs_changes"
+    assert any("Cognate Course: 1 more course needed." in line for line in checked.unmet)
+
+
+def test_a_lecture_and_its_lab_fill_a_slot_together():
+    pairs = {"courses": [B, C], "bundle_companions": True}
+    four = {"min": 4, "max": 4}
+    p = program(named("a", A), slot("science", 1, filter=pairs, hours=four), total=7)
+    courses = [course(A), course(B, companion=C), course(C, 1, companion=B)]
+    r = build([p], courses, [record(B), record(C, credits=1)])
+    assert layout(r) == {"Fall 2027": [A]}
+    assert any(f"assumes that {B} and {C} count" in line for line in r.open_items)
+    # The lecture alone is an hour short.
+    alone = build([p], courses, [record(B)])
+    assert [i.hours for t in alone.terms for i in t.items if i.requirement] == [4]
+
+
 def test_a_lab_alone_does_not_fill_a_slot():
     p = program(named("a", A), slot("cognate", 1), total=6)
     r = build([p], [course(A), course(B, 1)], [record(B, credits=1)])

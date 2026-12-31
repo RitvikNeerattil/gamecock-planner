@@ -1453,14 +1453,44 @@
                   "course": "ENVR 101"
                 },
                 {
-                  "id": "envr-101l",
-                  "label": "ENVR 101L",
-                  "optional": true,
+                  "id": "envr-101l-if-separate",
+                  "label": "ENVR 101L, if it is separate",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 1.0
+                  },
+                  "optional": false,
                   "co_satisfy": false,
                   "fallback": false,
                   "source_ids": [],
-                  "type": "course",
-                  "course": "ENVR 101L"
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "envr-101l",
+                      "label": "ENVR 101L",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "ENVR 101L"
+                    },
+                    {
+                      "id": "envr-101l-open",
+                      "label": "Without ENVR 101L",
+                      "hours": {
+                        "min": 0.0,
+                        "max": 0.0
+                      },
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "manual",
+                      "reason": "The major map prints ENVR 101L here, but its hours do not show whether everyone takes it. Ask your advisor."
+                    }
+                  ]
                 }
               ]
             },

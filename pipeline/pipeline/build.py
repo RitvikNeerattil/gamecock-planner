@@ -38,9 +38,9 @@ from pipeline.courses import parse_courses
 from pipeline.crosscheck import (
     compare_integrative,
     compare_maps,
+    concentration_maps,
     confirmed_courses,
     manual_rules,
-    with_emphases,
 )
 from pipeline.discover import (
     CORE,
@@ -118,7 +118,7 @@ def _map_rules(program: Program, maps: tuple[NamedMap, ...]) -> Program:
             ),
         }
     )
-    program, own_maps = with_emphases(program, maps)
+    own_maps = concentration_maps(program, maps)
     program = program.model_copy(update={"concentration_maps": own_maps})
     # Without a general map every student picks a concentration, and no one plan fits all.
     if maps[0].title:
