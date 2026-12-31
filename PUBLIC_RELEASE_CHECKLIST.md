@@ -1,12 +1,12 @@
 # Public release checklist
 
-Audit of 2026-12-30, at commit `04d90f2`. The repository has been public since 2026-12-29, at the owner's request, so this checks what everyone can already see.
+Audit of 2026-12-30 and 31. The last scans covered everything up to commit `805c8cd` and this checklist. The repository has been public since 2026-12-29, at the owner's request, so this checks what everyone can already see.
 
 **Result: no secrets, no real transcript and no student data were found, in any version of any file.** History did not need a rewrite for any of these. Six decisions are left for the owner, listed first.
 
 ## For the owner to decide
 
-1. **Your email address is public in the commit history.** 177 of the 196 commits carry your personal address as author and committer. To keep it out of new commits, turn on "Keep my email addresses private" on GitHub and set `git config user.email` to the noreply address shown there. Removing it from old commits means rewriting all of the history and force-pushing. That breaks existing clones and links to commits, and GitHub can keep the old commits reachable through pull requests until its support removes them. This audit did not rewrite anything.
+1. **Your email address is public in the commit history.** 180 of the 199 commits carry your personal address as author and committer. To keep it out of new commits, turn on "Keep my email addresses private" on GitHub and set `git config user.email` to the noreply address shown there. Removing it from old commits means rewriting all of the history and force-pushing. That breaks existing clones and links to commits, and GitHub can keep the old commits reachable through pull requests until its support removes them. This audit did not rewrite anything.
 2. **Choose a license.** Without one, nobody may reuse the code. Recommended: MIT, with a note that it covers the code and not the catalog facts, the course and program titles, or the University's names. See [Licenses](#licenses).
 3. **Consider asking the University.** sc.edu says its content may not be redistributed without permission. The repository holds facts and links, not pages, but whether that is enough is a legal question this audit cannot answer. "Gamecock" is also a name the University uses, so ask about the name of the app at the same time.
 4. **Protect `main`.** It has no branch protection. Require a pull request and the five CI checks, and block force pushes.
@@ -17,12 +17,12 @@ Audit of 2026-12-30, at commit `04d90f2`. The repository has been public since 2
 
 | Check | Result |
 | --- | --- |
-| gitleaks 8.30.1 on a fresh mirror: every branch and every pull request ref | No leaks. 129 commits, 117 MB |
-| gitleaks on the content of every file version, because the scan above skips the 67 merge commits | No leaks. 6,717 file versions, 311 MB |
+| gitleaks 8.30.1 on a fresh mirror: every branch and every pull request ref | No leaks. 132 commits, 117 MB |
+| gitleaks on the content of every file version, because the scan above skips the 67 merge commits | No leaks. 6,726 file versions, 311 MB |
 | The same tool on a planted AWS key and GitHub token | Both found |
 | GitHub secret scanning and push protection | On, 0 open alerts |
-| `.env` files, keys, certificates, databases, logs, archives, in any commit | None. Only `.env.example`, which holds placeholders |
-| Logs of 125 CI runs | No secrets or personal data |
+| `.env` files, keys, certificates, databases, logs, archives, in any commit | None. Only `.env.example`. Its database password, `gamecock-dev`, is a public default for local use and must be changed for a deployment |
+| Logs of the 125 CI runs up to 2026-12-30 | No secrets or personal data |
 | CI artifacts and releases | None |
 | Default permission of the GitHub Actions token | Read only |
 
@@ -46,7 +46,7 @@ A pattern search cannot recognize every name. The test students were also read o
 ## Files
 
 - **Screenshots:** the six in `docs/images` were made with the demo student. They show no name, ID or address, and the files carry no metadata.
-- **Demo transcript:** `demo/invented-transcript.pdf` is the only PDF in the history. The generator in this repository made it, and a test checks that it still matches byte for byte.
+- **Demo transcript:** `demo/invented-transcript.pdf` is the only PDF in the history. The generator in this repository made it, and a test checks that its content still matches the invented student.
 - **Large files:** the largest is a course list of 2.5 MB. There are no other binaries than the PDF and the screenshots.
 
 ## Dependencies
@@ -63,6 +63,7 @@ Nothing found prevents the code from being released under MIT.
 | --- | --- |
 | Python, in the API | Mostly MIT, BSD and Apache-2.0. Also MIT-CMU (Pillow), PSF-2.0 (typing-extensions) and **LGPL-3.0** (psycopg, psycopg-binary) |
 | Python, in the pipeline only | MIT |
+| Python, for development | MIT, BSD, Apache-2.0, and MPL-2.0 (hypothesis, pathspec, certifi) |
 | npm, in the web app | MIT, Apache-2.0, ISC, BSD, 0BSD. Also CC-BY-4.0 (caniuse-lite data) and **LGPL-3.0** (the optional image library that comes with Next.js) |
 | npm, for development | The same kinds, plus MPL-2.0 (axe and others), BlueOak, CC0 and Python-2.0 |
 
