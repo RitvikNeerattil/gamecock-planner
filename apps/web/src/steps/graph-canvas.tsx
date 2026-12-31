@@ -40,6 +40,9 @@ const nodeTypes = { course: CourseBox };
  */
 const READABLE = { x: 72, y: 16, zoom: 0.85 };
 
+/** Room beside a course in focus: the zoom buttons on the left, its outline on the right. */
+const FOCUS_ROOM = { left: 68, right: 12 };
+
 /** Bring the selected course into the middle, also when it was picked from the details. */
 function FollowSelection({ at }: { at: { x: number; y: number } | undefined }) {
   const { setCenter } = useReactFlow();
@@ -125,8 +128,14 @@ export default function GraphCanvas({ graph, courses, selected, onSelect }: {
     const code = event.target.matches(".react-flow__node:focus-visible") && event.target.dataset.id;
     const at = code ? positions.get(code) : undefined;
     if (!at || !flow.current) return;
-    void flow.current.setCenter(at.x + NODE_WIDTH / 2, at.y + NODE_HEIGHT / 2, {
-      zoom: flow.current.getZoom(), duration: 0,
+    // On a phone, a course at the largest zoom is wider than the drawing.
+    const { clientWidth, clientHeight } = event.currentTarget;
+    const free = clientWidth - FOCUS_ROOM.left - FOCUS_ROOM.right;
+    const zoom = Math.min(flow.current.getZoom(), free / NODE_WIDTH);
+    void flow.current.setViewport({
+      x: FOCUS_ROOM.left + free / 2 - (at.x + NODE_WIDTH / 2) * zoom,
+      y: clientHeight / 2 - (at.y + NODE_HEIGHT / 2) * zoom,
+      zoom,
     });
     event.currentTarget.scrollIntoView({ block: "nearest" });
   };

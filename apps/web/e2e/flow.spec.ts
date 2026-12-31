@@ -92,17 +92,31 @@ test("each course of the drawing is in sight when it has the focus", async ({ pa
   const view = page.getByRole("group", { name: "View" });
   await view.getByRole("button", { name: "Graph" }).click();
   await expect(page.locator(".react-flow__node").first()).toBeVisible();
-  await view.getByRole("button", { name: "Table" }).focus();
-  for (let count = 0; count < 30; count += 1) {
-    await page.keyboard.press("Tab");
-    const course = page.locator(".react-flow__node:focus");
-    await expect(course).toBeInViewport({ ratio: 0.99 });
-    // Nothing covers it, such as the zoom buttons.
-    await expect.poll(() => course.evaluate((node) => {
-      const box = node.getBoundingClientRect();
-      const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
-      return node.contains(top) ? "in sight" : `under ${top?.outerHTML.slice(0, 200)}`;
-    })).toBe("in sight");
+  const total = await page.locator(".react-flow__node").count();
+  expect(total).toBeGreaterThan(50);
+  const zoomIn = page.getByRole("button", { name: "Zoom In" });
+  for (const zoom of ["readable", "largest"]) {
+    if (zoom === "largest") {
+      while (await zoomIn.isEnabled()) await zoomIn.click();
+    }
+    await view.getByRole("button", { name: "Table" }).focus();
+    for (let count = 0; count < total; count += 1) {
+      await page.keyboard.press("Tab");
+      const course = page.locator(".react-flow__node:focus");
+      await expect(course).toBeInViewport({ ratio: 0.99 });
+      // Nothing covers any part of it, such as the zoom buttons or the edge of the drawing.
+      await expect.poll(() => course.evaluate((node) => {
+        const box = node.getBoundingClientRect();
+        const inset = 6;
+        for (const x of [box.left + inset, box.left + box.width / 2, box.right - inset]) {
+          for (const y of [box.top + inset, box.top + box.height / 2, box.bottom - inset]) {
+            const top = document.elementFromPoint(x, y);
+            if (!node.contains(top)) return `under ${top?.outerHTML.slice(0, 200)}`;
+          }
+        }
+        return "in sight";
+      }), { message: `${zoom} zoom, course ${count + 1}` }).toBe("in sight");
+    }
   }
 });
 

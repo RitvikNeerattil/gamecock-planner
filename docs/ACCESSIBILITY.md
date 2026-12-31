@@ -9,7 +9,7 @@ The browser tests run in Chromium at the size of a phone and of a laptop.
 - axe finds no violation of its WCAG 2.0, 2.1 and 2.2 A and AA rules on any step, in the light and the dark color scheme. Automated rules find only part of all problems.
 - No step scrolls sideways.
 - Courses are entered, and a plan is changed and locked, with the keyboard alone.
-- Every course of the graph is in sight and uncovered while it has the focus.
+- Every course of the Computer Science graph is in sight and uncovered while it has the focus, at the first and at the largest zoom.
 - After a step changes, the focus is on its heading.
 
 ## Checked by hand
@@ -27,7 +27,7 @@ On 2026-12-30, by Claude, one of the models that built the app. For each step it
 | Color | Every status has an icon and a word as well as a color |
 | 320 px | Everything can be read and used, and nothing is cut off |
 
-One defect was found and fixed. Tabbing through the graph drawing on a phone could move the focus to a course that was off the screen or behind the zoom buttons. The drawing now moves to the course.
+One defect was found and fixed. Tabbing through the graph drawing on a phone could move the focus to a course that was off the screen or behind the zoom buttons. The drawing now moves to the course, beside the buttons, and zooms out when the course would not fit.
 
 ## Known limits
 
