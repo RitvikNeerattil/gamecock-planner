@@ -142,7 +142,7 @@ jobs:
           docker compose exec -T api python -c "from importlib.metadata import distributions as d; print(*sorted({f'{x.name}=={x.version}' for x in d()}), sep='\n')"
           docker compose exec -T web sh -c 'ls -d node_modules/* node_modules/@*/*'
           # The image library is LGPL and the app does not use it.
-          docker compose exec -T web sh -c '! ls -d node_modules/sharp node_modules/@img 2>/dev/null'
+          docker compose exec -T web sh -c 'for d in node_modules/sharp node_modules/@img; do if [ -e "$d" ]; then echo "$d is in the image"; exit 1; fi; done'
       - run: python -m tools.transcripts.smoke
       - run: npm ci
         working-directory: apps/web

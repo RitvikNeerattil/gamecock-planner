@@ -9,7 +9,7 @@ PLANTED = {
     "phone": "803-555" + "-0100",
     "social security number": "000-12" + "-3456",
     "student id": "Z" + "12345678",
-    "street": "12 Example" + " Street",
+    "street": "12 Old Example" + " Way",
     "also": "Testina" + " Placeholder",
 }
 

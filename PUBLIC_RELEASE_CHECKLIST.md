@@ -83,17 +83,16 @@ The [deployment guide](docs/DEPLOYMENT.md) covers passwords, HTTPS, request limi
 
 ## To repeat the scans
 
-These cover every branch and pull request ref.
+Run these from a checkout of this repository. They cover every branch and pull request ref.
 
 ```sh
 git clone --mirror https://github.com/RitvikNeerattil/gamecock-planner.git audit
-cd audit
-gitleaks git . --log-opts="--all" --redact
-git cat-file --batch-all-objects --batch-check='%(objectname) %(objecttype)' \
-  | awk '$2=="blob"{print $1}' | git cat-file --batch='' | gitleaks stdin --redact
+gitleaks git audit --log-opts="--all" --redact
+git -C audit cat-file --batch-all-objects --batch-check='%(objectname) %(objecttype)' \
+  | awk '$2=="blob"{print $1}' | git -C audit cat-file --batch='' | gitleaks stdin --redact
 ```
 
-Personal data, with the owner's names as the extra pattern. It prints the refs it covered, then each match and where it is:
+Personal data, with the owner's names as the extra pattern. It prints the refs it covered, then for each kind the number of different matches and up to 50 of them, each with one file that has it. It searches for patterns, so a person has to judge the matches, and an address or a number written in an unusual way can be missed:
 
 ```sh
 python -m tools.scan_history audit --also "first name|last name"

@@ -3,7 +3,9 @@
     git clone --mirror https://github.com/RitvikNeerattil/gamecock-planner.git audit
     python -m tools.scan_history audit --also "first name|last name"
 
-It lists what matches and where, for a person to judge. It cannot recognize a name by itself.
+It searches for patterns, so a person has to judge what it finds, and it can miss what is written
+in an unusual way. It cannot recognize a name by itself. For each kind it prints how many different
+matches there are, and at most 50 of them with one file each.
 """
 
 import argparse
@@ -11,12 +13,15 @@ import re
 import subprocess
 from collections import defaultdict
 
+SHOWN = 50
 PATTERNS = {
     "email": r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",
     "phone": r"(?<![\d.-])\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}(?![\d-])",
     "social security number": r"(?<![\d-])\d{3}-\d{2}-\d{4}(?![\d-])",
     "student id": r"(?<![A-Za-z0-9])[A-Z]\d{8}(?![A-Za-z0-9])",
-    "street": r"(?i)\b\d{2,5} [a-z]+ (?:street|st\.|avenue|ave|road|rd\.|drive|lane|blvd)\b",
+    "street": r"(?i:\b\d{1,5} [a-z]+ (?:street|st\.|avenue|ave|road|rd\.|drive|lane|blvd)\b)"
+    r"|\b\d{1,5} (?:[NSEW]\.? )?(?:[A-Z][a-z]+ ){1,3}"
+    r"(?:Street|St|Avenue|Ave|Road|Rd|Drive|Dr|Lane|Ln|Boulevard|Blvd|Way|Court|Circle|Place)\b",
     "local path": r"(?i)C:[\\/]+Users[\\/]+\w+|/home/(?!runner|node|gamecock)\w+",
 }
 
@@ -65,7 +70,9 @@ def main() -> None:
     print(len(versions), "file versions")
     for kind, matches in found.items():
         print(f"\n{kind}: {len(matches)}")
-        for text, where in sorted(matches.items(), key=lambda item: -len(item[1]))[:50]:
+        if len(matches) > SHOWN:
+            print(f"  the {SHOWN} in the most files:")
+        for text, where in sorted(matches.items(), key=lambda item: -len(item[1]))[:SHOWN]:
             print(f"  {text.decode('utf-8', 'replace')[:80]}  in {len(where)}: {min(where)}")
 
 
