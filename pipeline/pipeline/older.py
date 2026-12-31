@@ -9,8 +9,8 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass, field
+from collections.abc import Collection, Iterable, Mapping, Sequence
+from dataclasses import dataclass, field, replace
 from math import fsum
 from typing import get_args
 
@@ -34,7 +34,7 @@ from gamecock.domain.requirements import (
 from ortools.sat.python import cp_model
 
 from pipeline.discover import MapLink, slug
-from pipeline.maps import MapRow, NamedMap, Substitute
+from pipeline.maps import OVER, MapRow, NamedMap, Substitute
 from pipeline.phrases import Reference
 
 _ONE_COURSE = 4
@@ -82,6 +82,10 @@ class _Slot:
     level: int | None = None
     spare: bool = False
     """Only for students who still need the hours."""
+    required: bool = False
+    """A note asks this of every student."""
+    approved: bool = False
+    """The college can approve something else instead."""
     notes: tuple[str, ...] = field(default=(), compare=False)
 
 
@@ -91,6 +95,8 @@ class _Option:
 
     courses: tuple[str, ...]
     lab: str | None = None
+    printed: bool = False
+    """The map prints the lab, but its hours do not show whether everyone takes it."""
 
 
 @dataclass(frozen=True)
@@ -135,6 +141,7 @@ _OPEN = re.compile(
     r"|(?:^|approved |program )electives?\b|\bor electives?\b",
     re.I,
 )
+_SCIENCE = re.compile(r"\b(?:life|physical|earth|laboratory) science", re.I)
 _LISTED = {
     "courses-acceptable-social-science": r"social science|behavioral science",
     "courses-acceptable-fine-arts-humanities": r"humanities|fine arts",
@@ -157,7 +164,7 @@ def _places(slot: _Slot, n: int, reference: Reference) -> Places:
                 for r in fillers.ranges
             )
             assume = CourseFilter(ranges=upper)
-    elif slot.component == "carolina_core":
+    elif slot.component == "carolina_core" or _SCIENCE.search(label):
         # "Life/Physical/Earth Science", with a note that asks for one of each.
         sure = slot.area is not None and not slot.notes
     return Places(n=n, filter=fillers, assume=assume if sure else None)
@@ -195,17 +202,25 @@ def _fillers(slot: _Slot, reference: Reference) -> CourseFilter | None:
         return CourseFilter(ranges=named_subjects)
     if re.search(r"\blanguage", label, re.I):
         return CourseFilter(outcomes=("GFL",))
+    if _SCIENCE.search(label):
+        return CourseFilter(outcomes=("SCI",))
     if slot.component != "carolina_core":
         return None
     return CourseFilter(outcomes=(slot.area,) if slot.area else areas)
 
 
-def _slot(item: MapItem, row: MapRow | None, lists: Mapping[str, CourseFilter]) -> _Slot:
+def _slot(
+    item: MapItem,
+    row: MapRow | None,
+    lists: Mapping[str, CourseFilter],
+    required: Collection[str] = (),
+) -> _Slot:
     codes = row.requirement_codes if row else ()
     component, notes = map_component(codes), row.footnotes if row else ()
     label, ideas = _label(item.label), tuple[str, ...]()
     found = [lists[mark] for mark in notes if mark in lists]
     level = re.search(r"\b(\d00)-level (?:and|or) (?:above|higher)", item.label, re.I)
+    over = OVER.search(item.label)
     spare = (
         re.search(r"if needed", item.label, re.I) is not None
         or _CORE.search(label) is not None
@@ -217,7 +232,14 @@ def _slot(item: MapItem, row: MapRow | None, lists: Mapping[str, CourseFilter]) 
             together = row.together if row else ()
             name = " or ".join(ideas)
             return _Slot(
-                component, name, ideas, grade=item.min_grade, together=together, notes=notes
+                component,
+                name,
+                ideas,
+                grade=item.min_grade,
+                together=together,
+                required=not set(notes).isdisjoint(required),
+                approved=row is not None and row.approved,
+                notes=notes,
             )
         # The course is one idea for the slot, so only the kind of slot is certain.
         # A language slot reads "Foreign Language or other Carolina Core Requirement".
@@ -238,7 +260,7 @@ def _slot(item: MapItem, row: MapRow | None, lists: Mapping[str, CourseFilter]) 
         ideas=ideas,
         listed=found[0] if len(found) == 1 else None,
         area=item.outcome if component == "carolina_core" else None,
-        level=int(level[1]) if level else None,
+        level=int(level[1]) if level else int(over[1]) + 1 if over else None,
         spare=spare,
         notes=notes,
     )
@@ -251,7 +273,7 @@ def _slots(entry: NamedMap) -> _Slots:
     for term in entry.evidence.terms:
         for index, item in enumerate(term.items, 1):
             row = rows.get((term.index, index))
-            found[_slot(item, row, lists)].append(item.hours)
+            found[_slot(item, row, lists, entry.evidence.required)].append(item.hours)
     return found
 
 
@@ -263,10 +285,14 @@ def _split(maps: Sequence[_Slots]) -> tuple[_Slots, list[_Slots]]:
     """The slots that every map has, and what each map adds to them."""
     shared: _Slots = defaultdict(list)
     rest: list[_Slots] = [defaultdict(list, {k: list(v) for k, v in m.items()}) for m in maps]
+    marks = [{slot: slot.notes for slot in m} for m in maps]
     for slot in maps[0]:
+        # The same note can have another number under each map.
+        same = all(found.get(slot, slot.notes) == slot.notes for found in marks)
+        common = slot if same else replace(slot, notes=("",))
         for hours in maps[0][slot]:
             if all(hours in left.get(slot, ()) for left in rest):
-                shared[slot].append(hours)
+                shared[common].append(hours)
                 for left in rest:
                     left[slot].remove(hours)
     return shared, [{slot: hours for slot, hours in left.items() if hours} for left in rest]
@@ -389,15 +415,18 @@ class _Builder:
 
     def _if_needed(self, slot: _Slot, printed: list[HourRange]) -> ManualNode:
         reason = "The major map lists this for students who still need it."
-        if not slot.spare:
+        if slot.required:
+            reason = "A note of the major map asks this of every student, with or without credit."
+        elif not slot.spare:
             # Three weeks in the field are a must, with or without credit.
             reason = (
                 "The major map prints this with as few as 0 hours. "
                 "It may still be required, so do not skip it."
             )
+        label = slot.label[:80] + (" or an approved alternative" if slot.approved else "")
         return ManualNode(
             id=self.node_id(f"{slot.label} if needed"),
-            label=f"{slot.label[:80]}, if needed" if slot.spare else slot.label[:80],
+            label=f"{label}, if needed" if slot.spare else label,
             hours=_sum(printed),
             min_grade=slot.grade,
             reason=f"{reason}{_see(slot)} Ask your advisor.",
@@ -430,7 +459,7 @@ class _Builder:
                 full = sum(known[c].min for c in pair if c in known)
                 if len(pair) == 2 and labs.get(code, f"{code}L") == pair[1] and full > hours.min:
                     # "BIOL 301 & BIOL 301L, 3-4 hours" leaves the lab open.
-                    options.append(_Option((code,), pair[1]))
+                    options.append(_Option((code,), pair[1], printed=True))
                 else:
                     options.append(_Option(pair))
             elif code not in attached:
@@ -439,19 +468,40 @@ class _Builder:
                 if lab in slot.courses and both and hours.min >= both:
                     options.append(_Option((code, lab)))
                 else:
-                    named = lab in slot.courses or (both and hours.min >= both)
-                    options.append(_Option((code,), lab if named else None))
+                    whole, printed = both and hours.min >= both, lab in slot.courses
+                    options.append(
+                        _Option((code,), lab if printed or whole else None, printed and not whole)
+                    )
         return options
 
     def _course(self, slot: _Slot, hours: HourRange) -> RequirementNode:
         def course(code: str) -> CourseNode:
             return CourseNode(id=self.node_id(code), course=code, label=code, min_grade=slot.grade)
 
-        def together(codes: tuple[str, ...], lab: str | None = None) -> CourseNode | AllNode:
+        def open_lab(lab: str) -> AnyNode:
+            size = self.reference.hours.get(lab) or HourRange(min=1, max=1)
+            ask = ManualNode(
+                id=self.node_id(f"{lab} open"),
+                label=f"Without {lab}",
+                hours=HourRange(min=0, max=0),
+                reason=f"The major map prints {lab} here, but its hours do not show whether "
+                "everyone takes it. Ask your advisor.",
+            )
+            return AnyNode(
+                id=self.node_id(f"{lab} if separate"),
+                label=f"{lab}, if it is separate",
+                hours=HourRange(min=0, max=size.max),
+                children=(course(lab), ask),
+            )
+
+        def together(option: _Option) -> CourseNode | AllNode:
+            codes, lab = option.courses, option.lab
             if len(codes) == 1 and not lab:
                 return course(codes[0])
-            nodes = [course(code) for code in codes]
-            if lab:
+            nodes: list[RequirementNode] = [course(code) for code in codes]
+            if lab and option.printed:
+                nodes.append(open_lab(lab))
+            elif lab:
                 nodes.append(course(lab).model_copy(update={"optional": True}))
             return AllNode(
                 id=self.node_id(f"{codes[0]} with lab"),
@@ -461,9 +511,9 @@ class _Builder:
             )
 
         options = self._options(slot, hours)
-        choices = [together(option.courses, option.lab) for option in options]
+        choices = [together(option) for option in options]
         choices.extend(
-            together(swap.courses).model_copy(update={"fallback": True})
+            together(_Option(swap.courses)).model_copy(update={"fallback": True})
             for swap in self.substitutes
             if any(option.courses[0] == swap.instead_of[0] for option in options)
             and swap.courses[0] not in slot.courses
@@ -537,6 +587,8 @@ def _reason(slot: _Slot) -> str:
 def _see(slot: _Slot) -> str:
     if not slot.notes:
         return ""
+    if slot.notes == ("",):
+        return " See its note on your own map."
     return f" See note{'s' if len(slot.notes) > 1 else ''} {' and '.join(slot.notes[:3])} there."
 
 

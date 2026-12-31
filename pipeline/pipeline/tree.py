@@ -1349,6 +1349,10 @@ class Tree:
                     n.model_copy(update={"co_satisfy": True, "hours": None}) for n in children
                 ]
         identifier = self.node_id(label)
+        if row.offers and len(children) > 1:
+            article = "an" if row.offers[0] in "aeiou" else "a"
+            name = f"Choose {article} {row.offers}"
+            children = [AnyNode(id=self.node_id(name), label=name, children=tuple(children))]
         children = self.concentrations(group, self.once(children), hours)
         children = self.settle(group, children, hours, component)
         semesters = SEMESTERS.match(row.label)

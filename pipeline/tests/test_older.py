@@ -3,12 +3,12 @@
 from dataclasses import replace
 
 import pytest
-from gamecock.domain.requirements import CourseFilter
+from gamecock.domain.requirements import AllNode, AnyNode, CourseFilter, CourseNode
 from helpers import hours, response, shape
 from test_maps import pdf_map
 
-from pipeline.crosscheck import with_emphases
-from pipeline.discover import MapLink
+from pipeline.crosscheck import concentration_maps
+from pipeline.discover import MapLink, slug
 from pipeline.maps import NoteList, ProgressGrade, Substitute
 from pipeline.matching import match_maps
 from pipeline.older import older_program
@@ -307,6 +307,14 @@ def test_the_name_of_a_slot_says_what_could_fill_it(label, expected):
     assert names == (expected and [expected])
 
 
+def test_a_course_above_another_is_not_that_course():
+    row = ["DEMO course above DEMO 2417 (242 recommended)", "3", "", "PR"]
+    slot = older(one(row)).requirements[0].children[0]
+    assert slot.label == "DEMO course above DEMO 241"
+    ((only,), courses) = slot.places.filter.ranges, slot.places.filter.courses
+    assert (only.subject, only.min_number, courses) == ("DEMO", 242, ())
+
+
 def test_hours_the_terms_leave_out_are_not_free_electives():
     rows = (["ENGL 101", "3", "C", "CC-CMW"], ["Approved Elective", "3", "", "PR"])
 
@@ -405,34 +413,54 @@ def test_a_picked_concentration_has_its_own_map_and_total():
         )
     )
     program = older_program("demo-studies-ba", link(), maps, REFERENCE)
-    assert [m.total_hours for m in with_emphases(program, maps)[1]] == [hours(6), hours(9)]
+    assert [m.total_hours for m in concentration_maps(program, maps)] == [hours(6), hours(9)]
     # A map does not change a total that the bulletin prints. It can only narrow a range.
     fixed = program.model_copy(update={"total_hours": hours(8)})
-    assert [m.total_hours for m in with_emphases(fixed, maps)[1]] == [None, None]
+    assert [m.total_hours for m in concentration_maps(fixed, maps)] == [None, None]
 
 
-def test_several_maps_for_one_option_ask_for_the_emphasis():
-    # Seen in Music, B.M., where Music Education has a map for each group of instruments.
-    def paths(*names):
-        rows = [(["DEMO 201", "3", "", "MR"], n, f"{link().url}?{i}") for i, n in enumerate(names)]
-        return tuple(one(row, title=name, url=url) for row, name, url in rows)
-
+def test_several_maps_for_one_option_give_it_none():
     options = older(
         one(["DEMO 301", "3", "", "MR"], title="Clay Teaching"),
         one(["DEMO 302", "3", "", "MR"], title="Paint", url=PAINT),
     )
-    maps = paths("Clay Teaching - Wheel", "Clay Teaching - Hand", "Paint")
-    program, own = with_emphases(options, maps)
-    choice = next(root for root in program.requirements if root.type == "any")
-    clay, paint = choice.children
-    emphasis = clay.children[-1]
-    assert (emphasis.label, emphasis.n) == ("Choose an emphasis", 1)
-    names = [child.label for child in emphasis.children]
-    assert names == ["Clay Teaching - Wheel", "Clay Teaching - Hand"]
-    assert {shape(child) for child in emphasis.children} == {"all(ask(Courses of this emphasis))"}
-    assert "emphasis" not in shape(paint)
-    ids = [(child.id,) for child in emphasis.children]
-    assert sorted(m.node_ids for m in own) == sorted([*ids, (paint.id,)])
+    maps = tuple(
+        one(["DEMO 201", "3", "", "MR"], title=name, url=f"{link().url}?{i}")
+        for i, name in enumerate(("Clay Teaching - Wheel", "Clay Teaching - Hand", "Paint"))
+    )
+    assert [m.node_ids for m in concentration_maps(options, maps)] == [("paint",)]
+
+
+def test_a_map_belongs_to_the_emphasis_its_title_names():
+    # Seen in Music, B.M.: concentration, then emphasis, then instrument.
+    def path(label, *children):
+        return AllNode(id=slug(label), label=label, children=children)
+
+    def pick(label, *children):
+        return AnyNode(id=slug(label), label=label, children=children)
+
+    def leaf(code):
+        return CourseNode(id=slug(code), label=code, course=code)
+
+    sections = pick(
+        "Choose an instrument", path("Winds", leaf("DEMO 201")), path("Strings", leaf("DEMO 202"))
+    )
+    emphasis = pick("Choose an emphasis", path("Choral", leaf("DEMO 203")), path("Band", sections))
+    clay = path("Paint Concentration", leaf("DEMO 204"))
+    teaching = path("Teaching Concentrations-Choral and Band", emphasis)
+    root = pick("Choose a concentration", teaching, clay)
+    program = older(one(["DEMO 101", "3", "", "PR"])).model_copy(update={"requirements": (root,)})
+    names = ("Teaching - Choral", "Teaching - Band (Winds)", "Teaching - Band (Strings)", "Paint")
+    maps = tuple(
+        one(["DEMO 201", "3", "", "MR"], title=name, url=f"{link().url}?{i}")
+        for i, name in enumerate(names)
+    )
+    assert {m.node_ids for m in concentration_maps(program, maps)} == {
+        ("choral",),
+        ("winds",),
+        ("strings",),
+        ("paint-concentration",),
+    }
 
 
 def test_a_note_can_list_the_courses_of_its_slots():
@@ -460,10 +488,36 @@ def test_nothing_is_assumed_for_a_core_slot_that_a_note_narrows():
     assert (noted.assume, plain.assume) == (None, plain.filter)
 
 
+def test_a_science_slot_outside_the_core_has_a_hint_too():
+    row = ["Life/Physical/Earth Science4", "3-4", "", "PR"]
+    places = older(one(row)).requirements[0].children[0].places
+    assert (places.filter.outcomes, places.assume) == (("SCI",), None)
+
+
+def test_a_note_for_everyone_makes_a_slot_without_credit_required():
+    # Seen in Marine Science, whose concentrations number the same note differently.
+    def field(mark, title, url):
+        row = [f"MSCI 460 or other preapproved field exp.{mark}", "0-4", "", "MR"]
+        own = one(["DEMO 101", "3", "", "PR"], row, title=title, url=url)
+        evidence = own.evidence.model_copy(update={"required": (mark,)})
+        return own.model_copy(update={"evidence": evidence})
+
+    both = older(field("10", "Clay", link().url), field("11", "Paint", PAINT))
+    (shared,) = both.requirements[1].children
+    assert shared.label == "MSCI 460 or an approved alternative"
+    assert "asks this of every student, with or without credit" in shared.reason
+    assert "See its note on your own map." in shared.reason
+    single = older(field("11", "", link().url)).requirements[1].children[0]
+    assert "See note 11 there." in single.reason
+
+
 def test_the_printed_lab_stays_when_the_hours_leave_it_open():
     rows = ["PHYS 201 Motion & PHYS 201L", "3-4", "C", "MR"]
     program = older_program("demo-studies-ba", link(), (one(rows),), LABS)
-    assert shape(program.requirements[0]) == "all(all(PHYS 201>=C, optional PHYS 201L>=C))"
+    # An advisor says whether a student without the lab needs it.
+    assert shape(program.requirements[0]) == (
+        "all(all(PHYS 201>=C, 1 of (PHYS 201L>=C | ask(Without PHYS 201L))))"
+    )
 
 
 def test_slots_of_different_size_share_a_list():

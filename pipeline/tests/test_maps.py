@@ -369,6 +369,21 @@ def test_a_note_is_a_list_only_when_it_says_nothing_else(body, courses, ranges):
         assert [(r.subject, r.min_number, r.max_number) for r in found.ranges] == ranges
 
 
+def test_a_lecture_and_its_lab_are_one_entry_of_a_list():
+    # Seen in Computer Science, where the slot has four hours.
+    paired = _listed_courses("ASTR 101; BIOL 101 & 101L, 110; ENVR 101 &101L, 200")
+    assert paired.bundle_companions
+    assert paired.courses[:4] == ("ASTR 101", "BIOL 101", "BIOL 101L", "BIOL 110")
+    assert not _listed_courses("BIOL 101, 110").bundle_companions
+
+
+def test_a_mark_after_a_course_number_is_not_part_of_it():
+    row = pdf_map(["Semester One"], ["Preapproved Field Experience or MSCI 4605", "0-2", "", "MR"])
+    ((item,), (found,)) = row.evidence.terms[0].items, row.evidence.rows
+    assert item.courses == ("MSCI 460",)
+    assert (found.footnotes, found.approved) == (("5",), True)
+
+
 def test_lists_keep_the_number_of_their_note():
     notes = (
         "1. See your advisor. 2. Major Electives (6 hours): DEMO 317 or DEMO 500 or higher. "
