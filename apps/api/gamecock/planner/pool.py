@@ -90,12 +90,19 @@ def least_hours(node: RequirementNode) -> int:
     return max(1, int(node.hours.min // node.places.n))
 
 
-def assumed(problem: Problem, new: Collection[str] = (), *, building: bool = False) -> None:
+def assumed(
+    problem: Problem,
+    new: Collection[str] = (),
+    *,
+    building: bool = False,
+    explained: Collection[str] = (),
+) -> None:
     """Let a grade that cannot be decided fill its place, and credit fill a slot that a source
     counts but does not explain. The student is asked to confirm both. While a plan is
     ``building``, its ``new`` courses do not fill such a slot, because each has another reason
     to be there. Afterwards a choice in the plan keeps its place from any other course,
-    and a course the student planned may fill whatever place is left."""
+    and a course the student planned may fill whatever place is left. The ``explained`` ones are
+    there for another course, so they fill a place only when the source hints that they fit."""
     ledger = problem.ledger
     for slot in problem.slots.values():
         slot.candidates.extend(slot.undecided)
@@ -109,26 +116,29 @@ def assumed(problem: Problem, new: Collection[str] = (), *, building: bool = Fal
         most = int(n.hours.max // n.places.n) if n.hours else PLACEHOLDER_HOURS
         whole = max(least_hours(n), min(PLACEHOLDER_HOURS, most)) * SCALE
         slot.assumable = max(0, slot.places - held)
-        for rid, unit in ledger.singles.items():
-            if rid in problem.reserved:
-                fits = problem.reserved[rid] == slot.key
+        paired = n.places.filter is not None and n.places.filter.bundle_companions
+        for unit in ledger.bundled if paired else ledger.singles.values():
+            planned = any(i in new for i in unit.ids)
+            if any(i in problem.reserved for i in unit.ids):
+                fits = all(problem.reserved.get(i) == slot.key for i in unit.ids)
             else:
-                r = ledger.records[rid]
+                records = [ledger.records[i] for i in unit.ids]
                 # Without a clear hint about the slot, only the student can say what fills it.
-                rule = n.places.filter if rid in new else n.places.assume
+                rule = n.places.filter if planned else n.places.assume
                 likely = (
                     rule.matches(unit.codes, hours=unit.hours / SCALE, outcomes=unit.outcomes)
                     if rule
-                    else rid in new
+                    else planned and not any(i in explained for i in unit.ids)
                 )
                 fits = (
                     unit.hours >= whole
                     and likely
-                    and not (building and rid in new)
+                    and not (building and planned)
                     and ledger.fits_level(unit, n)
-                    and (
+                    and all(
                         r.status == "in_progress"
                         or meets_minimum(r.grade or "", slot.minimum, r.origin, r.term) is not False
+                        for r in records
                     )
                 )
             if fits:
