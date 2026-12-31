@@ -7,7 +7,7 @@ Audit of 2026-12-30 and 31. The last scans covered everything up to commit `805c
 ## For the owner to decide
 
 1. **Your email address is public in the commit history.** 180 of the 199 commits carry your personal address as author and committer. To keep it out of new commits, turn on "Keep my email addresses private" on GitHub and set `git config user.email` to the noreply address shown there. Removing it from old commits means rewriting all of the history and force-pushing. That breaks existing clones and links to commits, and GitHub can keep the old commits reachable through pull requests until its support removes them. This audit did not rewrite anything.
-2. **Choose a license.** Without one, nobody may reuse the code. Recommended: MIT, with a note that it covers the code and not the catalog facts, the course and program titles, or the University's names. See [Licenses](#licenses).
+2. **Choose a license.** Without one, there is no general permission to reuse the code. GitHub's terms only let people view and fork it. Recommended: MIT, with a note that it covers the code and not the catalog facts, the course and program titles, or the University's names. See [Licenses](#licenses).
 3. **Consider asking the University.** sc.edu says its content may not be redistributed without permission. The repository holds facts and links, not pages, but whether that is enough is a legal question this audit cannot answer. "Gamecock" is also a name the University uses, so ask about the name of the app at the same time.
 4. **Protect `main`.** It has no branch protection. Require a pull request and the five CI checks, and block force pushes.
 5. **Turn on Dependabot alerts and security updates.** Security updates are off. The state of alerts could not be read with the access used here.
@@ -52,7 +52,8 @@ A pattern search cannot recognize every name. The test students were also read o
 ## Dependencies
 
 - `npm audit`: 0 known vulnerabilities.
-- `pip-audit`: 1, in Pillow 13.0.0 (CVE-2026-137940). A crafted TIFF can crash a program that does image arithmetic with `ImageMath`. No fixed version exists yet. The app gets Pillow through pdfplumber and only extracts words. Reading the demo transcript did not load Pillow at all, and each PDF is read in a separate process. **Update Pillow when a fix is out.**
+- `pip-audit`: 1 in the packages of the API and its development tools, which are those installed in a local environment without pip itself. It is in Pillow 13.0.0 (CVE-2026-137940). A crafted TIFF can crash a program that does image arithmetic with `ImageMath`. No fixed version exists yet. The app gets Pillow through pdfplumber and only extracts words. Reading the demo transcript did not load Pillow at all, and each PDF is read in a separate process. **Update Pillow when a fix is out.**
+- **The Docker images were not scanned.** They also hold pip, Python, Node and Debian packages. pip 25.3 has known advisories. The app never runs pip, but check the images with a scanner before you hand them out, and rebuild them often on a server. CI prints the Python and npm packages of each build.
 - Direct Python dependencies of the API are pinned, but the packages they bring in are not, so two builds can differ. The npm packages are locked.
 
 ## Licenses
@@ -64,10 +65,10 @@ Nothing found prevents the code from being released under MIT.
 | Python, in the API | Mostly MIT, BSD and Apache-2.0. Also MIT-CMU (Pillow), PSF-2.0 (typing-extensions) and **LGPL-3.0** (psycopg, psycopg-binary) |
 | Python, in the pipeline only | MIT |
 | Python, for development | MIT, BSD, Apache-2.0, and MPL-2.0 (hypothesis, pathspec, certifi) |
-| npm, in the web app | MIT, Apache-2.0, ISC, BSD, 0BSD. Also CC-BY-4.0 (caniuse-lite data) and **LGPL-3.0** (the optional image library that comes with Next.js) |
+| npm, in the web app | MIT, Apache-2.0, ISC, BSD, 0BSD. Also CC-BY-4.0 (caniuse-lite data). Next.js installs an optional image library under **LGPL-3.0**. The app does not use it, the build leaves it out, and CI checks that it is not in the image |
 | npm, for development | The same kinds, plus MPL-2.0 (axe and others), BlueOak, CC0 and Python-2.0 |
 
-The repository contains none of this code. The LGPL packages are used unchanged as separate libraries. Whoever hands out built Docker images passes them on, and must keep their license texts and respect the LGPL.
+The repository contains none of this code, so publishing the source passes nothing on. **Built Docker images are not ready to hand out.** They contain these packages, the LGPL database driver among them, and the web build drops the license files of the npm packages it copies. Before you publish an image, add those texts and follow the LGPL for psycopg. Running the images on your own server is not affected.
 
 ## University content
 
@@ -82,10 +83,28 @@ The [deployment guide](docs/DEPLOYMENT.md) covers passwords, HTTPS, request limi
 
 ## To repeat the scans
 
+These cover every branch and pull request ref.
+
 ```sh
 git clone --mirror https://github.com/RitvikNeerattil/gamecock-planner.git audit
 cd audit
 gitleaks git . --log-opts="--all" --redact
 git cat-file --batch-all-objects --batch-check='%(objectname) %(objecttype)' \
   | awk '$2=="blob"{print $1}' | git cat-file --batch='' | gitleaks stdin --redact
+```
+
+Personal data, with the owner's names as the extra pattern. It prints the refs it covered, then each match and where it is:
+
+```sh
+python -m tools.scan_history audit --also "first name|last name"
+```
+
+The logs of CI and the text of pull requests are not in Git. The logs were saved with `gh run view <id> --log` and the texts with `gh api`. Both were searched for email addresses, local file paths, the owner's names and the usual beginnings of tokens.
+
+Vulnerabilities, from `apps/web` and from the environment of the API:
+
+```sh
+npm audit
+python -m pip freeze --exclude-editable > installed.txt
+pip-audit -r installed.txt --no-deps --disable-pip
 ```

@@ -81,6 +81,8 @@ npm ci
 npm run dev
 ```
 
+Open http://127.0.0.1:3000. Both servers listen on your own computer only.
+
 To put it on a server, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Tests
@@ -110,7 +112,7 @@ All requirements come from official University pages: the Academic Bulletin, the
 
 - The pipeline obeys robots.txt, sends one request at a time and keeps a local cache.
 - When two official sources disagree, the audit follows the bulletin and the difference stays on the list. It is never settled silently.
-- The repository stores facts in our own structure. It does not copy bulletin text, course descriptions or PDFs.
+- The repository stores facts in our own structure. It does not copy course descriptions, PDFs or whole pages. The one exception is short: when a prerequisite could not be read as a rule, the record keeps its sentence, so that you can read it.
 
 [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) lists each source, and what we do not fetch. To rebuild a year:
 

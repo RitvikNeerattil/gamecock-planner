@@ -13,6 +13,7 @@ from gamecock.domain.grades import MinGrade
 from gamecock.domain.requirements import (
     AllNode,
     AnyNode,
+    AttestNode,
     Component,
     CountNode,
     CourseFilter,
@@ -164,26 +165,37 @@ def _replace_placed(
     if swap.hours and swap.hours != sum(hours.min if hours else 0 for hours in known):
         return None
     names = " and ".join(node.label for node in courses)
-    label, note = "Higher courses after placement", f"For students who placed out of {names}."
+    label = "Higher courses after placement"
     identifier = tree.node_id("after-placement")
     higher: RequirementNode = CountNode(
-        id=identifier, label=label, note=note, fallback=True, n=len(courses), filter=swap.instead
+        id=identifier, label=label, n=len(courses), filter=swap.instead
     )
     if swap.hours:
         higher = CreditsNode(
             id=identifier,
             label=label,
-            note=note,
-            fallback=True,
             required_hours=swap.hours,
             filter=swap.instead,
         )
+    # Only the student knows the result of the test, so the courses alone are not enough.
+    placed = AttestNode(
+        id=tree.node_id("placed-out"),
+        label=f"Placed out of {names}",
+        prompt=f"Did you place out of {names}? Then you take other {swap.subject} courses "
+        "instead. They have to be at your placement level or above.",
+    )
     choice = AnyNode(
         id=tree.node_id("placement"),
         label=names,
         children=(
             AllNode(id=tree.node_id(f"take {names}"), label=names, children=courses),
-            higher,
+            AllNode(
+                id=tree.node_id("after-placement-path"),
+                label=label,
+                note=f"For students who placed out of {names}.",
+                fallback=True,
+                children=(placed, higher),
+            ),
         ),
     )
     return tuple(

@@ -28,7 +28,7 @@ Source data retrieved through 2026-12-29.
 - 155 fully structured corequisites and 17 with unresolved clauses.
 - 289 foundational Carolina Core courses, 97 integrative program entries, and 10 Founding Documents courses.
 - 209 of 216 bulletin programs ingested (7 not yet ingested).
-- 213 cross-source differences and 163 catalog validation findings.
+- 213 cross-source differences and 161 catalog validation findings.
 
 ### Majors
 
@@ -102,7 +102,7 @@ Source data retrieved through 2026-12-29.
 | Middle Level Education, B.A. | ingested | 8 | 5 | 15 of 121 | 1 |
 | Middle Level Education, B.S. | ingested | 7 | 5 | 18 of 103 | 4 |
 | Music, B.A. | ingested | 6 | 2 | 21 of 23 | 5 |
-| Music, B.M. | ingested | 77 | 12 | 52 of 73 | 14 |
+| Music, B.M. | ingested | 74 | 12 | 83 of 105 | 14 |
 | Music Industry Studies, B.S. | ingested | 7 | 4 | 32 of 40 | 5 |
 | Neuroscience, B.S. | ingested | 10 | 1 | 23 of 31 | 4 |
 | Nursing-Generic, B.S.N. | ingested | 4 | 1 | 33 of 33 | 1 |
@@ -261,8 +261,8 @@ Source data retrieved through 2026-12-29.
 | Project Leadership and Management, Certificate | Certificates are not degree programs or minors |
 | Strategic Thinking and Communications, Certificate | Certificates are not degree programs or minors |
 
-- 43 credit total findings.
-- 118 dangling course findings.
+- 42 credit total findings.
+- 117 dangling course findings.
 - 2 prerequisite cycle findings.
 
 ## 2025-2026
@@ -334,7 +334,7 @@ Source data retrieved through 2026-12-29.
 | Languages, Literatures & Cultures, B.A. | ingested | 116 | 15 | 102 of 102 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 18 | 3 | 32 of 32 | 0 |
-| Marine Science, B.S. | ingested | 47 | 6 | 44 of 46 | 0 |
+| Marine Science, B.S. | ingested | 48 | 6 | 44 of 46 | 0 |
 | Marketing, B.S.B.A. | ingested | 15 | 3 | 24 of 24 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 15 | 1 | 19 of 19 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 14 of 14 | 0 |
@@ -443,7 +443,7 @@ Source data retrieved through 2026-12-29.
 | Languages, Literatures & Cultures, B.A. | ingested | 116 | 15 | 102 of 102 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 15 | 2 | 30 of 30 | 0 |
-| Marine Science, B.S. | ingested | 42 | 6 | 44 of 46 | 0 |
+| Marine Science, B.S. | ingested | 38 | 6 | 44 of 46 | 0 |
 | Marketing, B.S.B.A. | ingested | 15 | 3 | 23 of 23 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 15 | 1 | 19 of 19 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
@@ -547,7 +547,7 @@ Source data retrieved through 2026-12-29.
 | Languages, Literatures & Cultures, B.A. | ingested | 116 | 15 | 98 of 98 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 15 | 2 | 30 of 30 | 0 |
-| Marine Science, B.S. | ingested | 42 | 6 | 44 of 46 | 0 |
+| Marine Science, B.S. | ingested | 38 | 6 | 44 of 46 | 0 |
 | Marketing, B.S.B.A. | ingested | 15 | 3 | 23 of 23 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 16 | 1 | 11 of 11 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
@@ -650,7 +650,7 @@ Source data retrieved through 2026-12-29.
 | Languages, Literatures & Cultures, B.A. | ingested | 96 | 13 | 85 of 85 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 15 | 2 | 30 of 30 | 0 |
-| Marine Science, B.S. | ingested | 42 | 6 | 44 of 46 | 0 |
+| Marine Science, B.S. | ingested | 38 | 6 | 44 of 46 | 0 |
 | Marketing, B.S.B.A. | ingested | 9 | 1 | 22 of 22 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 16 | 1 | 11 of 11 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
@@ -753,7 +753,7 @@ Source data retrieved through 2026-12-29.
 | Languages, Literatures & Cultures, B.A. | ingested | 96 | 13 | 86 of 86 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 12 | 2 | 30 of 30 | 0 |
-| Marine Science, B.S. | ingested | 42 | 6 | 42 of 44 | 0 |
+| Marine Science, B.S. | ingested | 38 | 6 | 42 of 44 | 0 |
 | Marketing, B.S.B.A. | ingested | 8 | 1 | 22 of 22 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 16 | 1 | 10 of 10 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
@@ -852,7 +852,7 @@ Source data retrieved through 2026-12-29.
 | Journalism, B.A.J.M.C. | ingested | 16 | 2 | 17 of 17 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 12 | 2 | 30 of 30 | 0 |
-| Marine Science, B.S. | ingested | 37 | 6 | 42 of 44 | 0 |
+| Marine Science, B.S. | ingested | 38 | 6 | 42 of 44 | 0 |
 | Marketing, B.S.B.A. | ingested | 8 | 1 | 22 of 22 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 16 | 1 | 10 of 10 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
@@ -931,7 +931,7 @@ Source data retrieved through 2026-12-29.
 | Elementary Education, B.A. | ingested | 5 | 1 | 36 of 36 | 0 |
 | English, B.A. | ingested | 12 | 2 | 4 of 4 | 0 |
 | Environmental Science, B.S. | ingested | 8 | 1 | 33 of 37 | 0 |
-| Environmental Studies, B.A. | ingested | 9 | 1 | 25 of 28 | 0 |
+| Environmental Studies, B.A. | ingested | 10 | 1 | 25 of 28 | 0 |
 | Exercise Science, B.S. | ingested | 6 | 1 | 31 of 34 | 0 |
 | Experimental Psychology, B.A. | ingested | 14 | 1 | 6 of 6 | 0 |
 | Experimental Psychology, B.S. | ingested | 14 | 1 | 13 of 13 | 0 |
@@ -950,7 +950,7 @@ Source data retrieved through 2026-12-29.
 | Journalism, B.A.J.M.C. | ingested | 14 | 1 | 17 of 17 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 12 | 2 | 30 of 30 | 0 |
-| Marine Science, B.S. | ingested | 34 | 6 | 45 of 47 | 0 |
+| Marine Science, B.S. | ingested | 35 | 6 | 45 of 47 | 0 |
 | Marketing, B.S.B.A. | ingested | 8 | 1 | 22 of 22 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 16 | 1 | 10 of 10 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |

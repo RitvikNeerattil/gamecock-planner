@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Container, Iterable, Mapping, Sequence
+from collections.abc import Container, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from io import BytesIO
+from itertools import pairwise
 
 import pdfplumber
 from bs4 import Tag
@@ -114,6 +115,9 @@ class MapRow(Model):
     together: tuple[tuple[CourseCode, ...], ...] = Field(
         default=(), description="Courses the slot asks for at once, such as a lecture and its lab."
     )
+    approved: bool = Field(
+        default=False, description="The slot also takes something that the college approves."
+    )
 
 
 class MapSummary(Model):
@@ -163,6 +167,9 @@ class MapEvidence(Model):
     substitutes: tuple[Substitute, ...] = ()
     progress_grades: tuple[ProgressGrade, ...] = ()
     lists: tuple[NoteList, ...] = ()
+    required: tuple[str, ...] = Field(
+        default=(), description="Marks of the notes that ask something of every student."
+    )
 
 
 def _label(raw: str, codes: tuple[str, ...]) -> str:
@@ -206,7 +213,14 @@ def _footnotes(tag: Tag) -> tuple[str, ...]:
     return tuple(dict.fromkeys(text(note) for note in tag.select("sup") if text(note).isdigit()))
 
 
+# "MATH course above MATH 241" asks for a later course, not for MATH 241.
+OVER = re.compile(r"\bcourse (?:above|beyond) [A-Z]{4} (\d{3})\b")
+
+
 def _map_codes(raw: str) -> tuple[str, ...]:
+    if OVER.search(raw):
+        return ()
+
     def add_subject(match: re.Match[str]) -> str:
         prefix = list(COURSE.finditer(raw[: match.start()]))
         return f"or {prefix[-1][0][:4]} {match[1]}" if prefix else match[0]
@@ -366,7 +380,9 @@ def _plans(table: Sequence[Sequence[str]]) -> bool:
 
 
 # A mark after a word, as in "Elective5" or "Principles of Chemistry I4".
-_MARKS = re.compile(r"(?<=[A-Za-z.)])(\d{1,2})(?=$|[\s,&/)])")
+_MARKS = re.compile(r"(?:(?<=[A-Za-z.)])|(?<=\b[A-Z]{4} \d{3}))(\d{1,2})(?=$|[\s,&/)])")
+_CODE_MARK = re.compile(r"\b([A-Z]{4} \d{3})\d{1,2}(?=$|[\s,&/)])")
+_APPROVED = re.compile(r"\bpre-?approved\b", re.I)
 
 
 _NOT_A_PART = re.compile(
@@ -406,7 +422,8 @@ _BETWEEN = re.compile(r"(?:\s*(?:[,;&]|\band\b|\bor\b)\s*)+")
 
 
 def _listed_courses(body: str) -> CourseFilter | None:
-    """``CSCE 317 or any CSCE course 500 or higher``. None when anything else is said."""
+    """``CSCE 317 or any CSCE course 500 or higher``. None when anything else is said.
+    In a list with ``BIOL 101 & 101L``, a lecture and its lab count as one entry."""
     body = re.sub(r"\s*\((or \d{3}[A-Z]?)\)", r" \1", body.strip(" ."))
     courses: list[str] = []
     ranges: list[SubjectRange] = []
@@ -427,16 +444,25 @@ def _listed_courses(body: str) -> CourseFilter | None:
             courses.append(f"{subject} {entry['first']}{entry['suffix'] or ''}")
         at = entry.end()
         if at == len(body):
-            return CourseFilter(courses=tuple(dict.fromkeys(courses)), ranges=tuple(ranges))
+            pairs = any(after == f"{before}L" for before, after in pairwise(courses))
+            return CourseFilter(
+                courses=tuple(dict.fromkeys(courses)),
+                ranges=tuple(ranges),
+                bundle_companions=pairs,
+            )
         if (gap := _BETWEEN.match(body, at)) is None:
             return None
         at = gap.end()
     return None
 
 
-def _note_lists(notes: str) -> tuple[NoteList, ...]:
-    """Notes that hold a list of courses and nothing else. A note with a condition, such as
-    "only one of LING 300 and LING 301", stays with an advisor."""
+_EVERYONE = re.compile(
+    r"(?:all|every|each) (?:[\w&]+ ){0,4}?(?:majors?|students?) (?:are|is|must)\b", re.I
+)
+
+
+def _numbered(notes: str) -> Iterator[tuple[str, str]]:
+    """The notes under a map with their marks."""
     marks: list[re.Match[str]] = []
     # Notes count up from 1, which tells them from other numbers in the text.
     while found := re.compile(rf"(?:^|\s)({len(marks) + 1})\. (?=[A-Z])").search(
@@ -444,13 +470,18 @@ def _note_lists(notes: str) -> tuple[NoteList, ...]:
     ):
         marks.append(found)
     ends = [*(mark.start() for mark in marks[1:]), len(notes)]
-    lists: list[NoteList] = []
     for mark, end in zip(marks, ends, strict=False):
-        note = notes[mark.end() : end].partition("Program Notes")[0].strip()
-        body = _LIST.fullmatch(note)
-        if body and (courses := _listed_courses(body[1])):
-            lists.append(NoteList(mark=mark[1], filter=courses))
-    return tuple(lists)
+        yield mark[1], notes[mark.end() : end].partition("Program Notes")[0].strip()
+
+
+def _note_lists(notes: str) -> tuple[NoteList, ...]:
+    """Notes that hold a list of courses and nothing else. A note with a condition, such as
+    "only one of LING 300 and LING 301", stays with an advisor."""
+    return tuple(
+        NoteList(mark=mark, filter=courses)
+        for mark, note in _numbered(notes)
+        if (body := _LIST.fullmatch(note)) and (courses := _listed_courses(body[1]))
+    )
 
 
 def parse_map_tables(
@@ -503,11 +534,12 @@ def parse_map_tables(
                     raise ValueError(f"Unreadable major map row in term {current}: {source.url}")
                 continue
             requirements = requirement_codes(found.codes)
+            name = _CODE_MARK.sub(r"\1", found.name)
             terms[current].append(
                 _item(
-                    found.name,
+                    name,
                     found.hours,
-                    _map_codes(found.name),
+                    _map_codes(name),
                     requirements=" ".join(requirements),
                     grade=found.grade,
                     notes=found.notes,
@@ -520,8 +552,9 @@ def parse_map_tables(
                     item=len(terms[current]),
                     requirement_codes=requirements,
                     program_gpa=found.program_gpa,
-                    suggested=_is_suggested(found.name),
-                    together=_together(found.name),
+                    suggested=_is_suggested(name),
+                    together=_together(name),
+                    approved=_APPROVED.search(name) is not None,
                     footnotes=tuple(_MARKS.findall(found.name)),
                 )
             )
@@ -565,6 +598,7 @@ def parse_pdf_map(response: Response, *, year: str) -> MapEvidence:
                 "mentioned": others,
                 "substitutes": _substitutes(notes),
                 "lists": _note_lists(notes),
+                "required": tuple(mark for mark, note in _numbered(notes) if _EVERYONE.match(note)),
                 "progress_grades": tuple(
                     ProgressGrade.model_validate({"course": code, "grade": grade})
                     for grade, code in grades

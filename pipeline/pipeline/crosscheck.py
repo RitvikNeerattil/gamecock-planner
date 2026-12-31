@@ -6,7 +6,6 @@ import re
 from collections import defaultdict
 from collections.abc import Callable, Collection, Iterable, Iterator, Mapping
 from hashlib import sha256
-from itertools import count
 from typing import Literal
 
 from gamecock.domain.base import HourRange
@@ -27,13 +26,11 @@ from gamecock.domain.requirements import (
     CourseFilter,
     CourseNode,
     CreditsNode,
-    ManualNode,
     RequirementNode,
     iter_nodes,
     referenced_courses,
 )
 
-from pipeline.discover import slug
 from pipeline.maps import MapEvidence, NamedMap, planned_season, with_labs
 from pipeline.matching import pair_titles, title_words
 from pipeline.programs import ProgramEvidence
@@ -225,7 +222,56 @@ def map_paths(program: Program, maps: tuple[NamedMap, ...]) -> list[dict[str, st
         labels = tuple(child.label for child in choice.children)
         for path, index in pair_titles(program.title, labels, titles):
             taken[index][choice.id] = choice.children[path].id
+        for index, title in enumerate(titles):
+            if inner := _emphasis(program, choice, title):
+                taken[index] = inner
     return taken
+
+
+def _emphasis(program: Program, choice: AnyNode, title: str) -> dict[str, str]:
+    """The options inside options that a title names. "Music Education - Instrumental (Winds)"
+    is a concentration, an emphasis in it and an instrument in that. Empty when it names none,
+    or when the words of the title fit two of them."""
+    wanted = title_words(title, program.title)
+
+    def paths(node: RequirementNode, taken: dict[str, str]) -> Iterator[dict[str, str]]:
+        if isinstance(node, AnyNode) and node.n == 1:
+            for child in node.children:
+                words = title_words(child.label, program.title)
+                if isinstance(child, AllNode) and words and words <= wanted:
+                    inner = {**taken, node.id: child.id}
+                    yield inner
+                    yield from paths(child, inner)
+        elif isinstance(node, AllNode | AnyNode):
+            for child in node.children:
+                yield from paths(child, taken)
+
+    found = [
+        {choice.id: option.id, **path}
+        for option in choice.children
+        if (words := title_words(option.label, program.title)) & wanted
+        for path in paths(option, {})
+        if wanted <= words | title_words(_names(option, path), program.title)
+    ]
+    longest = max(map(len, found), default=0)
+    best = [path for path in found if len(path) == longest]
+    return best[0] if len(best) == 1 else {}
+
+
+def _innermost(program: Program, options: Collection[str]) -> tuple[str, ...]:
+    """The options without those that hold another one. Picking that one picks them too."""
+    holders = {
+        node.id
+        for root in program.requirements
+        for node in iter_nodes(root)
+        if node.id in options
+        and any(inner.id in options for inner in iter_nodes(node) if inner is not node)
+    }
+    return tuple(option for option in options if option not in holders)
+
+
+def _names(node: RequirementNode, path: dict[str, str]) -> str:
+    return " ".join(inner.label for inner in iter_nodes(node) if inner.id in path.values())
 
 
 def _maps_by_option(
@@ -237,7 +283,7 @@ def _maps_by_option(
         if not entry.title:
             continue
         if path:
-            found[tuple(path.values())].append(entry)
+            found[_innermost(program, path.values())].append(entry)
             continue
         for choice in _concentrations(program):
             labels = tuple(child.label for child in choice.children)
@@ -256,54 +302,11 @@ def _maps_by_option(
     return found
 
 
-def with_emphases(
+def concentration_maps(
     program: Program, maps: tuple[NamedMap, ...]
-) -> tuple[Program, tuple[ConcentrationMap, ...]]:
-    """The program with a map for each option. When several maps fit one, such as the
-    instruments of Music Education, the student also has to say which of them to follow."""
-    ids = {node.id for root in program.requirements for node in iter_nodes(root)}
-    emphases: dict[str, AnyNode] = {}
-    own: dict[tuple[str, ...], NamedMap] = {}
-
-    def fresh(label: str) -> str:
-        name = slug(label)
-        free = next(n for i in count(1) if (n := name if i == 1 else f"{name}.{i}") not in ids)
-        ids.add(free)
-        return free
-
-    for nodes, entries in _maps_by_option(program, maps).items():
-        if len(entries) == 1:
-            own[nodes] = entries[0]
-        elif len(nodes) == 1:
-            paths = []
-            for entry in entries:
-                rule = ManualNode(
-                    id=fresh(f"{entry.title} rules"),
-                    label="Courses of this emphasis",
-                    hours=HourRange(min=0, max=0),
-                    source_ids=(entry.evidence.source.id,),
-                    reason="This emphasis has a major map of its own. The bulletin does not say "
-                    "which of the courses here belong to it. Ask your advisor.",
-                )
-                path = AllNode(id=fresh(entry.title), label=entry.title, children=(rule,))
-                paths.append(path)
-                own[path.id,] = entry
-            emphases[nodes[0]] = AnyNode(
-                id=fresh("choose-an-emphasis"), label="Choose an emphasis", children=tuple(paths)
-            )
-
-    def read(node: RequirementNode) -> RequirementNode:
-        if not isinstance(node, AllNode | AnyNode):
-            return node
-        children = tuple(map(read, node.children))
-        if isinstance(node, AllNode) and node.id in emphases:
-            children = (*children, emphases[node.id])
-        return node.model_copy(update={"children": children})
-
-    if emphases:
-        program = program.model_copy(
-            update={"requirements": tuple(map(read, program.requirements))}
-        )
+) -> tuple[ConcentrationMap, ...]:
+    """The map of each option. Several maps that fit one option are left out, since nothing
+    tells which of them a student follows."""
     published = program.total_hours
 
     def total(entry: NamedMap) -> HourRange | None:
@@ -312,9 +315,12 @@ def with_emphases(
         inside = printed and published.min <= printed.min <= printed.max <= published.max
         return printed if inside and printed != published else None
 
-    return program, tuple(
-        ConcentrationMap(node_ids=nodes, terms=entry.evidence.terms, total_hours=total(entry))
-        for nodes, entry in own.items()
+    return tuple(
+        ConcentrationMap(
+            node_ids=nodes, terms=entries[0].evidence.terms, total_hours=total(entries[0])
+        )
+        for nodes, entries in _maps_by_option(program, maps).items()
+        if len(entries) == 1
     )
 
 

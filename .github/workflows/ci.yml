@@ -137,6 +137,12 @@ jobs:
           grep -q 'Gamecock Planner' <<< "$home"
           curl --fail --silent --show-error http://localhost:8000/healthz | jq -e '. == {"status":"ok","database":"ok"}'
           curl --fail --silent --show-error http://localhost:3000/api/v1/meta | jq -e '.catalog_years | type == "array"'
+      - name: List the packages in the images
+        run: |
+          docker compose exec -T api python -c "from importlib.metadata import distributions as d; print(*sorted({f'{x.name}=={x.version}' for x in d()}), sep='\n')"
+          docker compose exec -T web sh -c 'ls -d node_modules/* node_modules/@*/*'
+          # The image library is LGPL and the app does not use it.
+          docker compose exec -T web sh -c '! ls -d node_modules/sharp node_modules/@img 2>/dev/null'
       - run: python -m tools.transcripts.smoke
       - run: npm ci
         working-directory: apps/web

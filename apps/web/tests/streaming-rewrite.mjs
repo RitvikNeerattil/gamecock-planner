@@ -74,6 +74,19 @@ try {
     method: "POST",
     size: prefix.length + suffix.length,
   });
+
+  // curl asks before it sends a large body.
+  const asking = request(`${webOrigin}/api/test-expect`, {
+    method: "POST",
+    headers: { "Content-Length": suffix.length, Expect: "100-continue" },
+  });
+  asking.once("continue", () => asking.end(suffix));
+  asking.flushHeaders();
+  const [answer] = await once(asking, "response", { signal: AbortSignal.timeout(5000) });
+  let received = "";
+  for await (const chunk of answer) received += chunk;
+  assert.equal(answer.statusCode, 200, received);
+  assert.equal(JSON.parse(received).size, suffix.length);
 } finally {
   send?.destroy();
   web.kill();

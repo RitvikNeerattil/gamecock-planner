@@ -30,6 +30,8 @@ async function forward(
 
     const headers = endToEndHeaders(request.headers);
     headers.delete("host");
+    // The web server has already answered it, and fetch refuses to send it.
+    headers.delete("expect");
     headers.set("accept-encoding", "identity");
 
     // Hand the request stream directly to Node fetch without reading or spooling it.

@@ -528,15 +528,77 @@ class TestPlacement:
     def test_credits_are_replaced_together(self):
         major = self.major("RUSS 201 | 3\nRUSS 202 | 3\nRUSS 280 | 3", self.CREDITS)
         assert shape(major) == (
-            "all(1 of (all(RUSS 201, RUSS 202) | 6h of [RUSS 300-599]), RUSS 280)"
+            "all(1 of (all(RUSS 201, RUSS 202) | "
+            "all(ask(Placed out of RUSS 201 and RUSS 202), 6h of [RUSS 300-599])), RUSS 280)"
         )
         assert [n.fallback for n in major.children[0].children] == [False, True]
-        assert "placed out of RUSS 201 and RUSS 202" in major.children[0].children[1].note
+        instead = major.children[0].children[1]
+        assert "placed out of RUSS 201 and RUSS 202" in instead.note
+        # Higher courses alone do not show that the student placed out.
+        assert instead.children[0].type == "attest"
 
     def test_a_course_is_replaced_by_a_higher_one(self):
         major = self.major("RUSS 201 | 3\nRUSS 280 | 3", self.COURSE)
-        assert shape(major) == "all(RUSS 201, 1 of (all(RUSS 280) | 1 of [RUSS 281-999]))"
+        assert shape(major) == (
+            "all(RUSS 201, 1 of (all(RUSS 280) | "
+            "all(ask(Placed out of RUSS 280), 1 of [RUSS 281-999])))"
+        )
+        assert (
+            "at your placement level or above" in major.children[1].children[1].children[0].prompt
+        )
 
     @pytest.mark.parametrize("rows", ["MATH 141 | 3", "RUSS 201 | 3\nRUSS 280 | 3"])
     def test_a_rule_that_does_not_fit_the_courses_stays_with_the_advisor(self, rows):
         assert shape(self.major(rows, self.CREDITS)).endswith("ask(Course substitution))")
+
+
+class TestNamedParts:
+    """A heading that names its parts, which follow it at the same level."""
+
+    ROWS = """
+        ## Major Requirements
+        # Teaching Concentration (12 hours)
+        > Shared Courses (3 hours): |
+        > MATH 141
+        > Emphasis (9 hours, select either Choral or Instrumental): |
+        > Choral: |
+        > MATH 142
+        > Second Instrument (3 hours): |
+        > Students must complete the lessons of one area from either Voice First or Keys First. |
+        > Voice First: |
+        > MATH 241
+        > Keys First: |
+        > MATH 300
+        > Ensembles (3 hours): |
+        > MATH 344
+        > Instrumental: |
+        > MATH 300
+        > Instrument (select one from Winds, Strings, or Drums): |
+        > Winds: |
+        > MATH 142
+        > Strings: |
+        > MATH 241
+        > Drums: |
+        > MATH 344
+    """
+
+    def test_every_part_keeps_its_own_courses(self):
+        teaching = parse(self.ROWS).requirements[0].children[0]
+        shared, emphasis = teaching.children
+        assert shape(shared) == "all(MATH 141)"
+        (choice,) = emphasis.children
+        choral, instrumental = choice.children
+        assert choice.label == "Choose an emphasis"
+        assert shape(choral) == (
+            "all(MATH 142, all(all(1 of (all(MATH 241) | all(MATH 300)))), all(MATH 344))"
+        )
+        # The hours of the choice are those of each part, so the shorter one shows a gap.
+        assert shape(instrumental) == (
+            "all(MATH 300, all(1 of (all(MATH 142) | all(MATH 241) | all(MATH 344))), "
+            "ask(Hours not listed))"
+        )
+        assert instrumental.children[1].children[0].label == "Choose an instrument"
+
+    def test_a_part_that_does_not_follow_leaves_the_page_as_it_is(self):
+        flat = self.ROWS.replace("Instrumental: |", "Something else: |")
+        assert "Choose an emphasis" not in str(parse(flat).requirements)

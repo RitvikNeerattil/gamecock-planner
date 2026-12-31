@@ -1,10 +1,10 @@
 # Deployment guide
 
-The supported setup is one server that runs the Compose stack behind a reverse proxy with HTTPS. CI builds and tests this stack from a clean clone on every pull request. The proxy examples below have not been run by us, so go through [the checks](#check-it) before you share the address.
+The supported setup is one server that runs the Compose stack behind a reverse proxy with HTTPS. CI builds and tests this stack from a clean clone on every pull request. The proxy examples below were tried on one computer, not on a public server with a real certificate, so go through [the checks](#check-it) before you share the address.
 
 ## What you need
 
-- A Linux server with Docker and the Compose plugin, and a domain name that points to it.
+- A Linux server with Docker Engine 28 or later and the Compose plugin, and a domain name that points to it. Before version 28, other computers on the same local network could reach ports that are published on `127.0.0.1`.
 - Memory: the API process took 136 MB at start and 496 MB with all eight catalog years loaded, measured on Windows. Transcript parsing, the solver, Postgres and Next.js come on top. We suggest 2 GB.
 - Processors: each audit or plan uses one while it runs. Most plans take a few seconds. We suggest at least two.
 
@@ -24,7 +24,7 @@ Edit `.env`. Git ignores this file, and it must stay out of the repository.
 | `FORWARDED_HOPS` | `1` behind the proxy below. See the warning there. |
 | `SOLVERS` | How many audits and plans may run at once. Empty means one for each processor. Leave one processor free on a small server. |
 | `CORS_ORIGINS` | Leave empty. The browser only talks to the web app, on the same address. |
-| `WEB_PORT`, `API_PORT` | Change them only when 3000 or 8000 is taken. |
+| `WEB_PORT`, `API_PORT` | Change them only when 3000 or 8000 is taken. If you change `WEB_PORT`, put the same number in place of 3000 in the proxy file below. If you change `API_PORT`, use it in place of 8000 in the checks. |
 
 Both ports listen on `127.0.0.1` only, and the database publishes none. Keep it that way: only the proxy should be reachable from outside.
 
@@ -37,6 +37,8 @@ docker compose up --build --detach --wait
 The database is filled from the catalog in the repository before the API starts.
 
 ## 3. HTTPS
+
+Both examples forward to port 3000. **Use your own `WEB_PORT` there if you changed it.** Otherwise transcripts go to whatever else listens on 3000.
 
 ### Caddy
 
@@ -53,6 +55,14 @@ By default Caddy replaces any `X-Forwarded-For` that a visitor sends with the vi
 
 ### nginx
 
+nginx needs a certificate before it accepts this file. With certbot and its nginx plugin:
+
+```sh
+sudo certbot certonly --nginx -d planner.example.org --deploy-hook "systemctl reload nginx"
+```
+
+Then add the file, with your own domain name in all four places, and run `sudo nginx -t` before you reload nginx.
+
 ```nginx
 server {
     listen 80;
@@ -64,7 +74,8 @@ server {
 server {
     listen 443 ssl;
     server_name planner.example.org;
-    # ssl_certificate and ssl_certificate_key
+    ssl_certificate /etc/letsencrypt/live/planner.example.org/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/planner.example.org/privkey.pem;
 
     access_log off;
     add_header Strict-Transport-Security "max-age=31536000" always;
@@ -91,7 +102,7 @@ The API limits how many requests one address may send. `FORWARDED_HOPS` says how
 
 - `0`, the default, ignores the header. Behind a proxy all visitors then share one allowance, and a busy day locks everyone out.
 - `1` is right behind one proxy that writes the header itself. Without such a proxy, any visitor can invent an address and avoid the limit.
-- With a service such as a CDN in front of the proxy there are two, and both have to write the header.
+- The examples do not cover a CDN in front of the proxy. The nginx example would then write the address of the CDN, and `2` would trust an entry that nobody checked. The proxy first has to accept the header from the CDN's own addresses only: `trusted_proxies` in Caddy, `set_real_ip_from` in nginx. Work out the value from what then arrives, and run check 6 again.
 
 ## Check it
 
@@ -101,8 +112,21 @@ Use `demo/invented-transcript.pdf`, never a real transcript.
 2. The site opens over HTTPS, and `http://` redirects to it.
 3. Ports 3000, 8000 and 5432 do not answer from another computer.
 4. Upload a transcript, run an audit and build a plan.
-5. No upload is left on disk, and the proxy writes no request bodies. With nginx, look in its `client_body_temp` folder during an upload.
-6. Send more than 120 audits within a minute from one computer. It gets "too many requests", and a second computer on another network does not.
+5. No upload is written to disk. The demo file is too small to show this, because nginx keeps small uploads in memory. Send 8 MB of invented data slowly, and look into the proxy's folder for temporary files while it runs, for nginx on Debian `/var/lib/nginx/body`. The folder must stay empty. The answer is an error, because this is not a real PDF.
+
+   ```sh
+   { cat demo/invented-transcript.pdf; head -c 8000000 /dev/zero; } > /tmp/large.pdf
+   curl --limit-rate 500k -F "file=@/tmp/large.pdf;type=application/pdf" https://planner.example.org/api/v1/transcripts/parse
+   ```
+
+6. The request limit counts each visitor alone. Each address may send 120 audits at once, and the allowance refills evenly over a minute, so only a burst reaches the limit. From one computer:
+
+   ```sh
+   seq 200 | xargs -P 20 -I{} curl -s -o /dev/null -w '%{http_code}\n' -X POST \
+     -H 'Content-Type: application/json' -d '{}' https://planner.example.org/api/v1/audit | sort | uniq -c
+   ```
+
+   About 120 answers are `422`, because the request is empty, and the rest are `429`. Right after that, the same command with `seq 1` on a second computer in another network must answer `422`. If it answers `429`, all visitors share one allowance: check `FORWARDED_HOPS`.
 
 ## Updates
 
@@ -124,4 +148,4 @@ A platform that runs containers works too, as long as:
 
 ## Before you announce it
 
-The University's website says its content may not be redistributed without permission. The app stores facts and links, not text, but consider asking the University first. [PUBLIC_RELEASE_CHECKLIST.md](../PUBLIC_RELEASE_CHECKLIST.md) covers this and the choice of a license.
+The University's website says its content may not be redistributed without permission. The app stores facts and links, and only short excerpts of text, but consider asking the University first. [PUBLIC_RELEASE_CHECKLIST.md](../PUBLIC_RELEASE_CHECKLIST.md) covers this and the choice of a license.

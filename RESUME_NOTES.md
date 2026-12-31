@@ -38,7 +38,7 @@ Gamecock Planner is a web app for undergraduates at the University of South Caro
 | Plans | 830 of 838 programs across 8 years. The other 8 are Geological Sciences in each year, which needs a summer term | A new student in each program with default settings, which leave out summers, 2026-12-30 |
 | Plan time, 2026-2027 | median 4.0 s, 90th percentile 7.0 s, slowest 21.1 s | 209 programs on the computer below, several at once |
 | Transcript parsing | 200 of 200 invented transcripts and 1,142 of 1,142 course records read exactly | `python -m tools.transcripts.measure -n 200 --workers 2`, 2026-12-30 |
-| Transcript time | median 2.9 s, 95th percentile 4.3 s | The same run, with one new process for each PDF. An earlier run on the same computer, with 8 at once, took 0.5 s and 0.6 s |
+| Transcript time | median 2.9 s, 95th percentile 4.3 s | The same run, with one new process for each PDF. The run in PR 4 on the same computer, with 8 at once, took 0.549 s and 0.679 s |
 
 The computer: Windows 11, Python 3.14.3, 20 logical processors.
 
