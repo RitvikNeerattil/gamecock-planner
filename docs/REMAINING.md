@@ -30,4 +30,5 @@ No program is `verified`. That needs a person to read each rule against two sour
 ## Other work
 
 - M8 is written and waits for a review: README with screenshots, [DEPLOYMENT.md](DEPLOYMENT.md), [ACCESSIBILITY.md](ACCESSIBILITY.md), RESUME_NOTES.md, and a fix for the focus in the graph drawing. Not done: a check with a real screen reader, and a run of the proxy examples on a real server.
-- M9: the full release audit and PUBLIC_RELEASE_CHECKLIST.md with a licence recommendation. The repository is already public at the owner's request, so this audit is overdue.
+- M9 is written and waits for a review: [PUBLIC_RELEASE_CHECKLIST.md](../PUBLIC_RELEASE_CHECKLIST.md). It found no secrets and no student data. It leaves six decisions to the owner, among them the license and the owner's email address in the commit history.
+- Pillow has a known vulnerability without a fix (CVE-2026-137940). The app does not use the affected part. Update it when a fix is out.

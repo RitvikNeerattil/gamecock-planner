@@ -53,7 +53,7 @@ sc.edu states that site content is copyrighted and may not be copied or redistri
 - The repo stores **facts in our own structure** (course codes, credit hours, which courses satisfy which rule). It does not store PDFs, HTML, course descriptions or page prose.
 - Course descriptions are linked, never reproduced.
 - A short prerequisite phrase is kept only where the parser could not fully structure it, so a reader can see what was not understood.
-- `PUBLIC_RELEASE_CHECKLIST.md` will carry a reminder to consider asking the University for permission. The repo has been public since 2026-12-29, at the owner's request.
+- [PUBLIC_RELEASE_CHECKLIST.md](../PUBLIC_RELEASE_CHECKLIST.md) reminds the owner to consider asking the University for permission. The repo has been public since 2026-12-29, at the owner's request.
 
 ## Trust levels
 

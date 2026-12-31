@@ -124,4 +124,4 @@ A platform that runs containers works too, as long as:
 
 ## Before you announce it
 
-The University's website says its content may not be redistributed without permission. The app stores facts and links, not text, but consider asking the University first. `PUBLIC_RELEASE_CHECKLIST.md` will cover this and the choice of a license.
+The University's website says its content may not be redistributed without permission. The app stores facts and links, not text, but consider asking the University first. [PUBLIC_RELEASE_CHECKLIST.md](../PUBLIC_RELEASE_CHECKLIST.md) covers this and the choice of a license.
