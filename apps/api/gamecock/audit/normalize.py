@@ -164,7 +164,28 @@ def select_programs(request: AuditRequest, available: Iterable[Program]) -> tupl
     if len({r.id for r in request.records}) != len(request.records):
         raise AuditInputError("Each transcript record needs a unique ID.")
     picked = frozenset(request.choices)
-    return tuple(_with_picks(_with_own_map(p, picked), picked) for p in programs)
+    return tuple(_with_choices(p, _implied(p, picked)) for p in programs)
+
+
+def _implied(program: Program, choices: frozenset[str]) -> frozenset[str]:
+    """The choices of a program with the options around them. An instrument is picked together
+    with the emphasis and the concentration that it belongs to."""
+    found = set(choices)
+
+    def read(node: RequirementNode) -> bool:
+        key = f"{program.id}/{node.id}"
+        inside = [read(c) for c in node.children] if isinstance(node, AllNode | AnyNode) else []
+        if any(inside):
+            found.add(key)
+        return key in found
+
+    for root in program.requirements:
+        read(root)
+    return frozenset(found)
+
+
+def _with_choices(program: Program, choices: frozenset[str]) -> Program:
+    return _with_picks(_with_own_map(program, choices), choices)
 
 
 def _with_picks(program: Program, choices: frozenset[str]) -> Program:

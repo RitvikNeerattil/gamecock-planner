@@ -153,7 +153,7 @@ class _Review:
             if key not in problem.slots or not may_choose(problem.slots[key].node):
                 raise PlanInputError("A planned choice does not belong to these programs.")
         certain = {(k, u) for k, s in problem.slots.items() for u in s.candidates}
-        explained = {self.ids[i] for i in self.planned if any(self._needed_by_others(i))}
+        explained = {self.ids[i] for i in self.planned if self._relied_on(i)}
         assumed(problem, {self.ids[i] for i in self.planned}, explained=explained)
         unsure = {(k, u) for k, s in problem.slots.items() for u in s.candidates} - certain
         self.problem = problem
@@ -266,6 +266,24 @@ class _Review:
                     self.open.append(f"{code}: confirm the {kind} ({parts}).")
                 worst = max(worst, status, key=order.index)
         return worst
+
+    def _relied_on(self, i: int) -> bool:
+        """Whether another planned course could not be taken without this one."""
+        rest = [r for j, r in self.planned.items() if j != i]
+        records = [*self.base.records.values(), *rest]
+        for other in rest:
+            for c in self.index.equivalents(other.code):
+                before = None if other.code in self.conflicts else c.prerequisites
+                for expr, coreq in ((before, False), (c.corequisites, True)):
+                    if expr is None:
+                        continue
+                    with_it, without = (
+                        evaluate(expr, found, other.term or "", index=self.index, corequisite=coreq)
+                        for found in ([*records, self.planned[i]], records)
+                    )
+                    if with_it != without:
+                        return True
+        return False
 
     def _needed_by_others(self, i: int) -> Iterator[PrereqCourse | PrereqRange]:
         """The conditions of other planned courses that this one can meet."""

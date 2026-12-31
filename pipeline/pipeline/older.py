@@ -36,6 +36,7 @@ from ortools.sat.python import cp_model
 from pipeline.discover import MapLink, slug
 from pipeline.maps import OVER, MapRow, NamedMap, Substitute
 from pipeline.phrases import Reference
+from pipeline.slots import CORE, hint
 
 _ONE_COURSE = 4
 _ORDER: tuple[Component, ...] = ("carolina_core", "college", "program", "major")
@@ -45,8 +46,6 @@ _TITLES: dict[Component, str] = {
     "program": "Program Requirements",
     "major": "Major Requirements",
 }
-_CORE = re.compile(r"carolina core|\bcc\b", re.I)
-_UPPER = 300
 _ELECTIVE = re.compile(r"(?:approved |free |general |unrestricted )?electives?", re.I)
 # "Carolina Core AIU Requirement", but not "Foreign Language or other Carolina Core Requirement".
 _AREA = re.compile(r"(?:carolina core|cc)[ -]+[A-Z]{3}(?: (?:requirement|course))?\d*", re.I)
@@ -136,77 +135,22 @@ def _label(printed: str) -> str:
     return text.strip(" :-") or printed
 
 
-_OPEN = re.compile(
-    r"cognate|minor\b|second major|directed coursework|of your choice|advising option"
-    r"|(?:^|approved |program )electives?\b|\bor electives?\b",
-    re.I,
-)
-_SCIENCE = re.compile(r"\b(?:life|physical|earth|laboratory) science", re.I)
-_LISTED = {
-    "courses-acceptable-social-science": r"social science|behavioral science",
-    "courses-acceptable-fine-arts-humanities": r"humanities|fine arts",
-}
-
-
 def _places(slot: _Slot, n: int, reference: Reference) -> Places:
-    """Room for ``n`` courses, with what could fill it as far as the map tells. A plan may
-    assume that credit fills a slot only when the kind of course is beyond doubt."""
-    label, sure = slot.label, True
-    fillers = slot.listed or _fillers(slot, reference)
-    assume = fillers
-    if slot.listed or slot.courses or _OPEN.search(label) or _CORE.search(label):
-        pass
-    elif fillers and fillers.ranges and all(r.subject for r in fillers.ranges):
-        # "CSCE Major Elective" is not for the first courses of the subject.
-        if slot.component == "major" or re.search(r"\belectives?\b", label, re.I):
-            upper = tuple(
-                r.model_copy(update={"min_number": max(r.min_number, _UPPER)})
-                for r in fillers.ranges
-            )
-            assume = CourseFilter(ranges=upper)
-    elif slot.component == "carolina_core" or _SCIENCE.search(label):
-        # "Life/Physical/Earth Science", with a note that asks for one of each.
-        sure = slot.area is not None and not slot.notes
-    return Places(n=n, filter=fillers, assume=assume if sure else None)
-
-
-def _fillers(slot: _Slot, reference: Reference) -> CourseFilter | None:
-    if slot.courses:
-        return CourseFilter(courses=slot.courses)
-    label = slot.label
-    if _OPEN.search(label):
-        return CourseFilter(ranges=(SubjectRange(),))
-    areas = get_args(CoreOutcome)
-    if _CORE.search(label):
-        named = tuple(area for area in areas if re.search(rf"\b{area}\b", label))
-        return CourseFilter(outcomes=named or areas)
-    known = frozenset(reference.subjects.values())
-    subjects = [code for code in re.findall(r"\b[A-Z]{4}\b", label) if code in known]
-    lists = [
-        found
-        for path, found in reference.lists.items()
-        if any(name in path and re.search(words, label, re.I) for name, words in _LISTED.items())
-    ]
-    rest = label.casefold()
-    for name, code in () if lists else reference.subjects.items():  # Longest names first.
-        if re.search(rf"\b{re.escape(name)}\b", rest):
-            subjects.append(code)
-            rest = rest.replace(name, " ")
-    if len(lists) == 1 and not subjects:
-        return lists[0]
-    if subjects:
-        low = slot.level or SubjectRange().min_number
-        named_subjects = tuple(
-            SubjectRange(subject=s, min_number=low) for s in dict.fromkeys(subjects)
+    """Room for ``n`` courses, with what could fill it as far as the map tells."""
+    named = slot.listed or (CourseFilter(courses=slot.courses) if slot.courses else None)
+    takes, assume = (
+        (named, named)
+        if named
+        else hint(
+            slot.label,
+            reference,
+            component=slot.component,
+            area=slot.area,
+            level=slot.level,
+            noted=bool(slot.notes),
         )
-        return CourseFilter(ranges=named_subjects)
-    if re.search(r"\blanguage", label, re.I):
-        return CourseFilter(outcomes=("GFL",))
-    if _SCIENCE.search(label):
-        return CourseFilter(outcomes=("SCI",))
-    if slot.component != "carolina_core":
-        return None
-    return CourseFilter(outcomes=(slot.area,) if slot.area else areas)
+    )
+    return Places(n=n, filter=takes, assume=assume)
 
 
 def _slot(
@@ -223,7 +167,7 @@ def _slot(
     over = OVER.search(item.label)
     spare = (
         re.search(r"if needed", item.label, re.I) is not None
-        or _CORE.search(label) is not None
+        or CORE.search(label) is not None
         or re.search(r"language|elective", label, re.I) is not None
     )
     if item.courses:

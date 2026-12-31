@@ -6,7 +6,7 @@ from audit.fixtures import A, B, C, D, course, credits, named, node, program, re
 import gamecock.planner as planner
 import gamecock.planner.schedule as schedule
 from gamecock.audit import audit as run_audit
-from gamecock.audit.normalize import normalize
+from gamecock.audit.normalize import normalize, select_programs
 from gamecock.domain.student import (
     AuditRequest,
     Placement,
@@ -797,6 +797,30 @@ def test_a_lecture_and_its_lab_fill_a_slot_together():
     assert [i.hours for t in alone.terms for i in t.items if i.requirement] == [4]
 
 
+def test_a_listed_lab_says_nothing_about_the_lab_of_another_course():
+    # The note reads "D & its lab, or B", and C is the lab of B.
+    pairs = {"courses": [B, D], "bundle_companions": True}
+    four = {"min": 4, "max": 4}
+    p = program(named("a", A), slot("science", 1, filter=pairs, hours=four), total=7)
+    courses = [course(A), course(B, companion=C), course(C, 1, companion=B), course(D)]
+    r = build([p], courses, [record(B), record(C, credits=1)])
+    assert [i.requirement for t in r.terms for i in t.items if i.requirement] == ["main/science"]
+
+
+def test_a_way_into_a_course_that_is_not_needed_can_fill_a_slot():
+    # A needs B or C. The student has C, so B is there for the slot.
+    either = {"op": "any", "items": [needs(B), needs(C)]}
+    p = program(named("a", A), slot("theory", 1, filter=None), total=6)
+    courses = [course(A, prerequisites=either), course(B), course(C)]
+    request, catalog = ask([p], courses, [record(C)])
+    placed = [Placement(course=B, term="Fall 2027"), Placement(course=A, term="Spring 2028")]
+    sent = PlanCheckRequest(
+        audit=request.audit, preferences=request.preferences, placements=placed
+    )  # fmt: skip
+    checked = check_plan(sent, catalog)
+    assert (checked.outcome, checked.unmet) == ("conditional", ())
+
+
 def test_a_lab_alone_does_not_fill_a_slot():
     p = program(named("a", A), slot("cognate", 1), total=6)
     r = build([p], [course(A), course(B, 1)], [record(B, credits=1)])
@@ -928,6 +952,26 @@ def test_the_plan_follows_the_map_and_total_of_the_picked_concentration():
     paint = build([p], None, max_hours=3, audit={"choices": ("main/paint",)})
     assert [layout(paint)[t] for t in ("Fall 2027", "Spring 2028")] == [[C], [A]]
     assert sum(t.hours for t in paint.terms) == 9
+
+
+def test_an_option_inside_a_concentration_brings_the_map_of_the_concentration():
+    size = {"min": 3, "max": 3}
+    parts = [node(key, "all", children=[named(f"{key}-x", c)]) for key, c in (("k", C), ("v", D))]
+    paint = node("paint", "all", children=[node("instrument", "any", n=1, children=parts)])
+    paths = [node("clay", "all", children=[named("b", B)]), paint]
+    own = dict(index=1, items=[dict(label=C, hours=size, courses=[C])])
+    p = program(
+        node("pick", "any", n=1, children=paths),
+        credits("free", 0, fill_to_total=True, component="elective"),
+        total=6,
+        concentration_maps=[
+            dict(node_ids=["paint"], terms=[own], total_hours={"min": 9, "max": 9})
+        ],
+    )
+    for choices in (("main/k",), ("main/paint", "main/k")):
+        request, catalog = ask([p], [course(x) for x in (B, C, D)], audit={"choices": choices})
+        (chosen,) = select_programs(request.audit, catalog.programs)
+        assert (chosen.total_hours.min, len(chosen.major_map)) == (9, 1)
 
 
 def test_an_optional_lab_is_planned_when_the_block_needs_its_hours():
