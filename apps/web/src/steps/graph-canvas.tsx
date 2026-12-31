@@ -4,8 +4,9 @@ import "@xyflow/react/dist/base.css";
 
 import {
   Controls, Handle, MarkerType, Position, ReactFlow, useReactFlow, type Edge, type Node, type NodeProps,
+  type ReactFlowInstance,
 } from "@xyflow/react";
-import { useEffect, useMemo, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useRef, type FocusEvent, type KeyboardEvent } from "react";
 
 import type { GraphNode, PrereqGraph } from "../api/types";
 import { chainOf, GRAPH_STATUS, layout, NODE_HEIGHT, NODE_WIDTH } from "../domain/graph";
@@ -38,6 +39,9 @@ const nodeTypes = { course: CourseBox };
  * The left margin keeps the first column clear of the zoom buttons.
  */
 const READABLE = { x: 72, y: 16, zoom: 0.85 };
+
+/** Room beside a course in focus: the zoom buttons on the left, its outline on the right. */
+const FOCUS_ROOM = { left: 68, right: 12 };
 
 /** Bring the selected course into the middle, also when it was picked from the details. */
 function FollowSelection({ at }: { at: { x: number; y: number } | undefined }) {
@@ -118,14 +122,33 @@ export default function GraphCanvas({ graph, courses, selected, onSelect }: {
     }
   };
 
+  // Whoever tabs through the courses must see the one in focus, clear of the zoom buttons.
+  const flow = useRef<ReactFlowInstance<CourseNode> | null>(null);
+  const follow = (event: FocusEvent<HTMLElement>) => {
+    const code = event.target.matches(".react-flow__node:focus-visible") && event.target.dataset.id;
+    const at = code ? positions.get(code) : undefined;
+    if (!at || !flow.current) return;
+    // On a phone, a course at the largest zoom is wider than the drawing.
+    const { clientWidth, clientHeight } = event.currentTarget;
+    const free = clientWidth - FOCUS_ROOM.left - FOCUS_ROOM.right;
+    const zoom = Math.min(flow.current.getZoom(), free / NODE_WIDTH);
+    void flow.current.setViewport({
+      x: FOCUS_ROOM.left + free / 2 - (at.x + NODE_WIDTH / 2) * zoom,
+      y: clientHeight / 2 - (at.y + NODE_HEIGHT / 2) * zoom,
+      zoom,
+    });
+    event.currentTarget.scrollIntoView({ block: "nearest" });
+  };
+
   return (
-    <div className="graph-canvas" onKeyDown={press}>
+    <div className="graph-canvas" onKeyDown={press} onFocus={follow}>
       <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes}
         aria-label="Prerequisite graph"
         defaultViewport={READABLE} minZoom={0.1} maxZoom={1.5}
         nodesDraggable={false} nodesConnectable={false} edgesFocusable={false}
         deleteKeyCode={null} selectionKeyCode={null} multiSelectionKeyCode={null}
-        zoomOnScroll={false} preventScrolling={false}
+        zoomOnScroll={false} preventScrolling={false} autoPanOnNodeFocus={false}
+        onInit={(instance) => { flow.current = instance; }}
         onNodeClick={(_event, node) => onSelect(node.id === selected ? null : node.id)}
         onPaneClick={() => onSelect(null)}
         ariaLabelConfig={{

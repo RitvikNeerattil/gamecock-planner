@@ -28,5 +28,5 @@ No program is `verified`. That needs a person to read each rule against two sour
 
 ## Other work
 
-- M8: end-to-end, keyboard and accessibility tests, README with screenshots, deployment guide (with `FORWARDED_HOPS` and `SOLVERS`), RESUME_NOTES.md.
+- M8 is written and waits for a review: README with screenshots, [DEPLOYMENT.md](DEPLOYMENT.md), [ACCESSIBILITY.md](ACCESSIBILITY.md), RESUME_NOTES.md, and a fix for the focus in the graph drawing. Not done: a check with a real screen reader, and a run of the proxy examples on a real server.
 - M9: the full release audit and PUBLIC_RELEASE_CHECKLIST.md with a licence recommendation. The repository is already public at the owner's request, so this audit is overdue.

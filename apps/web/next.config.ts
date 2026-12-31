@@ -6,6 +6,7 @@ const config: NextConfig = {
   devIndicators: false,
   // `next dev` would otherwise write an AGENTS.md into the repository.
   agentRules: false,
+  experimental: { agentUpgrade: false },
   async rewrites() {
     return {
       beforeFiles: [{ source: "/api/:path*", destination: "/api/forward/:path*" }],

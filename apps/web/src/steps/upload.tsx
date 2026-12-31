@@ -140,7 +140,7 @@ export function UploadStep() {
         <h1 id="step-title" tabIndex={-1}>See what is left in your degree</h1>
         <p className="lede">
           Upload your unofficial transcript. You check what we read, choose your programs, and get
-          an audit and a map of which courses open up others.
+          an audit, a map of which courses open up others, and a semester plan.
         </p>
         <section aria-labelledby="upload-title" aria-busy={reading}
           className={over ? "dropzone dropzone-over" : "dropzone"}

@@ -4,6 +4,12 @@ Changes that have been merged to `main`, by milestone. Nothing has been released
 
 ## Unreleased
 
+### M8: Quality and documents (2026-12-30)
+
+- README with screenshots, a deployment guide, an accessibility report and resume notes.
+- An invented transcript in `demo/` to try the app with.
+- A course in the graph drawing is always in sight while it has the keyboard focus.
+
 ### M7: Coverage (2026-12-30)
 
 - 209 of the 216 programs of the 2026-2027 bulletin, each major compared with its major maps. The 213 differences are listed and none is resolved, so no program is marked verified.

@@ -83,6 +83,43 @@ test("from a transcript to the prerequisite graph", async ({ page }, info) => {
   await expectNothingStored(page);
 });
 
+test("each course of the drawing is in sight when it has the focus", async ({ page }) => {
+  await page.goto("/");
+  await goTo(page, "Programs");
+  await page.getByLabel("Search by name or college").fill("computer science");
+  await page.getByRole("checkbox", { name: "Computer Science, B.S.C.S.", exact: true }).check();
+  await goTo(page, "Graph");
+  const view = page.getByRole("group", { name: "View" });
+  await view.getByRole("button", { name: "Graph" }).click();
+  await expect(page.locator(".react-flow__node").first()).toBeVisible();
+  const total = await page.locator(".react-flow__node").count();
+  expect(total).toBeGreaterThan(50);
+  const zoomIn = page.getByRole("button", { name: "Zoom In" });
+  for (const zoom of ["readable", "largest"]) {
+    if (zoom === "largest") {
+      while (await zoomIn.isEnabled()) await zoomIn.click();
+    }
+    await view.getByRole("button", { name: "Table" }).focus();
+    for (let count = 0; count < total; count += 1) {
+      await page.keyboard.press("Tab");
+      const course = page.locator(".react-flow__node:focus");
+      await expect(course).toBeInViewport({ ratio: 0.99 });
+      // Nothing covers any part of it, such as the zoom buttons or the edge of the drawing.
+      await expect.poll(() => course.evaluate((node) => {
+        const box = node.getBoundingClientRect();
+        const inset = 6;
+        for (const x of [box.left + inset, box.left + box.width / 2, box.right - inset]) {
+          for (const y of [box.top + inset, box.top + box.height / 2, box.bottom - inset]) {
+            const top = document.elementFromPoint(x, y);
+            if (!node.contains(top)) return `under ${top?.outerHTML.slice(0, 200)}`;
+          }
+        }
+        return "in sight";
+      }), { message: `${zoom} zoom, course ${count + 1}` }).toBe("in sight");
+    }
+  }
+});
+
 test("an unknown grade is settled in the review", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("Choose a PDF").setInputFiles(pdf("05_transfer_unrecognised_grade"));
