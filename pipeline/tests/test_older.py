@@ -507,6 +507,41 @@ def test_a_note_can_raise_the_level_of_its_slots():
     assert demo.places.filter.ranges[0].min_number == 300
 
 
+def test_a_note_about_some_of_its_slots_does_not_raise_them_all():
+    # Three of the twelve hours are at the 500 level.
+    rows = [["DEMO Elective4", "3", "", "MR"]] * 4
+
+    def lowest(**counts):
+        levels = (NoteLevel(mark="4", level=500, **counts),)
+        slot = older(noted(rows, levels=levels)).requirements[0].children[0]
+        assert slot.places.assume is None
+        return slot.places.filter.ranges[0].min_number
+
+    assert (lowest(hours=3), lowest(courses=1)) == (101, 101)
+    assert (lowest(hours=12), lowest(courses=4), lowest()) == (500, 500, 500)
+
+
+def test_slots_with_one_name_share_what_one_of_them_leaves_open():
+    # Seen in Global Studies: the first slot has no note, and the other two have one.
+    plain, marked = ["Humanities or Fine Arts", "3", "", "CR"], "Humanities or Fine Arts8"
+    for rows in ([plain, [marked, *plain[1:]]], [[marked, *plain[1:]], plain]):
+        (slot,) = older(one(*rows)).requirements[0].children
+        assert (slot.places.n, slot.places.assume) == (2, None)
+        assert "See note 8 there." in slot.reason
+    # They keep the place of the first one.
+    row = ["DEMO Elective", "3", "", "CR"]
+    children = older(one(plain, row, [marked, *plain[1:]])).requirements[0].children
+    assert [n.label for n in children] == ["Humanities or Fine Arts (2 courses)", "DEMO Elective"]
+    (slot,) = older(one(plain, plain)).requirements[0].children
+    assert slot.places.assume is not None
+
+
+def test_a_note_can_ask_for_any_number_of_courses():
+    note = LanguageNote(mark="5", courses=11, level=300)
+    program = older(noted([["DEMO Elective", "3", "", "MR"]], languages=(note,)))
+    assert program.requirements[1].label == "Language, eleven courses at the 300 level or higher"
+
+
 @pytest.mark.parametrize(("slots", "level"), [(3, 300), (4, 101)])
 def test_courses_in_one_language_stay_a_rule_of_their_own(slots, level):
     # Seen in International Business.

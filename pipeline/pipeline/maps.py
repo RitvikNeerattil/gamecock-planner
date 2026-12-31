@@ -30,7 +30,7 @@ from pipeline.facts import (
 )
 from pipeline.fetch import Response
 
-_ORDINALS = (
+ORDINALS = (
     "one",
     "two",
     "three",
@@ -44,11 +44,11 @@ _ORDINALS = (
     "eleven",
     "twelve",
 )
-_TERM = re.compile(rf"^\s*(?:semester|term)\s+(\d+|{'|'.join(_ORDINALS)})\b", re.I)
+_TERM = re.compile(rf"^\s*(?:semester|term)\s+(\d+|{'|'.join(ORDINALS)})\b", re.I)
 _AREAS = "|".join((*OUTCOMES, "INT"))
 _CODES = re.compile(rf"(?:(?:CC-\s*)?(?:{_AREAS})|CC|[CPM]R|[-/,&()\s]|or|and)+")
 _GRADE = re.compile(r"[ABCD]\+?(?=\s|$|\d)\d?")
-_SEMESTERS = re.compile(rf"emester\s+(?:\d+|{'|'.join(_ORDINALS)})\b", re.I)
+_SEMESTERS = re.compile(rf"emester\s+(?:\d+|{'|'.join(ORDINALS)})\b", re.I)
 _SUGGESTED = re.compile(
     r"if needed|recommended|suggested|\be\.g\.|such as|example|\(electives?\)|\bor any\b"
     r"|\bor\b(?:(?!\bor\b).)*(?:\belectives?\b|carolina core)",
@@ -160,6 +160,8 @@ class NoteLevel(Model):
 
     mark: str
     level: int = Field(ge=100, le=999)
+    courses: int | None = Field(default=None, ge=1, description="How many courses the note says.")
+    hours: int | None = Field(default=None, ge=1, description="How many hours the note says.")
 
 
 class LanguageNote(Model):
@@ -492,10 +494,12 @@ _FROM_SUBJECTS = re.compile(
     r"(?:\(3 hours\): any course )?(?:from:? )?"
     r"(?P<subjects>[A-Z]{4}(?: \([^)]*\))?(?:[;,]? (?:or )?[A-Z]{4}(?: \([^)]*\))?(?= |[;,.]|$))+)"
     r"(?: or any one of the following [A-Z]{4} courses: (?P<courses>[^.:;]+))?"
-    r"\.?(?: Students must meet prerequisites [^.]*\.)?"
+    r"\.?(?: Students must meet prerequisites to take the business elective of their "
+    r"choosing\.)?"
 )
 _SUBJECT = re.compile(r"([A-Z]{4})(?: \(([^)]*)\))?(?:[;,]? (?:or )?|$)")
-_EXCEPT = re.compile(r"except (.+)")
+# "(Geography, with approval only)" is more than a name.
+_NAME = re.compile(r"(?:[A-Z][\w'\u2019]*|of|and|&| )*(?: \u2013 except (.+))?")
 
 
 def _subject_list(note: str) -> CourseFilter | None:
@@ -507,9 +511,10 @@ def _subject_list(note: str) -> CourseFilter | None:
     without: list[str] = []
     for subject, name in _SUBJECT.findall(match["subjects"]):
         ranges.append(SubjectRange(subject=subject, min_number=lowest))
-        if "except" in name:
-            left_out = _EXCEPT.search(name)
-            listed = _listed_courses(left_out[1]) if left_out else None
+        if (known := _NAME.fullmatch(name)) is None:
+            return None
+        if known[1]:
+            listed = _listed_courses(known[1])
             if listed is None or listed.ranges:
                 return None
             without.extend(listed.courses)
@@ -526,56 +531,102 @@ def _subject_list(note: str) -> CourseFilter | None:
 # Only sentences about every course of the slot. "At least 2 courses from the major must be from
 # the 500-level" is a rule about some of them, and stays with an advisor.
 _LEVELS = re.compile(
-    rf"(?:^|[.:] )(?:Courses must be {_UP}"  # noqa: S608 - no SQL
-    rf"|Select \w+ courses at the {_UP}"
-    r"|Select \w+ courses from [A-Z]{4} (\d00) or above)"
-    rf"|\bmust select \d+ hours of [A-Z][\w ]+ courses {_UP}"
+    rf"(?:^|[.:] )(?:Courses must be {_UP}"
+    rf"|Select (?P<n>\w+) courses (?:at the {_UP}|from [A-Z]{{4}} (\d00) or above))"
+    rf"|\bmust select (?P<hours>\d+) hours of [A-Z][\w ]+ courses {_UP}"
 )
-_LANGUAGE = re.compile(
-    rf"\bcomplete (?:a minimum of |at least )?(?:(?P<n>{'|'.join(_ORDINALS)}) "
-    r"(\d00)-level or higher "
-    r"(?P<courses>(?:[A-Z]\w+ (?:or [A-Z]\w+ )?language )?courses(?: in [^.]*)?)"
-    r"|(?P<hours>\d+) hours of (?P<one>a )?foreign language at the (\d00)-level or higher)"
-)
-_ONE_LANGUAGE = re.compile(r"\bin (?:an? (?:\w+ ){0,3}language\b|either\b)")
+_ANY_LEVEL = re.compile(r"\b(\d00)[ -]level\b", re.I)
 
 
-def _languages(notes: str) -> tuple[LanguageNote, ...]:
-    found: list[LanguageNote] = []
+_HOURS = re.compile(rf"\b(\d+|{'|'.join(ORDINALS)}) (?:credit )?hours?\b", re.I)
+_SOME = re.compile(r"\b(?:remaining|others?|rest|at least|some|half)\b", re.I)
+
+
+def _count(word: str) -> int | None:
+    if word.isdigit():
+        return int(word)
+    return ORDINALS.index(word) + 1 if word in ORDINALS else None
+
+
+def _note_levels(notes: str) -> tuple[NoteLevel, ...]:
+    found: list[NoteLevel] = []
     for mark, note in _numbered(notes):
-        # A map for one language names it. The others may not say that one is meant.
-        if (match := _LANGUAGE.search(note)) is None or "anguage" not in note:
+        if (match := _LEVELS.search(note)) is None:
             continue
-        n, body = match["n"], match["courses"] or ""
-        named = re.match(r"[A-Z]\w+ language", body) is not None
+        level = min(int(x) for x in (match[1], match[3], match[4], match[6]) if x)
+        # "The remaining courses may be at the 300 level" makes the rule one about some courses.
+        if any(int(other) < level for other in _ANY_LEVEL.findall(note)):
+            continue
+        n, hours = match["n"], match["hours"]
+        courses = _count(n) if n else None
+        if n and courses is None:
+            continue
+        if not n and not hours:
+            said = _HOURS.findall(note)
+            if len(said) != 1 or not said[0].isdigit() or _SOME.search(note):
+                continue
+            hours = said[0]
         found.append(
-            LanguageNote(
-                mark=mark,
-                courses=_ORDINALS.index(n) + 1 if n else None,
-                hours=int(match["hours"]) if match["hours"] else None,
-                level=int(match[2] or match[6]),
-                one_language=named or bool(match["one"]) or _ONE_LANGUAGE.search(body) is not None,
-            )
+            NoteLevel(mark=mark, level=level, courses=courses, hours=int(hours) if hours else None)
         )
     return tuple(found)
 
 
-# Sentences that take no course away from a slot.
-_GENERAL = re.compile(
-    r"(?:(?:The Carolina Core provides the common core of knowledge[^.]*"
-    r"|(?:Students in|College of) [^.:]+? (?:are required to|must) demonstrate proficiency in "
-    r"(?:one|a) foreign language\b[^.]*"
-    r"|Students who do not (?:start at the|place out of the) [^.]+ may need to take [^.]*"
-    r")\.(?: |$))+"
+_TONGUES = (
+    "Arabic|Chinese|French|German|Greek|Italian|Japanese|Korean|Latin|Portuguese|Russian|Spanish"
+    "|Turkish"
+)
+# The words that make it a rule about languages have to be in the same sentence. One map says it
+# in the next one.
+_LANGUAGE = re.compile(
+    rf"\bcomplete (?:a minimum of |at least )?(?:(?P<n>{'|'.join(ORDINALS)}) "
+    r"(?P<level>\d00)-level or higher "
+    rf"(?:(?P<named>{_TONGUES}) language courses"
+    rf"|(?:{_TONGUES}) or (?:{_TONGUES}) language courses"
+    rf"|courses in (?P<one>an? (?:(?:modern|spoken|specific|foreign|single) )*language"
+    rf"|either (?:{_TONGUES})(?:,? (?:or )?(?:{_TONGUES}))*)"
+    r"|courses\. Specific languages may be required)"
+    r"|(?P<hours>\d+) hours of (?P<same>a )?foreign language at the (?P<from>\d00)-level or higher)"
+    r"\b"
 )
 
 
-def _note_levels(notes: str) -> tuple[NoteLevel, ...]:
+def _languages(notes: str) -> tuple[LanguageNote, ...]:
     return tuple(
-        NoteLevel(mark=mark, level=int(next(filter(None, found.groups()))))
+        LanguageNote(
+            mark=mark,
+            courses=_count(match["n"]) if match["n"] else None,
+            hours=int(match["hours"]) if match["hours"] else None,
+            level=int(match["level"] or match["from"]),
+            one_language=bool(match["named"] or match["one"] or match["same"]),
+        )
         for mark, note in _numbered(notes)
-        if (found := _LEVELS.search(note))
+        if (match := _LANGUAGE.search(note))
     )
+
+
+# Sentences that take no course away from a slot, word for word. With any other word in them, the
+# note is for the student to read.
+_PLACED = r"on the foreign language placement test"
+_GENERAL = re.compile(
+    r"(?:(?:The Carolina Core provides the common core of knowledge, skill and academic "
+    r"experience for all Carolina undergraduate students"
+    r"|(?:Students in|College of) [\w&, -]{3,90}? (?:are required to|must) demonstrate proficiency "
+    r"in (?:one|a) foreign language (?:"
+    r"equivalent to the \d{3} course through course credit or the corresponding foreign language "
+    r"placement score"
+    rf"|by (?:achieving )?a score of (?:2|two) or higher {_PLACED}, or credit equivalent to USC "
+    r"109 and 110 courses, or credit equivalent to the USC 121 course"
+    rf"|equivalent to the 121 course by 1\) a score of two or better {_PLACED}; or 2\) completion "
+    r"of the 109 (?:and|&) 110 courses in FREN, GERM, LATN, or SPAN or completion of the 121 "
+    r"course in another foreign language)"
+    r"|Students who do not start at the 121-level may need to take an additional course to meet "
+    r"this requirement"
+    r"|Students who do not place out of the GFL requirement may need to take additional hours to "
+    r"meet this requirement"
+    r")\.(?: |$))+",
+    re.I,
+)
 
 
 _EVERYONE = re.compile(
@@ -636,7 +687,7 @@ def parse_map_tables(
             term = _TERM.match(filled[0]) if len(filled) == 1 else None
             if term is not None:
                 name = term[1].lower()
-                current = int(name) if name.isdigit() else _ORDINALS.index(name) + 1
+                current = int(name) if name.isdigit() else ORDINALS.index(name) + 1
                 if current in terms:
                     raise ValueError(f"Term {current} is printed twice: {source.url}")
                 terms[current] = []
