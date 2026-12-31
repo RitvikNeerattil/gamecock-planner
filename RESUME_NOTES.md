@@ -27,7 +27,7 @@ Gamecock Planner is a web app for undergraduates at the University of South Caro
 
 | What | Number | How and when |
 |---|---|---|
-| Automated tests | 620 API and tools, 274 pipeline, 142 web unit, 9 browser tests at 2 screen sizes | Collected on 2026-12-31 |
+| Automated tests | 620 API and tools, 288 pipeline, 142 web unit, 9 browser tests at 2 screen sizes | Collected on 2026-12-31 |
 | Line coverage | 96% of the API and tools, 75% of the pipeline | pytest-cov, 2026-12-31. The web app was not measured |
 | Programs, 2026-2027 | 209 of 216 majors and minors | [COVERAGE.md](COVERAGE.md) |
 | Catalog years | 8. The seven older ones hold 85 to 96 majors each, 629 in all, and no minors | COVERAGE.md |
