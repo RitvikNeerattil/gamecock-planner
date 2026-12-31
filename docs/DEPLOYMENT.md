@@ -110,23 +110,25 @@ Use `demo/invented-transcript.pdf`, never a real transcript.
 
 1. `curl -s http://127.0.0.1:8000/healthz` on the server answers `{"status":"ok","database":"ok"}`.
 2. The site opens over HTTPS, and `http://` redirects to it.
-3. Ports 3000, 8000 and 5432 do not answer from another computer.
+3. Port 5432 and the ports in `WEB_PORT` and `API_PORT`, 3000 and 8000 unless you changed them, do not answer from another computer.
 4. Upload a transcript, run an audit and build a plan.
-5. No upload is written to disk. The demo file is too small to show this, because nginx keeps small uploads in memory. Send 8 MB of invented data slowly, and look into the proxy's folder for temporary files while it runs, for nginx on Debian `/var/lib/nginx/body`. The folder must stay empty. The answer is an error, because this is not a real PDF.
+5. No upload is written to disk. The demo file is too small to show this, because nginx keeps small uploads in memory. Send a copy of it with 1 MB of zeros at the end, which takes about ten seconds:
 
    ```sh
-   { cat demo/invented-transcript.pdf; head -c 8000000 /dev/zero; } > /tmp/large.pdf
-   curl --limit-rate 500k -F "file=@/tmp/large.pdf;type=application/pdf" https://planner.example.org/api/v1/transcripts/parse
+   { cat demo/invented-transcript.pdf; head -c 1000000 /dev/zero; } > /tmp/large.pdf
+   curl --limit-rate 100k -w '\n%{http_code}\n' -F "file=@/tmp/large.pdf;type=application/pdf" https://planner.example.org/api/v1/transcripts/parse
    ```
 
-6. The request limit counts each visitor alone. Each address may send 120 audits at once, and the allowance refills evenly over a minute, so only a burst reaches the limit. From one computer:
+   While it runs, look into the proxy's folder for temporary files on the server, for nginx on Debian `/var/lib/nginx/body`. Two things must hold: the folder stays empty, and the answer is the courses of the demo transcript with `200`. With any other answer, such as `413`, the proxy may have refused the file before it read it, and the empty folder proves nothing.
+
+6. The request limit counts each visitor alone. Each address may send 120 audits at once, and gets two more every second. On one computer, use up the allowance and keep it used up:
 
    ```sh
-   seq 200 | xargs -P 20 -I{} curl -s -o /dev/null -w '%{http_code}\n' -X POST \
-     -H 'Content-Type: application/json' -d '{}' https://planner.example.org/api/v1/audit | sort | uniq -c
+   while true; do seq 200 | xargs -P 20 -I{} curl -s -o /dev/null -w '%{http_code}\n' -X POST \
+     -H 'Content-Type: application/json' -d '{}' https://planner.example.org/api/v1/audit | sort | uniq -c; done
    ```
 
-   About 120 answers are `422`, because the request is empty, and the rest are `429`. Right after that, the same command with `seq 1` on a second computer in another network must answer `422`. If it answers `429`, all visitors share one allowance: check `FORWARDED_HOPS`.
+   In the first round about 120 answers are `422`, because the request is empty, and the rest are `429`. Later rounds are nearly all `429`. While it still runs, send 100 requests from a second computer in another network: the same command once, without the loop and with `seq 100`. All 100 answers must be `422`. If most are `429`, all visitors share one allowance: check `FORWARDED_HOPS`. One request is not enough to tell, because a shared allowance also lets one through now and then.
 
 ## Updates
 
