@@ -4,6 +4,10 @@ Changes that have been merged to `main`, by milestone. Nothing has been released
 
 ## Unreleased
 
+### M9: Release audit (2026-12-30)
+
+- PUBLIC_RELEASE_CHECKLIST.md with the results of the audit, a license recommendation and what the owner has to decide.
+
 ### M8: Quality and documents (2026-12-30)
 
 - README with screenshots, a deployment guide, an accessibility report and resume notes.

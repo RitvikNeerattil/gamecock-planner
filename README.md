@@ -127,4 +127,4 @@ Three AI model families (Claude, Gemini and GPT) wrote and reviewed the code und
 
 ## License
 
-The repository has no license yet, so all rights are reserved. University names and catalog facts belong to their owners.
+The repository has no license yet, so all rights are reserved. [PUBLIC_RELEASE_CHECKLIST.md](PUBLIC_RELEASE_CHECKLIST.md) recommends one and holds the results of the release audit. University names and catalog facts belong to their owners.
