@@ -1,6 +1,6 @@
 # What is left
 
-State on 2026-12-30. `main` holds M0 to M7 (catalog pipeline, transcript parser, audit engine, API, planner, the web flow from upload to semester plan, and every program of the 2026-2027 bulletin) and the request limits. GitHub secret scanning and push protection are on. A scan of the history on the same day found no secrets, no real transcripts and no student data.
+State on 2026-12-31. `main` holds M0 to M7 (catalog pipeline, transcript parser, audit engine, API, planner, the web flow from upload to semester plan, and every program of the 2026-2027 bulletin) and the request limits. GitHub secret scanning and push protection are on. A scan of the history on the same day found no secrets, no real transcripts and no student data.
 
 ## M7, coverage
 
@@ -20,7 +20,6 @@ Seven earlier years, 2019-2020 to 2025-2026, are read from their major maps: 85 
 
 A plan follows the map of the concentration a student picks, in every year. Known limits:
 
-- The bulletin does not say which Music Education courses belong to which emphasis, so the plan follows the map of the emphasis and leaves the courses to an advisor.
 - A few majors, such as International Business and Marine Science, have maps for concentrations that the bulletin does not list as a choice. Those students get the general map, or none.
 - An optional concentration without a map of its own follows the general map of the major.
 - Some Music plans list fewer hours than the degree, because the rest are advisor items such as lessons and ensembles that repeat.
