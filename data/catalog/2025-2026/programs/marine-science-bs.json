@@ -287,7 +287,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 9 there.",
+          "reason": "The major map names this slot but not the courses that fill it. See its note on your own map.",
           "places": {
             "n": 2,
             "filter": {
@@ -351,7 +351,7 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it. See note 7 there.",
+          "reason": "The major map names this slot but not the courses that fill it. See its note on your own map.",
           "places": {
             "n": 1,
             "filter": {
@@ -1989,8 +1989,8 @@
               "type": "all",
               "children": [
                 {
-                  "id": "preapproved-field-experience-or-msci-4605-if-needed",
-                  "label": "Preapproved Field Experience or MSCI 4605",
+                  "id": "msci-460-if-needed",
+                  "label": "MSCI 460 or an approved alternative",
                   "hours": {
                     "min": 0.0,
                     "max": 2.0
@@ -2000,7 +2000,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. Ask your advisor."
+                  "reason": "A note of the major map asks this of every student, with or without credit. See note 5 there. Ask your advisor."
                 },
                 {
                   "id": "msci-elective",
@@ -2157,15 +2157,45 @@
                       "course": "BIOL 301"
                     },
                     {
-                      "id": "biol-301l",
-                      "label": "BIOL 301L",
-                      "min_grade": "C",
-                      "optional": true,
+                      "id": "biol-301l-if-separate",
+                      "label": "BIOL 301L, if it is separate",
+                      "hours": {
+                        "min": 0.0,
+                        "max": 1.0
+                      },
+                      "optional": false,
                       "co_satisfy": false,
                       "fallback": false,
                       "source_ids": [],
-                      "type": "course",
-                      "course": "BIOL 301L"
+                      "type": "any",
+                      "n": 1,
+                      "children": [
+                        {
+                          "id": "biol-301l",
+                          "label": "BIOL 301L",
+                          "min_grade": "C",
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "course",
+                          "course": "BIOL 301L"
+                        },
+                        {
+                          "id": "biol-301l-open",
+                          "label": "Without BIOL 301L",
+                          "hours": {
+                            "min": 0.0,
+                            "max": 0.0
+                          },
+                          "optional": false,
+                          "co_satisfy": false,
+                          "fallback": false,
+                          "source_ids": [],
+                          "type": "manual",
+                          "reason": "The major map prints BIOL 301L here, but its hours do not show whether everyone takes it. Ask your advisor."
+                        }
+                      ]
                     }
                   ]
                 },
@@ -2829,8 +2859,8 @@
               "type": "all",
               "children": [
                 {
-                  "id": "preapproved-field-experience-or-msci-4606-if-needed",
-                  "label": "Preapproved Field Experience or MSCI 4606",
+                  "id": "msci-460-if-needed.2",
+                  "label": "MSCI 460 or an approved alternative",
                   "hours": {
                     "min": 0.0,
                     "max": 2.0
@@ -2841,7 +2871,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. Ask your advisor."
+                  "reason": "A note of the major map asks this of every student, with or without credit. See note 6 there. Ask your advisor."
                 },
                 {
                   "id": "msci-bio-oceanography-elective",
@@ -3649,8 +3679,8 @@
               "type": "all",
               "children": [
                 {
-                  "id": "preapproved-field-experience-or-msci-4606-if-needed.2",
-                  "label": "Preapproved Field Experience or MSCI 4606",
+                  "id": "msci-460-if-needed.3",
+                  "label": "MSCI 460 or an approved alternative",
                   "hours": {
                     "min": 0.0,
                     "max": 2.0
@@ -3660,7 +3690,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. Ask your advisor."
+                  "reason": "A note of the major map asks this of every student, with or without credit. See note 6 there. Ask your advisor."
                 },
                 {
                   "id": "chem-333",
@@ -4235,8 +4265,8 @@
               "type": "all",
               "children": [
                 {
-                  "id": "preapproved-field-experience-or-msci-4606-if-needed.3",
-                  "label": "Preapproved Field Experience or MSCI 4606",
+                  "id": "msci-460-if-needed.4",
+                  "label": "MSCI 460 or an approved alternative",
                   "hours": {
                     "min": 0.0,
                     "max": 2.0
@@ -4247,7 +4277,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. Ask your advisor."
+                  "reason": "A note of the major map asks this of every student, with or without credit. See note 6 there. Ask your advisor."
                 },
                 {
                   "id": "msci-390",
@@ -5149,8 +5179,8 @@
               "type": "all",
               "children": [
                 {
-                  "id": "preapproved-field-experience-or-msci-4606-if-needed.4",
-                  "label": "Preapproved Field Experience or MSCI 4606",
+                  "id": "msci-460-if-needed.5",
+                  "label": "MSCI 460 or an approved alternative",
                   "hours": {
                     "min": 0.0,
                     "max": 2.0
@@ -5161,7 +5191,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. Ask your advisor."
+                  "reason": "A note of the major map asks this of every student, with or without credit. See note 6 there. Ask your advisor."
                 },
                 {
                   "id": "choose-a-course.14",
@@ -5976,8 +6006,8 @@
               "type": "all",
               "children": [
                 {
-                  "id": "preapproved-field-experience-or-msci-4606-if-needed.5",
-                  "label": "Preapproved Field Experience or MSCI 4606",
+                  "id": "msci-460-if-needed.6",
+                  "label": "MSCI 460 or an approved alternative",
                   "hours": {
                     "min": 0.0,
                     "max": 2.0
@@ -5988,7 +6018,7 @@
                   "fallback": false,
                   "source_ids": [],
                   "type": "manual",
-                  "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. Ask your advisor."
+                  "reason": "A note of the major map asks this of every student, with or without credit. See note 6 there. Ask your advisor."
                 },
                 {
                   "id": "math-241",
@@ -6303,12 +6333,14 @@
           "seasons": []
         },
         {
-          "label": "Preapproved Field Experience or MSCI 4605",
+          "label": "MSCI 460",
           "hours": {
             "min": 0.0,
             "max": 2.0
           },
-          "courses": [],
+          "courses": [
+            "MSCI 460"
+          ],
           "critical": false,
           "seasons": []
         }
@@ -6856,12 +6888,14 @@
               "seasons": []
             },
             {
-              "label": "Preapproved Field Experience or MSCI 4606",
+              "label": "MSCI 460",
               "hours": {
                 "min": 0.0,
                 "max": 2.0
               },
-              "courses": [],
+              "courses": [
+                "MSCI 460"
+              ],
               "critical": false,
               "min_grade": "C",
               "seasons": []
@@ -7389,12 +7423,14 @@
               "seasons": []
             },
             {
-              "label": "Preapproved Field Experience or MSCI 4606",
+              "label": "MSCI 460",
               "hours": {
                 "min": 0.0,
                 "max": 2.0
               },
-              "courses": [],
+              "courses": [
+                "MSCI 460"
+              ],
               "critical": false,
               "seasons": []
             }
@@ -7928,12 +7964,14 @@
               "seasons": []
             },
             {
-              "label": "Preapproved Field Experience or MSCI 4606",
+              "label": "MSCI 460",
               "hours": {
                 "min": 0.0,
                 "max": 2.0
               },
-              "courses": [],
+              "courses": [
+                "MSCI 460"
+              ],
               "critical": false,
               "min_grade": "C",
               "seasons": []
@@ -8473,12 +8511,14 @@
               "seasons": []
             },
             {
-              "label": "Preapproved Field Experience or MSCI 4606",
+              "label": "MSCI 460",
               "hours": {
                 "min": 0.0,
                 "max": 2.0
               },
-              "courses": [],
+              "courses": [
+                "MSCI 460"
+              ],
               "critical": false,
               "min_grade": "C",
               "seasons": []
@@ -9014,12 +9054,14 @@
               "seasons": []
             },
             {
-              "label": "Preapproved Field Experience or MSCI 4606",
+              "label": "MSCI 460",
               "hours": {
                 "min": 0.0,
                 "max": 2.0
               },
-              "courses": [],
+              "courses": [
+                "MSCI 460"
+              ],
               "critical": false,
               "min_grade": "C",
               "seasons": []
