@@ -434,6 +434,11 @@ def test_a_note_can_name_whole_subjects(note, lowest, courses):
         "with approval.",
         "Any course from AFAM (African American Studies; except those of the first year); ANTH.",
         "Three courses from POLI, SOCY or a related subject.",
+        "Three hours of a 300-level or higher course in Social or Behavioral Sciences from: AFAM "
+        "(African American Studies); GEOG (Geography, with prior advisor approval only).",
+        "Any course from AFAM (African American Studies); GEOG (Geography with approval).",
+        "Business Electives must be 300-level or higher business courses in ACCT, or MGMT. "
+        "Students must meet prerequisites and ask the department.",
     ],
 )
 def test_a_note_with_one_more_condition_is_no_list(note):
@@ -450,6 +455,11 @@ def test_a_note_with_one_more_condition_is_no_list(note):
         # These are about some of the courses only.
         ("At least 2 courses from the major must be from the 500-level.", None),
         ("Select 27 hours, with at least 15 hours at the 400-level or above.", None),
+        ("Must select 3 hours of Demo Studies courses 500-level or higher. The remaining courses "
+         "may be at the 300 level.", None),
+        ("Select a cognate. Courses must be 500-level or above. The other nine hours are free.",
+         None),
+        ("Three hours of 12 credit hours in all. Courses must be 500-level or above.", None),
         ("Students intending to take any other 500-level STAT courses should take STAT 515.", None),
     ],
 )  # fmt: skip
@@ -468,11 +478,17 @@ def test_a_level_is_read_only_when_it_holds_for_every_course(note, level):
          (4, None, 300, False)),
         ("majors complete four 300-level or higher courses in either French, German, or Italian. "
          "The language placement test decides where they begin.", (4, None, 300, True)),
-        ("majors must complete four 300-level or higher courses. Languages may be required.",
-         (4, None, 300, False)),
+        ("majors must complete four 300-level or higher courses. Specific languages may be "
+         "required.", (4, None, 300, False)),
         ("students are required to complete 6 hours of a foreign language at the 300-level or "
          "higher.", (None, 6, 300, True)),
+        ("majors must complete eleven 300-level or higher courses in a foreign language.",
+         (11, None, 300, True)),
         ("majors must complete four 300-level or higher courses in chemistry.", None),
+        ("majors must complete four 300-level or higher courses in finance. A foreign language is "
+         "optional.", None),
+        ("majors must complete four 300-level or higher courses in either finance or accounting. "
+         "A foreign language is optional.", None),
     ],
 )  # fmt: skip
 def test_a_note_can_ask_for_courses_in_a_language(note, expected):
@@ -491,11 +507,15 @@ CORE_NOTE = (
     [
         (CORE_NOTE, True),
         (f"{CORE_NOTE} Students in the College of Demos are required to demonstrate proficiency "
-         "in one foreign language equivalent to the 121 course by 1) a score of two; or 2) "
-         "completion of the 109 and 110 courses.", True),
+         "in one foreign language equivalent to the 121 course by 1) a score of two or "
+         "better on the foreign language placement test; or 2) completion of the 109 and 110 "
+         "courses in FREN, GERM, LATN, or SPAN or completion of the 121 course in another foreign "
+         "language.", True),
+        (f"{CORE_NOTE[:-1]}; only approved PSYC courses fill this slot.", False),
+        ("Students in the College of Demos must demonstrate proficiency in one foreign language "
+         "equivalent to the 122 course and take no DEMO course here.", False),
         (f"{CORE_NOTE} The Carolina Core AIU course must not be an MUSC course.", False),
-        ("Students in the College of Demos must demonstrate proficiency in a foreign language. "
-         "A minor must have 18 hours.", False),
+        (f"{CORE_NOTE} A minor must have 18 hours.", False),
     ],
 )  # fmt: skip
 def test_a_general_note_leaves_its_slots_as_they_are(note, general):
