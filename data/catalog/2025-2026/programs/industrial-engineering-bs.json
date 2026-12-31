@@ -1,0 +1,1376 @@
+{
+  "id": "industrial-engineering-bs",
+  "year": "2025-2026",
+  "kind": "major",
+  "title": "Industrial Engineering, B.S.",
+  "degree": "B.S.",
+  "college": "Engineering and Computing",
+  "total_hours": {
+    "min": 120.0,
+    "max": 120.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-8b36ccb18cb373745775c84fce8ff1e17fe4f54a1e30f7bcdc1d5918dc3c3383"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "engl-101",
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 101"
+        },
+        {
+          "id": "math-141",
+          "label": "MATH 141",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "MATH 141"
+        },
+        {
+          "id": "core-aiu",
+          "label": "Core AIU",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 3.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [],
+            "outcomes": [
+              "AIU"
+            ],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "engl-102",
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 102"
+        },
+        {
+          "id": "math-142",
+          "label": "MATH 142",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "MATH 142"
+        },
+        {
+          "id": "laboratory-science",
+          "label": "Laboratory science",
+          "hours": {
+            "min": 8.0,
+            "max": 8.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "count",
+          "n": 2,
+          "filter": {
+            "courses": [],
+            "ranges": [],
+            "outcomes": [
+              "SCI"
+            ],
+            "match": "any",
+            "course_hours": {
+              "min": 4.0,
+              "max": 4.0
+            },
+            "bundle_companions": true,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "core-gss",
+          "label": "Core GSS",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 3.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [],
+            "outcomes": [
+              "GSS"
+            ],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "core-ghs",
+          "label": "Core GHS",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 3.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [],
+            "outcomes": [
+              "GHS"
+            ],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "core-cms",
+          "label": "Core CMS",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 3.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [],
+            "outcomes": [
+              "CMS"
+            ],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "inde-497",
+          "label": "INDE 497",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "INDE 497"
+        },
+        {
+          "id": "carolina-core-gfl-or-elective",
+          "label": "Carolina Core GFL or Elective (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 6 there.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "carolina-core-vsr-or-elective",
+          "label": "Carolina Core VSR or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 6 there.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "program",
+      "label": "Program Requirements",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-8b36ccb18cb373745775c84fce8ff1e17fe4f54a1e30f7bcdc1d5918dc3c3383"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "choose-a-course",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "encp-101",
+              "label": "ENCP 101",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ENCP 101"
+            },
+            {
+              "id": "inde-190",
+              "label": "INDE 190",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "INDE 190"
+            }
+          ]
+        },
+        {
+          "id": "free-electives",
+          "label": "Free electives",
+          "component": "elective",
+          "hours": {
+            "min": 14.0,
+            "max": 14.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "note": "Your college decides which electives it accepts.",
+          "type": "credits",
+          "required_hours": 14.0,
+          "fill_to_total": true,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "min_number": 101,
+                "max_number": 999
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "choose-a-course.2",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "eciv-111",
+              "label": "ECIV 111",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ECIV 111"
+            },
+            {
+              "id": "emch-111",
+              "label": "EMCH 111",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "EMCH 111"
+            },
+            {
+              "id": "encp-102",
+              "label": "ENCP 102",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ENCP 102"
+            }
+          ]
+        },
+        {
+          "id": "stat-509",
+          "label": "STAT 509",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "STAT 509"
+        },
+        {
+          "id": "computing-elective",
+          "label": "Computing Elective (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 8.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The notes of the major map list the courses that fill this slot. See note 7 there.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [
+                "CSCE 102",
+                "CSCE 106",
+                "CSCE 145",
+                "CSCE 146",
+                "ENCP 201",
+                "ECIV 201",
+                "EMCH 201",
+                "ITEC 104",
+                "CSCE 104",
+                "ITEC 352"
+              ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [
+                "CSCE 102",
+                "CSCE 106",
+                "CSCE 145",
+                "CSCE 146",
+                "ENCP 201",
+                "ECIV 201",
+                "EMCH 201",
+                "ITEC 104",
+                "CSCE 104",
+                "ITEC 352"
+              ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "math-344",
+          "label": "MATH 344",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "MATH 344"
+        },
+        {
+          "id": "math-and-science-elective",
+          "label": "Math and Science Elective (3 courses)",
+          "hours": {
+            "min": 9.0,
+            "max": 12.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The notes of the major map list the courses that fill this slot. See note 8 there.",
+          "places": {
+            "n": 3,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "ASTR",
+                  "min_number": 101,
+                  "max_number": 599
+                },
+                {
+                  "subject": "BIOL",
+                  "min_number": 110,
+                  "max_number": 690
+                },
+                {
+                  "subject": "CHEM",
+                  "min_number": 101,
+                  "max_number": 659
+                },
+                {
+                  "subject": "ENVR",
+                  "min_number": 101,
+                  "max_number": 572
+                },
+                {
+                  "subject": "GEOL",
+                  "min_number": 101,
+                  "max_number": 699
+                },
+                {
+                  "subject": "MATH",
+                  "min_number": 151,
+                  "max_number": 599
+                },
+                {
+                  "subject": "MSCI",
+                  "min_number": 101,
+                  "max_number": 627
+                },
+                {
+                  "subject": "PHYS",
+                  "min_number": 101,
+                  "max_number": 599
+                },
+                {
+                  "subject": "STAT",
+                  "min_number": 506,
+                  "max_number": 650
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "ASTR",
+                  "min_number": 101,
+                  "max_number": 599
+                },
+                {
+                  "subject": "BIOL",
+                  "min_number": 110,
+                  "max_number": 690
+                },
+                {
+                  "subject": "CHEM",
+                  "min_number": 101,
+                  "max_number": 659
+                },
+                {
+                  "subject": "ENVR",
+                  "min_number": 101,
+                  "max_number": 572
+                },
+                {
+                  "subject": "GEOL",
+                  "min_number": 101,
+                  "max_number": 699
+                },
+                {
+                  "subject": "MATH",
+                  "min_number": 151,
+                  "max_number": 599
+                },
+                {
+                  "subject": "MSCI",
+                  "min_number": 101,
+                  "max_number": 627
+                },
+                {
+                  "subject": "PHYS",
+                  "min_number": 101,
+                  "max_number": 599
+                },
+                {
+                  "subject": "STAT",
+                  "min_number": 506,
+                  "max_number": 650
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "econ-421",
+          "label": "ECON 421",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECON 421"
+        }
+      ]
+    },
+    {
+      "id": "major",
+      "label": "Major Requirements",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-8b36ccb18cb373745775c84fce8ff1e17fe4f54a1e30f7bcdc1d5918dc3c3383"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "inde-291",
+          "label": "INDE 291",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "INDE 291"
+        },
+        {
+          "id": "inde-292",
+          "label": "INDE 292",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "INDE 292"
+        },
+        {
+          "id": "inde-391",
+          "label": "INDE 391",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "INDE 391"
+        },
+        {
+          "id": "inde-392",
+          "label": "INDE 392",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "INDE 392"
+        },
+        {
+          "id": "inde-397",
+          "label": "INDE 397",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "INDE 397"
+        },
+        {
+          "id": "inde-490",
+          "label": "INDE 490",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "INDE 490"
+        },
+        {
+          "id": "inde-593",
+          "label": "INDE 593",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "INDE 593"
+        },
+        {
+          "id": "inde-496",
+          "label": "INDE 496",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "INDE 496"
+        },
+        {
+          "id": "inde-595",
+          "label": "INDE 595",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "INDE 595"
+        },
+        {
+          "id": "inde-591",
+          "label": "INDE 591",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "INDE 591"
+        }
+      ]
+    },
+    {
+      "id": "full-rules",
+      "label": "Full rules for 2025-2026",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-8b36ccb18cb373745775c84fce8ff1e17fe4f54a1e30f7bcdc1d5918dc3c3383"
+      ],
+      "type": "manual",
+      "reason": "This list follows the 2025-2026 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.0,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [
+    {
+      "index": 1,
+      "items": [
+        {
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 101"
+          ],
+          "outcome": "CMW",
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MATH 141",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "MATH 141"
+          ],
+          "outcome": "ARP",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "INDE 190 or ENCP 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "INDE 190",
+            "ENCP 101"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core AIU",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "AIU",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective (U recommended)",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 16.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 2,
+      "items": [
+        {
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 102"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "MATH 142",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "MATH 142"
+          ],
+          "outcome": "ARP",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "INDE 291",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "INDE 291"
+          ],
+          "critical": false,
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "label": "ENCP 102 or ECIV 111 or EMCH 111",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENCP 102",
+            "ECIV 111",
+            "EMCH 111"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core SCI",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "outcome": "SCI",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 17.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 3,
+      "items": [
+        {
+          "label": "INDE 292",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "INDE 292"
+          ],
+          "critical": false,
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "STAT 509",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "STAT 509"
+          ],
+          "critical": true,
+          "seasons": []
+        },
+        {
+          "label": "Computing Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core SCI",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "outcome": "SCI",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core GSS",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GSS",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 16.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 4,
+      "items": [
+        {
+          "label": "INDE 391",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "INDE 391"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "MATH 344",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "MATH 344"
+          ],
+          "critical": true,
+          "seasons": []
+        },
+        {
+          "label": "Math and Science Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Computing Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core GHS",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GHS",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 5,
+      "items": [
+        {
+          "label": "INDE 392",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "INDE 392"
+          ],
+          "critical": true,
+          "seasons": []
+        },
+        {
+          "label": "INDE 397",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "INDE 397"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "INDE 490",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "INDE 490"
+          ],
+          "critical": false,
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "ECON 421",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECON 421"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Math and Science Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 6,
+      "items": [
+        {
+          "label": "INDE 593",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "INDE 593"
+          ],
+          "critical": false,
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "label": "INDE 496",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "INDE 496"
+          ],
+          "critical": false,
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "label": "Math and Science Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core CMS",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "CMS",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 12.0,
+        "max": 13.0
+      }
+    },
+    {
+      "index": 7,
+      "items": [
+        {
+          "label": "INDE 595",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "INDE 595"
+          ],
+          "critical": false,
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "INDE 591",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "INDE 591"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "INDE 497",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "INDE 497"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core GFL or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 8,
+      "items": [
+        {
+          "label": "Carolina Core GFL or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core VSR or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "VSR",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective (only if needed to meet hours to graduate)",
+          "hours": {
+            "min": 2.0,
+            "max": 2.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 14.0,
+        "max": 14.0
+      }
+    }
+  ],
+  "concentration_maps": [],
+  "sources": [
+    {
+      "id": "source-8b36ccb18cb373745775c84fce8ff1e17fe4f54a1e30f7bcdc1d5918dc3c3383",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2025-2026/2025_industrial-engr_map.pdf",
+      "retrieved_at": "2026-12-29T17:43:02.018484Z",
+      "sha256": "0c76085760a329389459bc4a60a6a8a9e77da548d01e2c510fd5f05ae7b45e9c"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Read from one official source, the 2025-2026 major map. Course details, prerequisites and Carolina Core lists come from the current bulletin.",
+  "discrepancy_ids": []
+}

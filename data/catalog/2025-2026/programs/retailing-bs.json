@@ -1,0 +1,2335 @@
+{
+  "id": "retailing-bs",
+  "year": "2025-2026",
+  "kind": "major",
+  "title": "Retailing, B.S.",
+  "degree": "B.S.",
+  "college": "Hospitality, Retail, & Sport Management",
+  "total_hours": {
+    "min": 120.0,
+    "max": 120.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-d0596825fc2ebc472f823e6a1c3c41fa76cb57576e7fd564f6b158b6d0e7ee9a",
+        "source-d3c838bdb973a9b47d450cbe20144ed332fb03164560b6eb055ee4b3038544f6"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "engl-101",
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 101"
+        },
+        {
+          "id": "core-arp",
+          "label": "Core ARP",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 6.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [],
+            "outcomes": [
+              "ARP"
+            ],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "carolina-core-requirement",
+          "label": "Carolina Core Requirement (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 7.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See note 3 there.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "carolina-core-course",
+          "label": "Carolina Core course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map suggests UNIV 101 for this slot. See note 3 there.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "engl-102",
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 102"
+        },
+        {
+          "id": "foreign-language-or-other-carolina-core-requirement",
+          "label": "Foreign Language or other Carolina Core Requirement (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 7.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 3 there.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "carolina-core-requirement-or-elective",
+          "label": "Carolina Core Requirement or Elective (3 courses)",
+          "hours": {
+            "min": 9.0,
+            "max": 9.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 3 and 6 there.",
+          "places": {
+            "n": 3,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "retl-495",
+          "label": "RETL 495",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "RETL 495"
+        }
+      ]
+    },
+    {
+      "id": "college",
+      "label": "College Requirements",
+      "component": "college",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-d0596825fc2ebc472f823e6a1c3c41fa76cb57576e7fd564f6b158b6d0e7ee9a",
+        "source-d3c838bdb973a9b47d450cbe20144ed332fb03164560b6eb055ee4b3038544f6"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "hrsm-201",
+          "label": "HRSM 201",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "HRSM 201"
+        },
+        {
+          "id": "spte-240",
+          "label": "SPTE 240",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "SPTE 240"
+        },
+        {
+          "id": "retl-242",
+          "label": "RETL 242",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "RETL 242"
+        },
+        {
+          "id": "hrsm-301",
+          "label": "HRSM 301",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "HRSM 301"
+        },
+        {
+          "id": "retl-262",
+          "label": "RETL 262",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "RETL 262"
+        },
+        {
+          "id": "htmt-344",
+          "label": "HTMT 344",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "HTMT 344"
+        },
+        {
+          "id": "spte-274",
+          "label": "SPTE 274",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "SPTE 274"
+        }
+      ]
+    },
+    {
+      "id": "program",
+      "label": "Program Requirements",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-d0596825fc2ebc472f823e6a1c3c41fa76cb57576e7fd564f6b158b6d0e7ee9a",
+        "source-d3c838bdb973a9b47d450cbe20144ed332fb03164560b6eb055ee4b3038544f6"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "free-electives",
+          "label": "Free electives",
+          "component": "elective",
+          "hours": {
+            "min": 2.0,
+            "max": 2.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "note": "Your college decides which electives it accepts.",
+          "type": "credits",
+          "required_hours": 2.0,
+          "fill_to_total": true,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "min_number": 101,
+                "max_number": 999
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "major",
+      "label": "Major Requirements",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-d0596825fc2ebc472f823e6a1c3c41fa76cb57576e7fd564f6b158b6d0e7ee9a",
+        "source-d3c838bdb973a9b47d450cbe20144ed332fb03164560b6eb055ee4b3038544f6"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "retl-265",
+          "label": "RETL 265",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "RETL 265"
+        },
+        {
+          "id": "retl-295",
+          "label": "RETL 295",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "RETL 295"
+        },
+        {
+          "id": "retl-366",
+          "label": "RETL 366",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "RETL 366"
+        },
+        {
+          "id": "retl-310",
+          "label": "RETL 310",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "RETL 310"
+        },
+        {
+          "id": "retl-elective",
+          "label": "RETL Elective (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See note 7 there.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "RETL",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "retl-369",
+          "label": "RETL 369",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "RETL 369"
+        },
+        {
+          "id": "retl-421",
+          "label": "RETL 421",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "RETL 421"
+        },
+        {
+          "id": "retl-425",
+          "label": "RETL 425",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "RETL 425"
+        },
+        {
+          "id": "retl-465",
+          "label": "RETL 465",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "RETL 465"
+        }
+      ]
+    },
+    {
+      "id": "choose-a-concentration",
+      "label": "Choose a concentration",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [],
+      "type": "any",
+      "n": 1,
+      "children": [
+        {
+          "id": "fashion-merchandising-and-digital-innovations",
+          "label": "Fashion Merchandising and Digital Innovations",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "carolina-core.2",
+              "label": "Carolina Core",
+              "component": "carolina_core",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-d0596825fc2ebc472f823e6a1c3c41fa76cb57576e7fd564f6b158b6d0e7ee9a"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "carolina-core-requirement.2",
+                  "label": "Carolina Core Requirement",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it. See note 3 there.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
+                },
+                {
+                  "id": "core-cms",
+                  "label": "Core CMS",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 3.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [],
+                    "outcomes": [
+                      "CMS"
+                    ],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            },
+            {
+              "id": "college.2",
+              "label": "College Requirements",
+              "component": "college",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-d0596825fc2ebc472f823e6a1c3c41fa76cb57576e7fd564f6b158b6d0e7ee9a"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "retl-261",
+                  "label": "RETL 261",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "RETL 261"
+                }
+              ]
+            },
+            {
+              "id": "program.2",
+              "label": "Program Requirements",
+              "component": "program",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-d0596825fc2ebc472f823e6a1c3c41fa76cb57576e7fd564f6b158b6d0e7ee9a"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "hrsm-101",
+                  "label": "HRSM 101",
+                  "hours": {
+                    "min": 1.0,
+                    "max": 1.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "HRSM 101"
+                }
+              ]
+            },
+            {
+              "id": "major.2",
+              "label": "Major Requirements",
+              "component": "major",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-d0596825fc2ebc472f823e6a1c3c41fa76cb57576e7fd564f6b158b6d0e7ee9a"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "retl-268",
+                  "label": "RETL 268",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "RETL 268"
+                },
+                {
+                  "id": "retl-365",
+                  "label": "RETL 365",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "RETL 365"
+                },
+                {
+                  "id": "retl-340",
+                  "label": "RETL 340",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "RETL 340"
+                },
+                {
+                  "id": "retl-348",
+                  "label": "RETL 348",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "RETL 348"
+                },
+                {
+                  "id": "retl-368",
+                  "label": "RETL 368",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "RETL 368"
+                },
+                {
+                  "id": "retl-462",
+                  "label": "RETL 462",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "RETL 462"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "retail-management",
+          "label": "Retail Management",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "carolina-core.3",
+              "label": "Carolina Core",
+              "component": "carolina_core",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-d3c838bdb973a9b47d450cbe20144ed332fb03164560b6eb055ee4b3038544f6"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "carolina-core-requirement.3",
+                  "label": "Carolina Core Requirement (2 courses)",
+                  "hours": {
+                    "min": 6.0,
+                    "max": 6.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it. See note 3 there.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "college.3",
+              "label": "College Requirements",
+              "component": "college",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-d3c838bdb973a9b47d450cbe20144ed332fb03164560b6eb055ee4b3038544f6"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "retl-340.2",
+                  "label": "RETL 340",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "RETL 340"
+                }
+              ]
+            },
+            {
+              "id": "program.3",
+              "label": "Program Requirements",
+              "component": "program",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-d3c838bdb973a9b47d450cbe20144ed332fb03164560b6eb055ee4b3038544f6"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "hrsm-101.2",
+                  "label": "HRSM 101",
+                  "hours": {
+                    "min": 1.0,
+                    "max": 1.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "HRSM 101"
+                }
+              ]
+            },
+            {
+              "id": "major.3",
+              "label": "Major Requirements",
+              "component": "major",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-d3c838bdb973a9b47d450cbe20144ed332fb03164560b6eb055ee4b3038544f6"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "retl-261.2",
+                  "label": "RETL 261",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "RETL 261"
+                },
+                {
+                  "id": "retl-350",
+                  "label": "RETL 350",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "RETL 350"
+                },
+                {
+                  "id": "retl-362",
+                  "label": "RETL 362",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "RETL 362"
+                },
+                {
+                  "id": "retl-351",
+                  "label": "RETL 351",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "RETL 351"
+                },
+                {
+                  "id": "retl-330",
+                  "label": "RETL 330",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "RETL 330"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-rules",
+      "label": "Full rules for 2025-2026",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-d0596825fc2ebc472f823e6a1c3c41fa76cb57576e7fd564f6b158b6d0e7ee9a",
+        "source-d3c838bdb973a9b47d450cbe20144ed332fb03164560b6eb055ee4b3038544f6"
+      ],
+      "type": "manual",
+      "reason": "This list follows the 2025-2026 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.0,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "concentration_maps": [
+    {
+      "node_ids": [
+        "fashion-merchandising-and-digital-innovations"
+      ],
+      "terms": [
+        {
+          "index": 1,
+          "items": [
+            {
+              "label": "ENGL 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 101"
+              ],
+              "outcome": "CMW",
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core ARP Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "ARP",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "RETL 268",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 268"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "HRSM 101",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "HRSM 101"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "UNIV 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "UNIV 101"
+              ],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 16.0
+          }
+        },
+        {
+          "index": 2,
+          "items": [
+            {
+              "label": "ENGL 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 102"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core ARP Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "ARP",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "RETL 265",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 265"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "HRSM 201",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "HRSM 201"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core CMS",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "CMS",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 3,
+          "items": [
+            {
+              "label": "RETL 261",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 261"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "SPTE 240",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "SPTE 240"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL 242",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 242"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "HRSM 301",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "HRSM 301"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Foreign Language or other Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 13.0,
+            "max": 14.0
+          }
+        },
+        {
+          "index": 4,
+          "items": [
+            {
+              "label": "RETL 295",
+              "hours": {
+                "min": 6.0,
+                "max": 6.0
+              },
+              "courses": [
+                "RETL 295"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL 262",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 262"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Foreign Language or other Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 15.0,
+            "max": 15.0
+          }
+        },
+        {
+          "index": 5,
+          "items": [
+            {
+              "label": "RETL 366",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 366"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL 310",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 310"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "HTMT 344",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "HTMT 344"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 12.0,
+            "max": 13.0
+          }
+        },
+        {
+          "index": 6,
+          "items": [
+            {
+              "label": "RETL 365",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 365"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL 340",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 340"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "SPTE 274",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "SPTE 274"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 15.0,
+            "max": 15.0
+          }
+        },
+        {
+          "index": 7,
+          "items": [
+            {
+              "label": "RETL 348",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 348"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL 369",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 369"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL 368",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 368"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 15.0,
+            "max": 15.0
+          }
+        },
+        {
+          "index": 8,
+          "items": [
+            {
+              "label": "RETL 462",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 462"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL 421",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 421"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL 425",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 425"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL 465",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 465"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "RETL 495",
+              "hours": {
+                "min": 6.0,
+                "max": 6.0
+              },
+              "courses": [
+                "RETL 495"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 20.0,
+            "max": 20.0
+          }
+        }
+      ]
+    },
+    {
+      "node_ids": [
+        "retail-management"
+      ],
+      "terms": [
+        {
+          "index": 1,
+          "items": [
+            {
+              "label": "ENGL 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 101"
+              ],
+              "outcome": "CMW",
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core ARP Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "ARP",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "RETL 265",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 265"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "HRSM 101",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "HRSM 101"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "UNIV 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "UNIV 101"
+              ],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 16.0
+          }
+        },
+        {
+          "index": 2,
+          "items": [
+            {
+              "label": "ENGL 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 102"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core ARP Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "ARP",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "RETL 261",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 261"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "HRSM 201",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "HRSM 201"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 3,
+          "items": [
+            {
+              "label": "RETL 262",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 262"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "SPTE 240",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "SPTE 240"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL 242",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 242"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "HRSM 301",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "HRSM 301"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Foreign Language or other Carolina Core Req.3",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 4,
+          "items": [
+            {
+              "label": "RETL 295",
+              "hours": {
+                "min": 6.0,
+                "max": 6.0
+              },
+              "courses": [
+                "RETL 295"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL 340",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 340"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Foreign Language or other Carolina Core Req.3",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 15.0,
+            "max": 15.0
+          }
+        },
+        {
+          "index": 5,
+          "items": [
+            {
+              "label": "RETL 366",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 366"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL 310",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 310"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "HTMT 344",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "HTMT 344"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "SPTE 274",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "SPTE 274"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 12.0,
+            "max": 12.0
+          }
+        },
+        {
+          "index": 6,
+          "items": [
+            {
+              "label": "RETL 350",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 350"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL 362",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 362"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 12.0,
+            "max": 12.0
+          }
+        },
+        {
+          "index": 7,
+          "items": [
+            {
+              "label": "RETL 465",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 465"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL 369",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 369"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL 351",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 351"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Elective",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 14.0,
+            "max": 14.0
+          }
+        },
+        {
+          "index": 8,
+          "items": [
+            {
+              "label": "RETL 421",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 421"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL 425",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 425"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL 330",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "RETL 330"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "RETL 495",
+              "hours": {
+                "min": 6.0,
+                "max": 6.0
+              },
+              "courses": [
+                "RETL 495"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 18.0,
+            "max": 18.0
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source-d0596825fc2ebc472f823e6a1c3c41fa76cb57576e7fd564f6b158b6d0e7ee9a",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2025-2026/2025_retl_fashion-merch_map.pdf",
+      "retrieved_at": "2026-12-29T17:44:30.744611Z",
+      "sha256": "d8d530deaca547b6fffd1b72162cf0fa26c6279205099c75c2e6def3720a6f64"
+    },
+    {
+      "id": "source-d3c838bdb973a9b47d450cbe20144ed332fb03164560b6eb055ee4b3038544f6",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2025-2026/2025_retl_retail-mgmt_map.pdf",
+      "retrieved_at": "2026-12-29T17:44:31.909818Z",
+      "sha256": "79de4dcb3100fc880350d4480c2e66c15af22cb023bb913bdfbb9ac3b50979c2"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Read from one official source, the 2025-2026 major map. Course details, prerequisites and Carolina Core lists come from the current bulletin.",
+  "discrepancy_ids": []
+}

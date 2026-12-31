@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Sequence
 from copy import copy
 from dataclasses import dataclass, field, replace
 from urllib.parse import urlsplit
@@ -54,6 +54,8 @@ class Row:
     total: bool = False
     link: str = ""
     """Path of the page the row points to, such as a college's approved course list."""
+    offers: str = ""
+    """What a heading asks to choose, when the parts under it are the choices."""
 
 
 @dataclass
@@ -173,6 +175,8 @@ def rows(table: Tag) -> Iterable[Row]:
                 hours = printed_hours(label)  # A requirement of its own, not a heading.
             else:
                 level = 2
+        elif hours is None and SEMESTERS.match(label):
+            level = 2
         yield Row(
             label=label,
             detail=detail,
@@ -190,8 +194,19 @@ def rows(table: Tag) -> Iterable[Row]:
 
 _CORE_HEADING = re.compile(rf"(?:{'|'.join(OUTCOMES)})\s*[-\u2013]\s*[A-Z][a-z]")
 _BRACKETED = re.compile(
-    rf"\((?:at least\s+)?{HOUR_PATTERN}\s*(?:credit\s*)?(?:hours?|credits?)\)?\s*[:.]?$", re.I
+    rf"\((?:at least\s+|minimum \d+ semesters? & )?{HOUR_PATTERN}\s*(?:credit\s*)?"
+    r"(?:hours?|credits?)\)?\s*[:.]?$",
+    re.I,
 )
+# "Emphasis (33 hours, select either Choral or Instrumental):" and, inside another band,
+# "Students must complete ... from either Voice Principal or Keyboard Principal."
+_PARTS = re.compile(
+    r"(?P<name>[^()]+?)\s*\((?:[^()]*, )?select (?:either|one from) (?P<parts>[^()]+)\)\s*:?|"
+    r"students must .*\bfrom either (?P<named>[A-Z][^.]*? or [A-Z][^.]*)\.?",
+    re.I,
+)
+# "Ballet: 6 semesters (6-12 credits)" stands above the courses to take that often.
+SEMESTERS = re.compile(r"[A-Z][A-Za-z /]*: (\d+) semesters?(?: \([^()]*\))?$")
 _CHOICE = re.compile(
     r"\b(?:select|choose|following|from|of the|courses? (?:at|in|numbered))\b", re.I
 )
@@ -251,6 +266,43 @@ def _text_row(tag: Tag, depth: int) -> Row:
     )
 
 
+def _nested(printed: Sequence[Row]) -> Iterator[Row]:
+    """Give the parts that a heading names, such as ``Choral:``, their place below it. The page
+    prints them all at one level. A heading counts only when each part it names follows."""
+    titles = [row.label.casefold() for row in printed]
+    # The heading, its level, the parts it names, and if it is a band.
+    choices: list[tuple[Row, int, frozenset[str], bool]] = []
+    for index, row in enumerate(printed):
+        title = titles[index]
+        depth = next((d for d, choice in enumerate(choices, 1) if title in choice[2]), 0)
+        if depth and not row.codes:
+            del choices[depth:]
+            above, level, *_ = choices[-1]
+            # Each part fills the hours of the choice.
+            hours = row.hours or printed_hours(above.label)
+            yield replace(row, label=row.label.rstrip(" :"), level=level + 1, hours=hours)
+            continue
+        if row.level is not None and row.level < 2:
+            choices.clear()
+        if row.level == 2:
+            while choices and not choices[-1][3]:
+                choices.pop()
+        inside = choices[-1][1] + 2 if choices else 2
+        if (match := _PARTS.fullmatch(row.label)) and not row.codes:
+            band = match["name"] is not None
+            listed = match["parts"] or match["named"]
+            names = [n for n in re.split(r",\s*(?:or\s+)?|\s+or\s+", listed) if n]
+            parts = frozenset(f"{name.casefold()}:" for name in names)
+            if len(parts) > 1 and parts <= set(titles[index + 1 :]):
+                level = inside if band else inside + 1
+                choices.append((row, level, parts, band))
+                label = row.label if band else " or ".join(names)
+                offers = match["name"].casefold() if band else "area"
+                yield replace(row, label=label, level=level, offers=offers)
+                continue
+        yield replace(row, level=inside) if row.level == 2 else row
+
+
 class _Outline:
     def __init__(self) -> None:
         self.root = Group(Row("", level=-100))
@@ -275,7 +327,7 @@ class _Outline:
     def filled(self) -> bool:
         """Whether the rows of the open small band already make up the hours it prints."""
         band = self.stack[-1]
-        printed = printed_hours(band.row.label) if band.row.level == 2 else None
+        printed = printed_hours(band.row.label) if (band.row.level or 0) >= 2 else None
         amounts = [
             e.hours.min
             for e in band.entries
@@ -286,12 +338,15 @@ class _Outline:
     def table(self, table: Tag) -> None:
         self.close(0)
         owner = self.stack[-1]
-        for row in rows(table):
+        for row in _nested(tuple(rows(table))):
+            inner = self.stack[-1].row.level or 0
             if row.total:
                 owner.totals.append(row)
             elif row.level is None:
                 if row.hours and not row.alternative and row.depth == 0 and self.filled():
-                    self.close(2)  # Nothing marks the end of such a band but its hours.
+                    self.close(inner)  # Nothing marks the end of such a band but its hours.
+                elif not row.codes and SEMESTERS.match(self.stack[-1].row.label):
+                    self.close(inner)  # Such a band holds courses only.
                 self.stack[-1].entries.append(row)
             elif self.continues(row):
                 # The band's hours are those of the choice, not of everything after it.

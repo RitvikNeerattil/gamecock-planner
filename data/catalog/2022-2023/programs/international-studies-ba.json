@@ -1,0 +1,1954 @@
+{
+  "id": "international-studies-ba",
+  "year": "2022-2023",
+  "kind": "major",
+  "title": "International Studies, B.A.",
+  "degree": "B.A.",
+  "college": "Arts and Sciences",
+  "total_hours": {
+    "min": 120.0,
+    "max": 120.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-eb3dc181287148332e5474dcf8c982bdf2cb0f5f9b8b818d4ed4daae2f31cb6f"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "engl-101",
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 101"
+        },
+        {
+          "id": "core-arp",
+          "label": "Core ARP",
+          "hours": {
+            "min": 6.0,
+            "max": 8.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 6.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [],
+            "outcomes": [
+              "ARP"
+            ],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "foreign-language-or-other-carolina-core-requirement",
+          "label": "Foreign language or other Carolina Core Requirement (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 7.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 3 and 4 there.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "poli-101",
+          "label": "POLI 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "POLI 101"
+        },
+        {
+          "id": "carolina-core-course",
+          "label": "Carolina Core course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map suggests UNIV 101 for this slot. See note 4 there.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "engl-102",
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 102"
+        },
+        {
+          "id": "choose-a-course",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "poli-315",
+              "label": "POLI 315",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "POLI 315"
+            },
+            {
+              "id": "poli-316",
+              "label": "POLI 316",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "POLI 316"
+            }
+          ]
+        },
+        {
+          "id": "choose-a-course.2",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "poli-315.2",
+              "label": "POLI 315",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "POLI 315"
+            },
+            {
+              "id": "poli-316.2",
+              "label": "POLI 316",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "POLI 316"
+            }
+          ]
+        },
+        {
+          "id": "foreign-language-or-carolina-core-requirement",
+          "label": "Foreign language or Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 3 and 4 there.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "carolina-core-requirement",
+          "label": "Carolina Core Requirement (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 7.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See note 4 there.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "carolina-core-requirement-or-approved-elective",
+          "label": "Carolina Core Requirement or Approved Elective (3 courses)",
+          "hours": {
+            "min": 9.0,
+            "max": 9.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 8 there.",
+          "places": {
+            "n": 3,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "college",
+      "label": "College Requirements",
+      "component": "college",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-eb3dc181287148332e5474dcf8c982bdf2cb0f5f9b8b818d4ed4daae2f31cb6f"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "history",
+          "label": "History",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See note 5 there.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "HIST",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "humanities-or-fine-arts",
+          "label": "Humanities or Fine Arts (3 courses)",
+          "hours": {
+            "min": 9.0,
+            "max": 9.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 3,
+            "filter": {
+              "courses": [
+                "GLST 220",
+                "GLST 308",
+                "GLST 369",
+                "GLST 370",
+                "GLST 378",
+                "LASP 201",
+                "LASP 301",
+                "LASP 341",
+                "LASP 342",
+                "LASP 361",
+                "LASP 371",
+                "LASP 398",
+                "LASP 441",
+                "LASP 442",
+                "LASP 471",
+                "LASP 501",
+                "LASP 541",
+                "LING 301",
+                "LING 405",
+                "LING 421",
+                "LING 431",
+                "LING 440",
+                "LING 442",
+                "LING 502",
+                "LING 503",
+                "LING 504",
+                "LING 505",
+                "LING 512",
+                "LING 514",
+                "LING 530",
+                "LING 540",
+                "LING 565",
+                "LING 600",
+                "LING 627",
+                "LING 650",
+                "SOST 298",
+                "SOST 299",
+                "SOST 301",
+                "SOST 302",
+                "SOST 305",
+                "SOST 405",
+                "WGST 307",
+                "WGST 308",
+                "WGST 320",
+                "WGST 321",
+                "WGST 376",
+                "WGST 379",
+                "WGST 437",
+                "WGST 464",
+                "WGST 485",
+                "WGST 535"
+              ],
+              "ranges": [
+                {
+                  "subject": "AFAM",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARAB",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARTE",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARTH",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARTS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CHIN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CLAS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CPLT",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "DANC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ENGL",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "EURO",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "FAMS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "FREN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GERM",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GREK",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "HIST",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ITAL",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "JAPA",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "LATN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "MART",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "MUSC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PHIL",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PORT",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "RELG",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "RUSS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SPAN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SPCH",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "THEA",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [
+                "AFAM 201",
+                "AFAM 330",
+                "AFAM 353",
+                "AFAM 355",
+                "AFAM 364",
+                "AFAM 366",
+                "AFAM 402",
+                "AFAM 580",
+                "ARAB 315",
+                "ARTE 565",
+                "ARTE 595",
+                "CHIN 315",
+                "DANC 102",
+                "DANC 111",
+                "DANC 112",
+                "DANC 170",
+                "DANC 171",
+                "DANC 177",
+                "DANC 178",
+                "DANC 202A",
+                "DANC 202B",
+                "DANC 204",
+                "DANC 212A",
+                "DANC 212B",
+                "DANC 270",
+                "DANC 277",
+                "DANC 278",
+                "DANC 302",
+                "DANC 303",
+                "DANC 304",
+                "DANC 307",
+                "DANC 312",
+                "DANC 376",
+                "DANC 378",
+                "DANC 402",
+                "DANC 412",
+                "DANC 440",
+                "DANC 471",
+                "DANC 480",
+                "DANC 490",
+                "DANC 500",
+                "DANC 573",
+                "DANC 577",
+                "FREN 315",
+                "GERM 315",
+                "GREK 315",
+                "ITAL 315",
+                "JAPA 315",
+                "LATN 315",
+                "MUSC 100",
+                "MUSC 100A",
+                "MUSC 100L",
+                "MUSC 102",
+                "MUSC 110L",
+                "MUSC 117",
+                "MUSC 118",
+                "MUSC 120",
+                "MUSC 125",
+                "MUSC 129",
+                "MUSC 130",
+                "MUSC 130D",
+                "MUSC 130E",
+                "MUSC 130F",
+                "MUSC 130G",
+                "MUSC 130H",
+                "MUSC 130K",
+                "MUSC 130L",
+                "MUSC 130O",
+                "MUSC 130P",
+                "MUSC 130Q",
+                "MUSC 130U",
+                "MUSC 130X",
+                "MUSC 130Y",
+                "MUSC 134",
+                "MUSC 135B",
+                "MUSC 135C",
+                "MUSC 150",
+                "MUSC 151",
+                "MUSC 152",
+                "MUSC 210",
+                "MUSC 217",
+                "MUSC 218",
+                "MUSC 268",
+                "MUSC 269",
+                "MUSC 399",
+                "MUSC 400",
+                "MUSC 401",
+                "MUSC 402",
+                "MUSC 576L",
+                "PHIL 111",
+                "PHIL 114",
+                "PHIL 115",
+                "PHIL 511",
+                "PORT 315",
+                "RELG 101",
+                "RUSS 315",
+                "SPAN 315",
+                "THEA 120",
+                "THEA 121",
+                "THEA 122",
+                "THEA 123",
+                "THEA 221"
+              ],
+              "exclude_ranges": [
+                {
+                  "subject": "ARAB",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "CHIN",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "FREN",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "GERM",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "GREK",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "ITAL",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "JAPA",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "LATN",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "PORT",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "RUSS",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "SPAN",
+                  "min_number": 100,
+                  "max_number": 199
+                }
+              ]
+            },
+            "assume": {
+              "courses": [
+                "GLST 220",
+                "GLST 308",
+                "GLST 369",
+                "GLST 370",
+                "GLST 378",
+                "LASP 201",
+                "LASP 301",
+                "LASP 341",
+                "LASP 342",
+                "LASP 361",
+                "LASP 371",
+                "LASP 398",
+                "LASP 441",
+                "LASP 442",
+                "LASP 471",
+                "LASP 501",
+                "LASP 541",
+                "LING 301",
+                "LING 405",
+                "LING 421",
+                "LING 431",
+                "LING 440",
+                "LING 442",
+                "LING 502",
+                "LING 503",
+                "LING 504",
+                "LING 505",
+                "LING 512",
+                "LING 514",
+                "LING 530",
+                "LING 540",
+                "LING 565",
+                "LING 600",
+                "LING 627",
+                "LING 650",
+                "SOST 298",
+                "SOST 299",
+                "SOST 301",
+                "SOST 302",
+                "SOST 305",
+                "SOST 405",
+                "WGST 307",
+                "WGST 308",
+                "WGST 320",
+                "WGST 321",
+                "WGST 376",
+                "WGST 379",
+                "WGST 437",
+                "WGST 464",
+                "WGST 485",
+                "WGST 535"
+              ],
+              "ranges": [
+                {
+                  "subject": "AFAM",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARAB",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARTE",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARTH",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARTS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CHIN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CLAS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CPLT",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "DANC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ENGL",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "EURO",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "FAMS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "FREN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GERM",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GREK",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "HIST",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ITAL",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "JAPA",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "LATN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "MART",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "MUSC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PHIL",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PORT",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "RELG",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "RUSS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SPAN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SPCH",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "THEA",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [
+                "AFAM 201",
+                "AFAM 330",
+                "AFAM 353",
+                "AFAM 355",
+                "AFAM 364",
+                "AFAM 366",
+                "AFAM 402",
+                "AFAM 580",
+                "ARAB 315",
+                "ARTE 565",
+                "ARTE 595",
+                "CHIN 315",
+                "DANC 102",
+                "DANC 111",
+                "DANC 112",
+                "DANC 170",
+                "DANC 171",
+                "DANC 177",
+                "DANC 178",
+                "DANC 202A",
+                "DANC 202B",
+                "DANC 204",
+                "DANC 212A",
+                "DANC 212B",
+                "DANC 270",
+                "DANC 277",
+                "DANC 278",
+                "DANC 302",
+                "DANC 303",
+                "DANC 304",
+                "DANC 307",
+                "DANC 312",
+                "DANC 376",
+                "DANC 378",
+                "DANC 402",
+                "DANC 412",
+                "DANC 440",
+                "DANC 471",
+                "DANC 480",
+                "DANC 490",
+                "DANC 500",
+                "DANC 573",
+                "DANC 577",
+                "FREN 315",
+                "GERM 315",
+                "GREK 315",
+                "ITAL 315",
+                "JAPA 315",
+                "LATN 315",
+                "MUSC 100",
+                "MUSC 100A",
+                "MUSC 100L",
+                "MUSC 102",
+                "MUSC 110L",
+                "MUSC 117",
+                "MUSC 118",
+                "MUSC 120",
+                "MUSC 125",
+                "MUSC 129",
+                "MUSC 130",
+                "MUSC 130D",
+                "MUSC 130E",
+                "MUSC 130F",
+                "MUSC 130G",
+                "MUSC 130H",
+                "MUSC 130K",
+                "MUSC 130L",
+                "MUSC 130O",
+                "MUSC 130P",
+                "MUSC 130Q",
+                "MUSC 130U",
+                "MUSC 130X",
+                "MUSC 130Y",
+                "MUSC 134",
+                "MUSC 135B",
+                "MUSC 135C",
+                "MUSC 150",
+                "MUSC 151",
+                "MUSC 152",
+                "MUSC 210",
+                "MUSC 217",
+                "MUSC 218",
+                "MUSC 268",
+                "MUSC 269",
+                "MUSC 399",
+                "MUSC 400",
+                "MUSC 401",
+                "MUSC 402",
+                "MUSC 576L",
+                "PHIL 111",
+                "PHIL 114",
+                "PHIL 115",
+                "PHIL 511",
+                "PORT 315",
+                "RELG 101",
+                "RUSS 315",
+                "SPAN 315",
+                "THEA 120",
+                "THEA 121",
+                "THEA 122",
+                "THEA 123",
+                "THEA 221"
+              ],
+              "exclude_ranges": [
+                {
+                  "subject": "ARAB",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "CHIN",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "FREN",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "GERM",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "GREK",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "ITAL",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "JAPA",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "LATN",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "PORT",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "RUSS",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "SPAN",
+                  "min_number": 100,
+                  "max_number": 199
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "poli-303",
+          "label": "POLI 303",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "POLI 303"
+        }
+      ]
+    },
+    {
+      "id": "program",
+      "label": "Program Requirements",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-eb3dc181287148332e5474dcf8c982bdf2cb0f5f9b8b818d4ed4daae2f31cb6f"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "poli-201",
+          "label": "POLI 201",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "POLI 201"
+        },
+        {
+          "id": "cognate-or-minor-course",
+          "label": "Cognate or Minor Course (4 courses)",
+          "hours": {
+            "min": 12.0,
+            "max": 12.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See note 6 there.",
+          "places": {
+            "n": 4,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "minor-course-or-approved-elective",
+          "label": "Minor Course or Approved Elective (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 6 and 8 there.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "free-electives",
+          "label": "Free electives",
+          "component": "elective",
+          "hours": {
+            "min": 16.0,
+            "max": 16.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "note": "Your college decides which electives it accepts.",
+          "type": "credits",
+          "required_hours": 16.0,
+          "fill_to_total": true,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "min_number": 101,
+                "max_number": 999
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "major",
+      "label": "Major Requirements",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-eb3dc181287148332e5474dcf8c982bdf2cb0f5f9b8b818d4ed4daae2f31cb6f"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "poli-105",
+          "label": "POLI 105",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "POLI 105"
+        },
+        {
+          "id": "international-studies-major-course",
+          "label": "International Studies Major Course (5 courses)",
+          "hours": {
+            "min": 15.0,
+            "max": 15.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See note 7 there.",
+          "places": {
+            "n": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "full-rules",
+      "label": "Full rules for 2022-2023",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-eb3dc181287148332e5474dcf8c982bdf2cb0f5f9b8b818d4ed4daae2f31cb6f"
+      ],
+      "type": "manual",
+      "reason": "This list follows the 2022-2023 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.0,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [
+    {
+      "index": 1,
+      "items": [
+        {
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 101"
+          ],
+          "outcome": "CMW",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core ARP Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "outcome": "ARP",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Foreign language or other Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "POLI 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "POLI 101"
+          ],
+          "outcome": "GSS",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "UNIV 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "UNIV 101"
+          ],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 2,
+      "items": [
+        {
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 102"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core ARP Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "outcome": "ARP",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Foreign language or other Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "POLI 201",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "POLI 201"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "History",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 3,
+      "items": [
+        {
+          "label": "POLI 105",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "POLI 105"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "POLI 315 or POLI 316",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "POLI 315",
+            "POLI 316"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Cognate or Minor Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Foreign language or Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Humanities or Fine Arts",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 4,
+      "items": [
+        {
+          "label": "POLI 315 or POLI 316",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "POLI 315",
+            "POLI 316"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Cognate or Minor Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Humanities or Fine Arts",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "POLI 303",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "POLI 303"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 5,
+      "items": [
+        {
+          "label": "International Studies Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "International Studies Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Cognate or Minor Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Humanities or Fine Arts",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 6,
+      "items": [
+        {
+          "label": "International Studies Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Cognate or Minor Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 7,
+      "items": [
+        {
+          "label": "International Studies Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Minor Course or Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 8,
+      "items": [
+        {
+          "label": "International Studies Major Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Minor Course or Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Approved Elective",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 13.0,
+        "max": 13.0
+      }
+    }
+  ],
+  "concentration_maps": [],
+  "sources": [
+    {
+      "id": "source-eb3dc181287148332e5474dcf8c982bdf2cb0f5f9b8b818d4ed4daae2f31cb6f",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2022-2023/2022_intl-studies_map.pdf",
+      "retrieved_at": "2026-12-29T17:32:04.133447Z",
+      "sha256": "3bdbe5fad4e8aa43d5b419184cde6741249595f10c2e15b914be926b81a0f6f9"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Read from one official source, the 2022-2023 major map. Course details, prerequisites and Carolina Core lists come from the current bulletin.",
+  "discrepancy_ids": []
+}

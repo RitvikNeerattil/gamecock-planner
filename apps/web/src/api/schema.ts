@@ -528,6 +528,18 @@ export interface components {
              */
             ref: string;
         };
+        /**
+         * ConcentrationMap
+         * @description The major map of the students who picked these options.
+         */
+        ConcentrationMap: {
+            /** Node Ids */
+            node_ids: string[];
+            /** Terms */
+            terms: components["schemas"]["MapTerm"][];
+            /** @description The degree total for these students, when it is their own. */
+            total_hours?: components["schemas"]["HourRange"] | null;
+        };
         /** CoreCredit */
         CoreCredit: {
             /** Effective From */
@@ -1245,6 +1257,8 @@ export interface components {
              * @default false
              */
             optional: boolean;
+            /** @description Set when the rule is a slot for courses. An audit leaves it to an advisor. A plan keeps room for it, or assumes that a course the student has fills it, and says so. */
+            places?: components["schemas"]["Places"] | null;
             /** Reason */
             reason: string;
             /**
@@ -1353,6 +1367,18 @@ export interface components {
             requirement?: string | null;
             /** Term */
             term: string;
+        };
+        /**
+         * Places
+         * @description Room for courses that a source counts but does not name.
+         */
+        Places: {
+            /** @description Credit that a plan may assume to fill a place. None when only the student or an advisor can say what fills it. */
+            assume?: components["schemas"]["CourseFilter"] | null;
+            /** @description Courses that could fill a place. None when the source gives no hint. */
+            filter?: components["schemas"]["CourseFilter"] | null;
+            /** N */
+            n: number;
         };
         /**
          * PlanCheckRequest
@@ -1618,6 +1644,11 @@ export interface components {
         Program: {
             /** College */
             college: string;
+            /**
+             * Concentration Maps
+             * @default []
+             */
+            concentration_maps: components["schemas"]["ConcentrationMap"][];
             /** Degree */
             degree?: string | null;
             /**
@@ -1645,6 +1676,7 @@ export interface components {
             kind: "major" | "minor";
             /**
              * Major Map
+             * @description The map for the whole major. Empty when there is none.
              * @default []
              */
             major_map: components["schemas"]["MapTerm"][];

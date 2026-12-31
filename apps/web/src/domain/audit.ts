@@ -64,6 +64,11 @@ export interface Options {
   reason: "settled" | "picked" | "long";
 }
 
+/** The keys of every part of a group, at any depth. */
+export function keysInside(node: AuditNode, programId: string): string[] {
+  return node.children.flatMap((child) => [nodeKey(programId, child), ...keysInside(child, programId)]);
+}
+
 /**
  * An `any` group lists every option, also the ones nobody needs any more. Marking those
  * "Remaining" would tell students to take courses they do not have to take.

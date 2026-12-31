@@ -36,6 +36,11 @@ class Slot:
     candidates: list[Unit] = field(default_factory=list)
     undecided: list[Unit] = field(default_factory=list)
 
+    places: int = 0
+    """Courses a plan sets aside here, though only an advisor can say which ones count."""
+    assumable: int = 0
+    """How many of the places real credit may take. The others hold a choice still to be made."""
+
     @property
     def contributes(self) -> bool:
         return not (self.reuse or self.prerequisite)

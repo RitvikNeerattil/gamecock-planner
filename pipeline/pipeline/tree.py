@@ -33,11 +33,12 @@ from gamecock.domain.requirements import (
 
 from pipeline.discover import slug
 from pipeline.facts import COURSE_PATTERN, GRADE, course_codes, outcomes_in, printed_hours
-from pipeline.pages import BACKGROUND, Group, Row
+from pipeline.pages import BACKGROUND, SEMESTERS, Group, Row
 from pipeline.phrases import (
     HANDLED,
     SHARING,
     WORDS,
+    Placement,
     Quantity,
     Reference,
     barred_courses,
@@ -45,6 +46,7 @@ from pipeline.phrases import (
     language_levels,
     must_include,
     onward,
+    placement,
     prose,
     row_rule,
     selection,
@@ -101,6 +103,7 @@ _CHOOSE = re.compile(
 _LISTED = re.compile(r"\b(?:following|below)\b|:$", re.I)
 _PLACE = re.compile(r"(?:specialization|concentration) [A-Z\d]", re.I)
 _BANNED = re.compile(r"\b(?:cannot|(?:can|may|must|will|do|does) not)\b[^.]*:$", re.I)
+_INTRODUCTION = re.compile(r"[\w -]+ credit hours\b[^.:]* as follows:", re.I)
 _PREAMBLE = re.compile(r"in order to\b", re.I)
 _OPTIONAL_PATH = re.compile(
     r"\b(?:students|majors) may (?:choose to complete|pursue|complete|elect to complete)\b", re.I
@@ -139,6 +142,7 @@ class Notes:
     rules: list[str] = field(default_factory=list)
     permissions: bool = False
     grade: MinGrade | None = None
+    placements: list[Placement] = field(default_factory=list)
 
 
 def short_label(value: str, default: str = "Published requirement") -> str:
@@ -260,6 +264,8 @@ class Tree:
         """The grade of the part being read, when a footnote asks more of it than of the rest."""
         self.part_courses: set[tuple[str, str, MinGrade]] = set()
         """Every course printed in such a part, also in a list an advisor has to read."""
+        self.placements: dict[str, Placement] = {}
+        """What replaces courses that a student placed out of, by the item that says so."""
         self.integrative: set[str] = set()
         """Courses the page itself lists for the Carolina Core integrative requirement."""
         self._seen_marks: set[str] = set()
@@ -298,6 +304,9 @@ class Tree:
                 continue
             if grade := grade_rule(sentence):
                 self.notes.grade = self.notes.grade if one_row else grade
+                continue
+            if swap := placement(sentence):
+                self.notes.placements.append(swap)
                 continue
             if self.kind == "minor" and (barred := barred_courses(sentence)):
                 self.barred.update(barred)
@@ -346,6 +355,14 @@ class Tree:
             self.manual(label, "The bulletin sets a condition here that an advisor must check.")
             for label in dict.fromkeys(notes.rules)
         ]
+        for swap in dict.fromkeys(notes.placements):
+            rule = self.manual(
+                "Course substitution",
+                "The bulletin says what replaces a course that you placed out of. "
+                "Ask your advisor.",
+            )
+            self.placements[rule.id] = swap
+            nodes.append(rule)
         self.conditions.update(node.id for node in nodes)
         if notes.permissions:
             allowed = self.manual(
@@ -945,6 +962,15 @@ class Tree:
             pool = _pooled(nodes, together=True)
             if pool is None:
                 return refused()
+            known = [self.reference.hours.get(code) for code in pool.courses]
+            if not (pool.ranges or pool.outcomes or None in known) and amount.amount > sum(
+                size.max for size in known if size
+            ):
+                return self.manual(
+                    title,
+                    "These courses reach the hours only when repeated. An advisor counts them.",
+                    hours=hours,
+                )
             return CreditsNode(
                 id=self.node_id(title),
                 label=title,
@@ -1097,7 +1123,9 @@ class Tree:
         if entry.codes:
             return self.alternatives(group, entry, index)
         amount = selection(entry.label, entry.hours)
-        if amount is None and _EVERYTHING.search(entry.label):
+        if _INTRODUCTION.fullmatch(entry.label) or (
+            amount is None and _EVERYTHING.search(entry.label)
+        ):
             return None, index
         choice = amount is not None or _CHOOSE.search(entry.label) is not None
         if _PREAMBLE.match(entry.label):
@@ -1321,8 +1349,21 @@ class Tree:
                     n.model_copy(update={"co_satisfy": True, "hours": None}) for n in children
                 ]
         identifier = self.node_id(label)
+        if row.offers and len(children) > 1:
+            article = "an" if row.offers[0] in "aeiou" else "a"
+            name = f"Choose {article} {row.offers}"
+            children = [AnyNode(id=self.node_id(name), label=name, children=tuple(children))]
         children = self.concentrations(group, self.once(children), hours)
         children = self.settle(group, children, hours, component)
+        semesters = SEMESTERS.match(row.label)
+        if semesters and hours is None and int(semesters[1]) > len(children):
+            children.append(
+                self.manual(
+                    "More semesters",
+                    f"The bulletin asks for {semesters[1]} semesters of these courses. An advisor "
+                    "counts the repeated ones.",
+                )
+            )
         children.extend(self.footnote(row, identifier))
         inside = self.notes.grade
         children.extend(self.flush(before))

@@ -1,0 +1,1837 @@
+{
+  "id": "public-relations-bajmc",
+  "year": "2025-2026",
+  "kind": "major",
+  "title": "Public Relations, B.A.J.M.C.",
+  "degree": "B.A.J.M.C.",
+  "college": "Information & Communications",
+  "total_hours": {
+    "min": 120.0,
+    "max": 120.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-f022a60444d73c0845150a697f115d69a11a586ef4e5f46bbac91948abc3b2ff"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "engl-101",
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 101"
+        },
+        {
+          "id": "choose-a-course",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "stat-110",
+              "label": "STAT 110",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 110"
+            },
+            {
+              "id": "stat-112",
+              "label": "STAT 112",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 112"
+            },
+            {
+              "id": "stat-201",
+              "label": "STAT 201",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 201"
+            },
+            {
+              "id": "stat-205",
+              "label": "STAT 205",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 205"
+            },
+            {
+              "id": "stat-206",
+              "label": "STAT 206",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 206"
+            }
+          ]
+        },
+        {
+          "id": "carolina-core-course",
+          "label": "Carolina Core course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map suggests UNIV 101 for this slot. See note 3 there.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "engl-102",
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 102"
+        },
+        {
+          "id": "core-arp",
+          "label": "Core ARP",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 3.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [],
+            "outcomes": [
+              "ARP"
+            ],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "foreign-language-or-other-carolina-core-requirement",
+          "label": "Foreign language or other Carolina Core Requirement (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 7.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 3 there.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "carolina-core-requirement",
+          "label": "Carolina Core Requirement (3 courses)",
+          "hours": {
+            "min": 9.0,
+            "max": 11.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See note 3 there.",
+          "places": {
+            "n": 3,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "foreign-language-or-carolina-core-requirement",
+          "label": "Foreign language or Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 3 there.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "carolina-core-ghs-course",
+          "label": "Carolina Core GHS course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map suggests HIST 111 or SOST 202 for this slot. See note 3 there.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "GHS"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "GHS"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "carolina-core-requirement-or-elective",
+          "label": "Carolina Core Requirement or Elective (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 3 and 6 there.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "choose-a-course.2",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "jour-531",
+              "label": "JOUR 531",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "JOUR 531"
+            },
+            {
+              "id": "jour-533",
+              "label": "JOUR 533",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "JOUR 533"
+            }
+          ]
+        },
+        {
+          "id": "choose-a-course.3",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "jour-531.2",
+              "label": "JOUR 531",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "JOUR 531"
+            },
+            {
+              "id": "jour-533.2",
+              "label": "JOUR 533",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "JOUR 533"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "college",
+      "label": "College Requirements",
+      "component": "college",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-f022a60444d73c0845150a697f115d69a11a586ef4e5f46bbac91948abc3b2ff"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "choose-a-course.4",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "econ-224",
+              "label": "ECON 224",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ECON 224"
+            },
+            {
+              "id": "mgmt-371",
+              "label": "MGMT 371",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MGMT 371"
+            },
+            {
+              "id": "mktg-350",
+              "label": "MKTG 350",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MKTG 350"
+            }
+          ]
+        },
+        {
+          "id": "history",
+          "label": "History",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The notes of the major map list the courses that fill this slot. See note 7 there.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [
+                "HIST 101",
+                "HIST 102",
+                "HIST 103",
+                "HIST 104",
+                "HIST 105",
+                "HIST 106",
+                "HIST 107",
+                "HIST 108",
+                "HIST 109",
+                "HIST 110",
+                "ARTH 107",
+                "FAMS 300",
+                "GERM 280"
+              ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [
+                "HIST 101",
+                "HIST 102",
+                "HIST 103",
+                "HIST 104",
+                "HIST 105",
+                "HIST 106",
+                "HIST 107",
+                "HIST 108",
+                "HIST 109",
+                "HIST 110",
+                "ARTH 107",
+                "FAMS 300",
+                "GERM 280"
+              ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "social-science",
+          "label": "Social Science",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See note 8 there.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [
+                "AFAM 201",
+                "LASP 301",
+                "LASP 311",
+                "LASP 315",
+                "LASP 322",
+                "LASP 325",
+                "LASP 351",
+                "LASP 398",
+                "LASP 425",
+                "LASP 451",
+                "LING 101",
+                "LING 300",
+                "LING 340",
+                "LING 405",
+                "LING 442",
+                "LING 505",
+                "LING 540",
+                "LING 541",
+                "LING 542",
+                "LING 543",
+                "LING 545",
+                "LING 567",
+                "LING 570",
+                "LING 600",
+                "RELG 101",
+                "SOST 298",
+                "SOST 299",
+                "SOST 301",
+                "SOST 302",
+                "SOST 305",
+                "SOST 405",
+                "WGST 112",
+                "WGST 210",
+                "WGST 300",
+                "WGST 301",
+                "WGST 304",
+                "WGST 305",
+                "WGST 307",
+                "WGST 308",
+                "WGST 310",
+                "WGST 351",
+                "WGST 352",
+                "WGST 381",
+                "WGST 430",
+                "WGST 454",
+                "WGST 525",
+                "WGST 554",
+                "WGST 555"
+              ],
+              "ranges": [
+                {
+                  "subject": "ANTH",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "COLA",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CRJU",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CYBR",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ECON",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GEOG",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GLST",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "POLI",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PSYC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SOCY",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [
+                "ANTH 161",
+                "CRJU 202",
+                "CRJU 399",
+                "CRJU 494",
+                "CYBR 399",
+                "CYBR 498",
+                "CYBR 499",
+                "GEOG 105",
+                "GEOG 201",
+                "GEOG 202",
+                "GLST 107",
+                "GLST 220",
+                "GLST 308",
+                "GLST 369",
+                "GLST 370",
+                "GLST 378",
+                "GLST 401",
+                "GLST 490",
+                "PSYC 120",
+                "PSYC 220",
+                "PSYC 221",
+                "PSYC 226",
+                "PSYC 227",
+                "PSYC 228",
+                "SOCY 220"
+              ],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "social-or-behavioral-science",
+          "label": "Social or Behavioral Science",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The notes of the major map list the courses that fill this slot. See note 10 there.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [
+                "JOUR 243",
+                "JOUR 285",
+                "JOUR 303",
+                "JOUR 304",
+                "JOUR 307",
+                "JOUR 308",
+                "JOUR 309",
+                "JOUR 311",
+                "JOUR 345",
+                "JOUR 391",
+                "JOUR 394",
+                "JOUR 398",
+                "JOUR 596"
+              ],
+              "ranges": [
+                {
+                  "subject": "AFAM",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ANTH",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "COLA",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CRJU",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GEOG",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "HIST",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "LASP",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "POLI",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PSYC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SOCY",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SOST",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "WGST",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [
+                "GEOG 545",
+                "GEOG 546"
+              ],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [
+                "JOUR 243",
+                "JOUR 285",
+                "JOUR 303",
+                "JOUR 304",
+                "JOUR 307",
+                "JOUR 308",
+                "JOUR 309",
+                "JOUR 311",
+                "JOUR 345",
+                "JOUR 391",
+                "JOUR 394",
+                "JOUR 398",
+                "JOUR 596"
+              ],
+              "ranges": [
+                {
+                  "subject": "AFAM",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ANTH",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "COLA",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CRJU",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GEOG",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "HIST",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "LASP",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "POLI",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PSYC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SOCY",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SOST",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "WGST",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [
+                "GEOG 545",
+                "GEOG 546"
+              ],
+              "exclude_ranges": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "program",
+      "label": "Program Requirements",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-f022a60444d73c0845150a697f115d69a11a586ef4e5f46bbac91948abc3b2ff"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "free-electives",
+          "label": "Free electives",
+          "component": "elective",
+          "hours": {
+            "min": 17.0,
+            "max": 17.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "note": "Your college decides which electives it accepts.",
+          "type": "credits",
+          "required_hours": 17.0,
+          "fill_to_total": true,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "min_number": 101,
+                "max_number": 999
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "major",
+      "label": "Major Requirements",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-f022a60444d73c0845150a697f115d69a11a586ef4e5f46bbac91948abc3b2ff"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "jour-101",
+          "label": "JOUR 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "JOUR 101"
+        },
+        {
+          "id": "jour-201",
+          "label": "JOUR 201",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "JOUR 201"
+        },
+        {
+          "id": "jour-203",
+          "label": "JOUR 203",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "JOUR 203"
+        },
+        {
+          "id": "jour-291",
+          "label": "JOUR 291",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "JOUR 291"
+        },
+        {
+          "id": "choose-a-course.5",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "jour-303",
+              "label": "JOUR 303",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "JOUR 303"
+            },
+            {
+              "id": "jour-304",
+              "label": "JOUR 304",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "JOUR 304"
+            }
+          ]
+        },
+        {
+          "id": "jour-332",
+          "label": "JOUR 332",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "JOUR 332"
+        },
+        {
+          "id": "jour-436",
+          "label": "JOUR 436",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "JOUR 436"
+        },
+        {
+          "id": "jour-539",
+          "label": "JOUR 539",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "JOUR 539"
+        },
+        {
+          "id": "jour-major-elective",
+          "label": "JOUR Major Elective (3 courses)",
+          "hours": {
+            "min": 9.0,
+            "max": 9.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See note 5 there.",
+          "places": {
+            "n": 3,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "JOUR",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "jour-major-elective-concentration-course",
+          "label": "JOUR Major Elective / Concentration Course (3 courses)",
+          "hours": {
+            "min": 9.0,
+            "max": 9.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 9 there.",
+          "places": {
+            "n": 3,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "JOUR",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "full-rules",
+      "label": "Full rules for 2025-2026",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-f022a60444d73c0845150a697f115d69a11a586ef4e5f46bbac91948abc3b2ff"
+      ],
+      "type": "manual",
+      "reason": "This list follows the 2025-2026 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.5,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [
+    {
+      "index": 1,
+      "items": [
+        {
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 101"
+          ],
+          "outcome": "CMW",
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "STAT 110 or STAT 112 or STAT 201 or STAT 205 or STAT 206",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "STAT 110",
+            "STAT 112",
+            "STAT 201",
+            "STAT 205",
+            "STAT 206"
+          ],
+          "outcome": "ARP",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "JOUR 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "JOUR 101"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "JOUR 201",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "JOUR 201"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "UNIV 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "UNIV 101"
+          ],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 2,
+      "items": [
+        {
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 102"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core ARP",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "ARP",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "JOUR 203",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "JOUR 203"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "JOUR 291",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "JOUR 291"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Foreign language or other Carolina Core Req.3",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 3,
+      "items": [
+        {
+          "label": "JOUR 303 or JOUR 304",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "JOUR 303",
+            "JOUR 304"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "JOUR 332",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "JOUR 332"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Foreign language or Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 4,
+      "items": [
+        {
+          "label": "JOUR 436",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "JOUR 436"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "JOUR 539",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "JOUR 539"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "HIST 111 or SOST 202",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "HIST 111",
+            "SOST 202"
+          ],
+          "outcome": "GHS",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Foreign language or other Carolina Core Req.3",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 5,
+      "items": [
+        {
+          "label": "JOUR Major Elective (Writing)5",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "JOUR Major Elective (Concept/Lecture)5",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "ECON 224 or MKTG 350 or MGMT 371",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECON 224",
+            "MKTG 350",
+            "MGMT 371"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 6,
+      "items": [
+        {
+          "label": "JOUR 531 or JOUR 533",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "JOUR 531",
+            "JOUR 533"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "JOUR Major Elective (Work Experience)5",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "History",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Social Science",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 7,
+      "items": [
+        {
+          "label": "JOUR 531 or JOUR 533",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "JOUR 531",
+            "JOUR 533"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "JOUR Major Elective / Concentration Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Social or Behavioral Science",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 8,
+      "items": [
+        {
+          "label": "JOUR Major Elective / Concentration Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "JOUR Major Elective / Concentration Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Elective",
+          "hours": {
+            "min": 2.0,
+            "max": 2.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 14.0,
+        "max": 14.0
+      }
+    }
+  ],
+  "concentration_maps": [],
+  "sources": [
+    {
+      "id": "source-f022a60444d73c0845150a697f115d69a11a586ef4e5f46bbac91948abc3b2ff",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2025-2026/2025_public-relations_map.pdf",
+      "retrieved_at": "2026-12-29T17:44:27.291843Z",
+      "sha256": "5319d352b654fd15972b2774b500f67bfa417b817eb2d20bd1285acb48af05d9"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Read from one official source, the 2025-2026 major map. Course details, prerequisites and Carolina Core lists come from the current bulletin.",
+  "discrepancy_ids": []
+}

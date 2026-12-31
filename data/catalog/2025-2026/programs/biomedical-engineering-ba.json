@@ -1,0 +1,1508 @@
+{
+  "id": "biomedical-engineering-ba",
+  "year": "2025-2026",
+  "kind": "major",
+  "title": "Biomedical Engineering, B.A.",
+  "degree": "B.A.",
+  "college": "Engineering and Computing",
+  "total_hours": {
+    "min": 120.0,
+    "max": 120.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-7b421d6aa7bc535b4fe482938d85033f5a9d9885dee5f4d7eac80ff65d80ddc1"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "engl-101",
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 101"
+        },
+        {
+          "id": "choose-a-course",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "math-122",
+              "label": "MATH 122",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 122"
+            },
+            {
+              "id": "math-141",
+              "label": "MATH 141",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 141"
+            }
+          ]
+        },
+        {
+          "id": "biol-101",
+          "label": "BIOL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "BIOL 101"
+        },
+        {
+          "id": "biol-101l",
+          "label": "BIOL 101L",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "BIOL 101L"
+        },
+        {
+          "id": "engl-102",
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 102"
+        },
+        {
+          "id": "chem-111",
+          "label": "CHEM 111",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "CHEM 111"
+        },
+        {
+          "id": "chem-111l",
+          "label": "CHEM 111L",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "CHEM 111L"
+        },
+        {
+          "id": "core-aiu",
+          "label": "Core AIU",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 3.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [],
+            "outcomes": [
+              "AIU"
+            ],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "choose-a-course.2",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "stat-201",
+              "label": "STAT 201",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 201"
+            },
+            {
+              "id": "stat-205",
+              "label": "STAT 205",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 205"
+            },
+            {
+              "id": "stat-206",
+              "label": "STAT 206",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 206"
+            }
+          ]
+        },
+        {
+          "id": "core-ghs",
+          "label": "Core GHS",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 3.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [],
+            "outcomes": [
+              "GHS"
+            ],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "core-gss",
+          "label": "Core GSS",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 3.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [],
+            "outcomes": [
+              "GSS"
+            ],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "bmen-302",
+          "label": "BMEN 302",
+          "hours": {
+            "min": 2.0,
+            "max": 2.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "BMEN 302"
+        },
+        {
+          "id": "core-vsr",
+          "label": "Core VSR",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 3.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [],
+            "outcomes": [
+              "VSR"
+            ],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "carolina-core-cms-or-elective",
+          "label": "Carolina Core CMS or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "program",
+      "label": "Program Requirements",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-7b421d6aa7bc535b4fe482938d85033f5a9d9885dee5f4d7eac80ff65d80ddc1"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "course-of-your-choice",
+          "label": "Course of your choice",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map suggests UNIV 101 for this slot. See note 4 there.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "biol-102",
+          "label": "BIOL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "BIOL 102"
+        },
+        {
+          "id": "biol-102l",
+          "label": "BIOL 102L",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "BIOL 102L"
+        },
+        {
+          "id": "phys-201",
+          "label": "PHYS 201",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "PHYS 201"
+        },
+        {
+          "id": "phys-201l",
+          "label": "PHYS 201L",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "PHYS 201L"
+        },
+        {
+          "id": "csce-106",
+          "label": "CSCE 106",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "CSCE 106"
+        },
+        {
+          "id": "chem-112",
+          "label": "CHEM 112",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "CHEM 112"
+        },
+        {
+          "id": "chem-112l",
+          "label": "CHEM 112L",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "CHEM 112L"
+        },
+        {
+          "id": "specialty-course",
+          "label": "Specialty Course (8 courses)",
+          "hours": {
+            "min": 24.0,
+            "max": 24.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See note 4 there.",
+          "places": {
+            "n": 8
+          }
+        },
+        {
+          "id": "chem-333",
+          "label": "CHEM 333",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "CHEM 333"
+        },
+        {
+          "id": "choose-a-course.3",
+          "label": "Choose a course",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "chem-331l",
+              "label": "CHEM 331L",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 331L"
+            },
+            {
+              "id": "chem-333l",
+              "label": "CHEM 333L",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 333L"
+            }
+          ]
+        },
+        {
+          "id": "carolina-core-gfl-or-elective",
+          "label": "Carolina Core GFL or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See note 7 there.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "advising-option-if-needed",
+          "label": "Advising option",
+          "hours": {
+            "min": 0.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. See note 7 there. Ask your advisor."
+        }
+      ]
+    },
+    {
+      "id": "major",
+      "label": "Major Requirements",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-7b421d6aa7bc535b4fe482938d85033f5a9d9885dee5f4d7eac80ff65d80ddc1"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "choose-a-course.4",
+          "label": "Choose a course",
+          "hours": {
+            "min": 1.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "bmen-101",
+              "label": "BMEN 101",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "BMEN 101"
+            },
+            {
+              "id": "encp-101",
+              "label": "ENCP 101",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "ENCP 101"
+            }
+          ]
+        },
+        {
+          "id": "bmen-240",
+          "label": "BMEN 240",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "BMEN 240"
+        },
+        {
+          "id": "bmen-345",
+          "label": "BMEN 345",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "BMEN 345"
+        },
+        {
+          "id": "bmen-270",
+          "label": "BMEN 270",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "BMEN 270"
+        },
+        {
+          "id": "bmen-360",
+          "label": "BMEN 360",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "BMEN 360"
+        },
+        {
+          "id": "bmen-340",
+          "label": "BMEN 340",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "BMEN 340"
+        },
+        {
+          "id": "bmen-363",
+          "label": "BMEN 363",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "BMEN 363"
+        },
+        {
+          "id": "biomedical-engineering-major-elective",
+          "label": "Biomedical Engineering Major Elective (4 courses)",
+          "hours": {
+            "min": 12.0,
+            "max": 12.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The notes of the major map list the courses that fill this slot. See note 6 there.",
+          "places": {
+            "n": 4,
+            "filter": {
+              "courses": [
+                "BMEN 212",
+                "BMEN 263",
+                "BMEN 290",
+                "BMEN 342",
+                "BMEN 346",
+                "BMEN 389",
+                "BMEN 392",
+                "BMEN 499",
+                "BMEN 532",
+                "BMEN 537",
+                "BMEN 546",
+                "BMEN 547",
+                "BMEN 548",
+                "BMEN 565",
+                "BMEN 572",
+                "BMEN 575",
+                "BMEN 589",
+                "ECHE 430",
+                "ELCT 391",
+                "EMCH 580",
+                "EXSC 335"
+              ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [
+                "BMEN 212",
+                "BMEN 263",
+                "BMEN 290",
+                "BMEN 342",
+                "BMEN 346",
+                "BMEN 389",
+                "BMEN 392",
+                "BMEN 499",
+                "BMEN 532",
+                "BMEN 537",
+                "BMEN 546",
+                "BMEN 547",
+                "BMEN 548",
+                "BMEN 565",
+                "BMEN 572",
+                "BMEN 575",
+                "BMEN 589",
+                "ECHE 430",
+                "ELCT 391",
+                "EMCH 580",
+                "EXSC 335"
+              ],
+              "ranges": [],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "full-rules",
+      "label": "Full rules for 2025-2026",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-7b421d6aa7bc535b4fe482938d85033f5a9d9885dee5f4d7eac80ff65d80ddc1"
+      ],
+      "type": "manual",
+      "reason": "This list follows the 2025-2026 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.0,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [
+    {
+      "index": 1,
+      "items": [
+        {
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 101"
+          ],
+          "outcome": "CMW",
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MATH 122 or MATH 141",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [
+            "MATH 122",
+            "MATH 141"
+          ],
+          "outcome": "ARP",
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "BIOL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "BIOL 101"
+          ],
+          "outcome": "SCI",
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "BIOL 101L",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [
+            "BIOL 101L"
+          ],
+          "outcome": "SCI",
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "BMEN 101 or ENCP 101",
+          "hours": {
+            "min": 1.0,
+            "max": 3.0
+          },
+          "courses": [
+            "BMEN 101",
+            "ENCP 101"
+          ],
+          "critical": false,
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "UNIV 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "UNIV 101"
+          ],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 14.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 2,
+      "items": [
+        {
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 102"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "BIOL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "BIOL 102"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "BIOL 102L",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [
+            "BIOL 102L"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "CHEM 111",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "CHEM 111"
+          ],
+          "outcome": "SCI",
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "CHEM 111L",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [
+            "CHEM 111L"
+          ],
+          "outcome": "SCI",
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "PHYS 201",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "PHYS 201"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "PHYS 201L",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [
+            "PHYS 201L"
+          ],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 3,
+      "items": [
+        {
+          "label": "BMEN 240",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "BMEN 240"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "CSCE 106",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "CSCE 106"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "CHEM 112",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "CHEM 112"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "CHEM 112L",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [
+            "CHEM 112L"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Specialty Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core AIU",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "AIU",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 17.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 4,
+      "items": [
+        {
+          "label": "BMEN 345",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "BMEN 345"
+          ],
+          "critical": false,
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "label": "STAT 201 or STAT 205 or STAT 206",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "STAT 201",
+            "STAT 205",
+            "STAT 206"
+          ],
+          "outcome": "ARP",
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "CHEM 333",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "CHEM 333"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "CHEM 331L or CHEM 333L",
+          "hours": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "courses": [
+            "CHEM 331L",
+            "CHEM 333L"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Specialty Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core GHS",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GHS",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 17.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 5,
+      "items": [
+        {
+          "label": "BMEN 270",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "BMEN 270"
+          ],
+          "critical": false,
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "BMEN 360",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "BMEN 360"
+          ],
+          "critical": false,
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "Specialty Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Specialty Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core GSS",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GSS",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 6,
+      "items": [
+        {
+          "label": "BMEN 302",
+          "hours": {
+            "min": 2.0,
+            "max": 2.0
+          },
+          "courses": [
+            "BMEN 302"
+          ],
+          "critical": false,
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "label": "BMEN 340",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "BMEN 340"
+          ],
+          "critical": false,
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "label": "BMEN 363",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "BMEN 363"
+          ],
+          "critical": false,
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "label": "Specialty Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Specialty Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 7,
+      "items": [
+        {
+          "label": "Biomedical Engineering Major Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Biomedical Engineering Major Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Specialty Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core VSR",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "VSR",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core GFL or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 8,
+      "items": [
+        {
+          "label": "Biomedical Engineering Major Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Biomedical Engineering Major Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Specialty Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core CMS or Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "CMS",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Advising option",
+          "hours": {
+            "min": 0.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 12.0,
+        "max": 15.0
+      }
+    }
+  ],
+  "concentration_maps": [],
+  "sources": [
+    {
+      "id": "source-7b421d6aa7bc535b4fe482938d85033f5a9d9885dee5f4d7eac80ff65d80ddc1",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2025-2026/2025_biomed-engr-ba_map.pdf",
+      "retrieved_at": "2026-12-29T17:41:32.107383Z",
+      "sha256": "ed746b17b8c29c94dac3284aa16dd4fd606e2c796e99625267ab4ae0d5d9d32d"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Read from one official source, the 2025-2026 major map. Course details, prerequisites and Carolina Core lists come from the current bulletin.",
+  "discrepancy_ids": []
+}

@@ -1,0 +1,2846 @@
+{
+  "id": "dance-ba",
+  "year": "2022-2023",
+  "kind": "major",
+  "title": "Dance, B.A.",
+  "degree": "B.A.",
+  "college": "Arts and Sciences",
+  "total_hours": {
+    "min": 120.0,
+    "max": 120.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-9386381c63d054a6285bd2c67ff59588c58c1b5b46b1b95974868e63dcc4fe10",
+        "source-7b194c88ae9f61c31712c64c5e3ceacdb171760656951c81ede2d2f413e04864"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "engl-101",
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 101"
+        },
+        {
+          "id": "foreign-language-or-other-carolina-core-requirement",
+          "label": "Foreign language or other Carolina Core Requirement (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 6 there.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "engl-102",
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 102"
+        },
+        {
+          "id": "carolina-core-requirement",
+          "label": "Carolina Core Requirement (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 7.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See note 6 there.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "foreign-language-or-carolina-core-requirement",
+          "label": "Foreign language or Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 6 there.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "college",
+      "label": "College Requirements",
+      "component": "college",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-9386381c63d054a6285bd2c67ff59588c58c1b5b46b1b95974868e63dcc4fe10",
+        "source-7b194c88ae9f61c31712c64c5e3ceacdb171760656951c81ede2d2f413e04864"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "history",
+          "label": "History",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See its note on your own map.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "HIST",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "social-science",
+          "label": "Social Science",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [
+                "AFAM 201",
+                "LASP 301",
+                "LASP 311",
+                "LASP 315",
+                "LASP 322",
+                "LASP 325",
+                "LASP 351",
+                "LASP 398",
+                "LASP 425",
+                "LASP 451",
+                "LING 101",
+                "LING 300",
+                "LING 340",
+                "LING 405",
+                "LING 442",
+                "LING 505",
+                "LING 540",
+                "LING 541",
+                "LING 542",
+                "LING 543",
+                "LING 545",
+                "LING 567",
+                "LING 570",
+                "LING 600",
+                "RELG 101",
+                "SOST 298",
+                "SOST 299",
+                "SOST 301",
+                "SOST 302",
+                "SOST 305",
+                "SOST 405",
+                "WGST 112",
+                "WGST 210",
+                "WGST 300",
+                "WGST 301",
+                "WGST 304",
+                "WGST 305",
+                "WGST 307",
+                "WGST 308",
+                "WGST 310",
+                "WGST 351",
+                "WGST 352",
+                "WGST 381",
+                "WGST 430",
+                "WGST 454",
+                "WGST 525",
+                "WGST 554",
+                "WGST 555"
+              ],
+              "ranges": [
+                {
+                  "subject": "ANTH",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "COLA",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CRJU",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CYBR",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ECON",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GEOG",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GLST",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "POLI",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PSYC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SOCY",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [
+                "ANTH 161",
+                "CRJU 202",
+                "CRJU 399",
+                "CRJU 494",
+                "CYBR 399",
+                "CYBR 498",
+                "CYBR 499",
+                "GEOG 105",
+                "GEOG 201",
+                "GEOG 202",
+                "GLST 107",
+                "GLST 220",
+                "GLST 308",
+                "GLST 369",
+                "GLST 370",
+                "GLST 378",
+                "GLST 401",
+                "GLST 490",
+                "PSYC 120",
+                "PSYC 220",
+                "PSYC 221",
+                "PSYC 226",
+                "PSYC 227",
+                "PSYC 228",
+                "SOCY 220"
+              ],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [
+                "AFAM 201",
+                "LASP 301",
+                "LASP 311",
+                "LASP 315",
+                "LASP 322",
+                "LASP 325",
+                "LASP 351",
+                "LASP 398",
+                "LASP 425",
+                "LASP 451",
+                "LING 101",
+                "LING 300",
+                "LING 340",
+                "LING 405",
+                "LING 442",
+                "LING 505",
+                "LING 540",
+                "LING 541",
+                "LING 542",
+                "LING 543",
+                "LING 545",
+                "LING 567",
+                "LING 570",
+                "LING 600",
+                "RELG 101",
+                "SOST 298",
+                "SOST 299",
+                "SOST 301",
+                "SOST 302",
+                "SOST 305",
+                "SOST 405",
+                "WGST 112",
+                "WGST 210",
+                "WGST 300",
+                "WGST 301",
+                "WGST 304",
+                "WGST 305",
+                "WGST 307",
+                "WGST 308",
+                "WGST 310",
+                "WGST 351",
+                "WGST 352",
+                "WGST 381",
+                "WGST 430",
+                "WGST 454",
+                "WGST 525",
+                "WGST 554",
+                "WGST 555"
+              ],
+              "ranges": [
+                {
+                  "subject": "ANTH",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "COLA",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CRJU",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CYBR",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ECON",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GEOG",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GLST",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "POLI",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PSYC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SOCY",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [
+                "ANTH 161",
+                "CRJU 202",
+                "CRJU 399",
+                "CRJU 494",
+                "CYBR 399",
+                "CYBR 498",
+                "CYBR 499",
+                "GEOG 105",
+                "GEOG 201",
+                "GEOG 202",
+                "GLST 107",
+                "GLST 220",
+                "GLST 308",
+                "GLST 369",
+                "GLST 370",
+                "GLST 378",
+                "GLST 401",
+                "GLST 490",
+                "PSYC 120",
+                "PSYC 220",
+                "PSYC 221",
+                "PSYC 226",
+                "PSYC 227",
+                "PSYC 228",
+                "SOCY 220"
+              ],
+              "exclude_ranges": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-a-concentration",
+      "label": "Choose a concentration",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [],
+      "type": "any",
+      "n": 1,
+      "children": [
+        {
+          "id": "dance-education-k-12",
+          "label": "Dance Education (K-12)",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "carolina-core.2",
+              "label": "Carolina Core",
+              "component": "carolina_core",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-9386381c63d054a6285bd2c67ff59588c58c1b5b46b1b95974868e63dcc4fe10"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "danc-360",
+                  "label": "DANC 360",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C+",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "DANC 360"
+                },
+                {
+                  "id": "carolina-core-course",
+                  "label": "Carolina Core course (2 courses)",
+                  "hours": {
+                    "min": 6.0,
+                    "max": 6.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map suggests DANC 370 for this slot. See notes 11 and 6 there.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
+                },
+                {
+                  "id": "carolina-core-course.2",
+                  "label": "Carolina Core course (2 courses)",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 6.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map suggests DANC 270 for this slot. See notes 11 and 6 there.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
+                },
+                {
+                  "id": "carolina-core-course.3",
+                  "label": "Carolina Core course (2 courses)",
+                  "hours": {
+                    "min": 6.0,
+                    "max": 10.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map suggests DANC 478 for this slot. See notes 11 and 6 there.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
+                },
+                {
+                  "id": "advising-option",
+                  "label": "Advising option (2 courses)",
+                  "hours": {
+                    "min": 6.0,
+                    "max": 6.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it. See notes 6 and 10 there.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
+                },
+                {
+                  "id": "danc-479",
+                  "label": "DANC 479",
+                  "hours": {
+                    "min": 12.0,
+                    "max": 12.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "DANC 479"
+                }
+              ]
+            },
+            {
+              "id": "college.2",
+              "label": "College Requirements",
+              "component": "college",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-9386381c63d054a6285bd2c67ff59588c58c1b5b46b1b95974868e63dcc4fe10"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "danc-150",
+                  "label": "DANC 150",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C+",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "DANC 150"
+                },
+                {
+                  "id": "danc-281",
+                  "label": "DANC 281",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C+",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "DANC 281"
+                },
+                {
+                  "id": "danc-282",
+                  "label": "DANC 282",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C+",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "DANC 282"
+                }
+              ]
+            },
+            {
+              "id": "major",
+              "label": "Major Requirements",
+              "component": "major",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-9386381c63d054a6285bd2c67ff59588c58c1b5b46b1b95974868e63dcc4fe10"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "choose-a-course",
+                  "label": "Choose a course",
+                  "hours": {
+                    "min": 2.0,
+                    "max": 2.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "danc-111",
+                      "label": "DANC 111",
+                      "min_grade": "C+",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "DANC 111"
+                    },
+                    {
+                      "id": "danc-113",
+                      "label": "DANC 113",
+                      "min_grade": "C+",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "DANC 113"
+                    }
+                  ]
+                },
+                {
+                  "id": "danc-177",
+                  "label": "DANC 177",
+                  "hours": {
+                    "min": 1.0,
+                    "max": 1.0
+                  },
+                  "min_grade": "C+",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "DANC 177"
+                },
+                {
+                  "id": "danc-177-again",
+                  "label": "DANC 177, 2 more",
+                  "hours": {
+                    "min": 2.0,
+                    "max": 2.0
+                  },
+                  "min_grade": "C+",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [
+                        "DANC 177"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [
+                        "DANC 177"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
+                },
+                {
+                  "id": "ballet-technique-course",
+                  "label": "Ballet Technique Course (4 courses)",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "min_grade": "C+",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it. See note 4 there.",
+                  "places": {
+                    "n": 4
+                  }
+                },
+                {
+                  "id": "contemporary-technique-course",
+                  "label": "Contemporary Technique Course (4 courses)",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "min_grade": "C+",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it. See note 4 there.",
+                  "places": {
+                    "n": 4
+                  }
+                },
+                {
+                  "id": "danc-103",
+                  "label": "DANC 103",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C+",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "DANC 103"
+                },
+                {
+                  "id": "danc-160",
+                  "label": "DANC 160",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C+",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "DANC 160"
+                },
+                {
+                  "id": "education-course",
+                  "label": "Education Course (4 courses)",
+                  "hours": {
+                    "min": 12.0,
+                    "max": 12.0
+                  },
+                  "min_grade": "C+",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it. See note 8 there.",
+                  "places": {
+                    "n": 4
+                  }
+                },
+                {
+                  "id": "danc-380",
+                  "label": "DANC 380",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C+",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "DANC 380"
+                },
+                {
+                  "id": "danc-476",
+                  "label": "DANC 476",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C+",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "DANC 476"
+                },
+                {
+                  "id": "danc-470",
+                  "label": "DANC 470",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "min_grade": "C+",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "DANC 470"
+                },
+                {
+                  "id": "choose-a-course.2",
+                  "label": "Choose a course",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "danc-307",
+                      "label": "DANC 307",
+                      "min_grade": "C+",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "DANC 307"
+                    },
+                    {
+                      "id": "danc-407",
+                      "label": "DANC 407",
+                      "min_grade": "C+",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "DANC 407"
+                    }
+                  ]
+                },
+                {
+                  "id": "danc-471",
+                  "label": "DANC 471",
+                  "hours": {
+                    "min": 1.0,
+                    "max": 1.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "DANC 471"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "performance-choreography",
+          "label": "Performance/Choreography",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "carolina-core.3",
+              "label": "Carolina Core",
+              "component": "carolina_core",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-7b194c88ae9f61c31712c64c5e3ceacdb171760656951c81ede2d2f413e04864"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "carolina-core-requirement.2",
+                  "label": "Carolina Core Requirement (4 courses)",
+                  "hours": {
+                    "min": 12.0,
+                    "max": 15.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it. See note 6 there.",
+                  "places": {
+                    "n": 4,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [],
+                      "outcomes": [
+                        "AIU",
+                        "ARP",
+                        "CMS",
+                        "CMW",
+                        "GFL",
+                        "GHS",
+                        "GSS",
+                        "INF",
+                        "SCI",
+                        "VSR"
+                      ],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
+                },
+                {
+                  "id": "danc-360.2",
+                  "label": "DANC 360",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "DANC 360"
+                },
+                {
+                  "id": "carolina-core-requirement-or-approved-elective",
+                  "label": "Carolina Core Requirement or Approved Elective (3 courses)",
+                  "hours": {
+                    "min": 9.0,
+                    "max": 9.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it. See notes 6 and 7 there.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
+                },
+                {
+                  "id": "danc-490",
+                  "label": "DANC 490",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "DANC 490"
+                }
+              ]
+            },
+            {
+              "id": "college.3",
+              "label": "College Requirements",
+              "component": "college",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-7b194c88ae9f61c31712c64c5e3ceacdb171760656951c81ede2d2f413e04864"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "danc-150.2",
+                  "label": "DANC 150",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "DANC 150"
+                },
+                {
+                  "id": "danc-281.2",
+                  "label": "DANC 281",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "DANC 281"
+                },
+                {
+                  "id": "danc-282.2",
+                  "label": "DANC 282",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "DANC 282"
+                }
+              ]
+            },
+            {
+              "id": "program",
+              "label": "Program Requirements",
+              "component": "program",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-7b194c88ae9f61c31712c64c5e3ceacdb171760656951c81ede2d2f413e04864"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "free-electives",
+                  "label": "Free electives",
+                  "component": "elective",
+                  "hours": {
+                    "min": 11.0,
+                    "max": 12.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "note": "Your college decides which electives it accepts.",
+                  "type": "credits",
+                  "required_hours": 11.0,
+                  "fill_to_total": true,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [
+                      {
+                        "min_number": 101,
+                        "max_number": 999
+                      }
+                    ],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                },
+                {
+                  "id": "cognate-or-minor-course",
+                  "label": "Cognate or Minor Course (4 courses)",
+                  "hours": {
+                    "min": 12.0,
+                    "max": 12.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it. See note 9 there.",
+                  "places": {
+                    "n": 4,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
+                },
+                {
+                  "id": "minor-course-or-approved-elective",
+                  "label": "Minor Course or Approved Elective (2 courses)",
+                  "hours": {
+                    "min": 6.0,
+                    "max": 6.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it. See notes 9 and 7 and 8 there.",
+                  "places": {
+                    "n": 2,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "major.2",
+              "label": "Major Requirements",
+              "component": "major",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-7b194c88ae9f61c31712c64c5e3ceacdb171760656951c81ede2d2f413e04864"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "ballet-technique-course.2",
+                  "label": "Ballet Technique Course (4 courses)",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 8.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it. See note 4 there.",
+                  "places": {
+                    "n": 4
+                  }
+                },
+                {
+                  "id": "contemporary-technique-course.2",
+                  "label": "Contemporary Technique Course (4 courses)",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 8.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it. See note 4 there.",
+                  "places": {
+                    "n": 4
+                  }
+                },
+                {
+                  "id": "danc-160.2",
+                  "label": "DANC 160",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "DANC 160"
+                },
+                {
+                  "id": "danc-177.2",
+                  "label": "DANC 177",
+                  "hours": {
+                    "min": 1.0,
+                    "max": 1.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "DANC 177"
+                },
+                {
+                  "id": "danc-177-again.2",
+                  "label": "DANC 177, 4 more",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map lists this course more than once. Ask your advisor how repeated semesters count.",
+                  "places": {
+                    "n": 4,
+                    "filter": {
+                      "courses": [
+                        "DANC 177"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [
+                        "DANC 177"
+                      ],
+                      "ranges": [],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
+                },
+                {
+                  "id": "danc-103.2",
+                  "label": "DANC 103",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "DANC 103"
+                },
+                {
+                  "id": "technique-course",
+                  "label": "Technique Course (4 courses)",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it. See note 4 there.",
+                  "places": {
+                    "n": 4
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-rules",
+      "label": "Full rules for 2022-2023",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-9386381c63d054a6285bd2c67ff59588c58c1b5b46b1b95974868e63dcc4fe10",
+        "source-7b194c88ae9f61c31712c64c5e3ceacdb171760656951c81ede2d2f413e04864"
+      ],
+      "type": "manual",
+      "reason": "This list follows the 2022-2023 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.0,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [],
+  "concentration_maps": [
+    {
+      "node_ids": [
+        "dance-education-k-12"
+      ],
+      "terms": [
+        {
+          "index": 1,
+          "items": [
+            {
+              "label": "ENGL 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 101"
+              ],
+              "outcome": "CMW",
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "DANC 150",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "DANC 150"
+              ],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "DANC 111 or DANC 113",
+              "hours": {
+                "min": 2.0,
+                "max": 2.0
+              },
+              "courses": [
+                "DANC 111",
+                "DANC 113"
+              ],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "DANC 177",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "DANC 177"
+              ],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "Ballet Technique Course",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "Contemporary Technique Course",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or other Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 14.0,
+            "max": 14.0
+          }
+        },
+        {
+          "index": 2,
+          "items": [
+            {
+              "label": "ENGL 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 102"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "DANC 103",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "DANC 103"
+              ],
+              "critical": true,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "DANC 160",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "DANC 160"
+              ],
+              "critical": true,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "Ballet Technique Course",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "Contemporary Technique Course",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "Education Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or other Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 3,
+          "items": [
+            {
+              "label": "DANC 360",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "DANC 360"
+              ],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "DANC 370",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "DANC 370"
+              ],
+              "critical": true,
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "DANC 177",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "DANC 177"
+              ],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "Ballet Technique Course",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "Contemporary Technique Course",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "Education Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 18.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 4,
+          "items": [
+            {
+              "label": "DANC 380",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "DANC 380"
+              ],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "DANC 270",
+              "hours": {
+                "min": 2.0,
+                "max": 3.0
+              },
+              "courses": [
+                "DANC 270"
+              ],
+              "critical": true,
+              "seasons": [
+                "spring"
+              ]
+            },
+            {
+              "label": "Ballet Technique Course",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "Education Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 13.0,
+            "max": 14.0
+          }
+        },
+        {
+          "index": 5,
+          "items": [
+            {
+              "label": "DANC 476",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "DANC 476"
+              ],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "DANC 370",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "DANC 370"
+              ],
+              "critical": true,
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "DANC 281",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "DANC 281"
+              ],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "DANC 177",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "DANC 177"
+              ],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "DANC 478",
+              "hours": {
+                "min": 3.0,
+                "max": 5.0
+              },
+              "courses": [
+                "DANC 478"
+              ],
+              "critical": true,
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "Contemporary Technique Course",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "Advising option",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 6,
+          "items": [
+            {
+              "label": "DANC 270",
+              "hours": {
+                "min": 2.0,
+                "max": 3.0
+              },
+              "courses": [
+                "DANC 270"
+              ],
+              "critical": true,
+              "seasons": [
+                "spring"
+              ]
+            },
+            {
+              "label": "DANC 282",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "DANC 282"
+              ],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "DANC 470",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "DANC 470"
+              ],
+              "critical": true,
+              "min_grade": "C+",
+              "seasons": [
+                "spring"
+              ]
+            },
+            {
+              "label": "DANC 307 or DANC 407",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "DANC 307",
+                "DANC 407"
+              ],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "History",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 15.0,
+            "max": 16.0
+          }
+        },
+        {
+          "index": 7,
+          "items": [
+            {
+              "label": "DANC 478",
+              "hours": {
+                "min": 3.0,
+                "max": 5.0
+              },
+              "courses": [
+                "DANC 478"
+              ],
+              "critical": true,
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "Education Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C+",
+              "seasons": []
+            },
+            {
+              "label": "Social Science",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Advising option",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 12.0,
+            "max": 14.0
+          }
+        },
+        {
+          "index": 8,
+          "items": [
+            {
+              "label": "DANC 479",
+              "hours": {
+                "min": 12.0,
+                "max": 12.0
+              },
+              "courses": [
+                "DANC 479"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "DANC 471",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "DANC 471"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 13.0,
+            "max": 13.0
+          }
+        }
+      ]
+    },
+    {
+      "node_ids": [
+        "performance-choreography"
+      ],
+      "terms": [
+        {
+          "index": 1,
+          "items": [
+            {
+              "label": "ENGL 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 101"
+              ],
+              "outcome": "CMW",
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "DANC 150",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "DANC 150"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Ballet Technique Course",
+              "hours": {
+                "min": 1.0,
+                "max": 2.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Contemporary Technique Course",
+              "hours": {
+                "min": 1.0,
+                "max": 2.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or other Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Approved Elective",
+              "hours": {
+                "min": 2.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 13.0,
+            "max": 16.0
+          }
+        },
+        {
+          "index": 2,
+          "items": [
+            {
+              "label": "ENGL 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 102"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "DANC 160",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "DANC 160"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Ballet Technique Course",
+              "hours": {
+                "min": 1.0,
+                "max": 2.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Contemporary Technique Course",
+              "hours": {
+                "min": 1.0,
+                "max": 2.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "DANC 177",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "DANC 177"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or other Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 16.0
+          }
+        },
+        {
+          "index": 3,
+          "items": [
+            {
+              "label": "DANC 360",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "DANC 360"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Ballet Technique Course",
+              "hours": {
+                "min": 1.0,
+                "max": 2.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Contemporary Technique Course",
+              "hours": {
+                "min": 1.0,
+                "max": 2.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "DANC 177",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "DANC 177"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 15.0,
+            "max": 16.0
+          }
+        },
+        {
+          "index": 4,
+          "items": [
+            {
+              "label": "DANC 103",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "DANC 103"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Ballet Technique Course",
+              "hours": {
+                "min": 1.0,
+                "max": 2.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Contemporary Technique Course",
+              "hours": {
+                "min": 1.0,
+                "max": 2.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "DANC 177",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "DANC 177"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Cognate or Minor Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 15.0,
+            "max": 16.0
+          }
+        },
+        {
+          "index": 5,
+          "items": [
+            {
+              "label": "DANC 281",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "DANC 281"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Technique Course",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Cognate or Minor Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "History",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Approved Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 16.0
+          }
+        },
+        {
+          "index": 6,
+          "items": [
+            {
+              "label": "DANC 282",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "DANC 282"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Technique Course",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Cognate or Minor Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Cognate or Minor Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Approved Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 13.0,
+            "max": 13.0
+          }
+        },
+        {
+          "index": 7,
+          "items": [
+            {
+              "label": "Technique Course",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "DANC 177",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "DANC 177"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Minor Course or Approved Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Social Science",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Approved Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Approved Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 14.0,
+            "max": 14.0
+          }
+        },
+        {
+          "index": 8,
+          "items": [
+            {
+              "label": "DANC 490",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "DANC 490"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Technique Course",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "DANC 177",
+              "hours": {
+                "min": 1.0,
+                "max": 1.0
+              },
+              "courses": [
+                "DANC 177"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Minor Course or Approved Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Approved Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Approved Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 14.0,
+            "max": 14.0
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source-9386381c63d054a6285bd2c67ff59588c58c1b5b46b1b95974868e63dcc4fe10",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2022-2023/2022_danc-ed_map.pdf",
+      "retrieved_at": "2026-12-29T17:31:10.121474Z",
+      "sha256": "7b7c6c6fd7249f7b4acd1ae7bac01c875a84f7ad3c529b2ac988f222a2ccabcb"
+    },
+    {
+      "id": "source-7b194c88ae9f61c31712c64c5e3ceacdb171760656951c81ede2d2f413e04864",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2022-2023/2022_danc_map.pdf",
+      "retrieved_at": "2026-12-29T17:31:11.252516Z",
+      "sha256": "278d2d9af9b6b7730fb5267c1d3f872b5660f6d1be2ab0865c8d5d23b3c17314"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Read from one official source, the 2022-2023 major map. Course details, prerequisites and Carolina Core lists come from the current bulletin.",
+  "discrepancy_ids": []
+}

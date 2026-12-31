@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 
 import type { AuditRequest } from "./api/types";
 import {
-  auditResult, failure, graphNode, node, openApp, program, programAudit, record, savedFile,
+  YEAR, auditResult, failure, graphNode, meta, node, openApp, program, programAudit, record, savedFile,
   transcript, type Routes,
 } from "./testing";
 
@@ -245,6 +245,18 @@ describe("programs", () => {
     program("beta", { title: "Beta Minor", kind: "minor", excluded_with: ["alpha"] }),
     program("gamma", { title: "Gamma, B.A.", trust: "not_yet" }),
   ];
+
+  test("says when a year has only major maps", async () => {
+    const { user } = openApp({
+      programs, meta: { ...meta, catalog_years: ["2024-2025", YEAR] },
+    });
+    await user.click(step("Programs"));
+    const year = await screen.findByLabelText("Catalog year");
+    await waitFor(() => expect(year).toHaveValue(YEAR));
+    expect(screen.queryByText(/comes from major maps only/)).not.toBeInTheDocument();
+    await user.selectOptions(year, "2024-2025");
+    expect(await screen.findByText("2024-2025 comes from major maps only")).toBeVisible();
+  });
 
   test("search, unavailable programs and excluded combinations", async () => {
     const { user } = openApp({ programs });

@@ -77,6 +77,8 @@ export function ProgramsStep() {
   const search = useId();
   const { meta, programs = [] } = catalog;
   const info = meta?.years.find((entry) => entry.year === catalog.year);
+  const latest = meta?.catalog_years.toSorted().at(-1);
+  const older = Boolean(catalog.year && latest && catalog.year < latest);
   const found = searchPrograms(programs, query, kind);
   const ready = found.filter((program) => program.trust !== "not_yet");
   const missing = found.filter((program) => program.trust === "not_yet");
@@ -123,6 +125,13 @@ export function ProgramsStep() {
               Usually the year you started. A bulletin is valid for eight years. Prerequisites
               always come from the current bulletin.
             </p>
+            {older && (
+              <Notice tone="review" icon="warning" title={`${catalog.year} comes from major maps only`}>
+                The bulletin of that year is not available to this app. Its majors follow the
+                official major maps, which do not print every rule, and minors are missing. Check
+                every result with your advisor.
+              </Notice>
+            )}
           </div>
 
           <section aria-labelledby="find-title" className="finder">

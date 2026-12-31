@@ -6,6 +6,7 @@ from audit.fixtures import A, B, C, D, course, credits, named, node, program, re
 import gamecock.planner as planner
 import gamecock.planner.schedule as schedule
 from gamecock.audit import audit as run_audit
+from gamecock.audit.normalize import normalize, select_programs
 from gamecock.domain.student import (
     AuditRequest,
     Placement,
@@ -14,6 +15,7 @@ from gamecock.domain.student import (
     PlanRequest,
 )
 from gamecock.planner import PlanInputError, check_plan, plan
+from gamecock.planner.pool import Builder
 
 
 def needs(code, **kwargs):
@@ -680,6 +682,60 @@ def test_residence_hours_inside_an_advisor_rule_are_an_open_question():
     assert any("cover the last 3 hours of major hours in residence" in x for x in r.open_items)
 
 
+def slot(key, n, **more):
+    """A slot of a major map: a number of courses, and no word on which ones count."""
+    fits = more.pop("filter", {"ranges": [{}]})
+    places = {"n": n, "filter": fits, "assume": more.pop("assume", fits)}
+    hours = more.pop("hours", {"min": 3 * n, "max": 3 * n})
+    made = node(key, "manual", reason="Ask.", places=places, hours=hours, **more)
+    return made | {"label": "Cognate Course"}
+
+
+def test_a_slot_for_unnamed_courses_gets_room_in_the_plan():
+    free = credits("free", 3, fill_to_total=True, component="elective")
+    seven = {"min": 7, "max": 8}
+    r = build(
+        [program(named("a", A), slot("cognate", 2, hours=seven), free, total=16)], [course(A)]
+    )
+    items = [i for t in r.terms for i in t.items]
+    assert sorted(i.hours for i in items if i.requirement == "main/cognate") == [3, 4]
+    assert sum(i.hours for i in items) == 16
+    assert r.outcome == "conditional"
+    assert any("Cognate Course" in line for line in r.open_items)
+
+
+def test_a_course_the_student_has_is_assumed_to_fill_a_slot():
+    demo = {"ranges": [{"subject": "DEMO", "min_number": 202}]}
+    p = program(named("a", A), slot("cognate", 2, filter=demo, min_grade="C"), total=9)
+    done = [record(B), record(C, grade="D")]
+    request, catalog = ask([p], [course(x) for x in (A, B, C, D)], done)
+    r = plan(request, catalog)
+    choices = [i for t in r.terms for i in t.items if i.requirement]
+    assert len(choices) == 1
+    assumed = f"This plan assumes that {B} counts for Cognate Course. Ask your advisor."
+    assert assumed in r.open_items
+    # The student swaps the choice for a course. It fills the same slot.
+    sent = PlanCheckRequest(
+        audit=request.audit,
+        preferences=request.preferences,
+        placements=[Placement(course=i.course or D, term=t.term) for t in r.terms for i in t.items],
+    )
+    checked = check_plan(sent, catalog)
+    assert checked.outcome == "conditional"
+    assert not checked.unmet
+    assert assumed.replace(B, D) in checked.open_items
+    # An audit assumes nothing.
+    audited = run_audit(request.audit, catalog)
+    assert {x.code for x in audited.unused} == {B, C}
+
+
+def test_a_rule_that_is_not_a_slot_cannot_be_planned():
+    rule = node("rule", "manual", reason="Ask.", hours={"min": 3, "max": 3})
+    lock = Placement(requirement="main/rule", term="Fall 2027")
+    with pytest.raises(PlanInputError):
+        build([program(named("a", A), rule)], [course(A)], locked=[lock])
+
+
 def test_a_rule_about_an_unconfirmed_course_waits_with_it():
     core = named("core", A, component="carolina_core", min_grade="C")
     rule = node("rule", "count", n=1, filter={"courses": [A]}, applied_in="carolina_core",
@@ -690,3 +746,349 @@ def test_a_rule_about_an_unconfirmed_course_waits_with_it():
     assert any(line.startswith(f"Confirm that your grade in {A}") for line in built.open_items)
     sent = PlanCheckRequest(audit=request.audit, preferences=request.preferences, placements=[])
     assert check_plan(sent, catalog).open_items == built.open_items
+
+
+def test_a_longer_course_does_not_take_the_place_of_a_choice():
+    # B is there for A. It has more hours than the choice, but the choice was made for the slot.
+    courses = [course(A, prerequisites=needs(B)), course(B, 4)]
+    r = build([program(named("a", A), slot("cognate", 1), total=12)], courses)
+    assert not [p for t in r.terms for i in t.items for p in i.problems]
+    assert [i.requirement for t in r.terms for i in t.items if i.requirement] == ["main/cognate"]
+
+
+def test_a_slot_without_a_hint_takes_only_what_the_student_plans():
+    p = program(named("a", A), slot("theory", 1, filter=None), total=6)
+    request, catalog = ask([p], [course(x) for x in (A, B, D)], [record(B)])
+    r = plan(request, catalog)
+    assert [i.requirement for t in r.terms for i in t.items if i.requirement] == ["main/theory"]
+    assert not any("assumes" in line for line in r.open_items)
+    placed = [Placement(course=x, term="Fall 2027") for x in (A, D)]
+    sent = PlanCheckRequest(
+        audit=request.audit, preferences=request.preferences, placements=placed
+    )  # fmt: skip
+    checked = check_plan(sent, catalog)
+    assert (checked.outcome, checked.unmet) == ("conditional", ())
+    assert any(f"assumes that {D} counts" in line for line in checked.open_items)
+
+
+def test_a_course_planned_for_another_one_does_not_fill_a_slot_without_a_hint():
+    # Seen in Elementary Education: the seminar beside an internship is no science course.
+    p = program(named("a", A), slot("theory", 1, filter=None), total=6)
+    request, catalog = ask([p], [course(A, corequisites=needs(B)), course(B)])
+    placed = [Placement(course=x, term="Fall 2027") for x in (A, B)]
+    sent = PlanCheckRequest(
+        audit=request.audit, preferences=request.preferences, placements=placed
+    )  # fmt: skip
+    checked = check_plan(sent, catalog)
+    assert checked.outcome == "needs_changes"
+    assert any("Cognate Course: 1 more course needed." in line for line in checked.unmet)
+
+
+def test_a_lecture_and_its_lab_fill_a_slot_together():
+    lab = f"{B}L"
+    pairs = {"courses": [B, lab], "bundle_companions": True}
+    four = {"min": 4, "max": 4}
+    p = program(named("a", A), slot("science", 1, filter=pairs, hours=four), total=7)
+    courses = [course(A), course(B, companion=lab), course(lab, 1, companion=B)]
+    r = build([p], courses, [record(B), record(lab, credits=1)])
+    assert layout(r) == {"Fall 2027": [A]}
+    assert any(f"assumes that {B} and {lab} count" in line for line in r.open_items)
+    # The lecture alone is an hour short.
+    alone = build([p], courses, [record(B)])
+    assert [i.hours for t in alone.terms for i in t.items if i.requirement] == [4]
+
+
+def test_a_listed_lab_says_nothing_about_the_lab_of_another_course():
+    # The note reads "D & its lab, or B", and C is the lab of B.
+    pairs = {"courses": [B, D], "bundle_companions": True}
+    four = {"min": 4, "max": 4}
+    p = program(named("a", A), slot("science", 1, filter=pairs, hours=four), total=7)
+    courses = [course(A), course(B, companion=C), course(C, 1, companion=B), course(D)]
+    r = build([p], courses, [record(B), record(C, credits=1)])
+    assert [i.requirement for t in r.terms for i in t.items if i.requirement] == ["main/science"]
+
+
+def test_a_listed_lab_belongs_to_the_lecture_it_is_printed_with():
+    # The note reads "B & BL or D & DL". The catalog of today pairs B with DL.
+    pairs = {"courses": [B, f"{B}L", D, f"{D}L"], "bundle_companions": True}
+    four = {"min": 4, "max": 4}
+    p = program(named("a", A), slot("science", 1, filter=pairs, hours=four), total=7)
+    courses = [course(A), course(B, companion=f"{D}L"), course(f"{D}L", 1, companion=B), course(D)]
+    r = build([p], courses, [record(B), record(f"{D}L", credits=1)])
+    assert [i.requirement for t in r.terms for i in t.items if i.requirement] == ["main/science"]
+
+
+def test_a_way_into_a_course_that_is_not_needed_can_fill_a_slot():
+    # A needs B or C. The student has C, so B is there for the slot.
+    either = {"op": "any", "items": [needs(B), needs(C)]}
+    p = program(named("a", A), slot("theory", 1, filter=None), total=6)
+    courses = [course(A, prerequisites=either), course(B), course(C)]
+    request, catalog = ask([p], courses, [record(C)])
+    placed = [Placement(course=B, term="Fall 2027"), Placement(course=A, term="Spring 2028")]
+    sent = PlanCheckRequest(
+        audit=request.audit, preferences=request.preferences, placements=placed
+    )  # fmt: skip
+    checked = check_plan(sent, catalog)
+    assert (checked.outcome, checked.unmet) == ("conditional", ())
+
+
+def test_a_lab_alone_does_not_fill_a_slot():
+    p = program(named("a", A), slot("cognate", 1), total=6)
+    r = build([p], [course(A), course(B, 1)], [record(B, credits=1)])
+    assert [i.requirement for t in r.terms for i in t.items if i.requirement] == ["main/cognate"]
+
+
+def test_too_many_concentrations_are_planned_one_at_a_time(monkeypatch):
+    paths = [node(f"path-{x[-3:]}", "all", children=[named(f"c-{x[-3:]}", x)]) for x in (A, B, C)]
+    p = program(node("pick", "any", n=1, children=paths), named("d", D), total=6)
+    real, asked = planner._find, []
+
+    def find(request, catalog):
+        asked.append(request.audit.choices)
+        return schedule.Outcome("search_limit") if len(asked) == 1 else real(request, catalog)
+
+    monkeypatch.setattr(planner, "_find", find)
+    # The student already has B, so its path is the shortest.
+    r = build([p], [course(x) for x in (A, B, C, D)], [record(B)])
+    assert asked == [(), (f"main/path-{B[-3:]}",)]
+    assert layout(r) == {"Fall 2027": [D]}
+    assert r.warnings[0].startswith(f"This plan follows path-{B[-3:]}.")
+
+
+def test_one_impossible_concentration_does_not_make_the_major_impossible(monkeypatch):
+    paths = [node(f"path-{x[-3:]}", "all", children=[named(f"c-{x[-3:]}", x)]) for x in (A, B)]
+    p = program(node("pick", "any", n=1, children=paths), named("d", D), total=6)
+
+    def find(request, catalog):
+        return schedule.Outcome("infeasible" if request.audit.choices else "search_limit")
+
+    monkeypatch.setattr(planner, "_find", find)
+    r = build([p], [course(x) for x in (A, B, D)], [record(B)])
+    assert r.outcome == "search_limit"
+
+
+def test_nothing_is_offered_for_an_option_the_student_did_not_pick():
+    paths = [node(f"path-{x[-3:]}", "all", children=[named(f"c-{x[-3:]}", x)]) for x in (A, B)]
+    p = program(node("pick", "any", n=1, children=paths), named("d", D), total=6)
+    picked = {"choices": (f"main/path-{B[-3:]}",)}
+    request, catalog = ask([p], [course(x) for x in (A, B, D)], audit=picked)
+    base = normalize(request.audit, catalog)
+    assert {i.course for i in Builder(base, request).build().items.values()} == {B, D}
+
+
+def test_an_edited_plan_must_fill_every_slot_of_the_map():
+    free = credits("free", 3, fill_to_total=True, component="elective")
+    four = {"min": 4, "max": 4}
+    named_only = {"courses": [B]}
+    programs = [program(slot("cognate", 1, hours=four, filter=named_only), free, total=8)]
+    courses = [course(B, 4), course(C, 4)]
+    elective = Placement(requirement="main/free", hours=4, term=FALL)
+
+    def outcome(*placements):
+        return checked(programs, courses, *placements)
+
+    good = outcome(Placement(requirement="main/cognate", hours=4, term=FALL), elective)
+    assert good.outcome == "conditional"
+    assert outcome(Placement(course=B, term=FALL), elective).outcome == "conditional"
+
+    # A course outside the published list, or no choice at all, leaves the slot open.
+    for others in (Placement(course=C, term=FALL), elective):
+        left = outcome(others, elective)
+        assert left.outcome == "needs_changes"
+        assert any("Cognate Course: 1 more course needed" in x for x in left.unmet)
+
+    # Other electives cannot make up for a choice that is too short.
+    short = outcome(
+        Placement(requirement="main/cognate", hours=1, term=FALL),
+        Placement(requirement="main/free", hours=7, term=FALL),
+    )
+    assert short.outcome == "needs_changes"
+    problems = [x for t in short.terms for i in t.items for x in i.problems]
+    assert problems == ["This choice needs at least 4 hours."]
+
+
+def test_a_locked_choice_that_is_too_short_is_refused():
+    p = program(slot("cognate", 1, hours={"min": 4, "max": 4}), total=4)
+    lock = Placement(requirement="main/cognate", hours=1, term="Fall 2027")
+    with pytest.raises(PlanInputError, match="at least 4 hours"):
+        build([p], None, locked=[lock])
+
+
+def test_a_plan_is_reviewed_for_the_concentration_it_names(monkeypatch):
+    paths = [
+        node("path-a", "all", children=[slot("seminar", 1, filter={"courses": [C]})]),
+        node("path-b", "all", children=[named("b", B)]),
+    ]
+    p = program(node("pick", "any", n=1, children=paths), named("d", D), total=6)
+    real, seen, tries = planner.review, [], []
+
+    def find(request, catalog):
+        tries.append(request)
+        return schedule.Outcome("search_limit") if len(tries) == 1 else found(request, catalog)
+
+    found = planner._find
+    monkeypatch.setattr(planner, "_find", find)
+    monkeypatch.setattr(planner, "review", lambda a, *rest: seen.append(a) or real(a, *rest))
+    r = build([p], [course(x) for x in (B, C, D)], [record(B)])
+    assert r.warnings[0].startswith("This plan follows path-b.")
+    assert seen[0].choices == ("main/path-b",)
+
+
+def test_the_plan_follows_the_map_and_total_of_the_picked_concentration():
+    def term(index, *codes):
+        size = {"min": 3, "max": 3}
+        items = [dict(label=c, hours=size, courses=[c]) for c in codes]
+        return dict(index=index, items=items)
+
+    paths = [
+        node("clay", "all", children=[named("b", B)]),
+        node("paint", "all", children=[named("c", C)]),
+    ]
+    p = program(
+        named("a", A),
+        node("pick", "any", n=1, children=paths),
+        credits("free", 0, fill_to_total=True, component="elective"),
+        total=6,
+        major_map=[term(1, A), term(2, B, C)],
+        concentration_maps=[
+            dict(
+                node_ids=["paint"],
+                terms=[term(1, C), term(2, A)],
+                total_hours={"min": 9, "max": 9},
+            )
+        ],
+    )
+    clay = build([p], None, max_hours=3, audit={"choices": ("main/clay",)})
+    assert layout(clay) == {"Fall 2027": [A], "Spring 2028": [B]}
+    paint = build([p], None, max_hours=3, audit={"choices": ("main/paint",)})
+    assert [layout(paint)[t] for t in ("Fall 2027", "Spring 2028")] == [[C], [A]]
+    assert sum(t.hours for t in paint.terms) == 9
+
+
+def test_an_option_inside_a_concentration_brings_the_map_of_the_concentration():
+    size = {"min": 3, "max": 3}
+    parts = [node(key, "all", children=[named(f"{key}-x", c)]) for key, c in (("k", C), ("v", D))]
+    paint = node("paint", "all", children=[node("instrument", "any", n=1, children=parts)])
+    paths = [node("clay", "all", children=[named("b", B)]), paint]
+    own = dict(index=1, items=[dict(label=C, hours=size, courses=[C])])
+    p = program(
+        node("pick", "any", n=1, children=paths),
+        credits("free", 0, fill_to_total=True, component="elective"),
+        total=6,
+        concentration_maps=[
+            dict(node_ids=["paint"], terms=[own], total_hours={"min": 9, "max": 9})
+        ],
+    )
+    for choices in (("main/k",), ("main/paint", "main/k")):
+        request, catalog = ask([p], [course(x) for x in (B, C, D)], audit={"choices": choices})
+        (chosen,) = select_programs(request.audit, catalog.programs)
+        assert (chosen.total_hours.min, len(chosen.major_map)) == (9, 1)
+
+
+@pytest.mark.parametrize(
+    ("choices", "without", "expected"),
+    [
+        # Every instrument has a map with 9 or 12 hours, whichever the student picks.
+        (("main/paint",), None, (9, 12)),
+        (("main/paint", "main/k"), None, (9, 9)),
+        # One of them has no map, so its total is unknown.
+        (("main/paint",), "k", (6, 6)),
+        # The other concentration may still be picked.
+        ((), None, (6, 6)),
+    ],
+)
+def test_a_total_that_every_open_option_shares_is_used(choices, without, expected):
+    size = {"min": 3, "max": 3}
+    parts = [node(key, "all", children=[named(f"{key}-x", c)]) for key, c in (("k", C), ("v", D))]
+    paint = node("paint", "all", children=[node("instrument", "any", n=1, children=parts)])
+    paths = [node("clay", "all", children=[named("b", B)]), paint]
+    maps = [
+        dict(
+            node_ids=[key],
+            terms=[dict(index=1, items=[dict(label=c, hours=size, courses=[c])])],
+            total_hours={"min": total, "max": total},
+        )
+        for key, c, total in (("k", C, 9), ("v", D, 12))
+        if key != without
+    ]
+    p = program(node("pick", "any", n=1, children=paths), total=6, concentration_maps=maps)
+    request, catalog = ask([p], [course(x) for x in (B, C, D)], audit={"choices": choices})
+    (chosen,) = select_programs(request.audit, catalog.programs)
+    assert (chosen.total_hours.min, chosen.total_hours.max) == expected
+
+
+def test_an_optional_lab_is_planned_when_the_block_needs_its_hours():
+    lab = named("lab", B) | {"optional": True}
+    size = {"min": 4, "max": 4}
+    p = program(node("both", "all", children=[named("a", A), lab], hours=size), total=4)
+    courses = [course(A), course(B, 1)]
+    r = build([p], courses)
+    assert layout(r) == {"Fall 2027": [A, B]}
+    assert r.outcome == "complete"
+    # In a year when the lecture had four hours, the lab was part of it.
+    assert build([p], courses, [record(A).model_copy(update={"hours": 4})]).terms == ()
+    assert layout(build([p], courses, [record(A)])) == {"Fall 2027": [B]}
+
+
+def test_a_lab_the_map_does_not_print_goes_with_its_lecture():
+    def term(index, code):
+        return dict(
+            index=index, items=[dict(label=code, hours={"min": 3, "max": 3}, courses=[code])]
+        )
+
+    p = program(
+        *(named(c.lower().replace(" ", "-"), c) for c in (A, B, C, D)),
+        total=12,
+        major_map=[term(1, C), term(2, A), term(3, D)],
+    )
+    courses = [course(A, companion=B), course(B, companion=A), course(C), course(D)]
+    r = build([p], courses, max_hours=9)
+    assert [t for t, codes in layout(r).items() if B in codes] == [
+        t for t, codes in layout(r).items() if A in codes
+    ]
+
+
+def test_the_courses_of_a_slot_need_its_hours_together():
+    # Two courses of three hours fill both places of a slot with seven hours, one hour short.
+    p = program(named("a", A), slot("cognate", 2, hours={"min": 7, "max": 8}), total=10)
+    request, catalog = ask([p], [course(A), course(B), course(C), course(D, 4)])
+
+    def checked(*codes):
+        chosen = [Placement(course=code, term="Fall 2027") for code in (A, *codes)]
+        prefs = request.preferences
+        sent = PlanCheckRequest(audit=request.audit, preferences=prefs, placements=chosen)
+        return check_plan(sent, catalog)
+
+    short = checked(B, C)
+    assert short.outcome == "needs_changes"
+    assert any("Cognate Course: 1 more hour in its 2 courses needed." in x for x in short.unmet)
+    assert (checked(B, D).outcome, checked(B, D).unmet) == ("conditional", ())
+
+
+def test_a_plan_makes_up_for_a_short_course_in_a_slot():
+    p = program(named("a", A), slot("cognate", 2, hours={"min": 7, "max": 8}), total=10)
+    r = build([p], [course(A), course(B)], [record(B)])
+    assert [i.hours for t in r.terms for i in t.items if i.requirement] == [4]
+    assert (r.outcome, r.unmet) == ("conditional", ())
+
+
+def test_credit_is_not_assumed_where_the_map_leaves_the_kind_open():
+    p = program(named("a", A), slot("science", 1, assume=None), total=6)
+    request, catalog = ask([p], [course(A), course(B)], [record(B)])
+    r = plan(request, catalog)
+    assert [i.requirement for t in r.terms for i in t.items if i.requirement] == ["main/science"]
+    assert not any("assumes" in line for line in r.open_items)
+
+
+def test_a_picked_concentration_stays_in_the_plan_when_the_major_only_offers_it():
+    rule = node("rules", "manual", reason="Ask.")
+    writing = node("writing", "all", children=[rule | {"label": "Rules of this concentration"}])
+    pick = node("pick", "any", n=1, children=[writing], optional=True)
+    p = program(named("a", A), pick)
+
+    def rules(**audit):
+        lines = build([p], [course(A)], audit=audit).open_items
+        return [line for line in lines if "Rules of this concentration" in line]
+
+    assert not rules()
+    assert rules(choices=("main/writing",))

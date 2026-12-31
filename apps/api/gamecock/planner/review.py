@@ -24,7 +24,7 @@ from gamecock.domain.prerequisites import (
     PrereqRange,
     iter_prereq_nodes,
 )
-from gamecock.domain.requirements import AnyNode, CountNode, CourseNode, CreditsNode
+from gamecock.domain.requirements import AnyNode, CountNode, CourseNode, CreditsNode, ManualNode
 from gamecock.domain.results import (
     AuditNode,
     AuditResult,
@@ -40,6 +40,8 @@ from gamecock.planner.pool import (
     PlanInputError,
     all_conflicts,
     assumed,
+    least_hours,
+    may_choose,
     may_retake,
     offered,
     placeholder_unit,
@@ -148,12 +150,12 @@ class _Review:
         }
         problem = Problem(self._with_choices(plain), reserved)
         for key in reserved.values():
-            if key not in problem.slots or not isinstance(
-                problem.slots[key].node, CourseNode | CountNode | CreditsNode
-            ):
+            if key not in problem.slots or not may_choose(problem.slots[key].node):
                 raise PlanInputError("A planned choice does not belong to these programs.")
-        unsure = {(k, u) for k, s in problem.slots.items() for u in s.undecided}
-        assumed(problem)
+        certain = {(k, u) for k, s in problem.slots.items() for u in s.candidates}
+        explained = {self.ids[i] for i in self.planned if self._relied_on(i)}
+        assumed(problem, {self.ids[i] for i in self.planned}, explained=explained)
+        unsure = {(k, u) for k, s in problem.slots.items() for u in s.candidates} - certain
         self.problem = problem
         self.assignment = finished(problem) or solve(problem, work_only=True)
         self.result = report(problem, self.assignment)
@@ -191,6 +193,14 @@ class _Review:
                 if (k, u) in unsure:
                     slot = problem.slots[k]
                     codes = " and ".join(problem.ledger.records[i].code for i in u.ids)
+                    if isinstance(slot.node, ManualNode):
+                        if not reserved.keys() & u.ids:
+                            self.open.append(
+                                f"This plan assumes that {codes} count{'s' * (len(u.ids) == 1)} "
+                                f"for {slot.node.label}. "
+                                "Ask your advisor."
+                            )
+                        continue
                     self.open.append(
                         f"Confirm that your grade in {codes} meets the {slot.minimum} minimum "
                         f"for {slot.node.label}."
@@ -257,21 +267,39 @@ class _Review:
                 worst = max(worst, status, key=order.index)
         return worst
 
-    def grade_needed(self, i: int, used: Sequence[Slot]) -> MinGrade | None:
+    def _relied_on(self, i: int) -> bool:
+        """Whether another planned course could not be taken without this one."""
+        rest = [r for j, r in self.planned.items() if j != i]
+        records = [*self.base.records.values(), *rest]
+        for other in rest:
+            for c in self.index.equivalents(other.code):
+                before = None if other.code in self.conflicts else c.prerequisites
+                for expr, coreq in ((before, False), (c.corequisites, True)):
+                    if expr is None:
+                        continue
+                    with_it, without = (
+                        evaluate(expr, found, other.term or "", index=self.index, corequisite=coreq)
+                        for found in ([*records, self.planned[i]], records)
+                    )
+                    if with_it != without:
+                        return True
+        return False
+
+    def _needed_by_others(self, i: int) -> Iterator[PrereqCourse | PrereqRange]:
+        """The conditions of other planned courses that this one can meet."""
         r = self.planned[i]
         names = self.index.aliases(r.code)
-        grades = [s.minimum for s in used if s.minimum]
         for other in self.planned.values():
             for c in self.index.equivalents(other.code) if other is not r else ():
                 before = None if other.code in self.conflicts else c.prerequisites
-                grades.extend(
-                    leaf.min_grade
-                    for expr in (before, c.corequisites)
-                    for leaf in iter_prereq_nodes(expr)
-                    if isinstance(leaf, PrereqCourse | PrereqRange)
-                    and leaf.min_grade
-                    and _names(leaf, names)
-                )
+                for expr in (before, c.corequisites):
+                    for leaf in iter_prereq_nodes(expr):
+                        if isinstance(leaf, PrereqCourse | PrereqRange) and _names(leaf, names):
+                            yield leaf
+
+    def grade_needed(self, i: int, used: Sequence[Slot]) -> MinGrade | None:
+        grades = [s.minimum for s in used if s.minimum]
+        grades.extend(leaf.min_grade for leaf in self._needed_by_others(i) if leaf.min_grade)
         return max(grades, key=lambda g: GRADE_POINTS[g], default=None)
 
     def alternatives(self, i: int, used: Sequence[Slot]) -> tuple[str, ...]:
@@ -321,6 +349,8 @@ class _Review:
                 self.problems[i].append("This requirement does not need another course.")
             if isinstance(node, CourseNode) and self.index.equivalents(node.course):
                 self.problems[i].append(f"This is not a choice. Plan {node.course} itself.")
+            if hours < least_hours(node):
+                self.problems[i].append(f"This choice needs at least {least_hours(node)} hours.")
             wanted = describe(node.filter) if isinstance(node, CountNode | CreditsNode) else ""
             label = node.label if not wanted or wanted in node.label else f"{node.label}: {wanted}"
             self.open.append(f"Choose {hours:g} hour{'s' if hours != 1 else ''} for {label}.")
@@ -382,7 +412,28 @@ class _Review:
             )
         return sum(waiting.values())
 
+    def empty_places(self) -> None:
+        """Slots of the official map that the plan leaves open."""
+        titles = {p.id: p.title for p in self.base.programs}
+        for k in sorted(self.assignment.active):
+            s = self.problem.slots[k]
+            if not s.places or s.optional:
+                continue
+            chosen = self.assignment.selected.get(k, ())
+            left = s.places - len(chosen)
+            short = s.demand - sum(unit.hours for unit in chosen)
+            if left > 0:
+                more = "1 more course" if left == 1 else f"{left} more courses"
+            elif short > 0:
+                hours = f"{short / SCALE:g} more hour{'s' if short != SCALE else ''}"
+                more = f"{hours} in its {s.places} courses" if s.places > 1 else hours
+            else:
+                continue
+            self.unmet.append(f"{titles[s.program]}, {s.node.label}: {more} needed.")
+            self.hours_only = False
+
     def gaps(self, result: AuditResult) -> None:
+        self.empty_places()
         for p in result.programs:
 
             def visit(n: AuditNode, p_id: str, title: str) -> bool:

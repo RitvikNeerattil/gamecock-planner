@@ -23,18 +23,100 @@
       "type": "all",
       "children": [
         {
-          "id": "span-302",
+          "id": "placement",
           "label": "SPAN 302",
-          "hours": {
-            "min": 3.0,
-            "max": 3.0
-          },
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "course",
-          "course": "SPAN 302"
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "take-span-302",
+              "label": "SPAN 302",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "span-302",
+                  "label": "SPAN 302",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "SPAN 302"
+                }
+              ]
+            },
+            {
+              "id": "after-placement-path",
+              "label": "Higher courses after placement",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": true,
+              "source_ids": [],
+              "note": "For students who placed out of SPAN 302.",
+              "type": "all",
+              "children": [
+                {
+                  "id": "placed-out",
+                  "label": "Placed out of SPAN 302",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "attest",
+                  "prompt": "Did you place out of SPAN 302? Then you take other SPAN courses instead."
+                },
+                {
+                  "id": "at-placement-level",
+                  "label": "Course at your placement level",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "attest",
+                  "prompt": "Is the SPAN course you take instead at the level you placed into, or above it?"
+                },
+                {
+                  "id": "after-placement",
+                  "label": "Higher courses after placement",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "count",
+                  "n": 1,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [
+                      {
+                        "subject": "SPAN",
+                        "min_number": 303,
+                        "max_number": 999
+                      }
+                    ],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [
+                      "SPAN 615"
+                    ],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -144,19 +226,6 @@
       ],
       "type": "manual",
       "reason": "The bulletin sets a condition here that an advisor must check."
-    },
-    {
-      "id": "course-substitution",
-      "label": "Course substitution",
-      "component": "minor",
-      "optional": false,
-      "co_satisfy": false,
-      "fallback": false,
-      "source_ids": [
-        "source-14a914524a493885767d69af1623dda21e9107e83c63952ebfe7ac7d3581907a"
-      ],
-      "type": "manual",
-      "reason": "The bulletin sets a condition here that an advisor must check."
     }
   ],
   "gpa_rules": [],
@@ -164,6 +233,7 @@
   "sharing": [],
   "excluded_with": [],
   "major_map": [],
+  "concentration_maps": [],
   "sources": [
     {
       "id": "source-14a914524a493885767d69af1623dda21e9107e83c63952ebfe7ac7d3581907a",
@@ -174,6 +244,6 @@
     }
   ],
   "trust": "ingested",
-  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 2 rules. No reviewer has confirmed every rule against two sources.",
+  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 1 rule. No reviewer has confirmed every rule against two sources.",
   "discrepancy_ids": []
 }

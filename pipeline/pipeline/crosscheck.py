@@ -9,7 +9,14 @@ from hashlib import sha256
 from typing import Literal
 
 from gamecock.domain.base import HourRange
-from gamecock.domain.catalog import Course, Discrepancy, MapItem, Program, SourceRef
+from gamecock.domain.catalog import (
+    ConcentrationMap,
+    Course,
+    Discrepancy,
+    MapItem,
+    Program,
+    SourceRef,
+)
 from gamecock.domain.grades import MinGrade
 from gamecock.domain.requirements import (
     AllNode,
@@ -25,7 +32,7 @@ from gamecock.domain.requirements import (
 )
 
 from pipeline.maps import MapEvidence, NamedMap, planned_season, with_labs
-from pipeline.matching import pair_titles
+from pipeline.matching import pair_titles, title_words
 from pipeline.programs import ProgramEvidence
 
 Kind = Literal["course", "hours", "grade", "total", "term", "rule"]
@@ -195,6 +202,128 @@ class _Bulletin:
 _CONCENTRATIONS = re.compile(r"choose (?:an? |one )?(?:concentrations?|area|version)\b", re.I)
 
 
+def _concentrations(program: Program, *, several: bool = False) -> list[AnyNode]:
+    """The choices of one concentration, or of ``several`` at once."""
+    return [
+        node
+        for root in program.requirements
+        for node in iter_nodes(root)
+        if isinstance(node, AnyNode)
+        and (node.n > 1) == several
+        and _CONCENTRATIONS.match(node.label)
+    ]
+
+
+def map_paths(program: Program, maps: tuple[NamedMap, ...]) -> list[dict[str, str]]:
+    """For each map, the option it is for in each choice of a concentration."""
+    titles = tuple(entry.title for entry in maps)
+    taken: list[dict[str, str]] = [{} for _ in maps]
+    for choice in _concentrations(program) if len(maps) > 1 else ():
+        labels = tuple(child.label for child in choice.children)
+        for path, index in pair_titles(program.title, labels, titles):
+            taken[index][choice.id] = choice.children[path].id
+        for index, title in enumerate(titles):
+            if inner := _emphasis(program, choice, title):
+                taken[index] = inner
+    return taken
+
+
+def _emphasis(program: Program, choice: AnyNode, title: str) -> dict[str, str]:
+    """The options inside options that a title names. "Music Education - Instrumental (Winds)"
+    is a concentration, an emphasis in it and an instrument in that. Empty when it names none,
+    or when the words of the title fit two of them."""
+    wanted = title_words(title, program.title)
+
+    def paths(node: RequirementNode, taken: dict[str, str]) -> Iterator[dict[str, str]]:
+        if isinstance(node, AnyNode) and node.n == 1:
+            for child in node.children:
+                words = title_words(child.label, program.title)
+                if isinstance(child, AllNode) and words and words <= wanted:
+                    inner = {**taken, node.id: child.id}
+                    yield inner
+                    yield from paths(child, inner)
+        elif isinstance(node, AllNode | AnyNode):
+            for child in node.children:
+                yield from paths(child, taken)
+
+    found = [
+        {choice.id: option.id, **path}
+        for option in choice.children
+        if (words := title_words(option.label, program.title)) & wanted
+        for path in paths(option, {})
+        if wanted <= words | title_words(_names(option, path), program.title)
+    ]
+    longest = max(map(len, found), default=0)
+    best = [path for path in found if len(path) == longest]
+    return best[0] if len(best) == 1 else {}
+
+
+def _innermost(program: Program, options: Collection[str]) -> tuple[str, ...]:
+    """The options without those that hold another one. Picking that one picks them too."""
+    holders = {
+        node.id
+        for root in program.requirements
+        for node in iter_nodes(root)
+        if node.id in options
+        and any(inner.id in options for inner in iter_nodes(node) if inner is not node)
+    }
+    return tuple(option for option in options if option not in holders)
+
+
+def _names(node: RequirementNode, path: dict[str, str]) -> str:
+    return " ".join(inner.label for inner in iter_nodes(node) if inner.id in path.values())
+
+
+def _maps_by_option(
+    program: Program, maps: tuple[NamedMap, ...]
+) -> dict[tuple[str, ...], list[NamedMap]]:
+    """The maps with a title, under the options of the program that each is for."""
+    found: dict[tuple[str, ...], list[NamedMap]] = defaultdict(list)
+    for entry, path in zip(maps, map_paths(program, maps), strict=True):
+        if not entry.title:
+            continue
+        if path:
+            found[_innermost(program, path.values())].append(entry)
+            continue
+        for choice in _concentrations(program):
+            labels = tuple(child.label for child in choice.children)
+            for option, _ in pair_titles(program.title, labels, (entry.title,)):
+                found[(choice.children[option].id,)].append(entry)
+        # "Mathematics and English" is for the students who pick both.
+        for choice in _concentrations(program, several=True):
+            both = tuple(
+                child.id
+                for child in choice.children
+                if (name := title_words(child.label, program.title))
+                and name <= title_words(entry.title, program.title)
+            )
+            if len(both) == choice.n:
+                found[both].append(entry)
+    return found
+
+
+def concentration_maps(
+    program: Program, maps: tuple[NamedMap, ...]
+) -> tuple[ConcentrationMap, ...]:
+    """The map of each option. Several maps that fit one option are left out, since nothing
+    tells which of them a student follows."""
+    published = program.total_hours
+
+    def total(entry: NamedMap) -> HourRange | None:
+        """A map says which part of a printed range is its own. It does not change a total."""
+        printed = entry.evidence.summary.total
+        inside = printed and published.min <= printed.min <= printed.max <= published.max
+        return printed if inside and printed != published else None
+
+    return tuple(
+        ConcentrationMap(
+            node_ids=nodes, terms=entries[0].evidence.terms, total_hours=total(entries[0])
+        )
+        for nodes, entries in _maps_by_option(program, maps).items()
+        if len(entries) == 1
+    )
+
+
 def _views(
     program: Program,
     evidence: ProgramEvidence,
@@ -203,20 +332,9 @@ def _views(
 ) -> list[_Bulletin]:
     """What the bulletin asks of the students each map is for. A map of one concentration is
     not compared with the rules of another. One we cannot place is compared with all."""
-    choices = [
-        node
-        for root in program.requirements
-        for node in iter_nodes(root)
-        if isinstance(node, AnyNode) and node.n == 1 and _CONCENTRATIONS.match(node.label)
-    ]
-    titles = tuple(entry.title for entry in maps)
+    choices = _concentrations(program)
     views: list[_Bulletin] = []
-    taken: list[dict[str, str]] = [{} for _ in maps]
-    for choice in choices if len(maps) > 1 else ():
-        labels = tuple(child.label for child in choice.children)
-        for path, index in pair_titles(program.title, labels, titles):
-            taken[index][choice.id] = choice.children[path].id
-    for own in taken:
+    for own in map_paths(program, maps):
         path_names = [
             child.label.casefold()
             for choice in choices

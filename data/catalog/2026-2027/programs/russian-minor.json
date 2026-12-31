@@ -26,18 +26,174 @@
       "type": "all",
       "children": [
         {
-          "id": "course-list",
-          "label": "Course list",
+          "id": "placement",
+          "label": "RUSS 201 and RUSS 202",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "take-russ-201-and-russ-202",
+              "label": "RUSS 201 and RUSS 202",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "russ-201",
+                  "label": "RUSS 201",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "RUSS 201"
+                },
+                {
+                  "id": "russ-202",
+                  "label": "RUSS 202",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "RUSS 202"
+                }
+              ]
+            },
+            {
+              "id": "after-placement-path",
+              "label": "Higher courses after placement",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": true,
+              "source_ids": [],
+              "note": "For students who placed out of RUSS 201 and RUSS 202.",
+              "type": "all",
+              "children": [
+                {
+                  "id": "placed-out",
+                  "label": "Placed out of RUSS 201 and RUSS 202",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "attest",
+                  "prompt": "Did you place out of RUSS 201 and RUSS 202? Then you take other RUSS courses instead."
+                },
+                {
+                  "id": "after-placement",
+                  "label": "Higher courses after placement",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "credits",
+                  "required_hours": 6.0,
+                  "fill_to_total": false,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [
+                      {
+                        "subject": "RUSS",
+                        "min_number": 300,
+                        "max_number": 599
+                      }
+                    ],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "russ-280",
+          "label": "RUSS 280",
           "hours": {
-            "min": 18.0,
-            "max": 18.0
+            "min": 3.0,
+            "max": 3.0
           },
           "optional": false,
           "co_satisfy": false,
           "fallback": false,
           "source_ids": [],
-          "type": "manual",
-          "reason": "The listed courses exceed the published hours, so an advisor must confirm which are needed."
+          "type": "course",
+          "course": "RUSS 280"
+        },
+        {
+          "id": "course-options",
+          "label": "Course options",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 6.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [
+              "RUSS 330",
+              "RUSS 498"
+            ],
+            "ranges": [],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "subject-electives",
+          "label": "Subject electives",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "credits",
+          "required_hours": 3.0,
+          "fill_to_total": false,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "subject": "RUSS",
+                "min_number": 300,
+                "max_number": 599
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
         },
         {
           "id": "approved-alternatives",
@@ -57,6 +213,7 @@
   "sharing": [],
   "excluded_with": [],
   "major_map": [],
+  "concentration_maps": [],
   "sources": [
     {
       "id": "source-2873fc4204acfdc11a14cdb7420cc454794ebc93aaa4a04fb5c1f1755c6b7779",
@@ -67,6 +224,6 @@
     }
   ],
   "trust": "ingested",
-  "trust_note": "The bulletin page is the only official source we could read. An advisor has to check 1 rule. No reviewer has confirmed every rule against two sources.",
+  "trust_note": "The bulletin page is the only official source we could read. No reviewer has confirmed every rule against two sources.",
   "discrepancy_ids": []
 }

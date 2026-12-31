@@ -154,6 +154,16 @@ class MapTerm(Model):
     published_hours: HourRange | None = None
 
 
+class ConcentrationMap(Model):
+    """The major map of the students who picked these options."""
+
+    node_ids: tuple[str, ...] = Field(min_length=1)
+    terms: tuple[MapTerm, ...] = Field(min_length=1)
+    total_hours: HourRange | None = Field(
+        default=None, description="The degree total for these students, when it is their own."
+    )
+
+
 class Program(Model):
     id: Slug
     year: CatalogYear
@@ -174,7 +184,10 @@ class Program(Model):
     excluded_with: tuple[Slug, ...] = Field(
         default=(), description="Programs that may not be combined with this one."
     )
-    major_map: tuple[MapTerm, ...] = ()
+    major_map: tuple[MapTerm, ...] = Field(
+        default=(), description="The map for the whole major. Empty when there is none."
+    )
+    concentration_maps: tuple[ConcentrationMap, ...] = ()
     sources: tuple[SourceRef, ...] = Field(min_length=1)
     trust: Trust
     trust_note: str | None = Field(default=None, max_length=600)
@@ -191,6 +204,7 @@ class Program(Model):
         known = set(ids)
         used = {i for rule in self.gpa_rules for i in rule.node_ids}
         used |= {s.node_id for rule in self.sharing for s in (rule.a, rule.b) if s.node_id}
+        used |= {i for entry in self.concentration_maps for i in entry.node_ids}
         if missing := sorted(used - known):
             raise ValueError(f"unknown node ids: {', '.join(missing)}")
         source_ids = {s.id for s in self.sources}

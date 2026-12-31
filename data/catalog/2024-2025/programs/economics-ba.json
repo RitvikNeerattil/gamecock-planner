@@ -1,0 +1,1942 @@
+{
+  "id": "economics-ba",
+  "year": "2024-2025",
+  "kind": "major",
+  "title": "Economics, B.A.",
+  "degree": "B.A.",
+  "college": "Arts and Sciences",
+  "total_hours": {
+    "min": 120.0,
+    "max": 120.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-2df7b0e0d14b237c308e675e82b855550e85517ae14700bba3d7dec886c06ae8"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "engl-101",
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 101"
+        },
+        {
+          "id": "choose-a-course",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "math-122",
+              "label": "MATH 122",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 122"
+            },
+            {
+              "id": "math-141",
+              "label": "MATH 141",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 141"
+            }
+          ]
+        },
+        {
+          "id": "foreign-language-or-other-carolina-core-requirement",
+          "label": "Foreign language or other Carolina Core Requirement (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 7.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 6 there.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "carolina-core-course",
+          "label": "Carolina Core course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map suggests UNIV 101 for this slot. See note 6 there.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "engl-102",
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 102"
+        },
+        {
+          "id": "stat-201",
+          "label": "STAT 201",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "STAT 201"
+        },
+        {
+          "id": "carolina-core-requirement",
+          "label": "Carolina Core Requirement (4 courses)",
+          "hours": {
+            "min": 12.0,
+            "max": 14.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See note 6 there.",
+          "places": {
+            "n": 4,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "foreign-language-or-carolina-core-requirement",
+          "label": "Foreign language or Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 6 there.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "econ-436",
+          "label": "ECON 436",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECON 436"
+        },
+        {
+          "id": "carolina-core-requirement-or-approved-elective",
+          "label": "Carolina Core Requirement or Approved Elective (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 6 and 9 there.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "college",
+      "label": "College Requirements",
+      "component": "college",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-2df7b0e0d14b237c308e675e82b855550e85517ae14700bba3d7dec886c06ae8"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "econ-221",
+          "label": "ECON 221",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECON 221"
+        },
+        {
+          "id": "econ-222",
+          "label": "ECON 222",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECON 222"
+        },
+        {
+          "id": "history",
+          "label": "History",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See note 7 there.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "HIST",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "humanities-or-fine-arts",
+          "label": "Humanities or Fine Arts (3 courses)",
+          "hours": {
+            "min": 9.0,
+            "max": 9.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 3,
+            "filter": {
+              "courses": [
+                "GLST 220",
+                "GLST 308",
+                "GLST 369",
+                "GLST 370",
+                "GLST 378",
+                "LASP 201",
+                "LASP 301",
+                "LASP 341",
+                "LASP 342",
+                "LASP 361",
+                "LASP 371",
+                "LASP 398",
+                "LASP 441",
+                "LASP 442",
+                "LASP 471",
+                "LASP 501",
+                "LASP 541",
+                "LING 301",
+                "LING 405",
+                "LING 421",
+                "LING 431",
+                "LING 440",
+                "LING 442",
+                "LING 502",
+                "LING 503",
+                "LING 504",
+                "LING 505",
+                "LING 512",
+                "LING 514",
+                "LING 530",
+                "LING 540",
+                "LING 565",
+                "LING 600",
+                "LING 627",
+                "LING 650",
+                "SOST 298",
+                "SOST 299",
+                "SOST 301",
+                "SOST 302",
+                "SOST 305",
+                "SOST 405",
+                "WGST 307",
+                "WGST 308",
+                "WGST 320",
+                "WGST 321",
+                "WGST 376",
+                "WGST 379",
+                "WGST 437",
+                "WGST 464",
+                "WGST 485",
+                "WGST 535"
+              ],
+              "ranges": [
+                {
+                  "subject": "AFAM",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARAB",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARTE",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARTH",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARTS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CHIN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CLAS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CPLT",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "DANC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ENGL",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "EURO",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "FAMS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "FREN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GERM",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GREK",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "HIST",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ITAL",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "JAPA",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "LATN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "MART",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "MUSC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PHIL",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PORT",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "RELG",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "RUSS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SPAN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SPCH",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "THEA",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [
+                "AFAM 201",
+                "AFAM 330",
+                "AFAM 353",
+                "AFAM 355",
+                "AFAM 364",
+                "AFAM 366",
+                "AFAM 402",
+                "AFAM 580",
+                "ARAB 315",
+                "ARTE 565",
+                "ARTE 595",
+                "CHIN 315",
+                "DANC 102",
+                "DANC 111",
+                "DANC 112",
+                "DANC 170",
+                "DANC 171",
+                "DANC 177",
+                "DANC 178",
+                "DANC 202A",
+                "DANC 202B",
+                "DANC 204",
+                "DANC 212A",
+                "DANC 212B",
+                "DANC 270",
+                "DANC 277",
+                "DANC 278",
+                "DANC 302",
+                "DANC 303",
+                "DANC 304",
+                "DANC 307",
+                "DANC 312",
+                "DANC 376",
+                "DANC 378",
+                "DANC 402",
+                "DANC 412",
+                "DANC 440",
+                "DANC 471",
+                "DANC 480",
+                "DANC 490",
+                "DANC 500",
+                "DANC 573",
+                "DANC 577",
+                "FREN 315",
+                "GERM 315",
+                "GREK 315",
+                "ITAL 315",
+                "JAPA 315",
+                "LATN 315",
+                "MUSC 100",
+                "MUSC 100A",
+                "MUSC 100L",
+                "MUSC 102",
+                "MUSC 110L",
+                "MUSC 117",
+                "MUSC 118",
+                "MUSC 120",
+                "MUSC 125",
+                "MUSC 129",
+                "MUSC 130",
+                "MUSC 130D",
+                "MUSC 130E",
+                "MUSC 130F",
+                "MUSC 130G",
+                "MUSC 130H",
+                "MUSC 130K",
+                "MUSC 130L",
+                "MUSC 130O",
+                "MUSC 130P",
+                "MUSC 130Q",
+                "MUSC 130U",
+                "MUSC 130X",
+                "MUSC 130Y",
+                "MUSC 134",
+                "MUSC 135B",
+                "MUSC 135C",
+                "MUSC 150",
+                "MUSC 151",
+                "MUSC 152",
+                "MUSC 210",
+                "MUSC 217",
+                "MUSC 218",
+                "MUSC 268",
+                "MUSC 269",
+                "MUSC 399",
+                "MUSC 400",
+                "MUSC 401",
+                "MUSC 402",
+                "MUSC 576L",
+                "PHIL 111",
+                "PHIL 114",
+                "PHIL 115",
+                "PHIL 511",
+                "PORT 315",
+                "RELG 101",
+                "RUSS 315",
+                "SPAN 315",
+                "THEA 120",
+                "THEA 121",
+                "THEA 122",
+                "THEA 123",
+                "THEA 221"
+              ],
+              "exclude_ranges": [
+                {
+                  "subject": "ARAB",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "CHIN",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "FREN",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "GERM",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "GREK",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "ITAL",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "JAPA",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "LATN",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "PORT",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "RUSS",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "SPAN",
+                  "min_number": 100,
+                  "max_number": 199
+                }
+              ]
+            },
+            "assume": {
+              "courses": [
+                "GLST 220",
+                "GLST 308",
+                "GLST 369",
+                "GLST 370",
+                "GLST 378",
+                "LASP 201",
+                "LASP 301",
+                "LASP 341",
+                "LASP 342",
+                "LASP 361",
+                "LASP 371",
+                "LASP 398",
+                "LASP 441",
+                "LASP 442",
+                "LASP 471",
+                "LASP 501",
+                "LASP 541",
+                "LING 301",
+                "LING 405",
+                "LING 421",
+                "LING 431",
+                "LING 440",
+                "LING 442",
+                "LING 502",
+                "LING 503",
+                "LING 504",
+                "LING 505",
+                "LING 512",
+                "LING 514",
+                "LING 530",
+                "LING 540",
+                "LING 565",
+                "LING 600",
+                "LING 627",
+                "LING 650",
+                "SOST 298",
+                "SOST 299",
+                "SOST 301",
+                "SOST 302",
+                "SOST 305",
+                "SOST 405",
+                "WGST 307",
+                "WGST 308",
+                "WGST 320",
+                "WGST 321",
+                "WGST 376",
+                "WGST 379",
+                "WGST 437",
+                "WGST 464",
+                "WGST 485",
+                "WGST 535"
+              ],
+              "ranges": [
+                {
+                  "subject": "AFAM",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARAB",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARTE",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARTH",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARTS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CHIN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CLAS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CPLT",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "DANC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ENGL",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "EURO",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "FAMS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "FREN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GERM",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GREK",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "HIST",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ITAL",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "JAPA",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "LATN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "MART",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "MUSC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PHIL",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PORT",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "RELG",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "RUSS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SPAN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SPCH",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "THEA",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [
+                "AFAM 201",
+                "AFAM 330",
+                "AFAM 353",
+                "AFAM 355",
+                "AFAM 364",
+                "AFAM 366",
+                "AFAM 402",
+                "AFAM 580",
+                "ARAB 315",
+                "ARTE 565",
+                "ARTE 595",
+                "CHIN 315",
+                "DANC 102",
+                "DANC 111",
+                "DANC 112",
+                "DANC 170",
+                "DANC 171",
+                "DANC 177",
+                "DANC 178",
+                "DANC 202A",
+                "DANC 202B",
+                "DANC 204",
+                "DANC 212A",
+                "DANC 212B",
+                "DANC 270",
+                "DANC 277",
+                "DANC 278",
+                "DANC 302",
+                "DANC 303",
+                "DANC 304",
+                "DANC 307",
+                "DANC 312",
+                "DANC 376",
+                "DANC 378",
+                "DANC 402",
+                "DANC 412",
+                "DANC 440",
+                "DANC 471",
+                "DANC 480",
+                "DANC 490",
+                "DANC 500",
+                "DANC 573",
+                "DANC 577",
+                "FREN 315",
+                "GERM 315",
+                "GREK 315",
+                "ITAL 315",
+                "JAPA 315",
+                "LATN 315",
+                "MUSC 100",
+                "MUSC 100A",
+                "MUSC 100L",
+                "MUSC 102",
+                "MUSC 110L",
+                "MUSC 117",
+                "MUSC 118",
+                "MUSC 120",
+                "MUSC 125",
+                "MUSC 129",
+                "MUSC 130",
+                "MUSC 130D",
+                "MUSC 130E",
+                "MUSC 130F",
+                "MUSC 130G",
+                "MUSC 130H",
+                "MUSC 130K",
+                "MUSC 130L",
+                "MUSC 130O",
+                "MUSC 130P",
+                "MUSC 130Q",
+                "MUSC 130U",
+                "MUSC 130X",
+                "MUSC 130Y",
+                "MUSC 134",
+                "MUSC 135B",
+                "MUSC 135C",
+                "MUSC 150",
+                "MUSC 151",
+                "MUSC 152",
+                "MUSC 210",
+                "MUSC 217",
+                "MUSC 218",
+                "MUSC 268",
+                "MUSC 269",
+                "MUSC 399",
+                "MUSC 400",
+                "MUSC 401",
+                "MUSC 402",
+                "MUSC 576L",
+                "PHIL 111",
+                "PHIL 114",
+                "PHIL 115",
+                "PHIL 511",
+                "PORT 315",
+                "RELG 101",
+                "RUSS 315",
+                "SPAN 315",
+                "THEA 120",
+                "THEA 121",
+                "THEA 122",
+                "THEA 123",
+                "THEA 221"
+              ],
+              "exclude_ranges": [
+                {
+                  "subject": "ARAB",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "CHIN",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "FREN",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "GERM",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "GREK",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "ITAL",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "JAPA",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "LATN",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "PORT",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "RUSS",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "SPAN",
+                  "min_number": 100,
+                  "max_number": 199
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "program",
+      "label": "Program Requirements",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-2df7b0e0d14b237c308e675e82b855550e85517ae14700bba3d7dec886c06ae8"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "cognate-or-minor-course",
+          "label": "Cognate or Minor Course (4 courses)",
+          "hours": {
+            "min": 12.0,
+            "max": 12.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See note 8 there.",
+          "places": {
+            "n": 4,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "free-electives",
+          "label": "Free electives",
+          "component": "elective",
+          "hours": {
+            "min": 18.0,
+            "max": 18.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "note": "Your college decides which electives it accepts.",
+          "type": "credits",
+          "required_hours": 18.0,
+          "fill_to_total": true,
+          "filter": {
+            "courses": [],
+            "ranges": [
+              {
+                "min_number": 101,
+                "max_number": 999
+              }
+            ],
+            "outcomes": [],
+            "match": "any",
+            "bundle_companions": false,
+            "exclude_courses": [],
+            "exclude_ranges": []
+          }
+        },
+        {
+          "id": "minor-course-or-approved-elective",
+          "label": "Minor Course or Approved Elective (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 8 and 9 there.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "major",
+      "label": "Major Requirements",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-2df7b0e0d14b237c308e675e82b855550e85517ae14700bba3d7dec886c06ae8"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "econ-321",
+          "label": "ECON 321",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECON 321"
+        },
+        {
+          "id": "econ-322",
+          "label": "ECON 322",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ECON 322"
+        },
+        {
+          "id": "econ-elective",
+          "label": "ECON Elective (5 courses)",
+          "hours": {
+            "min": 15.0,
+            "max": 15.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See note 10 there.",
+          "places": {
+            "n": 5,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "ECON",
+                  "min_number": 400,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "full-rules",
+      "label": "Full rules for 2024-2025",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-2df7b0e0d14b237c308e675e82b855550e85517ae14700bba3d7dec886c06ae8"
+      ],
+      "type": "manual",
+      "reason": "This list follows the 2024-2025 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.0,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [
+    {
+      "index": 1,
+      "items": [
+        {
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 101"
+          ],
+          "outcome": "CMW",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MATH 122 or MATH 141",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [
+            "MATH 122",
+            "MATH 141"
+          ],
+          "outcome": "ARP",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "ECON 221",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECON 221"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Foreign language or other Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "UNIV 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "UNIV 101"
+          ],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 17.0
+      }
+    },
+    {
+      "index": 2,
+      "items": [
+        {
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 102"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "STAT 201",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "STAT 201"
+          ],
+          "outcome": "ARP",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "ECON 222",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECON 222"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Foreign language or other Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 3,
+      "items": [
+        {
+          "label": "ECON 321",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECON 321"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "History",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Foreign language or Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 16.0
+      }
+    },
+    {
+      "index": 4,
+      "items": [
+        {
+          "label": "ECON 322",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECON 322"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Cognate or Minor Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Cognate or Minor Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Humanities or Fine Arts",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 5,
+      "items": [
+        {
+          "label": "ECON 436",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ECON 436"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Cognate or Minor Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Humanities or Fine Arts",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 6,
+      "items": [
+        {
+          "label": "ECON Elective (400-level or above)",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Cognate or Minor Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Humanities or Fine Arts",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 7,
+      "items": [
+        {
+          "label": "ECON Elective (400-level or above)",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "ECON Elective (400-level or above)",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Minor Course or Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 8,
+      "items": [
+        {
+          "label": "ECON Elective (400-level or above)",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "ECON Elective (400-level or above)",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "Minor Course or Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Approved Elective (only if needed to meet hours to graduate)",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    }
+  ],
+  "concentration_maps": [],
+  "sources": [
+    {
+      "id": "source-2df7b0e0d14b237c308e675e82b855550e85517ae14700bba3d7dec886c06ae8",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2024-2025/2024_econ_ba_map.pdf",
+      "retrieved_at": "2026-12-29T17:38:22.025918Z",
+      "sha256": "0ebb4161cd4295c54260bd07ae3e601e5e23fc7ca2470eb8d5992d93d724e7ef"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Read from one official source, the 2024-2025 major map. Course details, prerequisites and Carolina Core lists come from the current bulletin.",
+  "discrepancy_ids": []
+}

@@ -91,6 +91,7 @@ const course = (code: string): CourseDetail => ({
 type Reply = object | ((init: RequestInit) => object | Promise<object>);
 
 export interface Routes {
+  meta?: Meta;
   parse?: Reply;
   programs?: ProgramSummary[];
   audit?: Reply;
@@ -107,7 +108,7 @@ export function failure(status: number, code: string, message = "Stated by the A
 /** Answers the API's routes with typed data and records what was sent. */
 export function mockApi(routes: Routes = {}) {
   const replies: [RegExp, Reply][] = [
-    [/^\/api\/v1\/meta$/, meta],
+    [/^\/api\/v1\/meta$/, routes.meta ?? meta],
     [/^\/api\/v1\/programs\?/, {
       year: YEAR, programs: routes.programs ?? [program("alpha", { title: "Alpha, B.S." })],
     } satisfies ProgramList],

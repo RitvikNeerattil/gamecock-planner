@@ -66,6 +66,34 @@ def test_an_opening_sentence_is_not_a_choice():
     assert shapes(f"## Major Requirements\n{rows}") == ["all(MATH 141, ask(GPA minimum))"]
 
 
+def test_a_short_list_that_must_be_repeated_is_for_an_advisor():
+    # Seen in Dance: four hours of three performance courses with one hour each.
+    rows = "> Select 4 hours from the following: |\n> CHEM 111L\n> MATH 141"
+    assert shapes(f"## Major Requirements\n{rows}") == ["all(4h of [CHEM 111L, MATH 141])"]
+    rows = "> Select 5 hours from the following: |\n> CHEM 111L\n> MATH 141"
+    assert shapes(f"## Major Requirements\n{rows}") == ["all(ask(Course options))"]
+
+
+def test_techniques_counted_in_semesters_stand_side_by_side():
+    # Seen in Dance, where the first technique took in all the rows below it.
+    rows = """> Ballet: 1 semester (3 credits) |
+    > MATH 141 |
+    > Modern: 2 semesters |
+    > MATH 142 |
+    > Company |
+    > MATH 241 |"""
+    (major,) = parse(f"## Major Requirements\n{rows}").requirements
+    ballet, modern, *after = major.children
+    assert [shape(ballet), shape(modern)] == ["all(MATH 141)", "all(MATH 142, ask(More semesters))"]
+    assert "MATH 241" in [shape(node) for node in after]
+
+
+def test_hours_as_follows_introduce_the_courses():
+    # Seen in the Russian minor, where the first courses are all required.
+    rows = "Eighteen credit hours above Russian 122 as follows: |\nMATH 141 | 3\nMATH 142 | 3"
+    assert shapes(f"## Major Requirements\n{rows}") == ["all(MATH 141, MATH 142)"]
+
+
 def test_a_small_band_ends_when_its_hours_are_filled():
     # Seen in Civil Engineering, where nothing else marks the end of the band.
     body = """
@@ -478,3 +506,101 @@ class TestPathsOfUnequalHours:
         else:
             assert (first.type, first.label) == ("manual", "Concentrations")
             assert all(path.optional for path in root.children[1:])
+
+
+class TestPlacement:
+    """Language minors say what replaces the courses that a student placed out of."""
+
+    REFERENCE = Reference(hours={f"RUSS {n}": hours(3) for n in (201, 202, 280)})
+    CREDITS = (
+        "Students who place out of RUSS 201-202 can replace those 6 credits with 6 RUSS credits "
+        "at the 300-500 level."
+    )
+    COURSE = (
+        "Students who place out of the RUSS 280 requirement should replace it with another RUSS "
+        "course equal to or above their level of placement."
+    )
+
+    def major(self, rows, note):
+        body = page(f"## Major Requirements\n{rows}\n{note} |")
+        return parse_program(body, year="2026-2027", reference=self.REFERENCE)[0].requirements[0]
+
+    def test_credits_are_replaced_together(self):
+        major = self.major("RUSS 201 | 3\nRUSS 202 | 3\nRUSS 280 | 3", self.CREDITS)
+        assert shape(major) == (
+            "all(1 of (all(RUSS 201, RUSS 202) | "
+            "all(ask(Placed out of RUSS 201 and RUSS 202), 6h of [RUSS 300-599])), RUSS 280)"
+        )
+        assert [n.fallback for n in major.children[0].children] == [False, True]
+        instead = major.children[0].children[1]
+        assert "placed out of RUSS 201 and RUSS 202" in instead.note
+        # Higher courses alone do not show that the student placed out.
+        assert instead.children[0].type == "attest"
+        # This rule names the courses itself and asks for no placement level.
+        assert "level" not in instead.children[0].prompt
+
+    def test_a_course_is_replaced_by_a_higher_one(self):
+        major = self.major("RUSS 201 | 3\nRUSS 280 | 3", self.COURSE)
+        assert shape(major) == (
+            "all(RUSS 201, 1 of (all(RUSS 280) | "
+            "all(ask(Placed out of RUSS 280), ask(Course at your placement level), "
+            "1 of [RUSS 281-999])))"
+        )
+        level = major.children[1].children[1].children[1]
+        assert "at the level you placed into, or above it" in level.prompt
+
+    @pytest.mark.parametrize("rows", ["MATH 141 | 3", "RUSS 201 | 3\nRUSS 280 | 3"])
+    def test_a_rule_that_does_not_fit_the_courses_stays_with_the_advisor(self, rows):
+        assert shape(self.major(rows, self.CREDITS)).endswith("ask(Course substitution))")
+
+
+class TestNamedParts:
+    """A heading that names its parts, which follow it at the same level."""
+
+    ROWS = """
+        ## Major Requirements
+        # Teaching Concentration (12 hours)
+        > Shared Courses (3 hours): |
+        > MATH 141
+        > Emphasis (9 hours, select either Choral or Instrumental): |
+        > Choral: |
+        > MATH 142
+        > Second Instrument (3 hours): |
+        > Students must complete the lessons of one area from either Voice First or Keys First. |
+        > Voice First: |
+        > MATH 241
+        > Keys First: |
+        > MATH 300
+        > Ensembles (3 hours): |
+        > MATH 344
+        > Instrumental: |
+        > MATH 300
+        > Instrument (select one from Winds, Strings, or Drums): |
+        > Winds: |
+        > MATH 142
+        > Strings: |
+        > MATH 241
+        > Drums: |
+        > MATH 344
+    """
+
+    def test_every_part_keeps_its_own_courses(self):
+        teaching = parse(self.ROWS).requirements[0].children[0]
+        shared, emphasis = teaching.children
+        assert shape(shared) == "all(MATH 141)"
+        (choice,) = emphasis.children
+        choral, instrumental = choice.children
+        assert choice.label == "Choose an emphasis"
+        assert shape(choral) == (
+            "all(MATH 142, all(all(1 of (all(MATH 241) | all(MATH 300)))), all(MATH 344))"
+        )
+        # The hours of the choice are those of each part, so the shorter one shows a gap.
+        assert shape(instrumental) == (
+            "all(MATH 300, all(1 of (all(MATH 142) | all(MATH 241) | all(MATH 344))), "
+            "ask(Hours not listed))"
+        )
+        assert instrumental.children[1].children[0].label == "Choose an instrument"
+
+    def test_a_part_that_does_not_follow_leaves_the_page_as_it_is(self):
+        flat = self.ROWS.replace("Instrumental: |", "Something else: |")
+        assert "Choose an emphasis" not in str(parse(flat).requirements)

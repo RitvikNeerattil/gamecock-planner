@@ -86,6 +86,13 @@ class CourseFilter(Model):
             hits.append(bool(outcomes & set(self.outcomes)))
         return all(hits) if self.match == "all" else any(hits)
 
+    def names(self, codes: Iterable[str]) -> bool:
+        """Whether the course itself is listed, whatever its hours and outcomes."""
+        known = frozenset(codes)
+        return bool(known & set(self.courses)) or any(
+            r.matches(c) for r in self.ranges for c in known
+        )
+
 
 class NodeBase(Model):
     id: Slug
@@ -171,11 +178,31 @@ class AttestNode(NodeBase):
     prompt: str = Field(min_length=1, max_length=400)
 
 
+class Places(Model):
+    """Room for courses that a source counts but does not name."""
+
+    n: int = Field(ge=1)
+    filter: CourseFilter | None = Field(
+        default=None,
+        description="Courses that could fill a place. None when the source gives no hint.",
+    )
+    assume: CourseFilter | None = Field(
+        default=None,
+        description="Credit that a plan may assume to fill a place. None when only the student "
+        "or an advisor can say what fills it.",
+    )
+
+
 class ManualNode(NodeBase):
     """A published rule we could not structure. Never counted as met or unmet."""
 
     type: Literal["manual"] = "manual"
     reason: str = Field(min_length=1, max_length=400)
+    places: Places | None = Field(
+        default=None,
+        description="Set when the rule is a slot for courses. An audit leaves it to an advisor. "
+        "A plan keeps room for it, or assumes that a course the student has fills it, and says so.",
+    )
 
 
 type RequirementNode = Annotated[

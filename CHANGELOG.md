@@ -8,6 +8,9 @@ Changes that have been merged to `main`, by milestone. Nothing has been released
 
 - 209 of the 216 programs of the 2026-2027 bulletin, each major compared with its major maps. The 213 differences are listed and none is resolved, so no program is marked verified.
 - Plans for every program: a new student in any of the 209 programs gets a plan, and the slowest plans take about half as long.
+- Seven earlier catalog years, 2019-2020 to 2025-2026, from their major maps. They have one source and no minors, and the app says so.
+- Plans that follow the major map and the total hours of the concentration a student picks, in every year.
+- A course that the student puts in a slot of the plan is checked against what the slot accepts.
 
 ### Request limits (2026-12-30)
 

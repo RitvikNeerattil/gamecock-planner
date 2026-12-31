@@ -2,7 +2,8 @@
 
 from gamecock.audit.normalize import SCALE, Catalog, normalize
 from gamecock.audit.problem import Problem
-from gamecock.audit.solve import SearchLimit
+from gamecock.audit.solve import SearchLimit, solve
+from gamecock.domain.requirements import AllNode, AnyNode
 from gamecock.domain.results import PlanResult
 from gamecock.domain.student import Placement, PlanCheckRequest, PlanRequest
 from gamecock.planner.pool import Builder, PlanInputError
@@ -38,6 +39,24 @@ def _find(request: PlanRequest, catalog: Catalog) -> Outcome:
     return found
 
 
+def _settled(request: PlanRequest, catalog: Catalog) -> tuple[PlanRequest, tuple[str, ...]]:
+    """The request with its open concentrations picked: those the student's credit goes furthest
+    in. A major with many of them is too much to plan at once."""
+    problem = Problem(normalize(request.audit, catalog))
+    active = solve(problem, work_only=True).active
+    picked = [
+        problem.slots[c]
+        for s in problem.slots.values()
+        if isinstance(s.node, AnyNode) and not s.ancestors and not s.optional
+        if problem.choices.isdisjoint(s.children)
+        for c in s.children
+        if c in active and isinstance(problem.slots[c].node, AllNode)
+    ]
+    choices = (*request.audit.choices, *(s.key for s in picked))
+    audit = request.audit.model_copy(update={"choices": choices})
+    return request.model_copy(update={"audit": audit}), tuple(s.node.label for s in picked)
+
+
 def _unavoidable(problem: Problem, request: PlanRequest, catalog: Catalog) -> bool:
     """Whether a plan that misses published hours comes as close as the planner could."""
     base, prefs = normalize(request.audit, catalog), request.preferences
@@ -59,6 +78,13 @@ def plan(request: PlanRequest, catalog: Catalog) -> PlanResult:
     if any(lock.term not in term_range(prefs) for lock in request.locked):
         raise PlanInputError("A locked course is outside the terms this plan may use.")
     found = _find(request, catalog)
+    picked: tuple[str, ...] = ()
+    if found.kind == "search_limit":
+        settled, labels = _settled(request, catalog)
+        retry = _find(settled, catalog) if labels else found
+        # One concentration that cannot be planned says nothing about the others.
+        if retry.kind == "found":
+            found, picked, request = retry, labels, settled
     if found.kind != "found":
         return PlanResult(
             outcome="infeasible" if found.kind == "infeasible" else "search_limit",
@@ -86,6 +112,10 @@ def plan(request: PlanRequest, catalog: Catalog) -> PlanResult:
         if not (found.short and reviewed.hours_only):
             raise PlanViolation("The proposed plan did not pass its review.")
         result = reviewed.excused()
+    if picked:
+        chosen = " and ".join(picked)
+        notice = f"This plan follows {chosen}. To plan another option, pick it in the audit first."
+        result = result.model_copy(update={"warnings": (notice, *result.warnings)})
     if not found.fewest_terms:
         result = result.model_copy(
             update={

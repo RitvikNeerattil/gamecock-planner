@@ -1,0 +1,397 @@
+{
+  "id": "nursing-rn-bsn",
+  "year": "2025-2026",
+  "kind": "major",
+  "title": "Nursing (R.N. to B.S.N.), B.S.N.",
+  "degree": "B.S.N.",
+  "college": "Nursing",
+  "total_hours": {
+    "min": 120.0,
+    "max": 120.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-bafed25767c73041565d7f529380e31fc03877bf60a4ea6c27ef116ef89003be"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "nurs-400",
+          "label": "NURS 400",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "NURS 400"
+        }
+      ]
+    },
+    {
+      "id": "major",
+      "label": "Major Requirements",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-bafed25767c73041565d7f529380e31fc03877bf60a4ea6c27ef116ef89003be"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "nurs-250",
+          "label": "NURS 250",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "NURS 250"
+        },
+        {
+          "id": "nurs-309",
+          "label": "NURS 309",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "NURS 309"
+        },
+        {
+          "id": "nurs-318",
+          "label": "NURS 318",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "NURS 318"
+        },
+        {
+          "id": "nurs-420",
+          "label": "NURS 420",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "NURS 420"
+        },
+        {
+          "id": "nurs-431",
+          "label": "NURS 431",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "NURS 431"
+        },
+        {
+          "id": "nurs-313",
+          "label": "NURS 313",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "NURS 313"
+        },
+        {
+          "id": "nurs-434",
+          "label": "NURS 434",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "NURS 434"
+        },
+        {
+          "id": "nurs-428",
+          "label": "NURS 428",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "NURS 428"
+        }
+      ]
+    },
+    {
+      "id": "hours-not-listed",
+      "label": "Hours not listed",
+      "component": "program",
+      "hours": {
+        "min": 92.0,
+        "max": 92.0
+      },
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-bafed25767c73041565d7f529380e31fc03877bf60a4ea6c27ef116ef89003be"
+      ],
+      "type": "manual",
+      "reason": "The degree needs more hours than the terms of the major map list. Ask your advisor what they are."
+    },
+    {
+      "id": "full-rules",
+      "label": "Full rules for 2025-2026",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-bafed25767c73041565d7f529380e31fc03877bf60a4ea6c27ef116ef89003be"
+      ],
+      "type": "manual",
+      "reason": "This list follows the 2025-2026 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 3.0,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [
+    {
+      "index": 1,
+      "items": [
+        {
+          "label": "NURS 250",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "NURS 250"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "NURS 309",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "NURS 309"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 6.0,
+        "max": 6.0
+      }
+    },
+    {
+      "index": 2,
+      "items": [
+        {
+          "label": "NURS 400",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "NURS 400"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "NURS 318",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "NURS 318"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 6.0,
+        "max": 6.0
+      }
+    },
+    {
+      "index": 3,
+      "items": [
+        {
+          "label": "NURS 420",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "NURS 420"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "NURS 431",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "NURS 431"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 6.0,
+        "max": 6.0
+      }
+    },
+    {
+      "index": 4,
+      "items": [
+        {
+          "label": "NURS 313",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "NURS 313"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 3.0,
+        "max": 3.0
+      }
+    },
+    {
+      "index": 5,
+      "items": [
+        {
+          "label": "NURS 434",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "NURS 434"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "NURS 428",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "NURS 428"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 6.0,
+        "max": 6.0
+      }
+    }
+  ],
+  "concentration_maps": [],
+  "sources": [
+    {
+      "id": "source-bafed25767c73041565d7f529380e31fc03877bf60a4ea6c27ef116ef89003be",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2025-2026/2025_nurs-rn-bsn_map.pdf",
+      "retrieved_at": "2026-12-29T17:44:06.506335Z",
+      "sha256": "5d7d3356ad66f8ba0cfdce72e98d17e30793ac8de04a6aa30fd7ecbec81c6db5"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Read from one official source, the 2025-2026 major map. Course details, prerequisites and Carolina Core lists come from the current bulletin.",
+  "discrepancy_ids": []
+}

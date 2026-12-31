@@ -1,0 +1,5344 @@
+{
+  "id": "geological-sciences-bs",
+  "year": "2019-2020",
+  "kind": "major",
+  "title": "Geological Sciences, B.S.",
+  "degree": "B.S.",
+  "college": "Arts and Sciences",
+  "total_hours": {
+    "min": 120.0,
+    "max": 120.0
+  },
+  "requirements": [
+    {
+      "id": "carolina-core",
+      "label": "Carolina Core",
+      "component": "carolina_core",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-5f559e74e856e0e734016b33006d1b61f8d94d0bcdd73fbae077810900546df5",
+        "source-1c3673a67d40ee008cf1583f523ce8d67bc40cdc1ae85601278a80a43f706df9",
+        "source-72177fa529836f5a5c584edc88cb13c04192c126401e60fc283d4f1cbdf22c75",
+        "source-2ad9b3a72b6ac030b1d34ef674e4ac10126702f4d908e1cd0a27b82daa76f7a1"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "engl-101",
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 101"
+        },
+        {
+          "id": "choose-a-course",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "math-122",
+              "label": "MATH 122",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 122"
+            },
+            {
+              "id": "math-141",
+              "label": "MATH 141",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 141"
+            }
+          ]
+        },
+        {
+          "id": "carolina-core-course",
+          "label": "Carolina Core course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map suggests UNIV 101 for this slot. See note 4 there.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "engl-102",
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "ENGL 102"
+        },
+        {
+          "id": "choose-a-course.2",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "math-142",
+              "label": "MATH 142",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 142"
+            },
+            {
+              "id": "math-170",
+              "label": "MATH 170",
+              "min_grade": "C",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "MATH 170"
+            }
+          ]
+        },
+        {
+          "id": "chem-111-with-lab",
+          "label": "CHEM 111 and CHEM 111L",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "chem-111",
+              "label": "CHEM 111",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 111"
+            },
+            {
+              "id": "chem-111l",
+              "label": "CHEM 111L",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "CHEM 111L"
+            }
+          ]
+        },
+        {
+          "id": "foreign-language-or-other-carolina-core-requirement",
+          "label": "Foreign language or other Carolina Core Requirement (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 4 there.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "choose-a-course.3",
+          "label": "Choose a course",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "phys-201-with-lab",
+              "label": "PHYS 201 and PHYS 201L",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "phys-201",
+                  "label": "PHYS 201",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 201"
+                },
+                {
+                  "id": "phys-201l",
+                  "label": "PHYS 201L",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 201L"
+                }
+              ]
+            },
+            {
+              "id": "phys-211-with-lab",
+              "label": "PHYS 211 and PHYS 211L",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "phys-211",
+                  "label": "PHYS 211",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 211"
+                },
+                {
+                  "id": "phys-211l",
+                  "label": "PHYS 211L",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 211L"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "foreign-language-or-carolina-core-requirement",
+          "label": "Foreign language or Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See notes 5 and 4 there.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "carolina-core-requirement",
+          "label": "Carolina Core Requirement (2 courses)",
+          "hours": {
+            "min": 6.0,
+            "max": 6.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See note 4 there.",
+          "places": {
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [],
+              "outcomes": [
+                "AIU",
+                "ARP",
+                "CMS",
+                "CMW",
+                "GFL",
+                "GHS",
+                "GSS",
+                "INF",
+                "SCI",
+                "VSR"
+              ],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "carolina-core-requirement-or-approved-elective",
+          "label": "Carolina Core Requirement or Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See its note on your own map.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "geol-500",
+          "label": "GEOL 500",
+          "hours": {
+            "min": 4.0,
+            "max": 6.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "GEOL 500"
+        }
+      ]
+    },
+    {
+      "id": "college",
+      "label": "College Requirements",
+      "component": "college",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-5f559e74e856e0e734016b33006d1b61f8d94d0bcdd73fbae077810900546df5",
+        "source-1c3673a67d40ee008cf1583f523ce8d67bc40cdc1ae85601278a80a43f706df9",
+        "source-72177fa529836f5a5c584edc88cb13c04192c126401e60fc283d4f1cbdf22c75",
+        "source-2ad9b3a72b6ac030b1d34ef674e4ac10126702f4d908e1cd0a27b82daa76f7a1"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "history",
+          "label": "History",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See its note on your own map.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "HIST",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "choose-a-course.4",
+          "label": "Choose a course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "stat-201",
+              "label": "STAT 201",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 201"
+            },
+            {
+              "id": "stat-509",
+              "label": "STAT 509",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 509"
+            },
+            {
+              "id": "stat-515",
+              "label": "STAT 515",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "STAT 515"
+            }
+          ]
+        },
+        {
+          "id": "humanities-or-fine-arts",
+          "label": "Humanities or Fine Arts",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [
+                "GLST 220",
+                "GLST 308",
+                "GLST 369",
+                "GLST 370",
+                "GLST 378",
+                "LASP 201",
+                "LASP 301",
+                "LASP 341",
+                "LASP 342",
+                "LASP 361",
+                "LASP 371",
+                "LASP 398",
+                "LASP 441",
+                "LASP 442",
+                "LASP 471",
+                "LASP 501",
+                "LASP 541",
+                "LING 301",
+                "LING 405",
+                "LING 421",
+                "LING 431",
+                "LING 440",
+                "LING 442",
+                "LING 502",
+                "LING 503",
+                "LING 504",
+                "LING 505",
+                "LING 512",
+                "LING 514",
+                "LING 530",
+                "LING 540",
+                "LING 565",
+                "LING 600",
+                "LING 627",
+                "LING 650",
+                "SOST 298",
+                "SOST 299",
+                "SOST 301",
+                "SOST 302",
+                "SOST 305",
+                "SOST 405",
+                "WGST 307",
+                "WGST 308",
+                "WGST 320",
+                "WGST 321",
+                "WGST 376",
+                "WGST 379",
+                "WGST 437",
+                "WGST 464",
+                "WGST 485",
+                "WGST 535"
+              ],
+              "ranges": [
+                {
+                  "subject": "AFAM",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARAB",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARTE",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARTH",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARTS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CHIN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CLAS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CPLT",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "DANC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ENGL",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "EURO",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "FAMS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "FREN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GERM",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GREK",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "HIST",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ITAL",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "JAPA",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "LATN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "MART",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "MUSC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PHIL",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PORT",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "RELG",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "RUSS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SPAN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SPCH",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "THEA",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [
+                "AFAM 201",
+                "AFAM 330",
+                "AFAM 353",
+                "AFAM 355",
+                "AFAM 364",
+                "AFAM 366",
+                "AFAM 402",
+                "AFAM 580",
+                "ARAB 315",
+                "ARTE 565",
+                "ARTE 595",
+                "CHIN 315",
+                "DANC 102",
+                "DANC 111",
+                "DANC 112",
+                "DANC 170",
+                "DANC 171",
+                "DANC 177",
+                "DANC 178",
+                "DANC 202A",
+                "DANC 202B",
+                "DANC 204",
+                "DANC 212A",
+                "DANC 212B",
+                "DANC 270",
+                "DANC 277",
+                "DANC 278",
+                "DANC 302",
+                "DANC 303",
+                "DANC 304",
+                "DANC 307",
+                "DANC 312",
+                "DANC 376",
+                "DANC 378",
+                "DANC 402",
+                "DANC 412",
+                "DANC 440",
+                "DANC 471",
+                "DANC 480",
+                "DANC 490",
+                "DANC 500",
+                "DANC 573",
+                "DANC 577",
+                "FREN 315",
+                "GERM 315",
+                "GREK 315",
+                "ITAL 315",
+                "JAPA 315",
+                "LATN 315",
+                "MUSC 100",
+                "MUSC 100A",
+                "MUSC 100L",
+                "MUSC 102",
+                "MUSC 110L",
+                "MUSC 117",
+                "MUSC 118",
+                "MUSC 120",
+                "MUSC 125",
+                "MUSC 129",
+                "MUSC 130",
+                "MUSC 130D",
+                "MUSC 130E",
+                "MUSC 130F",
+                "MUSC 130G",
+                "MUSC 130H",
+                "MUSC 130K",
+                "MUSC 130L",
+                "MUSC 130O",
+                "MUSC 130P",
+                "MUSC 130Q",
+                "MUSC 130U",
+                "MUSC 130X",
+                "MUSC 130Y",
+                "MUSC 134",
+                "MUSC 135B",
+                "MUSC 135C",
+                "MUSC 150",
+                "MUSC 151",
+                "MUSC 152",
+                "MUSC 210",
+                "MUSC 217",
+                "MUSC 218",
+                "MUSC 268",
+                "MUSC 269",
+                "MUSC 399",
+                "MUSC 400",
+                "MUSC 401",
+                "MUSC 402",
+                "MUSC 576L",
+                "PHIL 111",
+                "PHIL 114",
+                "PHIL 115",
+                "PHIL 511",
+                "PORT 315",
+                "RELG 101",
+                "RUSS 315",
+                "SPAN 315",
+                "THEA 120",
+                "THEA 121",
+                "THEA 122",
+                "THEA 123",
+                "THEA 221"
+              ],
+              "exclude_ranges": [
+                {
+                  "subject": "ARAB",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "CHIN",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "FREN",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "GERM",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "GREK",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "ITAL",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "JAPA",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "LATN",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "PORT",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "RUSS",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "SPAN",
+                  "min_number": 100,
+                  "max_number": 199
+                }
+              ]
+            },
+            "assume": {
+              "courses": [
+                "GLST 220",
+                "GLST 308",
+                "GLST 369",
+                "GLST 370",
+                "GLST 378",
+                "LASP 201",
+                "LASP 301",
+                "LASP 341",
+                "LASP 342",
+                "LASP 361",
+                "LASP 371",
+                "LASP 398",
+                "LASP 441",
+                "LASP 442",
+                "LASP 471",
+                "LASP 501",
+                "LASP 541",
+                "LING 301",
+                "LING 405",
+                "LING 421",
+                "LING 431",
+                "LING 440",
+                "LING 442",
+                "LING 502",
+                "LING 503",
+                "LING 504",
+                "LING 505",
+                "LING 512",
+                "LING 514",
+                "LING 530",
+                "LING 540",
+                "LING 565",
+                "LING 600",
+                "LING 627",
+                "LING 650",
+                "SOST 298",
+                "SOST 299",
+                "SOST 301",
+                "SOST 302",
+                "SOST 305",
+                "SOST 405",
+                "WGST 307",
+                "WGST 308",
+                "WGST 320",
+                "WGST 321",
+                "WGST 376",
+                "WGST 379",
+                "WGST 437",
+                "WGST 464",
+                "WGST 485",
+                "WGST 535"
+              ],
+              "ranges": [
+                {
+                  "subject": "AFAM",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARAB",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARTE",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARTH",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ARTS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CHIN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CLAS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CPLT",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "DANC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ENGL",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "EURO",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "FAMS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "FREN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GERM",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GREK",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "HIST",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ITAL",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "JAPA",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "LATN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "MART",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "MUSC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PHIL",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PORT",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "RELG",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "RUSS",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SPAN",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SPCH",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "THEA",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [
+                "AFAM 201",
+                "AFAM 330",
+                "AFAM 353",
+                "AFAM 355",
+                "AFAM 364",
+                "AFAM 366",
+                "AFAM 402",
+                "AFAM 580",
+                "ARAB 315",
+                "ARTE 565",
+                "ARTE 595",
+                "CHIN 315",
+                "DANC 102",
+                "DANC 111",
+                "DANC 112",
+                "DANC 170",
+                "DANC 171",
+                "DANC 177",
+                "DANC 178",
+                "DANC 202A",
+                "DANC 202B",
+                "DANC 204",
+                "DANC 212A",
+                "DANC 212B",
+                "DANC 270",
+                "DANC 277",
+                "DANC 278",
+                "DANC 302",
+                "DANC 303",
+                "DANC 304",
+                "DANC 307",
+                "DANC 312",
+                "DANC 376",
+                "DANC 378",
+                "DANC 402",
+                "DANC 412",
+                "DANC 440",
+                "DANC 471",
+                "DANC 480",
+                "DANC 490",
+                "DANC 500",
+                "DANC 573",
+                "DANC 577",
+                "FREN 315",
+                "GERM 315",
+                "GREK 315",
+                "ITAL 315",
+                "JAPA 315",
+                "LATN 315",
+                "MUSC 100",
+                "MUSC 100A",
+                "MUSC 100L",
+                "MUSC 102",
+                "MUSC 110L",
+                "MUSC 117",
+                "MUSC 118",
+                "MUSC 120",
+                "MUSC 125",
+                "MUSC 129",
+                "MUSC 130",
+                "MUSC 130D",
+                "MUSC 130E",
+                "MUSC 130F",
+                "MUSC 130G",
+                "MUSC 130H",
+                "MUSC 130K",
+                "MUSC 130L",
+                "MUSC 130O",
+                "MUSC 130P",
+                "MUSC 130Q",
+                "MUSC 130U",
+                "MUSC 130X",
+                "MUSC 130Y",
+                "MUSC 134",
+                "MUSC 135B",
+                "MUSC 135C",
+                "MUSC 150",
+                "MUSC 151",
+                "MUSC 152",
+                "MUSC 210",
+                "MUSC 217",
+                "MUSC 218",
+                "MUSC 268",
+                "MUSC 269",
+                "MUSC 399",
+                "MUSC 400",
+                "MUSC 401",
+                "MUSC 402",
+                "MUSC 576L",
+                "PHIL 111",
+                "PHIL 114",
+                "PHIL 115",
+                "PHIL 511",
+                "PORT 315",
+                "RELG 101",
+                "RUSS 315",
+                "SPAN 315",
+                "THEA 120",
+                "THEA 121",
+                "THEA 122",
+                "THEA 123",
+                "THEA 221"
+              ],
+              "exclude_ranges": [
+                {
+                  "subject": "ARAB",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "CHIN",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "FREN",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "GERM",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "GREK",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "ITAL",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "JAPA",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "LATN",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "PORT",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "RUSS",
+                  "min_number": 100,
+                  "max_number": 199
+                },
+                {
+                  "subject": "SPAN",
+                  "min_number": 100,
+                  "max_number": 199
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "csce-102",
+          "label": "CSCE 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "CSCE 102"
+        },
+        {
+          "id": "social-science",
+          "label": "Social Science",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it.",
+          "places": {
+            "n": 1,
+            "filter": {
+              "courses": [
+                "AFAM 201",
+                "LASP 301",
+                "LASP 311",
+                "LASP 315",
+                "LASP 322",
+                "LASP 325",
+                "LASP 351",
+                "LASP 398",
+                "LASP 425",
+                "LASP 451",
+                "LING 101",
+                "LING 300",
+                "LING 340",
+                "LING 405",
+                "LING 442",
+                "LING 505",
+                "LING 540",
+                "LING 541",
+                "LING 542",
+                "LING 543",
+                "LING 545",
+                "LING 567",
+                "LING 570",
+                "LING 600",
+                "RELG 101",
+                "SOST 298",
+                "SOST 299",
+                "SOST 301",
+                "SOST 302",
+                "SOST 305",
+                "SOST 405",
+                "WGST 112",
+                "WGST 210",
+                "WGST 300",
+                "WGST 301",
+                "WGST 304",
+                "WGST 305",
+                "WGST 307",
+                "WGST 308",
+                "WGST 310",
+                "WGST 351",
+                "WGST 352",
+                "WGST 381",
+                "WGST 430",
+                "WGST 454",
+                "WGST 525",
+                "WGST 554",
+                "WGST 555"
+              ],
+              "ranges": [
+                {
+                  "subject": "ANTH",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "COLA",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CRJU",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CYBR",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ECON",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GEOG",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GLST",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "POLI",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PSYC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SOCY",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [
+                "ANTH 161",
+                "CRJU 202",
+                "CRJU 399",
+                "CRJU 494",
+                "CYBR 399",
+                "CYBR 498",
+                "CYBR 499",
+                "GEOG 105",
+                "GEOG 201",
+                "GEOG 202",
+                "GLST 107",
+                "GLST 220",
+                "GLST 308",
+                "GLST 369",
+                "GLST 370",
+                "GLST 378",
+                "GLST 401",
+                "GLST 490",
+                "PSYC 120",
+                "PSYC 220",
+                "PSYC 221",
+                "PSYC 226",
+                "PSYC 227",
+                "PSYC 228",
+                "SOCY 220"
+              ],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [
+                "AFAM 201",
+                "LASP 301",
+                "LASP 311",
+                "LASP 315",
+                "LASP 322",
+                "LASP 325",
+                "LASP 351",
+                "LASP 398",
+                "LASP 425",
+                "LASP 451",
+                "LING 101",
+                "LING 300",
+                "LING 340",
+                "LING 405",
+                "LING 442",
+                "LING 505",
+                "LING 540",
+                "LING 541",
+                "LING 542",
+                "LING 543",
+                "LING 545",
+                "LING 567",
+                "LING 570",
+                "LING 600",
+                "RELG 101",
+                "SOST 298",
+                "SOST 299",
+                "SOST 301",
+                "SOST 302",
+                "SOST 305",
+                "SOST 405",
+                "WGST 112",
+                "WGST 210",
+                "WGST 300",
+                "WGST 301",
+                "WGST 304",
+                "WGST 305",
+                "WGST 307",
+                "WGST 308",
+                "WGST 310",
+                "WGST 351",
+                "WGST 352",
+                "WGST 381",
+                "WGST 430",
+                "WGST 454",
+                "WGST 525",
+                "WGST 554",
+                "WGST 555"
+              ],
+              "ranges": [
+                {
+                  "subject": "ANTH",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "COLA",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CRJU",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "CYBR",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ECON",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GEOG",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "GLST",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "POLI",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "PSYC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SOCY",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [
+                "ANTH 161",
+                "CRJU 202",
+                "CRJU 399",
+                "CRJU 494",
+                "CYBR 399",
+                "CYBR 498",
+                "CYBR 499",
+                "GEOG 105",
+                "GEOG 201",
+                "GEOG 202",
+                "GLST 107",
+                "GLST 220",
+                "GLST 308",
+                "GLST 369",
+                "GLST 370",
+                "GLST 378",
+                "GLST 401",
+                "GLST 490",
+                "PSYC 120",
+                "PSYC 220",
+                "PSYC 221",
+                "PSYC 226",
+                "PSYC 227",
+                "PSYC 228",
+                "SOCY 220"
+              ],
+              "exclude_ranges": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "program",
+      "label": "Program Requirements",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-5f559e74e856e0e734016b33006d1b61f8d94d0bcdd73fbae077810900546df5",
+        "source-1c3673a67d40ee008cf1583f523ce8d67bc40cdc1ae85601278a80a43f706df9",
+        "source-72177fa529836f5a5c584edc88cb13c04192c126401e60fc283d4f1cbdf22c75",
+        "source-2ad9b3a72b6ac030b1d34ef674e4ac10126702f4d908e1cd0a27b82daa76f7a1"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "choose-a-course.5",
+          "label": "Choose a course",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "geol-101",
+              "label": "GEOL 101",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "GEOL 101"
+            },
+            {
+              "id": "geol-103",
+              "label": "GEOL 103",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "GEOL 103"
+            },
+            {
+              "id": "geol-201",
+              "label": "GEOL 201",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "course",
+              "course": "GEOL 201"
+            }
+          ]
+        },
+        {
+          "id": "choose-a-course.6",
+          "label": "Choose a course",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "biol-101-with-lab",
+              "label": "BIOL 101 and BIOL 101L",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "biol-101",
+                  "label": "BIOL 101",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 101"
+                },
+                {
+                  "id": "biol-101l",
+                  "label": "BIOL 101L",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 101L"
+                }
+              ]
+            },
+            {
+              "id": "chem-112-with-lab",
+              "label": "CHEM 112 and CHEM 112L",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "chem-112",
+                  "label": "CHEM 112",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 112"
+                },
+                {
+                  "id": "chem-112l",
+                  "label": "CHEM 112L",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 112L"
+                }
+              ]
+            },
+            {
+              "id": "phys-202-with-lab",
+              "label": "PHYS 202 and PHYS 202L",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "phys-202",
+                  "label": "PHYS 202",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 202"
+                },
+                {
+                  "id": "phys-202l",
+                  "label": "PHYS 202L",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 202L"
+                }
+              ]
+            },
+            {
+              "id": "phys-212-with-lab",
+              "label": "PHYS 212 and PHYS 212L",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "phys-212",
+                  "label": "PHYS 212",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 212"
+                },
+                {
+                  "id": "phys-212l",
+                  "label": "PHYS 212L",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 212L"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cognate-course",
+          "label": "Cognate Course (4 courses)",
+          "hours": {
+            "min": 12.0,
+            "max": 12.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "manual",
+          "reason": "The major map names this slot but not the courses that fill it. See note 6 there.",
+          "places": {
+            "n": 4,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
+          }
+        },
+        {
+          "id": "choose-a-course.7",
+          "label": "Choose a course",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "any",
+          "n": 1,
+          "children": [
+            {
+              "id": "biol-102-with-lab",
+              "label": "BIOL 102 and BIOL 102L",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "biol-102",
+                  "label": "BIOL 102",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 102"
+                },
+                {
+                  "id": "biol-102l",
+                  "label": "BIOL 102L",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "BIOL 102L"
+                }
+              ]
+            },
+            {
+              "id": "chem-112-with-lab.2",
+              "label": "CHEM 112 and CHEM 112L",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "chem-112.2",
+                  "label": "CHEM 112",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 112"
+                },
+                {
+                  "id": "chem-112l.2",
+                  "label": "CHEM 112L",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "CHEM 112L"
+                }
+              ]
+            },
+            {
+              "id": "phys-202-with-lab.2",
+              "label": "PHYS 202 and PHYS 202L",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "phys-202.2",
+                  "label": "PHYS 202",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 202"
+                },
+                {
+                  "id": "phys-202l.2",
+                  "label": "PHYS 202L",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 202L"
+                }
+              ]
+            },
+            {
+              "id": "phys-212-with-lab.2",
+              "label": "PHYS 212 and PHYS 212L",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [],
+              "type": "all",
+              "children": [
+                {
+                  "id": "phys-212.2",
+                  "label": "PHYS 212",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 212"
+                },
+                {
+                  "id": "phys-212l.2",
+                  "label": "PHYS 212L",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "PHYS 212L"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "major",
+      "label": "Major Requirements",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-5f559e74e856e0e734016b33006d1b61f8d94d0bcdd73fbae077810900546df5",
+        "source-1c3673a67d40ee008cf1583f523ce8d67bc40cdc1ae85601278a80a43f706df9",
+        "source-72177fa529836f5a5c584edc88cb13c04192c126401e60fc283d4f1cbdf22c75",
+        "source-2ad9b3a72b6ac030b1d34ef674e4ac10126702f4d908e1cd0a27b82daa76f7a1"
+      ],
+      "type": "all",
+      "children": [
+        {
+          "id": "geol-302",
+          "label": "GEOL 302",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "GEOL 302"
+        },
+        {
+          "id": "geol-325",
+          "label": "GEOL 325",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "GEOL 325"
+        },
+        {
+          "id": "geol-355",
+          "label": "GEOL 355",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "min_grade": "C",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "course",
+          "course": "GEOL 355"
+        }
+      ]
+    },
+    {
+      "id": "choose-a-concentration",
+      "label": "Choose a concentration",
+      "component": "major",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [],
+      "type": "any",
+      "n": 1,
+      "children": [
+        {
+          "id": "general-major",
+          "label": "General major",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "carolina-core.2",
+              "label": "Carolina Core",
+              "component": "carolina_core",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-5f559e74e856e0e734016b33006d1b61f8d94d0bcdd73fbae077810900546df5"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "carolina-core-requirement-or-approved-elective.2",
+                  "label": "Carolina Core Requirement or Approved Elective",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 8 there.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "program.2",
+              "label": "Program Requirements",
+              "component": "program",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-5f559e74e856e0e734016b33006d1b61f8d94d0bcdd73fbae077810900546df5"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "free-electives",
+                  "label": "Free electives",
+                  "component": "elective",
+                  "hours": {
+                    "min": 9.0,
+                    "max": 9.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "note": "Your college decides which electives it accepts.",
+                  "type": "credits",
+                  "required_hours": 9.0,
+                  "fill_to_total": true,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [
+                      {
+                        "min_number": 101,
+                        "max_number": 999
+                      }
+                    ],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            },
+            {
+              "id": "major.2",
+              "label": "Major Requirements",
+              "component": "major",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-5f559e74e856e0e734016b33006d1b61f8d94d0bcdd73fbae077810900546df5"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "geol-345",
+                  "label": "GEOL 345",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GEOL 345"
+                },
+                {
+                  "id": "choose-a-course.8",
+                  "label": "Choose a course",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "geol-305",
+                      "label": "GEOL 305",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 305"
+                    },
+                    {
+                      "id": "geol-315",
+                      "label": "GEOL 315",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 315"
+                    },
+                    {
+                      "id": "geol-335",
+                      "label": "GEOL 335",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 335"
+                    },
+                    {
+                      "id": "msci-335",
+                      "label": "MSCI 335",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MSCI 335"
+                    }
+                  ]
+                },
+                {
+                  "id": "choose-a-course.9",
+                  "label": "Choose a course",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "geol-305.2",
+                      "label": "GEOL 305",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 305"
+                    },
+                    {
+                      "id": "geol-315.2",
+                      "label": "GEOL 315",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 315"
+                    },
+                    {
+                      "id": "geol-335.2",
+                      "label": "GEOL 335",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 335"
+                    },
+                    {
+                      "id": "msci-335.2",
+                      "label": "MSCI 335",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MSCI 335"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geology-major-in-environmental-geosciences",
+          "label": "Geology Major in Environmental Geosciences",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "carolina-core.3",
+              "label": "Carolina Core",
+              "component": "carolina_core",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-1c3673a67d40ee008cf1583f523ce8d67bc40cdc1ae85601278a80a43f706df9"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "carolina-core-requirement-or-approved-elective.3",
+                  "label": "Carolina Core Requirement or Approved Elective",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it. See notes 4 and 7 there.",
+                  "places": {
+                    "n": 1,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "program.3",
+              "label": "Program Requirements",
+              "component": "program",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-1c3673a67d40ee008cf1583f523ce8d67bc40cdc1ae85601278a80a43f706df9"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "free-electives.2",
+                  "label": "Free electives",
+                  "component": "elective",
+                  "hours": {
+                    "min": 10.0,
+                    "max": 10.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "note": "Your college decides which electives it accepts.",
+                  "type": "credits",
+                  "required_hours": 10.0,
+                  "fill_to_total": true,
+                  "filter": {
+                    "courses": [],
+                    "ranges": [
+                      {
+                        "min_number": 101,
+                        "max_number": 999
+                      }
+                    ],
+                    "outcomes": [],
+                    "match": "any",
+                    "bundle_companions": false,
+                    "exclude_courses": [],
+                    "exclude_ranges": []
+                  }
+                }
+              ]
+            },
+            {
+              "id": "major.3",
+              "label": "Major Requirements",
+              "component": "major",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-1c3673a67d40ee008cf1583f523ce8d67bc40cdc1ae85601278a80a43f706df9"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "choose-a-course.10",
+                  "label": "Choose a course",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "geol-315.3",
+                      "label": "GEOL 315",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 315"
+                    },
+                    {
+                      "id": "geol-335.3",
+                      "label": "GEOL 335",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 335"
+                    },
+                    {
+                      "id": "msci-335.3",
+                      "label": "MSCI 335",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MSCI 335"
+                    }
+                  ]
+                },
+                {
+                  "id": "choose-a-course.11",
+                  "label": "Choose a course",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "geol-315.4",
+                      "label": "GEOL 315",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 315"
+                    },
+                    {
+                      "id": "geol-335.4",
+                      "label": "GEOL 335",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 335"
+                    },
+                    {
+                      "id": "msci-335.4",
+                      "label": "MSCI 335",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MSCI 335"
+                    }
+                  ]
+                },
+                {
+                  "id": "choose-a-course.12",
+                  "label": "Choose a course",
+                  "hours": {
+                    "min": 3.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "geol-305.3",
+                      "label": "GEOL 305",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 305"
+                    },
+                    {
+                      "id": "geol-371",
+                      "label": "GEOL 371",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 371"
+                    },
+                    {
+                      "id": "geol-548",
+                      "label": "GEOL 548",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 548"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "intensive-geology-major",
+          "label": "Intensive Geology Major",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "carolina-core.4",
+              "label": "Carolina Core",
+              "component": "carolina_core",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-72177fa529836f5a5c584edc88cb13c04192c126401e60fc283d4f1cbdf22c75"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "advising-option-if-needed",
+                  "label": "Advising option",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. See notes 4 and 9 there. Ask your advisor."
+                }
+              ]
+            },
+            {
+              "id": "major.4",
+              "label": "Major Requirements",
+              "component": "major",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-72177fa529836f5a5c584edc88cb13c04192c126401e60fc283d4f1cbdf22c75"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "geol-345.2",
+                  "label": "GEOL 345",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GEOL 345"
+                },
+                {
+                  "id": "choose-a-course.13",
+                  "label": "Choose a course",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "geol-305.4",
+                      "label": "GEOL 305",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 305"
+                    },
+                    {
+                      "id": "geol-335.5",
+                      "label": "GEOL 335",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 335"
+                    },
+                    {
+                      "id": "msci-335.5",
+                      "label": "MSCI 335",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MSCI 335"
+                    }
+                  ]
+                },
+                {
+                  "id": "choose-a-course.14",
+                  "label": "Choose a course",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "geol-305.5",
+                      "label": "GEOL 305",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 305"
+                    },
+                    {
+                      "id": "geol-335.6",
+                      "label": "GEOL 335",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 335"
+                    },
+                    {
+                      "id": "msci-335.6",
+                      "label": "MSCI 335",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MSCI 335"
+                    }
+                  ]
+                },
+                {
+                  "id": "geol-315.5",
+                  "label": "GEOL 315",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GEOL 315"
+                },
+                {
+                  "id": "geol-major-elective",
+                  "label": "GEOL Major Elective (3 courses)",
+                  "hours": {
+                    "min": 9.0,
+                    "max": 9.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "GEOL",
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    },
+                    "assume": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "GEOL",
+                          "min_number": 300,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "intensive-geology-major-in-marine-geology",
+          "label": "Intensive Geology Major in Marine Geology",
+          "optional": false,
+          "co_satisfy": false,
+          "fallback": false,
+          "source_ids": [],
+          "type": "all",
+          "children": [
+            {
+              "id": "carolina-core.5",
+              "label": "Carolina Core",
+              "component": "carolina_core",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-2ad9b3a72b6ac030b1d34ef674e4ac10126702f4d908e1cd0a27b82daa76f7a1"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "advising-option-if-needed.2",
+                  "label": "Advising option",
+                  "hours": {
+                    "min": 0.0,
+                    "max": 3.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map prints this with as few as 0 hours. It may still be required, so do not skip it. See notes 4 and 8 there. Ask your advisor."
+                }
+              ]
+            },
+            {
+              "id": "major.5",
+              "label": "Major Requirements",
+              "component": "major",
+              "optional": false,
+              "co_satisfy": false,
+              "fallback": false,
+              "source_ids": [
+                "source-2ad9b3a72b6ac030b1d34ef674e4ac10126702f4d908e1cd0a27b82daa76f7a1"
+              ],
+              "type": "all",
+              "children": [
+                {
+                  "id": "geol-345.3",
+                  "label": "GEOL 345",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "course",
+                  "course": "GEOL 345"
+                },
+                {
+                  "id": "choose-a-course.15",
+                  "label": "Choose a course",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "geol-305.6",
+                      "label": "GEOL 305",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 305"
+                    },
+                    {
+                      "id": "geol-315.6",
+                      "label": "GEOL 315",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 315"
+                    },
+                    {
+                      "id": "geol-335.7",
+                      "label": "GEOL 335",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 335"
+                    },
+                    {
+                      "id": "msci-335.7",
+                      "label": "MSCI 335",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MSCI 335"
+                    }
+                  ]
+                },
+                {
+                  "id": "choose-a-course.16",
+                  "label": "Choose a course",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "geol-305.7",
+                      "label": "GEOL 305",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 305"
+                    },
+                    {
+                      "id": "geol-315.7",
+                      "label": "GEOL 315",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 315"
+                    },
+                    {
+                      "id": "geol-335.8",
+                      "label": "GEOL 335",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 335"
+                    },
+                    {
+                      "id": "msci-335.8",
+                      "label": "MSCI 335",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MSCI 335"
+                    }
+                  ]
+                },
+                {
+                  "id": "choose-a-course.17",
+                  "label": "Choose a course",
+                  "hours": {
+                    "min": 4.0,
+                    "max": 4.0
+                  },
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "any",
+                  "n": 1,
+                  "children": [
+                    {
+                      "id": "geol-305.8",
+                      "label": "GEOL 305",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 305"
+                    },
+                    {
+                      "id": "geol-315.8",
+                      "label": "GEOL 315",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 315"
+                    },
+                    {
+                      "id": "geol-335.9",
+                      "label": "GEOL 335",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "GEOL 335"
+                    },
+                    {
+                      "id": "msci-335.9",
+                      "label": "MSCI 335",
+                      "min_grade": "C",
+                      "optional": false,
+                      "co_satisfy": false,
+                      "fallback": false,
+                      "source_ids": [],
+                      "type": "course",
+                      "course": "MSCI 335"
+                    }
+                  ]
+                },
+                {
+                  "id": "geol-major-elective.2",
+                  "label": "GEOL Major Elective (3 courses)",
+                  "hours": {
+                    "min": 9.0,
+                    "max": 9.0
+                  },
+                  "min_grade": "C",
+                  "optional": false,
+                  "co_satisfy": false,
+                  "fallback": false,
+                  "source_ids": [],
+                  "type": "manual",
+                  "reason": "The major map names this slot but not the courses that fill it. See note 7 there.",
+                  "places": {
+                    "n": 3,
+                    "filter": {
+                      "courses": [],
+                      "ranges": [
+                        {
+                          "subject": "GEOL",
+                          "min_number": 101,
+                          "max_number": 999
+                        }
+                      ],
+                      "outcomes": [],
+                      "match": "any",
+                      "bundle_companions": false,
+                      "exclude_courses": [],
+                      "exclude_ranges": []
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-rules",
+      "label": "Full rules for 2019-2020",
+      "component": "program",
+      "optional": false,
+      "co_satisfy": false,
+      "fallback": false,
+      "source_ids": [
+        "source-5f559e74e856e0e734016b33006d1b61f8d94d0bcdd73fbae077810900546df5",
+        "source-1c3673a67d40ee008cf1583f523ce8d67bc40cdc1ae85601278a80a43f706df9",
+        "source-72177fa529836f5a5c584edc88cb13c04192c126401e60fc283d4f1cbdf22c75",
+        "source-2ad9b3a72b6ac030b1d34ef674e4ac10126702f4d908e1cd0a27b82daa76f7a1"
+      ],
+      "type": "manual",
+      "reason": "This list follows the 2019-2020 major map alone, without all of its notes. That year's bulletin is not available. Ask your advisor for the full rules."
+    }
+  ],
+  "gpa_rules": [
+    {
+      "label": "Institutional GPA",
+      "minimum": 2.0,
+      "scope": "institutional",
+      "node_ids": [],
+      "extra_courses": [],
+      "apply_forgiveness": true
+    }
+  ],
+  "repeat_rules": [],
+  "sharing": [],
+  "excluded_with": [],
+  "major_map": [
+    {
+      "index": 1,
+      "items": [
+        {
+          "label": "ENGL 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 101"
+          ],
+          "outcome": "CMW",
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MATH 122 or MATH 141",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [
+            "MATH 122",
+            "MATH 141"
+          ],
+          "outcome": "ARP",
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "GEOL 101 or GEOL 103 or GEOL 201",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "GEOL 101",
+            "GEOL 103",
+            "GEOL 201"
+          ],
+          "critical": false,
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "UNIV 101",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "UNIV 101"
+          ],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 13.0,
+        "max": 14.0
+      }
+    },
+    {
+      "index": 2,
+      "items": [
+        {
+          "label": "ENGL 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "ENGL 102"
+          ],
+          "critical": true,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "MATH 170 or MATH 142",
+          "hours": {
+            "min": 3.0,
+            "max": 4.0
+          },
+          "courses": [
+            "MATH 170",
+            "MATH 142"
+          ],
+          "outcome": "ARP",
+          "critical": false,
+          "min_grade": "C",
+          "seasons": []
+        },
+        {
+          "label": "CHEM 111",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "CHEM 111"
+          ],
+          "outcome": "SCI",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "GEOL 302",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "GEOL 302"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "Foreign language or other Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 17.0,
+        "max": 18.0
+      }
+    },
+    {
+      "index": 3,
+      "items": [
+        {
+          "label": "GEOL 325",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "GEOL 325"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "GEOL 345",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "GEOL 345"
+          ],
+          "critical": false,
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "PHYS 201 or PHYS 211",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "PHYS 201",
+            "PHYS 211"
+          ],
+          "outcome": "SCI",
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Foreign language or other Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "outcome": "GFL",
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 4,
+      "items": [
+        {
+          "label": "GEOL 305 or GEOL 315 or GEOL 335 or MSCI 335",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "GEOL 305",
+            "GEOL 315",
+            "GEOL 335",
+            "MSCI 335"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "label": "PHYS 202 or PHYS 212 or CHEM 112 or BIOL 101",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "PHYS 202",
+            "PHYS 212",
+            "CHEM 112",
+            "BIOL 101"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Cognate Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Foreign language or Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 14.0,
+        "max": 14.0
+      }
+    },
+    {
+      "index": 5,
+      "items": [
+        {
+          "label": "GEOL 355",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "GEOL 355"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": [
+            "fall"
+          ]
+        },
+        {
+          "label": "PHYS 202 or PHYS 212 or CHEM 112 or BIOL 102",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "PHYS 202",
+            "PHYS 212",
+            "CHEM 112",
+            "BIOL 102"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "History",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 14.0,
+        "max": 14.0
+      }
+    },
+    {
+      "index": 6,
+      "items": [
+        {
+          "label": "GEOL 305 or GEOL 315 or GEOL 335 or MSCI 335",
+          "hours": {
+            "min": 4.0,
+            "max": 4.0
+          },
+          "courses": [
+            "GEOL 305",
+            "GEOL 315",
+            "GEOL 335",
+            "MSCI 335"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "label": "STAT 201 or STAT 509 or STAT 515",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "STAT 201",
+            "STAT 509",
+            "STAT 515"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Humanities or Fine Arts",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "GEOL 500",
+          "hours": {
+            "min": 4.0,
+            "max": 6.0
+          },
+          "courses": [
+            "GEOL 500"
+          ],
+          "critical": false,
+          "min_grade": "C",
+          "seasons": [
+            "summer"
+          ]
+        }
+      ],
+      "published_hours": {
+        "min": 20.0,
+        "max": 22.0
+      }
+    },
+    {
+      "index": 7,
+      "items": [
+        {
+          "label": "Cognate Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Cognate Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "CSCE 102",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [
+            "CSCE 102"
+          ],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Social Science",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Carolina Core Requirement or Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 15.0,
+        "max": 15.0
+      }
+    },
+    {
+      "index": 8,
+      "items": [
+        {
+          "label": "Cognate Course",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        },
+        {
+          "label": "Approved Elective",
+          "hours": {
+            "min": 3.0,
+            "max": 3.0
+          },
+          "courses": [],
+          "critical": false,
+          "seasons": []
+        }
+      ],
+      "published_hours": {
+        "min": 12.0,
+        "max": 12.0
+      }
+    }
+  ],
+  "concentration_maps": [
+    {
+      "node_ids": [
+        "geology-major-in-environmental-geosciences"
+      ],
+      "terms": [
+        {
+          "index": 1,
+          "items": [
+            {
+              "label": "ENGL 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 101"
+              ],
+              "outcome": "CMW",
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MATH 122 or MATH 141",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [
+                "MATH 122",
+                "MATH 141"
+              ],
+              "outcome": "ARP",
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "GEOL 101 or GEOL 103 or GEOL 201",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 101",
+                "GEOL 103",
+                "GEOL 201"
+              ],
+              "critical": false,
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "UNIV 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "UNIV 101"
+              ],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 13.0,
+            "max": 14.0
+          }
+        },
+        {
+          "index": 2,
+          "items": [
+            {
+              "label": "ENGL 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 102"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MATH 170 or MATH 142",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [
+                "MATH 170",
+                "MATH 142"
+              ],
+              "outcome": "ARP",
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "CHEM 111",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "CHEM 111"
+              ],
+              "outcome": "SCI",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "GEOL 302",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 302"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "Foreign language or other Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 3,
+          "items": [
+            {
+              "label": "GEOL 325",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 325"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "PHYS 201 or PHYS 211",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "PHYS 201",
+                "PHYS 211"
+              ],
+              "outcome": "SCI",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or other Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 14.0,
+            "max": 14.0
+          }
+        },
+        {
+          "index": 4,
+          "items": [
+            {
+              "label": "GEOL 315 or GEOL 335 or MSCI 335",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 315",
+                "GEOL 335",
+                "MSCI 335"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "spring"
+              ]
+            },
+            {
+              "label": "PHYS 202 or PHYS 212 or CHEM 112 or BIOL 101",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "PHYS 202",
+                "PHYS 212",
+                "CHEM 112",
+                "BIOL 101"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Cognate Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Humanities or Fine Arts",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 5,
+          "items": [
+            {
+              "label": "GEOL 355",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 355"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "PHYS 202 or PHYS 212 or CHEM 112 or BIOL 102",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "PHYS 202",
+                "PHYS 212",
+                "CHEM 112",
+                "BIOL 102"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Cognate Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 14.0,
+            "max": 14.0
+          }
+        },
+        {
+          "index": 6,
+          "items": [
+            {
+              "label": "GEOL 315 or GEOL 335 or MSCI 335",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 315",
+                "GEOL 335",
+                "MSCI 335"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "spring"
+              ]
+            },
+            {
+              "label": "Cognate Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "STAT 201 or STAT 509 or STAT 515",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "STAT 201",
+                "STAT 509",
+                "STAT 515"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Approved Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "GEOL 500",
+              "hours": {
+                "min": 4.0,
+                "max": 6.0
+              },
+              "courses": [
+                "GEOL 500"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "summer"
+              ]
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 19.0
+          }
+        },
+        {
+          "index": 7,
+          "items": [
+            {
+              "label": "Cognate Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "History",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Approved Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Approved Elective",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 13.0,
+            "max": 13.0
+          }
+        },
+        {
+          "index": 8,
+          "items": [
+            {
+              "label": "GEOL 305 or GEOL 371 or GEOL 548",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 305",
+                "GEOL 371",
+                "GEOL 548"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "spring"
+              ]
+            },
+            {
+              "label": "CSCE 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "CSCE 102"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Social Science",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Approved Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Approved Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 15.0,
+            "max": 16.0
+          }
+        }
+      ]
+    },
+    {
+      "node_ids": [
+        "intensive-geology-major"
+      ],
+      "terms": [
+        {
+          "index": 1,
+          "items": [
+            {
+              "label": "ENGL 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 101"
+              ],
+              "outcome": "CMW",
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MATH 122 or MATH 141",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [
+                "MATH 122",
+                "MATH 141"
+              ],
+              "outcome": "ARP",
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "GEOL 101 or GEOL 103 or GEOL 201",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 101",
+                "GEOL 103",
+                "GEOL 201"
+              ],
+              "critical": false,
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "UNIV 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "UNIV 101"
+              ],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 13.0,
+            "max": 14.0
+          }
+        },
+        {
+          "index": 2,
+          "items": [
+            {
+              "label": "ENGL 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 102"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MATH 170 or MATH 142",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [
+                "MATH 170",
+                "MATH 142"
+              ],
+              "outcome": "ARP",
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "CHEM 111",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "CHEM 111"
+              ],
+              "outcome": "SCI",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "GEOL 302",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 302"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "spring"
+              ]
+            },
+            {
+              "label": "Foreign language or other Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 17.0,
+            "max": 18.0
+          }
+        },
+        {
+          "index": 3,
+          "items": [
+            {
+              "label": "GEOL 325",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 325"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "GEOL 345",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 345"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "PHYS 201 or PHYS 211",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "PHYS 201",
+                "PHYS 211"
+              ],
+              "outcome": "SCI",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or other Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 15.0,
+            "max": 15.0
+          }
+        },
+        {
+          "index": 4,
+          "items": [
+            {
+              "label": "GEOL 305 or GEOL 335 or MSCI 335",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 305",
+                "GEOL 335",
+                "MSCI 335"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "spring"
+              ]
+            },
+            {
+              "label": "PHYS 202 or PHYS 212 or CHEM 112 or BIOL 101",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "PHYS 202",
+                "PHYS 212",
+                "CHEM 112",
+                "BIOL 101"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Cognate Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 14.0,
+            "max": 14.0
+          }
+        },
+        {
+          "index": 5,
+          "items": [
+            {
+              "label": "GEOL 355",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 355"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "PHYS 202 or PHYS 212 or CHEM 112 or BIOL 102",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "PHYS 202",
+                "PHYS 212",
+                "CHEM 112",
+                "BIOL 102"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "History",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 14.0,
+            "max": 14.0
+          }
+        },
+        {
+          "index": 6,
+          "items": [
+            {
+              "label": "GEOL 315",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 315"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "spring"
+              ]
+            },
+            {
+              "label": "GEOL 305 or GEOL 335 or MSCI 335",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 305",
+                "GEOL 335",
+                "MSCI 335"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "spring"
+              ]
+            },
+            {
+              "label": "Cognate Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "STAT 201 or STAT 509 or STAT 515",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "STAT 201",
+                "STAT 509",
+                "STAT 515"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "GEOL 500",
+              "hours": {
+                "min": 4.0,
+                "max": 6.0
+              },
+              "courses": [
+                "GEOL 500"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "summer"
+              ]
+            }
+          ],
+          "published_hours": {
+            "min": 21.0,
+            "max": 23.0
+          }
+        },
+        {
+          "index": 7,
+          "items": [
+            {
+              "label": "GEOL Major Elective (399 or above)",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Cognate Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "CSCE 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "CSCE 102"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Humanities or Fine Arts",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Approved Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 15.0,
+            "max": 15.0
+          }
+        },
+        {
+          "index": 8,
+          "items": [
+            {
+              "label": "Cognate Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "GEOL Major Elective (399 or above)",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "GEOL Major Elective (399 or above)",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Social Science",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Advising option",
+              "hours": {
+                "min": 0.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 12.0,
+            "max": 15.0
+          }
+        }
+      ]
+    },
+    {
+      "node_ids": [
+        "intensive-geology-major-in-marine-geology"
+      ],
+      "terms": [
+        {
+          "index": 1,
+          "items": [
+            {
+              "label": "ENGL 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 101"
+              ],
+              "outcome": "CMW",
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MATH 122 or MATH 141",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [
+                "MATH 122",
+                "MATH 141"
+              ],
+              "outcome": "ARP",
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "GEOL 101 or GEOL 103 or GEOL 201",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 101",
+                "GEOL 103",
+                "GEOL 201"
+              ],
+              "critical": false,
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "UNIV 101",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "UNIV 101"
+              ],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 13.0,
+            "max": 14.0
+          }
+        },
+        {
+          "index": 2,
+          "items": [
+            {
+              "label": "ENGL 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "ENGL 102"
+              ],
+              "critical": true,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "MATH 170 or MATH 142",
+              "hours": {
+                "min": 3.0,
+                "max": 4.0
+              },
+              "courses": [
+                "MATH 170",
+                "MATH 142"
+              ],
+              "outcome": "ARP",
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "CHEM 111",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "CHEM 111"
+              ],
+              "outcome": "SCI",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "GEOL 302",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 302"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "spring"
+              ]
+            },
+            {
+              "label": "Foreign language or other Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 17.0
+          }
+        },
+        {
+          "index": 3,
+          "items": [
+            {
+              "label": "GEOL 325",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 325"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "GEOL 345",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 345"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "PHYS 201 or PHYS 211",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "PHYS 201",
+                "PHYS 211"
+              ],
+              "outcome": "SCI",
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or other Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "outcome": "GFL",
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 15.0,
+            "max": 15.0
+          }
+        },
+        {
+          "index": 4,
+          "items": [
+            {
+              "label": "GEOL 305 or GEOL 315 or GEOL 335 or MSCI 335",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 305",
+                "GEOL 315",
+                "GEOL 335",
+                "MSCI 335"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "spring"
+              ]
+            },
+            {
+              "label": "PHYS 202 or PHYS 212 or CHEM 112 or BIOL 101",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "PHYS 202",
+                "PHYS 212",
+                "CHEM 112",
+                "BIOL 101"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Cognate Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Foreign language or Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 14.0,
+            "max": 14.0
+          }
+        },
+        {
+          "index": 5,
+          "items": [
+            {
+              "label": "GEOL 355",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 355"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "fall"
+              ]
+            },
+            {
+              "label": "GEOL Major Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "PHYS 202 or PHYS 212 or CHEM 112 or BIOL 102",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "PHYS 202",
+                "PHYS 212",
+                "CHEM 112",
+                "BIOL 102"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 14.0,
+            "max": 14.0
+          }
+        },
+        {
+          "index": 6,
+          "items": [
+            {
+              "label": "GEOL 305 or GEOL 315 or GEOL 335 or MSCI 335",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 305",
+                "GEOL 315",
+                "GEOL 335",
+                "MSCI 335"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "spring"
+              ]
+            },
+            {
+              "label": "Cognate Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "STAT 201 or STAT 509 or STAT 515",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "STAT 201",
+                "STAT 509",
+                "STAT 515"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Humanities or Fine Arts",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement or Approved Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "GEOL 500",
+              "hours": {
+                "min": 4.0,
+                "max": 6.0
+              },
+              "courses": [
+                "GEOL 500"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "summer"
+              ]
+            }
+          ],
+          "published_hours": {
+            "min": 20.0,
+            "max": 22.0
+          }
+        },
+        {
+          "index": 7,
+          "items": [
+            {
+              "label": "GEOL Major Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "Cognate Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Cognate Course",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "CSCE 102",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [
+                "CSCE 102"
+              ],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Advising option",
+              "hours": {
+                "min": 0.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 12.0,
+            "max": 15.0
+          }
+        },
+        {
+          "index": 8,
+          "items": [
+            {
+              "label": "GEOL 305 or GEOL 315 or GEOL 335 or MSCI 335",
+              "hours": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "courses": [
+                "GEOL 305",
+                "GEOL 315",
+                "GEOL 335",
+                "MSCI 335"
+              ],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": [
+                "spring"
+              ]
+            },
+            {
+              "label": "GEOL Major Elective",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "min_grade": "C",
+              "seasons": []
+            },
+            {
+              "label": "History",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Social Science",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            },
+            {
+              "label": "Carolina Core Requirement",
+              "hours": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "courses": [],
+              "critical": false,
+              "seasons": []
+            }
+          ],
+          "published_hours": {
+            "min": 16.0,
+            "max": 16.0
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source-5f559e74e856e0e734016b33006d1b61f8d94d0bcdd73fbae077810900546df5",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2019-2020/2019_geol-sciences_map.pdf",
+      "retrieved_at": "2026-12-29T17:22:00.887372Z",
+      "sha256": "d5c1602ba29a61849ec114ddf1bb693d4e82afd02bfd74086767be102c1a7258"
+    },
+    {
+      "id": "source-1c3673a67d40ee008cf1583f523ce8d67bc40cdc1ae85601278a80a43f706df9",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2019-2020/2019_geol-sci-envr-geosci_map.pdf",
+      "retrieved_at": "2026-12-29T17:21:57.470119Z",
+      "sha256": "302f45f09a12c4015a4d55cfe18a0001d362b43d715421e14c6f4e8129840f55"
+    },
+    {
+      "id": "source-72177fa529836f5a5c584edc88cb13c04192c126401e60fc283d4f1cbdf22c75",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2019-2020/2019_geol-sci-intensive_map.pdf",
+      "retrieved_at": "2026-12-29T17:21:59.752482Z",
+      "sha256": "98889d6343df570174c6830100b09dfabfe9c3c300b2fb57488d5c9b396b9ffc"
+    },
+    {
+      "id": "source-2ad9b3a72b6ac030b1d34ef674e4ac10126702f4d908e1cd0a27b82daa76f7a1",
+      "kind": "major_map",
+      "url": "https://sc.edu/about/offices_and_divisions/advising/documents/major_maps/2019-2020/2019_geol-sci-intensive-marine_map.pdf",
+      "retrieved_at": "2026-12-29T17:21:58.617063Z",
+      "sha256": "064b921cab29df2ffa472daea3b8a876dc72d4c47013a9c6e5bed39f39429eb4"
+    }
+  ],
+  "trust": "ingested",
+  "trust_note": "Read from one official source, the 2019-2020 major map. Course details, prerequisites and Carolina Core lists come from the current bulletin.",
+  "discrepancy_ids": []
+}

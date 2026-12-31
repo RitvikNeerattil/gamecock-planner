@@ -46,8 +46,10 @@ def taken(code, status="completed", grade="A", **kwargs):
 
 def test_meta_counts_programs_by_trust():
     meta = get("meta")
-    assert meta["catalog_years"] == [YEAR]
-    (year,) = meta["years"]
+    assert meta["catalog_years"] == [y["year"] for y in meta["years"]]
+    assert meta["catalog_years"] == sorted(meta["catalog_years"])
+    assert all(y["programs"].get("verified", 0) == 0 for y in meta["years"])
+    year = meta["years"][-1]
     rows = get("programs")["programs"]
     assert year["year"] == YEAR
     assert year["updated_at"].startswith("2026-")

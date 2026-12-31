@@ -801,6 +801,45 @@
         "title": "ChoiceOption",
         "type": "object"
       },
+      "ConcentrationMap": {
+        "additionalProperties": false,
+        "description": "The major map of the students who picked these options.",
+        "properties": {
+          "node_ids": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Node Ids",
+            "type": "array"
+          },
+          "terms": {
+            "items": {
+              "$ref": "#/components/schemas/MapTerm"
+            },
+            "minItems": 1,
+            "title": "Terms",
+            "type": "array"
+          },
+          "total_hours": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HourRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The degree total for these students, when it is their own."
+          }
+        },
+        "required": [
+          "node_ids",
+          "terms"
+        ],
+        "title": "ConcentrationMap",
+        "type": "object"
+      },
       "CoreCredit": {
         "additionalProperties": false,
         "properties": {
@@ -2497,6 +2536,17 @@
             "title": "Optional",
             "type": "boolean"
           },
+          "places": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Places"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set when the rule is a slot for courses. An audit leaves it to an advisor. A plan keeps room for it, or assumes that a course the student has fills it, and says so."
+          },
           "reason": {
             "maxLength": 400,
             "minLength": 1,
@@ -2822,6 +2872,44 @@
           "term"
         ],
         "title": "Placement",
+        "type": "object"
+      },
+      "Places": {
+        "additionalProperties": false,
+        "description": "Room for courses that a source counts but does not name.",
+        "properties": {
+          "assume": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CourseFilter"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Credit that a plan may assume to fill a place. None when only the student or an advisor can say what fills it."
+          },
+          "filter": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CourseFilter"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Courses that could fill a place. None when the source gives no hint."
+          },
+          "n": {
+            "minimum": 1.0,
+            "title": "N",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "n"
+        ],
+        "title": "Places",
         "type": "object"
       },
       "PlanCheckRequest": {
@@ -3425,6 +3513,14 @@
             "title": "College",
             "type": "string"
           },
+          "concentration_maps": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ConcentrationMap"
+            },
+            "title": "Concentration Maps",
+            "type": "array"
+          },
           "degree": {
             "anyOf": [
               {
@@ -3477,6 +3573,7 @@
           },
           "major_map": {
             "default": [],
+            "description": "The map for the whole major. Empty when there is none.",
             "items": {
               "$ref": "#/components/schemas/MapTerm"
             },

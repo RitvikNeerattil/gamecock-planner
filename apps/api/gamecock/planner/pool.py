@@ -3,6 +3,7 @@ placeholders for choices that belong to the student."""
 
 from collections.abc import Collection, Iterable, Iterator
 from dataclasses import dataclass, field, replace
+from itertools import pairwise
 
 from gamecock.audit.normalize import (
     SCALE,
@@ -28,11 +29,14 @@ from gamecock.domain.prerequisites import (
     PrereqRange,
 )
 from gamecock.domain.requirements import (
+    AnyNode,
     AttestNode,
     CountNode,
+    CourseFilter,
     CourseNode,
     CreditsNode,
     ManualNode,
+    RequirementNode,
     SubjectRange,
 )
 from gamecock.domain.student import CourseRecord, Placement, PlanRequest
@@ -80,11 +84,78 @@ class Pool:
         return self.base.index
 
 
-def assumed(problem: Problem) -> None:
-    """Let a grade that cannot be decided fill its place. The student is asked to confirm it."""
+def least_hours(node: RequirementNode) -> int:
+    """The fewest hours one choice for a slot may have."""
+    if not isinstance(node, ManualNode) or not node.places or not node.hours:
+        return 1
+    return max(1, int(node.hours.min // node.places.n))
+
+
+def _printed(rule: CourseFilter, parts: Collection[frozenset[str]]) -> bool:
+    """Whether a rule means this lecture and lab together. A list prints the pairs it means as
+    "BIOL 101 & 101L", so the companion in the catalog must be the same lab."""
+    if not all(rule.names(codes) for codes in parts):
+        return False
+    names = {code for codes in parts for code in codes}.intersection(rule.courses)
+    listed = [codes for codes in parts if codes & names]
+    return len(listed) < len(parts) or any(f"{code}L" in names for code in names)
+
+
+def assumed(
+    problem: Problem,
+    new: Collection[str] = (),
+    *,
+    building: bool = False,
+    explained: Collection[str] = (),
+) -> None:
+    """Let a grade that cannot be decided fill its place, and credit fill a slot that a source
+    counts but does not explain. The student is asked to confirm both. While a plan is
+    ``building``, its ``new`` courses do not fill such a slot, because each has another reason
+    to be there. Afterwards a choice in the plan keeps its place from any other course,
+    and a course the student planned may fill whatever place is left. The ``explained`` ones are
+    there for another course, so they fill a place only when the source hints that they fit."""
+    ledger = problem.ledger
     for slot in problem.slots.values():
         slot.candidates.extend(slot.undecided)
         slot.undecided = []
+        n = slot.node
+        if not isinstance(n, ManualNode) or not n.places or slot.optional or slot.reuse:
+            continue
+        slot.places = n.places.n
+        held = 0 if building else sum(key == slot.key for key in problem.reserved.values())
+        # A lab by itself does not fill a place for a course of three hours.
+        most = int(n.hours.max // n.places.n) if n.hours else PLACEHOLDER_HOURS
+        whole = max(least_hours(n), min(PLACEHOLDER_HOURS, most)) * SCALE
+        slot.assumable = max(0, slot.places - held)
+        paired = n.places.filter is not None and n.places.filter.bundle_companions
+        for unit in ledger.bundled if paired else ledger.singles.values():
+            planned = any(i in new for i in unit.ids)
+            if any(i in problem.reserved for i in unit.ids):
+                fits = all(problem.reserved.get(i) == slot.key for i in unit.ids)
+            else:
+                records = [ledger.records[i] for i in unit.ids]
+                # Without a clear hint about the slot, only the student can say what fills it.
+                rule = n.places.filter if planned else n.places.assume
+                likely = (
+                    rule.matches(unit.codes, hours=unit.hours / SCALE, outcomes=unit.outcomes)
+                    if rule
+                    else planned and not any(i in explained for i in unit.ids)
+                )
+                if likely and rule and len(unit.ids) > 1:
+                    likely = _printed(rule, [ledger.singles[i].codes for i in unit.ids])
+                fits = (
+                    unit.hours >= whole
+                    and likely
+                    and not (building and planned)
+                    and ledger.fits_level(unit, n)
+                    and all(
+                        r.status == "in_progress"
+                        or meets_minimum(r.grade or "", slot.minimum, r.origin, r.term) is not False
+                        for r in records
+                    )
+                )
+            if fits:
+                slot.candidates.append(unit)
 
 
 def unsettled(problem: Problem, key: str) -> list[str]:
@@ -126,11 +197,20 @@ def placeholder_unit(rid: str, hours: int) -> Unit:
     return Unit((rid,), frozenset({rid}), hours, none, frozenset(), none)
 
 
+def may_choose(node: RequirementNode) -> bool:
+    """Whether a choice still to be made can stand for this rule in a plan."""
+    if isinstance(node, ManualNode):
+        return node.places is not None
+    return isinstance(node, CourseNode | CountNode | CreditsNode)
+
+
 def is_open(slot: Slot, index: CourseIndex) -> bool:
     """True when the student has a real choice, or the catalog cannot name a course."""
     n = slot.node
     if isinstance(n, CourseNode):
         return not index.equivalents(n.course)
+    if isinstance(n, ManualNode):
+        return n.places is not None
     if not isinstance(n, CountNode | CreditsNode):
         return False
     # With "all", the named courses are the whole choice and the rest only narrows it.
@@ -153,6 +233,18 @@ def _named(slot: Slot) -> tuple[str, ...]:
 
 def _in_fallback(problem: Problem, slot: Slot) -> bool:
     return any(problem.slots[k].node.fallback for k in (*slot.ancestors, slot.key))
+
+
+def _ruled_out(problem: Problem, slot: Slot) -> bool:
+    """Whether the student has picked other alternatives than the one this rule belongs to."""
+    path = (*slot.ancestors, slot.key)
+    for above, below in pairwise(path):
+        s = problem.slots[above]
+        if not isinstance(s.node, AnyNode) or below in problem.choices:
+            continue
+        if len(problem.choices.intersection(s.children)) == s.node.n:
+            return True
+    return False
 
 
 def offered(index: CourseIndex, code: str, map_items: Iterable[MapItem]) -> frozenset[Season]:
@@ -292,7 +384,11 @@ class Builder:
         return [chunk] * (room // chunk + 4) + [SCALE] * 2
 
     def build(self) -> Pool:
-        slots = [s for s in self.problem.slots.values() if not s.optional]
+        slots = [
+            s
+            for s in self.problem.slots.values()
+            if not s.optional and not _ruled_out(self.problem, s)
+        ]
         published = [s for s in slots if _in_fallback(self.problem, s)]
         if not self.substitutes:
             slots = [s for s in slots if s not in published]
@@ -304,7 +400,15 @@ class Builder:
                     f"{lock.course} cannot be planned. It is not in this catalog, or it earns "
                     "no new credit. Unlock it and try again."
                 )
-        for slot in slots:
+        # An optional lab may be what a block needs to reach its published hours.
+        keys = {s.key for s in slots if s.block_minimum}
+        spare = [
+            s
+            for s in self.problem.slots.values()
+            if isinstance(s.node, CourseNode) and s.node.optional and s.ancestors[-1:]
+            if s.ancestors[-1] in keys
+        ]
+        for slot in (*slots, *spare):
             for code in _named(slot):
                 self.add_course(code)
         for unit in tuple(self.base.singles.values()):
@@ -335,12 +439,16 @@ class Builder:
             elif isinstance(n, CountNode):
                 hours = n.filter.course_hours.min if n.filter.course_hours else PLACEHOLDER_HOURS
                 self.add_placeholders(slot, [ticks(hours)] * n.n)
+            elif isinstance(n, ManualNode) and n.places:
+                whole, over = divmod(slot.demand // SCALE, n.places.n)
+                sizes = [whole + (i < over) for i in range(n.places.n)]
+                self.add_placeholders(slot, [size * SCALE or SCALE for size in sizes])
             else:
                 self.add_placeholders(slot, [slot.demand])
         self._lock()
 
         problem = Problem(extend(self.base, self.items.values(), self.units), self.reserved)
-        assumed(problem)
+        assumed(problem, self.items, building=True)
         substitutes = "none" if not published else "added" if self.substitutes else "left out"
         pool = Pool(self.base, self.items, problem, self.conflicts, substitutes)
         _aim(pool)
@@ -355,15 +463,18 @@ class Builder:
                     raise PlanInputError(f"{lock.course} is locked in more than one term.")
             else:
                 slot = self.problem.slots.get(lock.requirement or "")
-                if slot is None or not isinstance(
-                    slot.node, CourseNode | CountNode | CreditsNode
-                ):  # fmt: skip
+                if slot is None or not may_choose(slot.node):
                     raise PlanInputError("A locked choice does not belong to these programs.")
                 if isinstance(slot.node, CourseNode) and not is_open(slot, self.index):
                     raise PlanInputError(
                         f"{slot.node.course} is a required course, not a choice. Lock the course."
                     )
                 hours = ticks(lock.hours) if lock.hours is not None else PLACEHOLDER_HOURS * SCALE
+                if hours < least_hours(slot.node) * SCALE:
+                    raise PlanInputError(
+                        f"A locked choice for {slot.node.label} needs at least "
+                        f"{least_hours(slot.node)} hours."
+                    )
 
                 def free(hours: int = hours, key: str = slot.key) -> Item | None:
                     return next(
@@ -413,6 +524,12 @@ def _aim(pool: Pool) -> None:
                         found[rid] = t.index
                         if not names:
                             break
+    # A map may print a lecture and its lab as one course. Then the lab goes with the lecture.
+    placed = {left[rid].course: k for rid, k in found.items()}
+    for rid, item in left.items():
+        course = pool.index.courses.get(item.course or "")
+        if rid not in found and course and course.companion in placed:
+            found[rid] = placed[course.companion]
     if found:
         first = min(found.values())
         pool.targets = {rid: k - first for rid, k in found.items()}
@@ -420,6 +537,9 @@ def _aim(pool: Pool) -> None:
 
 def _describes(entry: MapItem, slot: Slot) -> bool:
     n = slot.node
+    if isinstance(n, ManualNode):
+        # "Cognate Course (4 courses)" stands for four entries of the map.
+        return entry.label.startswith(n.label.partition(" (")[0])
     if not isinstance(n, CountNode | CreditsNode):
         return False
     if entry.outcome:
