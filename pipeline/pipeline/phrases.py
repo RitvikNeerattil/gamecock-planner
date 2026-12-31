@@ -381,7 +381,8 @@ class Placement:
     numbers: tuple[int, int]
     instead: CourseFilter
     hours: int | None = None
-    """Credits to replace. Without them, one course replaces one course."""
+    """Credits to replace. Without them, one course replaces one course, and it has to be at the
+    student's placement level or above."""
 
 
 _PLACED_CREDITS = re.compile(

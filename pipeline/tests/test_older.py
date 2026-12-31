@@ -488,6 +488,23 @@ def test_nothing_is_assumed_for_a_core_slot_that_a_note_narrows():
     assert (noted.assume, plain.assume) == (None, plain.filter)
 
 
+def test_a_core_slot_that_names_a_subject_takes_no_other_courses():
+    def places(label):
+        return older(one([label, "4", "", "CC"])).requirements[0].children[0].places
+
+    lab = places("Carolina Core DEMO course and lab")
+    assert ([r.subject for r in lab.filter.ranges], lab.filter.match) == (["DEMO"], "all")
+    assert (lab.filter.bundle_companions, lab.assume) == (True, lab.filter)
+    named = places("Any approved CC-GSS course from History or Demo Studies").filter
+    assert {r.subject for r in named.ranges} == {"HIST", "DEMO"}
+    assert (named.outcomes, named.match) == (("GSS",), "all")
+    # An area with one more word is a hint, but not a sure one.
+    assert places("CC-AIU Requirement: Literature").assume is None
+    # The subject is only one way to fill this one.
+    either = places("DEMO Language or Carolina Core Requirement")
+    assert (either.filter.ranges, either.assume) == ((), either.filter)
+
+
 def test_a_science_slot_outside_the_core_has_a_hint_too():
     row = ["Life/Physical/Earth Science4", "3-4", "", "PR"]
     places = older(one(row)).requirements[0].children[0].places
