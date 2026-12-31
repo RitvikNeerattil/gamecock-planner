@@ -1,7 +1,9 @@
 """What the wording of a slot says about the courses for it. The wordings are from real maps."""
 
+from dataclasses import replace
+
 import pytest
-from gamecock.domain.requirements import CourseFilter
+from gamecock.domain.requirements import CourseFilter, SubjectRange
 
 from pipeline.phrases import Reference
 from pipeline.slots import hint
@@ -20,6 +22,7 @@ REFERENCE = Reference(
         "french": "FREN",
         "music": "MUSC",
     },
+    languages={122: ("FREN 122", "SPAN 122")},
     lists={"/courses-acceptable-fine-arts-humanities/": CourseFilter(courses=("PHIL 102",))},
 )
 
@@ -42,7 +45,7 @@ def said(found):
         ("MUSC Major Elective / Concentration Course", "MUSC 101", "MUSC 300"),
         ("Humanities or Fine Arts", "PHIL 102", "PHIL 102"),
         ("Second Foreign Language or Approved Elective", "any 101", "any 101"),
-        ("Cognate or Minor Course", "any 101", "any 101"),
+        ("Cognate or Minor Course", "any 101", None),
         ("Foreign Language", "GFL", "GFL"),
         ("French language", "FREN 101", "FREN 300"),
         # One more word is a condition that nobody here can check.
@@ -82,3 +85,39 @@ def test_a_core_area_beside_a_subject_narrows_it():
 def test_a_printed_level_is_the_lowest_number():
     found, credit = hint("MUSC Elective 400-level or above", REFERENCE, level=400)
     assert (said(found), said(credit)) == ("MUSC 400", "MUSC 400")
+
+
+@pytest.mark.parametrize(
+    ("label", "takes"),
+    [
+        ("Humanities or Fine Arts", "MUSC 300, PHIL 402"),
+        ("Natural Science Cognate", "any 300"),
+        ("Foreign Language", "FREN 300, SPAN 300"),
+        ("300-Level Foreign Language", "FREN 300, SPAN 300"),
+        ("Finance Elective", "FINA 300"),
+    ],
+)
+def test_a_level_from_a_note_narrows_every_kind_of_slot(label, takes):
+    listed = CourseFilter(
+        courses=("PHIL 102", "PHIL 402"),
+        ranges=(SubjectRange(subject="MUSC"), SubjectRange(subject="ARTS", max_number=299)),
+    )
+    known = replace(REFERENCE, lists={"/courses-acceptable-fine-arts-humanities/": listed})
+    found, credit = hint(label, known, level=300, noted=True)
+    assert (said(found), credit) == (takes, None)
+
+
+@pytest.mark.parametrize("label", ["Finance Elective", "Approved Elective", "Foreign Language"])
+def test_a_note_that_nobody_read_leaves_the_slot_open(label):
+    found, credit = hint(label, REFERENCE, noted=True)
+    assert found == hint(label, REFERENCE)[0]
+    assert credit is None
+
+
+def test_a_level_for_a_language_replaces_its_core_area():
+    core = {"component": "carolina_core", "area": "GFL"}
+    beginner, _ = hint("French language", REFERENCE, **core)
+    assert (said(beginner), beginner.match) == ("FREN 101, GFL", "all")
+    # A student who places out of the first courses begins with a later one.
+    any_level, _ = hint("French language", REFERENCE, level=101, **core)
+    assert said(any_level) == "FREN 101"
