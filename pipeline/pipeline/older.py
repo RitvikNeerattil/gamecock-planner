@@ -34,12 +34,12 @@ from gamecock.domain.requirements import (
 from ortools.sat.python import cp_model
 
 from pipeline.discover import MapLink, slug
-from pipeline.maps import OVER, MapRow, NamedMap, Substitute
-from pipeline.phrases import WORDS, Reference
+from pipeline.maps import ORDINALS, OVER, LanguageNote, MapRow, NamedMap, NoteLevel, Substitute
+from pipeline.phrases import Reference
 from pipeline.slots import CORE, hint
 
 _ONE_COURSE = 4
-_COUNTS = {n: word for word, n in WORDS.items()}
+_COUNTS = dict(enumerate(ORDINALS, 1))
 _ORDER: tuple[Component, ...] = ("carolina_core", "college", "program", "major")
 _TITLES: dict[Component, str] = {
     "carolina_core": "Carolina Core",
@@ -223,22 +223,41 @@ def _slot(
 def _slots(entry: NamedMap) -> _Slots:
     rows = {(row.term, row.item): row for row in entry.evidence.rows}
     lists = {note.mark: note.filter for note in entry.evidence.lists}
-    levels = {note.mark: note.level for note in entry.evidence.levels}
     printed = [
         (item, rows.get((term.index, index)))
         for term in entry.evidence.terms
         for index, item in enumerate(term.items, 1)
     ]
+    marked: dict[str, list[HourRange]] = defaultdict(list)
+    for item, row in printed:
+        for mark in row.footnotes if row else ():
+            marked[mark].append(item.hours)
+
+    def covers(note: NoteLevel | LanguageNote) -> bool:
+        """Whether the note counts every slot with its number, and not only some of them."""
+        hours = _sum(marked[note.mark])
+        return note.courses in (None, len(marked[note.mark])) and (
+            note.hours is None or hours.min <= note.hours <= hours.max
+        )
+
+    levels = {note.mark: note.level for note in entry.evidence.levels if covers(note)}
     for note in entry.evidence.languages:
         # With more slots than courses, the student may begin at any level.
-        marked = [row for _, row in printed if row and note.mark in row.footnotes]
-        levels[note.mark] = note.level if len(marked) == note.courses else SubjectRange().min_number
-    found: _Slots = defaultdict(list)
+        levels[note.mark] = note.level if covers(note) else SubjectRange().min_number
+    evidence = entry.evidence
+    hours: _Slots = defaultdict(list)
+    first: dict[_Slot, _Slot] = {}
     for item, row in printed:
-        evidence = entry.evidence
         slot = _slot(item, row, lists, evidence.required, levels, evidence.general)
-        found[slot].append(item.hours)
-    return found
+        hours[slot].append(item.hours)
+        # Slots with one name become one requirement, so what one leaves open is open for all.
+        same = first.get(slot, slot)
+        first[slot] = replace(
+            same,
+            notes=tuple(dict.fromkeys((*same.notes, *slot.notes))),
+            clear=same.clear and slot.clear,
+        )
+    return defaultdict(list, {first[slot]: found for slot, found in hours.items()})
 
 
 def _sum(hours: Sequence[HourRange]) -> HourRange:
@@ -581,7 +600,7 @@ def _extras(entry: NamedMap) -> list[_Extra]:
         )
         found.append(_Extra("Hours not listed", reason, HourRange(min=short, max=short)))
     for note in evidence.languages:
-        amount = f"{_COUNTS[note.courses]} courses" if note.courses else f"{note.hours} hours"
+        amount = f"{_COUNTS[note.courses]} courses" if note.courses else (f"{note.hours} hours")
         found.append(
             _Extra(
                 f"Language, {amount} at the {note.level} level or higher",
