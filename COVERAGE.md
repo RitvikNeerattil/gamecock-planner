@@ -328,14 +328,14 @@ Source data retrieved through 2026-12-29.
 | Industrial Engineering, B.S. | ingested | 5 | 1 | 23 of 23 | 0 |
 | Information Science, B.S. | ingested | 7 | 1 | 18 of 18 | 0 |
 | Integrated Information Technology, B.S. | ingested | 4 | 1 | 43 of 43 | 0 |
-| International Business, B.S.B.A. | ingested | 78 | 7 | 25 of 25 | 0 |
+| International Business, B.S.B.A. | ingested | 86 | 7 | 25 of 25 | 0 |
 | International Studies, B.A. | ingested | 11 | 1 | 8 of 8 | 0 |
 | Journalism, B.A.J.M.C. | ingested | 13 | 1 | 21 of 22 | 0 |
 | Languages, Literatures & Cultures, B.A. | ingested | 116 | 15 | 102 of 102 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 18 | 3 | 32 of 32 | 0 |
 | Marine Science, B.S. | ingested | 48 | 6 | 44 of 46 | 0 |
-| Marketing, B.S.B.A. | ingested | 15 | 3 | 24 of 24 | 0 |
+| Marketing, B.S.B.A. | ingested | 16 | 3 | 24 of 24 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 15 | 1 | 19 of 19 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 14 of 14 | 0 |
 | Mechanical Engineering, B.S.E. | ingested | 6 | 1 | 41 of 41 | 0 |
@@ -437,14 +437,14 @@ Source data retrieved through 2026-12-29.
 | Industrial Engineering, B.S. | ingested | 5 | 1 | 23 of 23 | 0 |
 | Information Science, B.S. | ingested | 7 | 1 | 18 of 18 | 0 |
 | Integrated Information Technology, B.S. | ingested | 4 | 1 | 43 of 43 | 0 |
-| International Business, B.S.B.A. | ingested | 76 | 7 | 24 of 24 | 0 |
+| International Business, B.S.B.A. | ingested | 84 | 7 | 24 of 24 | 0 |
 | International Studies, B.A. | ingested | 11 | 1 | 8 of 8 | 0 |
 | Journalism, B.A.J.M.C. | ingested | 15 | 2 | 21 of 22 | 0 |
 | Languages, Literatures & Cultures, B.A. | ingested | 116 | 15 | 102 of 102 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 15 | 2 | 30 of 30 | 0 |
 | Marine Science, B.S. | ingested | 38 | 6 | 44 of 46 | 0 |
-| Marketing, B.S.B.A. | ingested | 15 | 3 | 23 of 23 | 0 |
+| Marketing, B.S.B.A. | ingested | 16 | 3 | 23 of 23 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 15 | 1 | 19 of 19 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
 | Mechanical Engineering, B.S.E. | ingested | 6 | 1 | 41 of 41 | 0 |
@@ -541,14 +541,14 @@ Source data retrieved through 2026-12-29.
 | Hospitality Management, B.S. | ingested | 8 | 2 | 26 of 26 | 0 |
 | Information Science, B.S. | ingested | 7 | 1 | 18 of 18 | 0 |
 | Integrated Information Technology, B.S. | ingested | 4 | 1 | 43 of 43 | 0 |
-| International Business, B.S.B.A. | ingested | 89 | 8 | 24 of 24 | 0 |
+| International Business, B.S.B.A. | ingested | 98 | 8 | 24 of 24 | 0 |
 | International Studies, B.A. | ingested | 11 | 1 | 8 of 8 | 0 |
 | Journalism, B.A.J.M.C. | ingested | 16 | 2 | 17 of 18 | 0 |
 | Languages, Literatures & Cultures, B.A. | ingested | 116 | 15 | 98 of 98 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
 | Management, B.S.B.A. | ingested | 15 | 2 | 30 of 30 | 0 |
 | Marine Science, B.S. | ingested | 38 | 6 | 44 of 46 | 0 |
-| Marketing, B.S.B.A. | ingested | 15 | 3 | 23 of 23 | 0 |
+| Marketing, B.S.B.A. | ingested | 16 | 3 | 23 of 23 | 0 |
 | Mass Communications, B.A.J.M.C. | ingested | 16 | 1 | 11 of 11 | 0 |
 | Mathematics, B.S. | ingested | 12 | 1 | 20 of 20 | 0 |
 | Mechanical Engineering, B.S.E. | ingested | 6 | 1 | 43 of 43 | 0 |
@@ -639,12 +639,12 @@ Source data retrieved through 2026-12-29.
 | Geography, B.A. | ingested | 13 | 1 | 14 of 14 | 0 |
 | Geography, B.S. | ingested | 24 | 3 | 22 of 22 | 0 |
 | Geological Sciences, B.S. | ingested | 14 | 4 | 43 of 50 | 0 |
-| Global Studies, B.A. | ingested | 14 | 2 | 11 of 11 | 0 |
+| Global Studies, B.A. | ingested | 15 | 2 | 11 of 11 | 0 |
 | History, B.A. | ingested | 12 | 1 | 6 of 6 | 0 |
 | Hospitality Management, B.S. | ingested | 8 | 2 | 26 of 26 | 0 |
 | Information Science, B.S. | ingested | 8 | 1 | 14 of 14 | 0 |
 | Integrated Information Technology, B.S. | ingested | 5 | 1 | 41 of 41 | 0 |
-| International Business, B.S.B.A. | ingested | 72 | 7 | 24 of 24 | 0 |
+| International Business, B.S.B.A. | ingested | 79 | 7 | 24 of 24 | 0 |
 | International Studies, B.A. | ingested | 11 | 1 | 8 of 8 | 0 |
 | Journalism, B.A.J.M.C. | ingested | 16 | 2 | 17 of 18 | 0 |
 | Languages, Literatures & Cultures, B.A. | ingested | 96 | 13 | 85 of 85 | 0 |
@@ -741,13 +741,13 @@ Source data retrieved through 2026-12-29.
 | Geography, B.A. | ingested | 13 | 1 | 14 of 14 | 0 |
 | Geography, B.S. | ingested | 24 | 3 | 22 of 22 | 0 |
 | Geological Sciences, B.S. | ingested | 17 | 4 | 41 of 48 | 0 |
-| Global Studies, B.A. | ingested | 14 | 2 | 11 of 11 | 0 |
+| Global Studies, B.A. | ingested | 15 | 2 | 11 of 11 | 0 |
 | History, B.A. | ingested | 12 | 1 | 6 of 6 | 0 |
 | Hospitality Management, B.S. | ingested | 8 | 2 | 25 of 25 | 0 |
 | Information Science, B.S. | ingested | 9 | 1 | 16 of 16 | 0 |
 | Integrated Information Technology, B.S. | ingested | 5 | 1 | 41 of 41 | 0 |
 | Interdisciplinary Studies, BarSc. | ingested | 16 | 1 | 5 of 5 | 0 |
-| International Business, B.S.B.A. | ingested | 73 | 7 | 31 of 31 | 0 |
+| International Business, B.S.B.A. | ingested | 74 | 7 | 31 of 31 | 0 |
 | International Studies, B.A. | ingested | 11 | 1 | 8 of 8 | 0 |
 | Journalism, B.A.J.M.C. | ingested | 16 | 2 | 16 of 17 | 0 |
 | Languages, Literatures & Cultures, B.A. | ingested | 96 | 13 | 86 of 86 | 0 |
@@ -841,13 +841,13 @@ Source data retrieved through 2026-12-29.
 | Geography, B.A. | ingested | 13 | 1 | 14 of 14 | 0 |
 | Geography, B.S. | ingested | 25 | 3 | 22 of 22 | 0 |
 | Geological Sciences, B.S. | ingested | 14 | 3 | 33 of 40 | 0 |
-| Global Studies, B.A. | ingested | 14 | 2 | 11 of 11 | 0 |
+| Global Studies, B.A. | ingested | 15 | 2 | 11 of 11 | 0 |
 | History, B.A. | ingested | 12 | 1 | 6 of 6 | 0 |
 | Hospitality Management, B.S. | ingested | 7 | 2 | 27 of 27 | 0 |
 | Information Science, B.S. | ingested | 10 | 1 | 16 of 16 | 0 |
 | Integrated Information Technology, B.S. | ingested | 5 | 1 | 37 of 37 | 0 |
 | Interdisciplinary Studies, BarSc. | ingested | 14 | 1 | 7 of 7 | 0 |
-| International Business, B.S.B.A. | ingested | 71 | 7 | 35 of 35 | 0 |
+| International Business, B.S.B.A. | ingested | 72 | 7 | 35 of 35 | 0 |
 | International Studies, B.A. | ingested | 12 | 1 | 14 of 14 | 0 |
 | Journalism, B.A.J.M.C. | ingested | 16 | 2 | 17 of 17 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |
@@ -939,13 +939,13 @@ Source data retrieved through 2026-12-29.
 | Geography, B.A. | ingested | 13 | 1 | 14 of 14 | 0 |
 | Geography, B.S. | ingested | 25 | 3 | 22 of 22 | 0 |
 | Geological Sciences, B.S. | ingested | 16 | 4 | 33 of 40 | 0 |
-| Global Studies, B.A. | ingested | 14 | 2 | 11 of 11 | 0 |
+| Global Studies, B.A. | ingested | 15 | 2 | 11 of 11 | 0 |
 | History, B.A. | ingested | 12 | 1 | 6 of 6 | 0 |
 | Hospitality Management, B.S. | ingested | 7 | 2 | 27 of 27 | 0 |
 | Information Science, B.S. | ingested | 10 | 1 | 15 of 15 | 0 |
 | Integrated Information Technology, B.S. | ingested | 5 | 1 | 35 of 35 | 0 |
 | Interdisciplinary Studies, BarSc. | ingested | 14 | 1 | 7 of 7 | 0 |
-| International Business, B.S.B.A. | ingested | 71 | 7 | 35 of 35 | 0 |
+| International Business, B.S.B.A. | ingested | 72 | 7 | 35 of 35 | 0 |
 | International Studies, B.A. | ingested | 12 | 1 | 14 of 14 | 0 |
 | Journalism, B.A.J.M.C. | ingested | 14 | 1 | 17 of 17 | 0 |
 | Liberal Studies, B.A. | ingested | 9 | 1 | 7 of 7 | 0 |

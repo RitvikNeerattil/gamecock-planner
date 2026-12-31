@@ -181,9 +181,20 @@ def _replace_placed(
     placed = AttestNode(
         id=tree.node_id("placed-out"),
         label=f"Placed out of {names}",
-        prompt=f"Did you place out of {names}? Then you take other {swap.subject} courses "
-        "instead. They have to be at your placement level or above.",
+        prompt=f"Did you place out of {names}? Then you take other {swap.subject} courses instead.",
     )
+    confirm = [placed]
+    if not swap.hours:
+        # The level is a result of the test too, and the list of higher courses starts below it
+        # for some students.
+        confirm.append(
+            AttestNode(
+                id=tree.node_id("at-placement-level"),
+                label="Course at your placement level",
+                prompt=f"Is the {swap.subject} course you take instead at the level you placed "
+                "into, or above it?",
+            )
+        )
     choice = AnyNode(
         id=tree.node_id("placement"),
         label=names,
@@ -194,7 +205,7 @@ def _replace_placed(
                 label=label,
                 note=f"For students who placed out of {names}.",
                 fallback=True,
-                children=(placed, higher),
+                children=(*confirm, higher),
             ),
         ),
     )

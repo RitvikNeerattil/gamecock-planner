@@ -86,6 +86,13 @@ class CourseFilter(Model):
             hits.append(bool(outcomes & set(self.outcomes)))
         return all(hits) if self.match == "all" else any(hits)
 
+    def names(self, codes: Iterable[str]) -> bool:
+        """Whether the course itself is listed, whatever its hours and outcomes."""
+        known = frozenset(codes)
+        return bool(known & set(self.courses)) or any(
+            r.matches(c) for r in self.ranges for c in known
+        )
+
 
 class NodeBase(Model):
     id: Slug

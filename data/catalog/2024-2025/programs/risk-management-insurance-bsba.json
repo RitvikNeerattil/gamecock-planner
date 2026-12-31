@@ -304,20 +304,6 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
-            },
-            "assume": {
-              "courses": [],
-              "ranges": [
-                {
-                  "min_number": 101,
-                  "max_number": 999
-                }
-              ],
-              "outcomes": [],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
             }
           }
         },
@@ -679,20 +665,6 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
-            },
-            "assume": {
-              "courses": [],
-              "ranges": [
-                {
-                  "min_number": 101,
-                  "max_number": 999
-                }
-              ],
-              "outcomes": [],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
             }
           }
         },
@@ -713,20 +685,6 @@
           "places": {
             "n": 2,
             "filter": {
-              "courses": [],
-              "ranges": [
-                {
-                  "min_number": 101,
-                  "max_number": 999
-                }
-              ],
-              "outcomes": [],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
-            },
-            "assume": {
               "courses": [],
               "ranges": [
                 {
@@ -801,37 +759,7 @@
           "type": "manual",
           "reason": "The major map names this slot but not the courses that fill it. See note 9 there.",
           "places": {
-            "n": 3,
-            "filter": {
-              "courses": [],
-              "ranges": [
-                {
-                  "subject": "MGMT",
-                  "min_number": 101,
-                  "max_number": 999
-                }
-              ],
-              "outcomes": [],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
-            },
-            "assume": {
-              "courses": [],
-              "ranges": [
-                {
-                  "subject": "MGMT",
-                  "min_number": 300,
-                  "max_number": 999
-                }
-              ],
-              "outcomes": [],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
-            }
+            "n": 3
           }
         },
         {
@@ -847,9 +775,99 @@
           "fallback": false,
           "source_ids": [],
           "type": "manual",
-          "reason": "The major map names this slot but not the courses that fill it. See note 10 there.",
+          "reason": "The notes of the major map list the courses that fill this slot. See note 10 there.",
           "places": {
-            "n": 2
+            "n": 2,
+            "filter": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "ACCT",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ECON",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "FINA",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "IBUS",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "MGMT",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "MGSC",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "MKTG",
+                  "min_number": 300,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            },
+            "assume": {
+              "courses": [],
+              "ranges": [
+                {
+                  "subject": "ACCT",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "ECON",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "FINA",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "IBUS",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "MGMT",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "MGSC",
+                  "min_number": 300,
+                  "max_number": 999
+                },
+                {
+                  "subject": "MKTG",
+                  "min_number": 300,
+                  "max_number": 999
+                }
+              ],
+              "outcomes": [],
+              "match": "any",
+              "bundle_companions": false,
+              "exclude_courses": [],
+              "exclude_ranges": []
+            }
           }
         }
       ]

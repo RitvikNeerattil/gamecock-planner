@@ -536,16 +536,18 @@ class TestPlacement:
         assert "placed out of RUSS 201 and RUSS 202" in instead.note
         # Higher courses alone do not show that the student placed out.
         assert instead.children[0].type == "attest"
+        # This rule names the courses itself and asks for no placement level.
+        assert "level" not in instead.children[0].prompt
 
     def test_a_course_is_replaced_by_a_higher_one(self):
         major = self.major("RUSS 201 | 3\nRUSS 280 | 3", self.COURSE)
         assert shape(major) == (
             "all(RUSS 201, 1 of (all(RUSS 280) | "
-            "all(ask(Placed out of RUSS 280), 1 of [RUSS 281-999])))"
+            "all(ask(Placed out of RUSS 280), ask(Course at your placement level), "
+            "1 of [RUSS 281-999])))"
         )
-        assert (
-            "at your placement level or above" in major.children[1].children[1].children[0].prompt
-        )
+        level = major.children[1].children[1].children[1]
+        assert "at the level you placed into, or above it" in level.prompt
 
     @pytest.mark.parametrize("rows", ["MATH 141 | 3", "RUSS 201 | 3\nRUSS 280 | 3"])
     def test_a_rule_that_does_not_fit_the_courses_stays_with_the_advisor(self, rows):

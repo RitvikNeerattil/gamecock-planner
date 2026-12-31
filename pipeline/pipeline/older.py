@@ -35,9 +35,11 @@ from ortools.sat.python import cp_model
 
 from pipeline.discover import MapLink, slug
 from pipeline.maps import OVER, MapRow, NamedMap, Substitute
-from pipeline.phrases import Reference
+from pipeline.phrases import WORDS, Reference
+from pipeline.slots import CORE, hint
 
 _ONE_COURSE = 4
+_COUNTS = {n: word for word, n in WORDS.items()}
 _ORDER: tuple[Component, ...] = ("carolina_core", "college", "program", "major")
 _TITLES: dict[Component, str] = {
     "carolina_core": "Carolina Core",
@@ -45,8 +47,6 @@ _TITLES: dict[Component, str] = {
     "program": "Program Requirements",
     "major": "Major Requirements",
 }
-_CORE = re.compile(r"carolina core|\bcc\b", re.I)
-_UPPER = 300
 _ELECTIVE = re.compile(r"(?:approved |free |general |unrestricted )?electives?", re.I)
 # "Carolina Core AIU Requirement", but not "Foreign Language or other Carolina Core Requirement".
 _AREA = re.compile(r"(?:carolina core|cc)[ -]+[A-Z]{3}(?: (?:requirement|course))?\d*", re.I)
@@ -87,6 +87,8 @@ class _Slot:
     approved: bool = False
     """The college can approve something else instead."""
     notes: tuple[str, ...] = field(default=(), compare=False)
+    clear: bool = field(default=True, compare=False)
+    """Nothing in the notes of the slot is left for the student to read."""
 
 
 @dataclass(frozen=True)
@@ -136,77 +138,22 @@ def _label(printed: str) -> str:
     return text.strip(" :-") or printed
 
 
-_OPEN = re.compile(
-    r"cognate|minor\b|second major|directed coursework|of your choice|advising option"
-    r"|(?:^|approved |program )electives?\b|\bor electives?\b",
-    re.I,
-)
-_SCIENCE = re.compile(r"\b(?:life|physical|earth|laboratory) science", re.I)
-_LISTED = {
-    "courses-acceptable-social-science": r"social science|behavioral science",
-    "courses-acceptable-fine-arts-humanities": r"humanities|fine arts",
-}
-
-
 def _places(slot: _Slot, n: int, reference: Reference) -> Places:
-    """Room for ``n`` courses, with what could fill it as far as the map tells. A plan may
-    assume that credit fills a slot only when the kind of course is beyond doubt."""
-    label, sure = slot.label, True
-    fillers = slot.listed or _fillers(slot, reference)
-    assume = fillers
-    if slot.listed or slot.courses or _OPEN.search(label) or _CORE.search(label):
-        pass
-    elif fillers and fillers.ranges and all(r.subject for r in fillers.ranges):
-        # "CSCE Major Elective" is not for the first courses of the subject.
-        if slot.component == "major" or re.search(r"\belectives?\b", label, re.I):
-            upper = tuple(
-                r.model_copy(update={"min_number": max(r.min_number, _UPPER)})
-                for r in fillers.ranges
-            )
-            assume = CourseFilter(ranges=upper)
-    elif slot.component == "carolina_core" or _SCIENCE.search(label):
-        # "Life/Physical/Earth Science", with a note that asks for one of each.
-        sure = slot.area is not None and not slot.notes
-    return Places(n=n, filter=fillers, assume=assume if sure else None)
-
-
-def _fillers(slot: _Slot, reference: Reference) -> CourseFilter | None:
-    if slot.courses:
-        return CourseFilter(courses=slot.courses)
-    label = slot.label
-    if _OPEN.search(label):
-        return CourseFilter(ranges=(SubjectRange(),))
-    areas = get_args(CoreOutcome)
-    if _CORE.search(label):
-        named = tuple(area for area in areas if re.search(rf"\b{area}\b", label))
-        return CourseFilter(outcomes=named or areas)
-    known = frozenset(reference.subjects.values())
-    subjects = [code for code in re.findall(r"\b[A-Z]{4}\b", label) if code in known]
-    lists = [
-        found
-        for path, found in reference.lists.items()
-        if any(name in path and re.search(words, label, re.I) for name, words in _LISTED.items())
-    ]
-    rest = label.casefold()
-    for name, code in () if lists else reference.subjects.items():  # Longest names first.
-        if re.search(rf"\b{re.escape(name)}\b", rest):
-            subjects.append(code)
-            rest = rest.replace(name, " ")
-    if len(lists) == 1 and not subjects:
-        return lists[0]
-    if subjects:
-        low = slot.level or SubjectRange().min_number
-        named_subjects = tuple(
-            SubjectRange(subject=s, min_number=low) for s in dict.fromkeys(subjects)
+    """Room for ``n`` courses, with what could fill it as far as the map tells."""
+    named = slot.listed or (CourseFilter(courses=slot.courses) if slot.courses else None)
+    takes, assume = (
+        (named, named if slot.clear or slot.courses else None)
+        if named
+        else hint(
+            slot.label,
+            reference,
+            component=slot.component,
+            area=slot.area,
+            level=slot.level,
+            noted=not slot.clear,
         )
-        return CourseFilter(ranges=named_subjects)
-    if re.search(r"\blanguage", label, re.I):
-        return CourseFilter(outcomes=("GFL",))
-    if _SCIENCE.search(label):
-        return CourseFilter(outcomes=("SCI",))
-    if slot.component != "carolina_core":
-        return None
-    return CourseFilter(outcomes=(slot.area,) if slot.area else areas)
+    )
+    return Places(n=n, filter=takes, assume=assume)
 
 
 def _slot(
@@ -214,16 +161,22 @@ def _slot(
     row: MapRow | None,
     lists: Mapping[str, CourseFilter],
     required: Collection[str] = (),
+    levels: Mapping[str, int] | None = None,
+    clear: Collection[str] = (),
 ) -> _Slot:
+    """``clear`` has the marks of notes that do not change what fills a slot."""
     codes = row.requirement_codes if row else ()
     component, notes = map_component(codes), row.footnotes if row else ()
     label, ideas = _label(item.label), tuple[str, ...]()
     found = [lists[mark] for mark in notes if mark in lists]
     level = re.search(r"\b(\d00)-level (?:and|or) (?:above|higher)", item.label, re.I)
+    level = level or re.fullmatch(r"(\d00)-level foreign languages?", label, re.I)
     over = OVER.search(item.label)
+    noted = [levels[mark] for mark in notes if levels and mark in levels]
+    lowest = [int(level[1])] if level else [int(over[1]) + 1] if over else []
     spare = (
         re.search(r"if needed", item.label, re.I) is not None
-        or _CORE.search(label) is not None
+        or CORE.search(label) is not None
         or re.search(r"language|elective", label, re.I) is not None
     )
     if item.courses:
@@ -260,20 +213,31 @@ def _slot(
         ideas=ideas,
         listed=found[0] if len(found) == 1 else None,
         area=item.outcome if component == "carolina_core" else None,
-        level=int(level[1]) if level else int(over[1]) + 1 if over else None,
+        level=max((*lowest, *noted), default=None),
         spare=spare,
         notes=notes,
+        clear=all(mark in clear or mark in lists for mark in notes),
     )
 
 
 def _slots(entry: NamedMap) -> _Slots:
     rows = {(row.term, row.item): row for row in entry.evidence.rows}
     lists = {note.mark: note.filter for note in entry.evidence.lists}
+    levels = {note.mark: note.level for note in entry.evidence.levels}
+    printed = [
+        (item, rows.get((term.index, index)))
+        for term in entry.evidence.terms
+        for index, item in enumerate(term.items, 1)
+    ]
+    for note in entry.evidence.languages:
+        # With more slots than courses, the student may begin at any level.
+        marked = [row for _, row in printed if row and note.mark in row.footnotes]
+        levels[note.mark] = note.level if len(marked) == note.courses else SubjectRange().min_number
     found: _Slots = defaultdict(list)
-    for term in entry.evidence.terms:
-        for index, item in enumerate(term.items, 1):
-            row = rows.get((term.index, index))
-            found[_slot(item, row, lists, entry.evidence.required)].append(item.hours)
+    for item, row in printed:
+        evidence = entry.evidence
+        slot = _slot(item, row, lists, evidence.required, levels, evidence.general)
+        found[slot].append(item.hours)
     return found
 
 
@@ -285,11 +249,16 @@ def _split(maps: Sequence[_Slots]) -> tuple[_Slots, list[_Slots]]:
     """The slots that every map has, and what each map adds to them."""
     shared: _Slots = defaultdict(list)
     rest: list[_Slots] = [defaultdict(list, {k: list(v) for k, v in m.items()}) for m in maps]
-    marks = [{slot: slot.notes for slot in m} for m in maps]
+    printed = [{slot: slot for slot in m} for m in maps]
     for slot in maps[0]:
+        alike = [found.get(slot, slot) for found in printed]
         # The same note can have another number under each map.
-        same = all(found.get(slot, slot.notes) == slot.notes for found in marks)
-        common = slot if same else replace(slot, notes=("",))
+        same = all(other.notes == slot.notes for other in alike)
+        common = replace(
+            slot,
+            notes=slot.notes if same else ("",),
+            clear=all(other.clear for other in alike),
+        )
         for hours in maps[0][slot]:
             if all(hours in left.get(slot, ()) for left in rest):
                 shared[common].append(hours)
@@ -611,6 +580,16 @@ def _extras(entry: NamedMap) -> list[_Extra]:
             "Ask your advisor what they are."
         )
         found.append(_Extra("Hours not listed", reason, HourRange(min=short, max=short)))
+    for note in evidence.languages:
+        amount = f"{_COUNTS[note.courses]} courses" if note.courses else f"{note.hours} hours"
+        found.append(
+            _Extra(
+                f"Language, {amount} at the {note.level} level or higher",
+                "A note of the major map asks for this"
+                + (", all in one language" if note.one_language else "")
+                + ". Ask your advisor which courses count.",
+            )
+        )
     printed: dict[str, MinGrade | None] = {
         c: item.min_grade for item in items for c in item.courses
     }

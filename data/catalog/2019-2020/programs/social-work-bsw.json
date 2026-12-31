@@ -125,22 +125,44 @@
             "n": 1,
             "filter": {
               "courses": [],
-              "ranges": [],
+              "ranges": [
+                {
+                  "subject": "PSYC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SOCY",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
               "outcomes": [
                 "GSS"
               ],
-              "match": "any",
+              "match": "all",
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
             },
             "assume": {
               "courses": [],
-              "ranges": [],
+              "ranges": [
+                {
+                  "subject": "PSYC",
+                  "min_number": 101,
+                  "max_number": 999
+                },
+                {
+                  "subject": "SOCY",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
               "outcomes": [
                 "GSS"
               ],
-              "match": "any",
+              "match": "all",
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
@@ -244,17 +266,6 @@
               "bundle_companions": false,
               "exclude_courses": [],
               "exclude_ranges": []
-            },
-            "assume": {
-              "courses": [],
-              "ranges": [],
-              "outcomes": [
-                "ARP"
-              ],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
             }
           }
         },
@@ -289,7 +300,13 @@
             "n": 1,
             "filter": {
               "courses": [],
-              "ranges": [],
+              "ranges": [
+                {
+                  "subject": "BIOL",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
               "outcomes": [
                 "AIU",
                 "ARP",
@@ -302,14 +319,20 @@
                 "SCI",
                 "VSR"
               ],
-              "match": "any",
-              "bundle_companions": false,
+              "match": "all",
+              "bundle_companions": true,
               "exclude_courses": [],
               "exclude_ranges": []
             },
             "assume": {
               "courses": [],
-              "ranges": [],
+              "ranges": [
+                {
+                  "subject": "BIOL",
+                  "min_number": 101,
+                  "max_number": 999
+                }
+              ],
               "outcomes": [
                 "AIU",
                 "ARP",
@@ -322,8 +345,8 @@
                 "SCI",
                 "VSR"
               ],
-              "match": "any",
-              "bundle_companions": false,
+              "match": "all",
+              "bundle_companions": true,
               "exclude_courses": [],
               "exclude_ranges": []
             }
@@ -345,20 +368,6 @@
           "places": {
             "n": 3,
             "filter": {
-              "courses": [],
-              "ranges": [
-                {
-                  "min_number": 101,
-                  "max_number": 999
-                }
-              ],
-              "outcomes": [],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
-            },
-            "assume": {
               "courses": [],
               "ranges": [
                 {
@@ -468,21 +477,6 @@
           "places": {
             "n": 1,
             "filter": {
-              "courses": [],
-              "ranges": [
-                {
-                  "subject": "PHIL",
-                  "min_number": 101,
-                  "max_number": 999
-                }
-              ],
-              "outcomes": [],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
-            },
-            "assume": {
               "courses": [],
               "ranges": [
                 {
@@ -778,21 +772,6 @@
                 {
                   "subject": "SOWK",
                   "min_number": 101,
-                  "max_number": 999
-                }
-              ],
-              "outcomes": [],
-              "match": "any",
-              "bundle_companions": false,
-              "exclude_courses": [],
-              "exclude_ranges": []
-            },
-            "assume": {
-              "courses": [],
-              "ranges": [
-                {
-                  "subject": "SOWK",
-                  "min_number": 300,
                   "max_number": 999
                 }
               ],

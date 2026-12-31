@@ -9,7 +9,7 @@ from test_maps import pdf_map
 
 from pipeline.crosscheck import concentration_maps
 from pipeline.discover import MapLink, slug
-from pipeline.maps import NoteList, ProgressGrade, Substitute
+from pipeline.maps import LanguageNote, NoteLevel, NoteList, ProgressGrade, Substitute
 from pipeline.matching import match_maps
 from pipeline.older import older_program
 from pipeline.phrases import Reference
@@ -477,6 +477,56 @@ def test_a_note_can_list_the_courses_of_its_slots():
     assert plain.places.assume.ranges[0].min_number == 300
 
 
+def noted(rows, **notes):
+    told = one(*rows)
+    return told.model_copy(update={"evidence": told.evidence.model_copy(update=notes)})
+
+
+def test_a_note_that_is_not_understood_leaves_every_slot_open():
+    def places(label, **notes):
+        return older(noted([[label, "3", "", "MR"]], **notes)).requirements[0].children[0].places
+
+    # Seen in Experimental Psychology: a cognate has 12 hours at the advanced level.
+    assert places("Cognate or Minor Course8").assume is None
+    core = "Foreign Language or other Carolina Core Requirement3"
+    assert places(core).assume is None
+    # The two courses for beginners that this note asks for are what the slot is for.
+    assert places(core, general=("3",)).assume is not None
+    # One of its two notes gives the courses, and the other one may take some away.
+    lists = (NoteList(mark="7", filter=CourseFilter(courses=("DEMO 317",))),)
+    assert places("DEMO Elective7", lists=lists).assume is not None
+    both = places("DEMO Elective7 & 9", lists=lists)
+    assert (both.filter.courses, both.assume) == (("DEMO 317",), None)
+
+
+def test_a_note_can_raise_the_level_of_its_slots():
+    rows = [["Social or Behavioral Science10", "3", "", "MR"], ["DEMO Elective4", "3", "", "MR"]]
+    levels = (NoteLevel(mark="10", level=101), NoteLevel(mark="4", level=300))
+    science, demo = older(noted(rows, levels=levels)).requirements[0].children
+    assert science.places.filter.courses == ("SOCY 101",)
+    assert demo.places.filter.ranges[0].min_number == 300
+
+
+@pytest.mark.parametrize(("slots", "level"), [(3, 300), (4, 101)])
+def test_courses_in_one_language_stay_a_rule_of_their_own(slots, level):
+    # Seen in International Business.
+    known = replace(REFERENCE, languages={122: ("FREN 122", "SPAN 122")})
+    rows = [["Foreign Language5", "3", "C", "MR"]] * slots + [
+        ["Foreign Language or Elective5", "3", "", "PR"]
+    ]
+    note = LanguageNote(mark="5", courses=4, level=300, one_language=True)
+    program = older_program("demo-studies-ba", link(), (noted(rows, languages=(note,)),), known)
+    free, major, rule, _ = program.requirements
+    places = major.children[0].places
+    assert (free.children[0].places.assume, places.assume) == (None, None)
+    # With five slots for the four courses, the first one can be for beginners.
+    found = {(r.subject, r.min_number) for r in places.filter.ranges}
+    assert found == {("FREN", level), ("SPAN", level)}
+    assert (rule.type, rule.optional, rule.places) == ("manual", False, None)
+    assert rule.label == "Language, four courses at the 300 level or higher"
+    assert "all in one language" in rule.reason
+
+
 def test_nothing_is_assumed_for_a_core_slot_that_a_note_narrows():
     def places(label):
         row = [label, "3", "", "CC-SCI"]
@@ -486,6 +536,23 @@ def test_nothing_is_assumed_for_a_core_slot_that_a_note_narrows():
     noted, plain = places("Life/Physical/Earth Science4"), places("Life/Physical/Earth Science")
     assert noted.filter.outcomes == plain.filter.outcomes == ("SCI",)
     assert (noted.assume, plain.assume) == (None, plain.filter)
+
+
+def test_a_core_slot_that_names_a_subject_takes_no_other_courses():
+    def places(label):
+        return older(one([label, "4", "", "CC"])).requirements[0].children[0].places
+
+    lab = places("Carolina Core DEMO course and lab")
+    assert ([r.subject for r in lab.filter.ranges], lab.filter.match) == (["DEMO"], "all")
+    assert (lab.filter.bundle_companions, lab.assume) == (True, lab.filter)
+    named = places("Any approved CC-GSS course from History or Demo Studies").filter
+    assert {r.subject for r in named.ranges} == {"HIST", "DEMO"}
+    assert (named.outcomes, named.match) == (("GSS",), "all")
+    # An area with one more word is a hint, but not a sure one.
+    assert places("CC-AIU Requirement: Literature").assume is None
+    # The subject is only one way to fill this one.
+    either = places("DEMO Language or Carolina Core Requirement")
+    assert (either.filter.ranges, either.assume) == ((), either.filter)
 
 
 def test_a_science_slot_outside_the_core_has_a_hint_too():
